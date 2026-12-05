@@ -6,10 +6,10 @@ The app is built with Vite + React + TypeScript and the Landing Page with Astro 
 
 | Folder | What it is |
 |---|---|
-| `apps/app/` | The app in Vite + React + TypeScript (`@uttar/app`), served at `/uttar/app/`. Its shell (top bar, Practice · Notes · Results tabs, About) is in `src/`; the panels are placeholders until #5. |
+| `apps/app/` | The app in Vite + React + TypeScript (`@uttar/app`), served at `/uttar/app/`. `src/components/` holds the screens (Practice tab, Exam Screen, Scorecard, Results); `src/practice/` the logic under them: scoring, Friend Codes and the device data read through versioned Zod schemas, each unit-tested. Notes is a placeholder until #6. |
 | `apps/app/public/` | Plain files served as they are: `tokens.css` (every design value, see `DESIGN.md`), `fonts.css` and `fonts/` (self-hosted Inter, Noto Sans Devanagari and Noto Sans Bengali), `theme.js` and `theme-toggle.css` (the light and dark theme, copied from Prashna), `manifest.json` and the उ icons. |
 | `apps/landing/` | The Landing Page in Astro + Tailwind (`@uttar/landing`), served at `/uttar/`. A placeholder until #11. |
-| `packages/content/` | Zod schemas and data shared by the app, the Worker and the notes script (`@uttar/content`): the Subject catalogue (`subjects.ts`) and chapter lists (`chapters.ts`), checked by the `Subject` and `ChapterList` schemas in `catalogue.ts`; placeholder `PracticePaper` and `ChapterNotes` schemas that later tickets fill in. |
+| `packages/content/` | Zod schemas and data shared by the app, the Worker and the notes script (`@uttar/content`): the Subject catalogue (`subjects.ts`) and chapter lists (`chapters.ts`), checked by the `Subject` and `ChapterList` schemas in `catalogue.ts`; the `PracticePaper` and `Question` schemas (`practicePaper.ts`); the Offline Question Bank (`questionBankData.json`, checked by `questionBank.ts`) and `buildOfflinePaper`, which makes a paper from real bank Questions only; and a placeholder `ChapterNotes` schema that #6 fills in. |
 | `content/notes/` | The checked Chapter Notes, one JSON file per Chapter: `content/notes/<subject-id>/<chapter-slug>.json` (`docs/adr/0003`). Empty until #6. |
 | `worker/` | The Cloudflare Worker. It answers `/uttar/api/*` and redirects `/` to `/uttar/`; Cloudflare serves everything else from `dist/`. |
 | `scripts/assemble.mjs` | Puts the served site together in `dist/uttar/`: the Landing Page, the app at `app/`, and the notes at `notes/`. |
@@ -23,7 +23,7 @@ The app is built with Vite + React + TypeScript and the Landing Page with Astro 
 npm install
 npm run build          # builds apps/app and apps/landing, then assembles dist/
 npm run typecheck
-npm run test:unit      # Vitest: packages/content and the Worker
+npm run test:unit      # Vitest: packages/content, apps/app/src and the Worker
 npm run test:browser   # Playwright, against dist/ (see tests/README.md)
 npm test               # all of the above
 npm run serve          # serves dist/ at http://localhost:4173/uttar/

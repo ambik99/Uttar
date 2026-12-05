@@ -35,8 +35,9 @@
   --color-accent-soft-text: #0f5a5c;
   --color-on-accent: #ffffff;
 
-  /* Status. Red is only for errors and destructive actions. */
+  /* Status. Red is only for errors, wrong answers and destructive actions. */
   --color-danger: #b42318;
+  --color-on-danger: #ffffff;
   --color-danger-soft: #fbe9e7;
   --color-danger-soft-hover: #f6d6d2;
   --color-success: #1d6b38;
@@ -76,6 +77,7 @@
   --color-on-accent: #111318;
 
   --color-danger: #f0857a;
+  --color-on-danger: #111318;
   --color-danger-soft: #3a1d1b;
   --color-danger-soft-hover: #4a2522;
   --color-success: #7fd39a;
@@ -134,6 +136,11 @@
   /* Motion */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --duration-fast: 150ms;
+
+  /* Control heights. 44px is the smallest touch target; 40px only beside a larger one. */
+  --control-sm: 40px;
+  --control-md: 44px;
+  --control-lg: 48px;
 
   /* Layout */
   --content-width: 960px;
