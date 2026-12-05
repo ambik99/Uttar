@@ -1,12 +1,13 @@
 import { useRef, type KeyboardEvent, type ReactNode } from "react";
 
-// The Practice, Notes and Results tabs. One list for every screen size: on a
+// The Practice, Notes and Results tabs (not to be confused with a Practice
+// Paper's Sections). One list for every screen size: on a
 // desktop it sits in the top bar, on a phone the stylesheet pins it to the
 // bottom of the screen as a tab bar.
 
-export type Section = "practice" | "notes" | "results";
+export type AppTab = "practice" | "notes" | "results";
 
-const SECTIONS: { id: Section; label: string; icon: ReactNode }[] = [
+export const APP_TABS: { id: AppTab; label: string; icon: ReactNode }[] = [
   {
     id: "practice",
     label: "Practice",
@@ -40,40 +41,44 @@ const SECTIONS: { id: Section; label: string; icon: ReactNode }[] = [
   },
 ];
 
+// The ids that tie each tab to its panel.
+export const tabId = (tab: AppTab) => `tab-${tab}`;
+export const panelId = (tab: AppTab) => `panel-${tab}`;
+
 interface Props {
-  section: Section;
-  onSection: (section: Section) => void;
+  tab: AppTab;
+  onTab: (tab: AppTab) => void;
 }
 
-export function SectionTabs({ section, onSection }: Props) {
+export function AppTabs({ tab, onTab }: Props) {
   const list = useRef<HTMLDivElement>(null);
 
   // Arrow keys, Home and End move between the tabs, as in any tab list.
   const onKeyDown = (event: KeyboardEvent) => {
-    const index = SECTIONS.findIndex((s) => s.id === section);
-    const last = SECTIONS.length - 1;
+    const index = APP_TABS.findIndex((t) => t.id === tab);
+    const last = APP_TABS.length - 1;
     const next = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: last }[event.key];
     if (next === undefined) return;
     event.preventDefault();
-    const target = SECTIONS[(next + SECTIONS.length) % SECTIONS.length];
+    const target = APP_TABS[(next + APP_TABS.length) % APP_TABS.length];
     if (!target) return;
-    onSection(target.id);
-    list.current?.querySelector<HTMLElement>(`#tab-${target.id}`)?.focus();
+    onTab(target.id);
+    list.current?.querySelector<HTMLElement>(`#${tabId(target.id)}`)?.focus();
   };
 
   return (
-    <div ref={list} className="section-tabs" role="tablist" aria-label="Sections" onKeyDown={onKeyDown}>
-      {SECTIONS.map(({ id, label, icon }) => (
+    <div ref={list} className="app-tabs" role="tablist" aria-label="Main" onKeyDown={onKeyDown}>
+      {APP_TABS.map(({ id, label, icon }) => (
         <button
           key={id}
           type="button"
-          id={`tab-${id}`}
-          className="section-tab"
+          id={tabId(id)}
+          className="app-tab"
           role="tab"
-          aria-selected={section === id}
-          aria-controls={`panel-${id}`}
-          tabIndex={section === id ? 0 : -1}
-          onClick={() => onSection(id)}
+          aria-selected={tab === id}
+          aria-controls={panelId(id)}
+          tabIndex={tab === id ? 0 : -1}
+          onClick={() => onTab(id)}
         >
           <svg
             viewBox="0 0 24 24"

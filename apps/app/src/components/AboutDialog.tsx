@@ -38,7 +38,7 @@ export function AboutDialog({ open, onClose }: Props) {
           Uttar (<span lang="hi">उत्तर</span>, “answer”) helps Class 10 and Class 12 CBSE students practise for their
           board exams. It is free and needs no sign-up.
         </p>
-        <p>Your answers and scores stay on your device. Only the request for a practice paper is sent when you ask for one.</p>
+        <p>Your answers and scores stay on your device. Only the request for a Practice Paper is sent when you ask for one.</p>
         <p className="about-notice">
           <strong>Not affiliated with CBSE or NCERT.</strong> Uttar is an independent project and is not an official
           CBSE or NCERT product.

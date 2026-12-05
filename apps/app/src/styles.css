@@ -116,14 +116,14 @@ button {
   transform: scale(0.97);
 }
 
-/* ---- Section tabs: in the top bar on a desktop ---- */
+/* ---- Tabs: in the top bar on a desktop ---- */
 
-.section-tabs {
+.app-tabs {
   display: flex;
   gap: var(--space-1);
 }
 
-.section-tab {
+.app-tab {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
@@ -142,18 +142,18 @@ button {
     transform var(--duration-fast) var(--ease-out);
 }
 
-.section-tab svg {
+.app-tab svg {
   width: 18px;
   height: 18px;
   flex: none;
 }
 
-.section-tab[aria-selected="true"] {
+.app-tab[aria-selected="true"] {
   background: var(--color-accent-soft);
   color: var(--color-accent-soft-text);
 }
 
-.section-tab:active {
+.app-tab:active {
   transform: scale(0.97);
 }
 
@@ -165,12 +165,12 @@ button {
 
 /* Tab hover fills only in the top bar, not on the phone tab bar. */
 @media (hover: hover) and (min-width: 881px) {
-  .section-tab:hover {
+  .app-tab:hover {
     background: var(--color-surface-muted);
     color: var(--color-text);
   }
 
-  .section-tab[aria-selected="true"]:hover {
+  .app-tab[aria-selected="true"]:hover {
     background: var(--color-accent-soft-hover);
     color: var(--color-accent-soft-text);
   }
@@ -228,7 +228,7 @@ button {
   font-weight: var(--weight-semibold);
   cursor: pointer;
   transition:
-    background-color 160ms var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
     transform var(--duration-fast) var(--ease-out);
 }
 
@@ -293,7 +293,7 @@ button {
 /* ---- Phones: the tabs become a bottom tab bar, About a bottom sheet ---- */
 
 @media (max-width: 880px) {
-  .section-tabs {
+  .app-tabs {
     position: fixed;
     z-index: 10;
     left: 0;
@@ -308,7 +308,7 @@ button {
     border-top: 1px solid var(--color-border);
   }
 
-  .section-tab {
+  .app-tab {
     flex-direction: column;
     justify-content: center;
     gap: 2px;
@@ -318,12 +318,12 @@ button {
     font-size: var(--text-xs);
   }
 
-  .section-tab svg {
+  .app-tab svg {
     width: 22px;
     height: 22px;
   }
 
-  .section-tab[aria-selected="true"] {
+  .app-tab[aria-selected="true"] {
     background: none;
     color: var(--color-accent);
   }

@@ -138,7 +138,7 @@ The same as Prashna's.
 ### Hierarchy
 - **Title** (600, 1.375rem, 1.25, -0.01em): panel headings.
 - **Wordmark** (600, 1.125rem): "Uttar" beside the उ icon in the top bar.
-- **Body** (400, 0.9375rem, 1.5): running text. A step larger than Prashna's compact tool, for reading on a phone.
+- **Body** (400, 0.9375rem, 1.5): running text. The whole scale (`--text-base` to `--text-lg`) is one step larger than Prashna's on purpose: Prashna is a compact desktop tool, Uttar is read on a phone.
 - **Body Indic** (line height 1.7): any element marked `lang="hi"`, `lang="sa"` or `lang="bn"`, because Devanagari and Bengali need taller lines.
 - **Label** (600, 0.75rem to 0.8125rem): tabs, buttons and notices.
 
@@ -147,7 +147,7 @@ The same as Prashna's.
 
 ## Layout
 
-A 960px column, 16px from the screen edges on a phone (plus the safe-area insets). The top bar is 56px tall and sticks to the top. On screens up to 880px the section tabs leave the top bar and become a 64px bottom tab bar; the content gets matching bottom padding so nothing hides behind it. Nothing ever scrolls sideways, down to 360px wide. Spacing comes from a 4px-based scale (0.25rem to 2rem).
+A 960px column, 16px from the screen edges on a phone (plus the safe-area insets). The top bar is 56px tall and sticks to the top. On screens up to 880px the tabs leave the top bar and become a 64px bottom tab bar; the content gets matching bottom padding so nothing hides behind it. Nothing ever scrolls sideways, down to 360px wide. Spacing comes from a 4px-based scale (0.25rem to 2rem).
 
 ## Elevation & Depth
 
@@ -167,22 +167,22 @@ Gently rounded, never bubbly. Panels and dialogs 14px; inputs and ordinary butto
 The Devanagari उ in white Noto Sans Devanagari (weight 600) on a deep-teal rounded square, drawn by `scripts/make-icons.mjs` (copied from Prashna's, which draws प्र in ink navy). It makes the "any" icons (16, 32, 192, 512), the maskable icons (teal to the edges, letter in the safe zone) and the 180px Apple touch icon. Run `node scripts/make-icons.mjs` after changing the accent.
 
 ### Top Bar
-White (dark #191c23) with a hairline underneath: the उ icon and "Uttar" wordmark, the section tabs on a desktop, then the theme toggle and About on the right.
+White (dark #191c23) with a hairline underneath: the उ icon and "Uttar" wordmark, the tabs on a desktop, then the theme toggle and About on the right.
 
-### Section Tabs
-Practice · Notes · Results, in that order, as one tab list (`role="tablist"`, arrow keys move between tabs).
+### App Tabs
+Practice · Notes · Results (called tabs, never Sections: a Section is part of a Practice Paper), in that order, as one tab list (`role="tablist"`, arrow keys move between tabs).
 - **Desktop:** 40px pills in the top bar, icon and label; the selected tab is teal wash with teal text.
 - **Phone (up to 880px):** a bottom tab bar of three equal columns, icon over a small label; the selected tab's icon and label turn teal. No hover fills.
 
 ### Buttons
-- **Primary:** deep teal pill, white semibold text, 44px tall (48px and full width in a phone sheet). Hover lightens toward Deep Teal Hover over 160ms; every button scales to 0.97 on press; hover styles only on hover-capable devices.
+- **Primary:** deep teal pill, white semibold text, 44px tall (48px and full width in a phone sheet). Hover lightens toward Deep Teal Hover over 150ms; every button scales to 0.97 on press; hover styles only on hover-capable devices.
 - **Quiet:** text-coloured, no fill, an oat fill on hover (About).
 
 ### About
 A modal dialog, 400px wide with 14px corners and the Float shadow, centred on a desktop and rising from the bottom as a sheet on a phone. It says what Uttar is, the privacy promise, and, in an oat notice box, **"Not affiliated with CBSE or NCERT."** Escape, Close or a tap outside closes it.
 
 ### Theme Toggle
-Copied from Prashna (`apps/app/public/theme.js` and `theme-toggle.css`): the "Classic" toggle from Theme Toggles by Alfie Jones (toggles.dev, MIT), a sun whose rays fold away as a crescent cuts in to make a moon. A 40px round button in the text colour. It follows the device until a theme is chosen, then remembers the choice under Uttar's own storage key (`uttar-theme`), so Uttar and Prashna never share it on one domain. The theme is set before the first paint, so there is no flash of the other theme. Under reduced motion it switches without animating.
+Copied from Prashna (`apps/app/public/theme.js` and `theme-toggle.css`): the "Classic" toggle from Theme Toggles by Alfie Jones (toggles.dev, MIT), a sun whose rays fold away as a crescent cuts in to make a moon. A 40px round button in the text colour. It follows the device until a theme is chosen, then remembers the choice under Uttar's own storage key (`uttar-theme`), so Uttar and Prashna never share it on one domain. The theme is set before the first paint, so there is no flash of the other theme. Its own spring-like curve (cubic-bezier(0, 0, 0.15, 1.25), 500ms) is kept from the original toggle: the one exception to the single ease-out. Under reduced motion it switches without animating.
 
 ## Do's and Don'ts
 
