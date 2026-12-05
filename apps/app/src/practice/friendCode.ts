@@ -18,6 +18,11 @@ export function subjectOf(result: Result) {
   return subject;
 }
 
+/** The Subject a Friend Code names: found by Class, since a code like 041 is in both. */
+export function subjectByCode(schoolClass: string, code: string) {
+  return subjects.find((s) => s.schoolClass === schoolClass && s.code === code);
+}
+
 export function friendCodeFor(result: Result, studentName: string): string {
   const subject = subjectOf(result);
   const { score, maximum } = scoreOf(result);
@@ -44,7 +49,7 @@ export function parseFriendCode(text: string): FriendCodeParse {
   if (!match) return { ok: false, message: formatHelp };
   const [, schoolClass, subjectCode, scoreText, maximumText, name] = match;
   if (schoolClass !== "10" && schoolClass !== "12") return { ok: false, message: formatHelp };
-  const subject = subjects.find((s) => s.schoolClass === schoolClass && s.code === subjectCode);
+  const subject = subjectByCode(schoolClass, subjectCode!);
   if (!subject) return { ok: false, message: `No Class ${schoolClass} Subject has the code ${subjectCode}.` };
   const score = Number(scoreText);
   const maximum = Number(maximumText);

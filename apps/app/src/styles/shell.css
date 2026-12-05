@@ -1,4 +1,5 @@
-/* The app's own styles. Every value comes from tokens.css (DESIGN.md). */
+/* The page, the top bar, the tabs and the panels. Every value comes from
+   tokens.css (DESIGN.md). */
 
 *,
 *::before,
@@ -100,7 +101,7 @@ button {
   gap: var(--space-1);
 }
 
-.about-button {
+.top-button {
   height: 40px;
   padding: 0 var(--space-3);
   border: none;
@@ -112,7 +113,7 @@ button {
   transition: transform var(--duration-fast) var(--ease-out);
 }
 
-.about-button:active {
+.top-button:active {
   transform: scale(0.97);
 }
 
@@ -158,7 +159,7 @@ button {
 }
 
 @media (hover: hover) {
-  .about-button:hover {
+  .top-button:hover {
     background: var(--color-surface-muted);
   }
 }
@@ -216,81 +217,7 @@ button {
   font-weight: var(--weight-medium);
 }
 
-/* ---- Buttons ---- */
-
-.button-primary {
-  height: 44px;
-  padding: 0 var(--space-6);
-  border: none;
-  border-radius: var(--radius-pill);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
-  font-weight: var(--weight-semibold);
-  cursor: pointer;
-  transition:
-    background-color var(--duration-fast) var(--ease-out),
-    transform var(--duration-fast) var(--ease-out);
-}
-
-.button-primary:active {
-  transform: scale(0.97);
-}
-
-@media (hover: hover) {
-  .button-primary:hover {
-    background: var(--color-accent-hover);
-  }
-}
-
-/* ---- About ---- */
-
-.about-dialog {
-  width: min(400px, calc(100vw - 2 * var(--space-4)));
-  max-width: none;
-  margin: auto;
-  padding: 0;
-  border: none;
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  color: var(--color-text);
-  box-shadow: var(--shadow-lg);
-}
-
-.about-dialog::backdrop {
-  background: var(--color-overlay);
-}
-
-.about-body {
-  padding: var(--space-6);
-  display: grid;
-  gap: var(--space-3);
-}
-
-.about-title {
-  font-size: var(--text-lg);
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-tight);
-}
-
-.about-notice {
-  padding: var(--space-3);
-  border-radius: var(--radius-md);
-  background: var(--color-surface-muted);
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-}
-
-.about-notice strong {
-  color: var(--color-text);
-}
-
-.about-actions {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: var(--space-2);
-}
-
-/* ---- Phones: the tabs become a bottom tab bar, About a bottom sheet ---- */
+/* ---- Phones: the tabs become a bottom tab bar ---- */
 
 @media (max-width: 880px) {
   .app-tabs {
@@ -330,21 +257,6 @@ button {
 
   .app-main {
     padding-bottom: calc(var(--tab-bar-height) + env(safe-area-inset-bottom) + var(--space-6));
-  }
-
-  .about-dialog {
-    width: 100%;
-    margin: auto 0 0;
-    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  }
-
-  .about-body {
-    padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
-  }
-
-  .about-actions .button-primary {
-    width: 100%;
-    height: 48px;
   }
 }
 
