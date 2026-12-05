@@ -194,18 +194,20 @@ function PracticeSetup({ subject, onBack, onStart }: { subject: Subject; onBack:
         </fieldset>
 
         <div className="field-group">
-          <label className="field">
+          <div className="field">
             <span className="field-label">
-              Question Count: <output>{count}</output>
+              <label htmlFor="question-count">Question Count</label>:{" "}
+              <output htmlFor="question-count">{count}</output>
             </span>
             <input
+              id="question-count"
               type="range"
               min={1}
               max={subject.maxQuestions}
               value={count}
               onChange={(e) => setCount(Number(e.target.value))}
             />
-          </label>
+          </div>
           <div className="presets">
             {presets.map((p) => (
               <button key={p.name} type="button" className="button-quiet" aria-pressed={count === p.count} onClick={() => setCount(p.count)}>

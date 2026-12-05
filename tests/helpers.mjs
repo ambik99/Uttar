@@ -1,0 +1,51 @@
+import { expect } from "@playwright/test";
+
+export const APP = "/uttar/app/";
+
+// Class 10 Science's Offline Question Bank paper, in Section order:
+// Q1 MCQ (Section A, correct B), Q2 Assertion–Reason (Section A, correct A),
+// Q3 Short Answer (Section C, 3 marks), Q4 Long Answer (Section D, 5 marks),
+// Q5 Competency/Case (Section E, 4 marks, correct A). 14 marks in all.
+export const SCIENCE = {
+  mcqRight: /Ferric oxide/,
+  mcqWrong: /Ferrous oxide/,
+  arRight: /R is the correct explanation of A\.$/,
+  caseRight: /1 Ω and 6 A/,
+};
+
+export const tab = (page, name) => page.getByRole("tab", { name });
+
+export async function chooseSubject(page, name, schoolClass = "10") {
+  await page.goto(APP);
+  if (schoolClass === "12") await page.getByRole("radio", { name: "Class 12" }).check();
+  await page.getByRole("button", { name, exact: true }).click();
+}
+
+/** Starts Class 10 Science's paper with every Question Format (5 Questions). */
+export async function startSciencePaper(page) {
+  await chooseSubject(page, "Science");
+  await page.getByRole("button", { name: "Start Practice Paper (5 Questions)" }).click();
+  await expect(page.getByRole("heading", { name: "Question 1 of 5" })).toBeVisible();
+}
+
+export const nextQuestion = (page) => page.getByRole("button", { name: "Save & Next" }).click();
+
+/** Submits from the top bar and confirms. */
+export async function submitAttempt(page) {
+  await page.getByRole("banner").getByRole("button", { name: "Submit" }).click();
+  await page.getByRole("dialog", { name: "Submit your Attempt?" }).getByRole("button", { name: "Submit" }).click();
+  await expect(page.getByRole("heading", { name: "Scorecard" })).toBeVisible();
+}
+
+/** Answers Science's paper: MCQ right, A–R wrong, both written answers, Case skipped. Then submits. */
+export async function answerAndSubmitScience(page) {
+  await startSciencePaper(page);
+  await page.getByRole("radio", { name: SCIENCE.mcqRight }).check();
+  await nextQuestion(page);
+  await page.getByRole("radio", { name: /Assertion \(A\) is false/ }).check();
+  await nextQuestion(page);
+  await page.getByLabel(/Write your Short Answer/).fill("Mammals need energy so blood is kept apart.");
+  await nextQuestion(page);
+  await page.getByLabel(/Write your Long Answer/).fill("Esterification makes an ester.");
+  await submitAttempt(page);
+}
