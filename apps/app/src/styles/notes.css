@@ -39,7 +39,14 @@
   text-align: start;
   overflow-wrap: anywhere;
   cursor: pointer;
-  transition: border-color var(--duration-fast) var(--ease-out);
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.chapter-button:active,
+.topic-nav button:active {
+  transform: scale(0.97);
 }
 
 @media (hover: hover) {
@@ -157,7 +164,7 @@
   color: var(--color-text-muted);
 }
 
-/* Diagrams are drawn on a light card in both themes: their colours are fixed. */
+/* Diagrams keep their own fixed colours and light background in both themes. */
 .diagram {
   display: grid;
   gap: var(--space-2);

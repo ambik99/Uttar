@@ -1,6 +1,6 @@
 // Small display helpers shared by the Exam Screen, Scorecard and Results.
 
-import type { Subject } from "@uttar/content";
+import type { Language, Subject } from "@uttar/content";
 
 /** Seconds as mm:ss, or h:mm:ss past an hour. */
 export function clock(seconds: number): string {
@@ -27,7 +27,12 @@ export function dateTime(iso: string): string {
 
 /** The lang attribute for a Language Subject's own script, so the right font and line height apply. */
 export function langOf(subject: Subject): string | undefined {
-  return { hindi: "hi", sanskrit: "sa", bengali: "bn", english: undefined }[subject.language ?? "english"];
+  return langFor(subject.language ?? "english");
+}
+
+/** The lang attribute for text written in a language; none for English, the page's own. */
+export function langFor(language: Language): string | undefined {
+  return { hindi: "hi", sanskrit: "sa", bengali: "bn", english: undefined }[language];
 }
 
 /** The letters beside a Question's four options. */

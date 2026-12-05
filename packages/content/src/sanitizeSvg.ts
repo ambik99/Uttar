@@ -26,7 +26,7 @@ const BLOCKED_ELEMENTS = new Set([
   "listener",
 ]);
 
-const UNSAFE_LINK = /^(javascript|vbscript|data:text\/html)/;
+const UNSAFE_LINK = /^(javascript:|vbscript:|data:text\/html)/;
 
 function isUnsafeAttribute(name: string, value: string): boolean {
   if (name.toLowerCase().startsWith("on")) return true;

@@ -26,28 +26,28 @@ async function openCache(): Promise<Cache | null> {
   }
 }
 
-class Offline extends Error {}
+/** No usable answer from the network: offline, or a server error. The kept copy is used instead. */
+class Unreachable extends Error {}
 
 const MISSING = Symbol("missing");
-type Fetched = unknown | typeof MISSING;
 
 /**
  * The JSON at url from the network, kept in the cache when the response is OK
- * and parses. A 404 is MISSING (and drops any kept copy); no network throws Offline.
+ * and parses. A 404 is MISSING (and drops any kept copy); no network or a server error throws Unreachable.
  */
-async function fetchAndKeep(url: string): Promise<Fetched> {
+async function fetchAndKeep(url: string): Promise<unknown> {
   let response: Response;
   try {
     response = await fetch(url, { cache: "no-cache" });
   } catch {
-    throw new Offline();
+    throw new Unreachable();
   }
   const cache = await openCache();
   if (response.status === 404) {
     await cache?.delete(url).catch(() => false);
     return MISSING;
   }
-  if (!response.ok) throw new Offline();
+  if (!response.ok) throw new Unreachable();
   const text = await response.text();
   const json: unknown = JSON.parse(text);
   await cache?.put(url, new Response(text, { headers: { "content-type": "application/json" } })).catch(() => undefined);
@@ -55,11 +55,11 @@ async function fetchAndKeep(url: string): Promise<Fetched> {
 }
 
 /** Network first, then the kept copy. A body that isn't JSON is reported and treated as missing. */
-async function readJson(url: string): Promise<Fetched> {
+async function readJson(url: string): Promise<unknown> {
   try {
     return await fetchAndKeep(url);
   } catch (error) {
-    if (!(error instanceof Offline)) {
+    if (!(error instanceof Unreachable)) {
       console.error(`Could not read ${url}:`, error);
       return MISSING;
     }
@@ -87,11 +87,16 @@ export async function loadChapterNotes(subjectId: string, chapter: string): Prom
   return read.notes ?? null;
 }
 
+/** The Chapters, in syllabus order, that have notes in the index. */
+export function chaptersWithNotes(chapters: readonly string[], slugs: Set<string>): string[] {
+  return chapters.filter((c) => slugs.has(chapterSlug(c)));
+}
+
 /** Whether every Chapter with notes is already kept on the device. */
 export async function isSubjectSaved(subjectId: string, chapters: readonly string[], slugs: Set<string>): Promise<boolean> {
   const cache = await openCache();
   if (!cache || slugs.size === 0) return false;
-  const withNotes = chapters.filter((c) => slugs.has(chapterSlug(c)));
+  const withNotes = chaptersWithNotes(chapters, slugs);
   const kept = await Promise.all(withNotes.map((c) => cache.match(chapterUrl(subjectId, c))));
   return kept.every(Boolean);
 }
@@ -101,7 +106,7 @@ export async function saveSubjectForOffline(subjectId: string, chapters: readonl
   if (!(await openCache())) throw new Error("This browser can't keep notes for offline use.");
   const index = await fetchAndKeep(indexUrl(subjectId));
   const slugs = index === MISSING ? new Set<string>() : readNotesIndex(index, subjectId);
-  const withNotes = chapters.filter((c) => slugs.has(chapterSlug(c)));
+  const withNotes = chaptersWithNotes(chapters, slugs);
   await Promise.all(withNotes.map((c) => fetchAndKeep(chapterUrl(subjectId, c))));
   return withNotes.length;
 }

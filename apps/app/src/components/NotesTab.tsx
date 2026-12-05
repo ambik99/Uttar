@@ -2,8 +2,8 @@ import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { chapterSlug, chaptersFor, subjectsFor, type ChapterNotes, type NotesTopic, type SchoolClass, type Subject } from "@uttar/content";
 import { sanitizeSvg } from "@uttar/content/sanitizeSvg";
 import { mistakeMailto } from "../notes/notes.ts";
-import { isSubjectSaved, loadChapterNotes, loadNotesIndex, saveSubjectForOffline } from "../notes/notesStore.ts";
-import { langOf, plural, topicLinks } from "../practice/display.ts";
+import { chaptersWithNotes, isSubjectSaved, loadChapterNotes, loadNotesIndex, saveSubjectForOffline } from "../notes/notesStore.ts";
+import { langFor, langOf, plural, topicLinks } from "../practice/display.ts";
 
 // The Notes tab (CONTEXT.md: Chapter Notes): choose a Class and Subject, then a
 // Chapter, then read its checked notes one Topic at a time. A Chapter without
@@ -89,7 +89,7 @@ function SubjectNotes({ subject, onBack, onToast }: { subject: Subject; onBack: 
     };
   }, [subject.id, chapters]);
 
-  const ready = slugs ? chapters.filter((c) => slugs.has(chapterSlug(c))).length : 0;
+  const ready = slugs ? chaptersWithNotes(chapters, slugs).length : 0;
 
   const saveForOffline = async () => {
     setSave("saving");
@@ -134,7 +134,6 @@ function SubjectNotes({ subject, onBack, onToast }: { subject: Subject; onBack: 
               type="button"
               className="button-quiet"
               disabled={save !== "idle"}
-              aria-pressed={save === "saved"}
               onClick={() => void saveForOffline()}
             >
               {save === "saved" ? "Saved for offline ✓" : save === "saving" ? "Saving…" : "Save this subject for offline"}
@@ -183,7 +182,7 @@ function ChapterView({ subject, chapter, hasNotes, onBack }: { subject: Subject;
     };
   }, [subject.id, chapter, hasNotes]);
 
-  const lang = notes ? { english: "en", hindi: "hi", sanskrit: "sa", bengali: "bn" }[notes.language] : subjectLang;
+  const lang = notes ? langFor(notes.language) : subjectLang;
   const topic = notes?.topics[topicIndex];
 
   return (

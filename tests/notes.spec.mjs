@@ -45,7 +45,7 @@ test.describe("the 3 checked Chapter Notes", () => {
 
     const diagram = panel.getByRole("img", { name: "Circuit Diagram for Ohm's Law Verification & Linear V-I Graph." });
     await expect(diagram).toBeVisible();
-    await expect(diagram.locator("svg text").filter({ hasText: "Slope = R" })).toBeVisible();
+    await expect(diagram.getByText("Slope = R")).toBeVisible();
   });
 
   test("Light has 2 Topics, each with its Diagram", async ({ page }) => {
