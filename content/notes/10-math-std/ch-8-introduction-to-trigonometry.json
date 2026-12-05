@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "subjectId": "10-math-std",
+  "chapter": "Ch 8: Introduction to Trigonometry",
+  "language": "english",
+  "summary": "Introduces trigonometric ratios of acute angles in a right triangle, values at standard angles (0°, 30°, 45°, 60°, 90°), and fundamental Pythagorean trigonometric identities.",
+  "topics": [
+    {
+      "title": "Trigonometric Ratios & Fundamental Identities",
+      "explanation": "In a right-angled triangle ABC right-angled at B, the trigonometric ratios of acute angle θ relate the lengths of Perpendicular (P), Base (B), and Hypotenuse (H). Fundamental identities hold true for all permissible values of θ.",
+      "definitions": [
+        {
+          "term": "Perpendicular (P)",
+          "meaning": "The side opposite the acute angle θ."
+        },
+        {
+          "term": "Base (B)",
+          "meaning": "The side next to the angle θ, other than the hypotenuse."
+        },
+        {
+          "term": "Hypotenuse (H)",
+          "meaning": "The side opposite the right angle; the longest side of the triangle."
+        },
+        {
+          "term": "Reciprocal ratios",
+          "meaning": "cosec θ = 1/sin θ, sec θ = 1/cos θ and cot θ = 1/tan θ."
+        }
+      ],
+      "formulas": [
+        "sin θ = P/H, cos θ = B/H, tan θ = P/B",
+        "sin²θ + cos²θ = 1",
+        "1 + tan²θ = sec²θ"
+      ],
+      "workedExamples": [
+        {
+          "question": "Given tan A = 4/3, find sin A and cos A.",
+          "solution": "Take P = 4k and B = 3k, where k is a positive number. By Pythagoras theorem, H = √((4k)² + (3k)²) = 5k. So sin A = 4/5 and cos A = 3/5. Check: sin²A + cos²A = 16/25 + 9/25 = 1."
+        }
+      ],
+      "markingTips": [
+        "Write 'P = 4k, B = 3k' using positive constant k in 3-mark CBSE questions to avoid losing 0.5 marks for ratio notation."
+      ],
+      "diagram": {
+        "svg": "<svg viewBox=\"0 0 400 180\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect width=\"400\" height=\"180\" rx=\"12\" fill=\"#f8fafc\"/>\n<polygon points=\"90,145 290,145 290,35\" fill=\"#eef2ff\" stroke=\"#4f46e5\" stroke-width=\"2.5\"/>\n<rect x=\"276\" y=\"131\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"#4f46e5\" stroke-width=\"1.8\"/>\n<path d=\"M 122 145 A 32 32 0 0 0 116 130\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"2\"/>\n<text x=\"128\" y=\"138\" font-size=\"13\" font-weight=\"bold\" fill=\"#dc2626\">θ</text>\n<text x=\"75\" y=\"158\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">A</text>\n<text x=\"295\" y=\"158\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">B (90°)</text>\n<text x=\"295\" y=\"35\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e293b\">C</text>\n<text x=\"165\" y=\"165\" font-size=\"11\" font-weight=\"bold\" fill=\"#059669\">Base (B) — Adjacent</text>\n<text x=\"298\" y=\"95\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">Perpendicular (P)</text>\n<text x=\"135\" y=\"78\" font-size=\"11\" font-weight=\"bold\" fill=\"#7c3aed\" transform=\"rotate(-29 135 78)\">Hypotenuse (H)</text>\n</svg>",
+        "caption": "Right Triangle Reference for Angle θ (Perpendicular, Base, Hypotenuse)."
+      },
+      "elaborate": {
+        "explanation": "Trigonometric ratios compare the sides of a right-angled triangle with respect to one of its acute angles. For a given angle the ratios do not depend on the size of the triangle, because all right triangles with that angle are similar. That is why, when one ratio is given, you can take the sides as multiples of k and find the third side by Pythagoras theorem. The identities come from Pythagoras theorem too: dividing P² + B² = H² by H² gives sin²θ + cos²θ = 1, and dividing it by B² gives tan²θ + 1 = sec²θ. At the standard angles, sin 0° = 0, sin 30° = 1/2, sin 45° = 1/√2, sin 60° = √3/2 and sin 90° = 1; cos takes the same values in reverse order.",
+        "steps": [
+          "Mark the angle and name the sides P, B and H with respect to that angle.",
+          "Write the given ratio with a positive constant k, for example P = 4k and B = 3k.",
+          "Find the missing side with Pythagoras theorem: H² = P² + B².",
+          "Write each ratio asked for and simplify; k cancels.",
+          "To prove an identity, start from the more complicated side and write everything in terms of sin and cos."
+        ],
+        "workedExamples": [
+          {
+            "question": "Find the value of sin 30° + cos 60°.",
+            "solution": "sin 30° + cos 60° = 1/2 + 1/2 = 1."
+          },
+          {
+            "question": "If sin A = 3/5, find cos A and tan A.",
+            "solution": "Take P = 3k and H = 5k. B = √((5k)² − (3k)²) = 4k. So cos A = 4/5 and tan A = 3/4."
+          },
+          {
+            "question": "Prove that (1 + tan²A) cos²A = 1.",
+            "solution": "(1 + tan²A) cos²A = sec²A × cos²A = (1/cos²A) × cos²A = 1. Hence proved."
+          }
+        ],
+        "commonMistakes": [
+          "Naming P and B with respect to the wrong angle. P is always the side opposite the angle you are working with.",
+          "Taking the sides as exactly 4 and 3 instead of 4k and 3k.",
+          "Writing sin²θ as sin θ², which means the sine of θ².",
+          "Treating sin θ as sin × θ. It is one ratio, not a product."
+        ],
+        "quickRevision": [
+          "sin θ = P/H, cos θ = B/H, tan θ = P/B = sin θ / cos θ.",
+          "cosec θ = 1/sin θ, sec θ = 1/cos θ, cot θ = 1/tan θ.",
+          "sin²θ + cos²θ = 1; 1 + tan²θ = sec²θ; 1 + cot²θ = cosec²θ.",
+          "sin 30° = cos 60° = 1/2; sin 45° = cos 45° = 1/√2; tan 45° = 1.",
+          "A trigonometric ratio depends only on the angle, not on the size of the triangle."
+        ]
+      }
+    }
+  ]
+}

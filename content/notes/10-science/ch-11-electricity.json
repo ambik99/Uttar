@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "subjectId": "10-science",
+  "chapter": "Ch 11: Electricity",
+  "language": "english",
+  "summary": "Covers electric current, potential difference, Ohm's law, factors affecting resistance, series and parallel resistor combinations, Joule's law of heating, and electric power.",
+  "topics": [
+    {
+      "title": "Ohm's Law & V–I Characteristics",
+      "explanation": "Ohm's Law states that the electric current (I) flowing through a metallic conductor is directly proportional to the potential difference (V) applied across its ends, provided the temperature and physical conditions remain constant.",
+      "definitions": [
+        {
+          "term": "Electric current (I)",
+          "meaning": "The rate of flow of electric charge, I = Q / t, measured in amperes (A)."
+        },
+        {
+          "term": "Potential difference (V)",
+          "meaning": "The work done to move a unit charge from one point to another, V = W / Q, measured in volts (V)."
+        },
+        {
+          "term": "Resistance (R)",
+          "meaning": "The property of a conductor that opposes the flow of current, R = V / I, measured in ohms (Ω)."
+        },
+        {
+          "term": "Resistivity (ρ)",
+          "meaning": "The resistance of a conductor of unit length and unit area of cross-section. It depends only on the material and its temperature. Unit: Ω m."
+        }
+      ],
+      "formulas": [
+        "V = I × R",
+        "R = ρ (L / A)"
+      ],
+      "workedExamples": [
+        {
+          "question": "A nichrome wire of resistance 12 Ω is connected across a 6 V battery. Find the current. If the wire is stretched to double its length, what is its new resistance?",
+          "solution": "I = V / R = 6 / 12 = 0.5 A. Stretching keeps the volume the same, so L′ = 2L and A′ = A/2. R′ = ρ(2L) / (A/2) = 4ρL/A = 4R = 48 Ω."
+        }
+      ],
+      "markingTips": [
+        "The slope of a V–I graph (with V on y-axis and I on x-axis) gives Resistance R; if I is on y-axis, slope equals 1/R."
+      ],
+      "diagram": {
+        "svg": "<svg viewBox=\"0 0 420 185\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect width=\"420\" height=\"185\" rx=\"12\" fill=\"#f8fafc\"/>\n<rect x=\"35\" y=\"35\" width=\"170\" height=\"110\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"2\"/>\n<rect x=\"90\" y=\"25\" width=\"60\" height=\"20\" rx=\"4\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/>\n<text x=\"103\" y=\"39\" font-size=\"11\" font-weight=\"bold\" fill=\"#92400e\">R (Ω)</text>\n<circle cx=\"120\" cy=\"80\" r=\"14\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n<text x=\"115\" y=\"84\" font-size=\"12\" font-weight=\"bold\" fill=\"#1d4ed8\">V</text>\n<line x1=\"90\" y1=\"35\" x2=\"90\" y2=\"80\" stroke=\"#2563eb\" stroke-width=\"1.5\"/>\n<line x1=\"90\" y1=\"80\" x2=\"106\" y2=\"80\" stroke=\"#2563eb\" stroke-width=\"1.5\"/>\n<line x1=\"150\" y1=\"35\" x2=\"150\" y2=\"80\" stroke=\"#2563eb\" stroke-width=\"1.5\"/>\n<line x1=\"134\" y1=\"80\" x2=\"150\" y2=\"80\" stroke=\"#2563eb\" stroke-width=\"1.5\"/>\n<circle cx=\"205\" cy=\"90\" r=\"14\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/>\n<text x=\"200\" y=\"94\" font-size=\"12\" font-weight=\"bold\" fill=\"#15803d\">A</text>\n<text x=\"85\" y=\"162\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">Battery + Key (K)</text>\n<line x1=\"255\" y1=\"145\" x2=\"395\" y2=\"145\" stroke=\"#334155\" stroke-width=\"2\"/>\n<line x1=\"255\" y1=\"145\" x2=\"255\" y2=\"25\" stroke=\"#334155\" stroke-width=\"2\"/>\n<line x1=\"255\" y1=\"145\" x2=\"380\" y2=\"35\" stroke=\"#dc2626\" stroke-width=\"2.5\"/>\n<text x=\"240\" y=\"35\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">V</text>\n<text x=\"385\" y=\"160\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">I</text>\n<text x=\"295\" y=\"75\" font-size=\"11\" font-weight=\"bold\" fill=\"#dc2626\">Slope = R</text>\n</svg>",
+        "caption": "Circuit Diagram for Ohm's Law Verification & Linear V-I Graph."
+      },
+      "elaborate": {
+        "explanation": "Ohm's law says that for a metallic conductor at constant temperature, V / I stays the same; that constant ratio is the resistance R. So the V–I graph is a straight line through the origin, and with V on the y-axis a steeper line means a larger resistance. The resistance depends on the conductor: it is directly proportional to its length (L) and inversely proportional to its area of cross-section (A), so R = ρL/A. The resistivity ρ depends only on the material and its temperature, not on its shape. Metals have low resistivity; alloys such as nichrome have higher resistivity and are used in heating elements.",
+        "steps": [
+          "List the given quantities with their units and convert them to SI units (mA to A, cm to m, mm² to m²).",
+          "Choose the formula: V = IR for quantities in the circuit, R = ρL/A for the wire itself.",
+          "If a wire is stretched or reshaped, its volume stays the same: L × A does not change.",
+          "Substitute, calculate, and write the unit with the answer."
+        ],
+        "workedExamples": [
+          {
+            "question": "A bulb draws a current of 0.5 A from a 220 V supply. Find its resistance.",
+            "solution": "R = V / I = 220 / 0.5 = 440 Ω."
+          },
+          {
+            "question": "A copper wire of length 2 m and area of cross-section 1 × 10⁻⁶ m² has a resistance of 0.034 Ω. Find the resistivity of copper.",
+            "solution": "ρ = RA / L = (0.034 × 1 × 10⁻⁶) / 2 = 1.7 × 10⁻⁸ Ω m."
+          },
+          {
+            "question": "How does the resistance of a wire change if its length is halved and its area of cross-section is doubled?",
+            "solution": "R′ = ρ(L/2) / (2A) = (1/4) × ρL/A = R/4. The resistance becomes one-fourth."
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting to convert mA to A, or mm² to m², before substituting.",
+          "Thinking that resistivity changes when a wire is cut or stretched. Only the resistance changes; resistivity depends on the material and temperature.",
+          "Reading the slope of the V–I graph as R when I is on the y-axis. Then the slope is 1/R.",
+          "Connecting the ammeter in parallel or the voltmeter in series. The ammeter goes in series and the voltmeter in parallel with the resistor."
+        ],
+        "quickRevision": [
+          "V = IR; 1 Ω = 1 V / 1 A.",
+          "R = ρL/A: R is proportional to L and inversely proportional to A.",
+          "Resistivity ρ depends on the material and temperature only; its unit is Ω m.",
+          "The V–I graph of a metallic conductor is a straight line through the origin.",
+          "Ammeter in series, voltmeter in parallel."
+        ]
+      }
+    }
+  ]
+}

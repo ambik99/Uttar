@@ -4,6 +4,7 @@ import { AboutDialog } from "./components/AboutDialog.tsx";
 import { panelId, tabId, type AppTab } from "./components/AppTabs.tsx";
 import { ConfirmDialog, Dialog } from "./components/Dialog.tsx";
 import { ExamScreen, isAnswered } from "./components/ExamScreen.tsx";
+import { NotesTab } from "./components/NotesTab.tsx";
 import { PracticeTab } from "./components/PracticeTab.tsx";
 import { ResultsTab } from "./components/ResultsTab.tsx";
 import { Scorecard } from "./components/Scorecard.tsx";
@@ -154,30 +155,8 @@ export function App() {
             <section id={panelId("practice")} role="tabpanel" aria-labelledby={tabId("practice")} hidden={tab !== "practice"}>
               <PracticeTab onStart={start} />
             </section>
-            <section
-              id={panelId("notes")}
-              className="panel"
-              role="tabpanel"
-              aria-labelledby={tabId("notes")}
-              hidden={tab !== "notes"}
-            >
-              <h2 className="panel-title">Notes</h2>
-              <p>Checked Chapter Notes are coming soon.</p>
-              <p>Notes for Language Subjects are written in their own language:</p>
-              <ul className="language-list">
-                <li>
-                  <span lang="en">English</span>
-                </li>
-                <li>
-                  <span lang="hi">हिन्दी</span> (Hindi)
-                </li>
-                <li>
-                  <span lang="sa">संस्कृतम्</span> (Sanskrit)
-                </li>
-                <li>
-                  <span lang="bn">বাংলা</span> (Bengali)
-                </li>
-              </ul>
+            <section id={panelId("notes")} role="tabpanel" aria-labelledby={tabId("notes")} hidden={tab !== "notes"}>
+              <NotesTab onToast={toast.show} />
             </section>
             <section id={panelId("results")} role="tabpanel" aria-labelledby={tabId("results")} hidden={tab !== "results"}>
               {openResult ? (
