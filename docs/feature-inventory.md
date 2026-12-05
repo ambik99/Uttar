@@ -15,7 +15,7 @@ Every feature of Uttar as it stands before the rebuild, written in the glossary'
 
 | | Feature | Plan | Notes |
 |---|---|---|---|
-| [ ] | Five tabs: Practice Paper, AI Chapter Notes, Solutions, Saved, Compare. On a phone they are a bottom bar; on a wide screen, a bar in the header. The Solutions and Saved tabs show the number of Results as a badge. | Change | Three bottom tabs: Practice · Notes · Results. Solutions and Saved merge into Results; Compare moves into Results (#4, #5). |
+| [ ] | Five tabs: Practice Paper, AI Chapter Notes, Solutions, Saved, Compare. On a phone they are a bottom bar; on a wide screen, a bar in the header. On a wide screen the Solutions and Saved tabs show the number of Results as a badge. | Change | Three bottom tabs: Practice · Notes · Results. Solutions and Saved merge into Results; Compare moves into Results (#4, #5). |
 | [ ] | The tabs are hidden during an Attempt; the header shows the Timer, Exit, the Question Palette button and Submit instead. | Keep | |
 | [ ] | Class 10 / Class 12 switch in the header. Switching resets the Stream filter and, if needed, picks the Class's first Subject. | Keep | |
 | [ ] | Short messages ("toasts") at the bottom of the screen for 4 seconds after copying, adding a Friend Code, discarding, and AI errors. | Keep | |
@@ -36,9 +36,9 @@ Every feature of Uttar as it stands before the rebuild, written in the glossary'
 
 | | Feature | Plan | Notes |
 |---|---|---|---|
-| [ ] | The panel shows the Subject name and code, "CBSE Official Question Limit: Max N Questions (M Marks)" and the Section Pattern. | Keep | Wording changes to avoid looking official. |
+| [ ] | The panel shows the Subject name and code, "CBSE Official Question Limit: Max N Questions (M Marks)" and the Section Pattern. | Keep | Proposal: reword so it doesn't look official. |
 | [ ] | Question Formats: MCQ (1M), Assertion–Reason (1M), Competency/Case (4M), Short Answer (3M), Long Answer (5M), each with a one-line description. "Select Full CBSE Mix" ticks all five. All five are ticked to start. | Keep | |
-| [ ] | At least one Question Format stays ticked: unticking the last one does nothing. *(quirk: no message says why)* | Keep | Say why. |
+| [ ] | At least one Question Format stays ticked: unticking the last one does nothing. *(quirk: no message says why)* | Keep | Proposal: say why. |
 | [ ] | Question Count: a slider from 1 to the Subject's maximum, with presets Quick (5), Half (half the maximum) and Full Board (the maximum). Starts at 5. Capped when the Subject changes. | Keep | |
 | [ ] | Passage Mode for Language Subjects: Unseen Passage, Seen Extract, or Seen + Unseen (the default). | Keep | Today it only affects AI Practice Papers; the Offline Question Bank has no Language Subject Questions. |
 | [ ] | Chapter Focus. | Change | Not in today's app's interface (only in the design). Added as an optional choice of Chapters (#5, #9). |
@@ -84,7 +84,7 @@ Every feature of Uttar as it stands before the rebuild, written in the glossary'
 | [ ] | After Submit, the Scorecard ("On-Spot Performance Report") shows Class, Subject, when it was submitted, total score out of the maximum, Accuracy, time taken and the Friend Code. | Keep | |
 | [ ] | Objective Questions are marked automatically: Correct, Incorrect (0M) or Skipped (0M), with the correct option and its explanation. | Keep | |
 | [ ] | Written Questions show the Student's answer, the Model Answer and buttons from 0M to the Question's marks for Self-Marking. The total score and Friend Code update as marks are given. Unmarked written Questions count as 0. | Keep | |
-| [ ] | Accuracy counts objective Questions only; with none it shows 100%. *(quirk)* | Change | Show "—" when there are no objective Questions. |
+| [ ] | Accuracy counts objective Questions only; with none it shows 100%. *(quirk)* | Ask | Proposal: show "—" when there are no objective Questions. |
 | [ ] | "Share Challenge Code" and "Open Solutions & Concept Links" buttons. | Keep | Renamed: Friend Code; the Solutions view becomes part of Results. |
 | [ ] | The Scorecard is not a tab of its own; the Practice tab stays highlighted while it shows. | Keep | Lives under Results. |
 
@@ -102,7 +102,7 @@ Every feature of Uttar as it stands before the rebuild, written in the glossary'
 | | Feature | Plan | Notes |
 |---|---|---|---|
 | [ ] | Every submitted Attempt is kept on the device as a Result, newest first, with Class, code, Subject, date, score, Accuracy and time. | Keep | Checked by a versioned schema. |
-| [ ] | View Solutions, Share and Delete on each Result. Delete has no confirmation. *(quirk)* | Change | Confirm before deleting. |
+| [ ] | View Solutions, Share and Delete on each Result. Delete has no confirmation. *(quirk)* | Ask | Proposal: confirm before deleting. |
 | [ ] | An empty state with "Generate Your First Paper". | Keep | |
 
 ## Topic Links
@@ -119,7 +119,7 @@ Every feature of Uttar as it stands before the rebuild, written in the glossary'
 | [ ] | Share copies a multi-line message (Class, Subject, score, Accuracy, time and the Friend Code) to the clipboard; if copying fails, the code is shown to copy by hand. | Keep | |
 | [ ] | Compare: paste a friend's code and "Add Friend Score". A wrong code shows the expected format. The friend's Subject is found from the code. | Keep | |
 | [ ] | Compare shows the Student's latest Result and every added friend as cards with score, percentage and a bar. Friends are kept on the device. | Keep | |
-| [ ] | An added friend's time is fixed at 6 minutes (it is not in the code) and their "accuracy" is their percentage. *(quirk; neither is shown)* | Change | Don't store values the code doesn't carry. |
+| [ ] | An added friend's time is fixed at 6 minutes (it is not in the code) and their "accuracy" is their percentage. *(quirk; neither is shown)* | Ask | Proposal: don't store values the code doesn't carry. |
 | [ ] | A made-up demo friend, "Ananya Verma", appears on first use. | Remove | |
 | [ ] | Friends cannot be removed from Compare. *(quirk)* | Ask | Proposal: add Remove, with confirmation. |
 
@@ -127,7 +127,7 @@ Every feature of Uttar as it stands before the rebuild, written in the glossary'
 
 | | Feature | Plan | Notes |
 |---|---|---|---|
-| [ ] | The Student Name is typed inside the AI key bar, starts as "Aarav Sharma", and is kept on the device. *(quirk)* | Change | The key bar goes, so the Student Name moves (for example to Compare, asked when first sharing). It starts empty, not with a made-up name. |
+| [ ] | The Student Name is typed inside the AI key bar, starts as "Aarav Sharma", and is kept on the device. *(quirk)* | Change | The key bar goes, so the Student Name must move. Proposal: ask for it when the Student first shares a Friend Code, and start empty, not with a made-up name. |
 
 ## Chapter Notes
 
@@ -156,7 +156,7 @@ Every feature of Uttar as it stands before the rebuild, written in the glossary'
 
 | | Feature | Plan | Notes |
 |---|---|---|---|
-| [ ] | Kept in `localStorage`: the Attempt in progress, Results, friends, Student Name, AI notes, elaborations, and the AI key, provider and model. | Change | Kept: the Attempt, Results, friends and Student Name, each with a versioned schema. Removed: the key, provider, model and AI notes. Today's data is not brought over (a different address). |
+| [ ] | Kept in `localStorage`: the Attempt in progress, Results, friends, Student Name, AI notes, elaborations, and the AI key, provider and model. | Change | Kept: the Attempt, Results, friends and Student Name, each with a versioned schema. Removed: the key, provider, model, and Chapter Notes written with AI. Today's data is not brought over (a different address). |
 
 ## Notes from the maker
 

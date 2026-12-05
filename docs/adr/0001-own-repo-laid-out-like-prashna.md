@@ -1,6 +1,6 @@
 # Its own repo, laid out like Prashna
 
-Uttar is one 3,100-line `index.html` that compiles React in the browser with Babel from a CDN, with no tests and no build. Prashna had the same problem and was rebuilt on Vite + React + TypeScript with a Cloudflare Worker, Astro + Tailwind for its Landing Page, and Playwright and Vitest tests. We decided to rebuild Uttar the same way, in its own repo (`ambik99/Uttar`), with a copy of Prashna's setup, its own Cloudflare Worker and its own pull request previews.
+Uttar is one 3,272-line `index.html` that compiles React in the browser with Babel from a CDN, with no tests and no build. Prashna had the same problem and was rebuilt on Vite + React + TypeScript with a Cloudflare Worker, Astro + Tailwind for its Landing Page, and Playwright and Vitest tests. We decided to rebuild Uttar the same way, in its own repo (`ambik99/Uttar`), with a copy of Prashna's setup, its own Cloudflare Worker and its own pull request previews.
 
 ## Layout
 

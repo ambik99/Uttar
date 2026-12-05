@@ -141,7 +141,7 @@ The Student awarding their own marks to each written Question by comparing their
 _Avoid_: Self-evaluation, self-grading, peer marking, AI marking
 
 **Topic Links**:
-Links for a Question's or note's Topic to look further on NCERT, DIKSHA and Khan Academy. They are web searches, not endorsed pages.
+Links for a Question's or note's Topic to look further on sites such as NCERT, DIKSHA and Khan Academy. They are web searches, not endorsed pages.
 _Avoid_: Concept links, Concept Hub, verified links, resources
 
 ### Friends
@@ -151,7 +151,7 @@ A short text a Student copies and shares to show a friend their score, in the fo
 _Avoid_: Challenge code, compare code, share code, score code
 
 **Student Name**:
-The short name a Student chooses to show in their Friend Code. It stays on the device.
+The short name a Student chooses to show in their Friend Code. It stays on the device, except inside a Friend Code the Student copies.
 _Avoid_: Username, profile, account
 
 ### Notes

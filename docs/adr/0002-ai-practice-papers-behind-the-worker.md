@@ -10,16 +10,16 @@ Today each Student must paste their own Gemini or OpenRouter API key into Uttar,
 
 ## What leaves the device
 
-Only the Practice Setup and the bot-check token. Answers, scores and the Student Name never leave the device. AI Practice Papers are online-only.
+Only the Practice Setup and the bot-check token. Answers, scores and the Student Name never leave the device, except in a Friend Code the Student copies on purpose. AI Practice Papers are online-only.
 
 ## Cost controls
 
 The endpoint is free and has no accounts, so it is protected by:
 
 - Cloudflare Turnstile on every request (action `paper`), with Uttar's own Turnstile widget;
-- a per-IP limit, starting at 5 Practice Papers an hour;
+- a per-IP limit, starting at 5 AI Practice Papers an hour;
 - a daily spending cap for Uttar, starting at $3, counted in a `LimitsObject` Durable Object as in Prashna;
-- cost logging for each Attempt.
+- cost logging for each request.
 
 Uttar uses Prashna's Cloudflare account (`uttar.ambik99.workers.dev`) but its own Gemini key (the `GEMINI_API_KEY` secret), its own Turnstile widget and its own cap. Together the two apps can spend at most $6 a day. The starting model is Gemini 3.5 Flash-Lite, as in Prashna. The limit, the cap and the model are starting values and easy to change.
 

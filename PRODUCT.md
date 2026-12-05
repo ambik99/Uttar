@@ -55,7 +55,7 @@ A Friend Code leaves the device only when the Student copies it on purpose.
 
 ## Product Principles
 
-1. Practise the real thing: Papers follow CBSE's Section Patterns and Marking Scheme.
+1. Practise the real thing: Practice Papers follow CBSE's Section Patterns and Marking Scheme.
 2. Honest content: every Question and every note shown is real and checked; when there is none, say so.
 3. Their work stays theirs: answers and scores stay on the device and survive a reload.
 4. Works for every Student: no key, no account, a cheap phone, a weak connection.
