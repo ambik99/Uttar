@@ -7,7 +7,7 @@ Uttar (उत्तर) is a free web app that helps Class 10 and Class 12 CBSE 
 - One branch per ticket, named `<issue-number>-<short-slug>` (for example `2-record-the-decisions`), branched from `main`. Never work directly on `main`.
 - One pull request per ticket, with `Closes #<issue-number>` in the description. The sole developer merges it; there is no review step.
 - No AI attribution in commits, pull requests or issues.
-- Run `npm test` (build, type check, unit tests and browser tests). It must pass before a ticket is done. The command arrives with the scaffold (#3); until then there is no build and nothing to run.
+- Run `npm test` (build, type check, unit tests and browser tests; see `tests/README.md` and `docs/development.md`). It must pass before a ticket is done.
 
 ## Agent skills
 

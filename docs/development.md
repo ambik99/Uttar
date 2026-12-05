@@ -1,0 +1,33 @@
+# Development
+
+The app is built with Vite + React + TypeScript and the Landing Page with Astro + Tailwind, laid out like Prashna (`docs/adr/0001`). Everything is served under `/uttar/` (`docs/adr/0004`). TypeScript is strict everywhere (`tsconfig.base.json`, and Astro's strict preset for the Landing Page).
+
+## Layout
+
+| Folder | What it is |
+|---|---|
+| `apps/app/` | The app in Vite + React + TypeScript (`@uttar/app`), served at `/uttar/app/`. A placeholder until #5. |
+| `apps/landing/` | The Landing Page in Astro + Tailwind (`@uttar/landing`), served at `/uttar/`. A placeholder until #11. |
+| `packages/content/` | Zod schemas and data shared by the app, the Worker and the notes script (`@uttar/content`): the Subject catalogue (`subjects.ts`) and chapter lists (`chapters.ts`), checked by the `Subject` and `ChapterList` schemas in `catalogue.ts`; placeholder `PracticePaper` and `ChapterNotes` schemas that later tickets fill in. |
+| `content/notes/` | The checked Chapter Notes, one JSON file per Chapter: `content/notes/<subject-id>/<chapter-slug>.json` (`docs/adr/0003`). Empty until #6. |
+| `worker/` | The Cloudflare Worker. It answers `/uttar/api/*` and redirects `/` to `/uttar/`; Cloudflare serves everything else from `dist/`. |
+| `scripts/assemble.mjs` | Puts the served site together in `dist/uttar/`: the Landing Page, the app at `app/`, and the notes at `notes/`. |
+| `scripts/serve.mjs` | Serves `dist/` the way Cloudflare does, for the browser tests and for looking at the site. |
+| `index.html` | Today's app, still published on GitHub Pages until #12. Not part of the build. |
+
+## Commands
+
+```
+npm install
+npm run build          # builds apps/app and apps/landing, then assembles dist/
+npm run typecheck
+npm run test:unit      # Vitest: packages/content and the Worker
+npm run test:browser   # Playwright, against dist/ (see tests/README.md)
+npm test               # all of the above
+npm run serve          # serves dist/ at http://localhost:4173/uttar/
+npm run dev            # wrangler dev: dist/ plus the Worker, as on Cloudflare
+```
+
+## Deploying
+
+Cloudflare runs `wrangler deploy` for `main` and `wrangler preview` for pull requests. Wrangler runs `npm run build` first (the `build` block in `wrangler.jsonc`), then uploads `dist/` and the Worker. See `docs/hosting.md`.
