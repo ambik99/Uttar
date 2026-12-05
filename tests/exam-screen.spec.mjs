@@ -100,7 +100,9 @@ test("Exit offers Resume, and Discard asks again before losing the Attempt", asy
 });
 
 test("reloading mid-exam keeps the answers, marks for review, current Question and elapsed time", async ({ page }) => {
-  await page.clock.install();
+  // A paused clock, so the Timer moves only with runFor, however slow the machine.
+  await page.clock.install({ time: new Date("2026-12-01T10:00:00+05:30") });
+  await page.clock.pauseAt(new Date("2026-12-01T10:00:01+05:30"));
   await startSciencePaper(page);
   await page.getByRole("radio", { name: SCIENCE.mcqRight }).check();
   await page.getByRole("button", { name: "Mark for Review" }).click();
