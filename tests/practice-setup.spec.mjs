@@ -93,7 +93,7 @@ test.describe("the Practice Setup", () => {
     await expect(
       page.getByText("The Offline Question Bank has only 5 Questions that match these choices, so the Practice Paper will have 5."),
     ).toBeVisible();
-    await expect(page.getByRole("button", { name: "Start Practice Paper (5 Questions)" })).toBeEnabled();
+    await expect(page.getByRole("button", { name: "Start Offline Practice Paper (5 Questions)" })).toBeEnabled();
   });
 
   test("Chapter Focus keeps the paper to the chosen Chapters", async ({ page }) => {
@@ -101,7 +101,7 @@ test.describe("the Practice Setup", () => {
     await page.getByText("Chapter Focus").click();
     await page.getByRole("checkbox", { name: "Ch 11: Electricity" }).check();
     await expect(page.getByText("1 Chapter", { exact: true })).toBeVisible();
-    await page.getByRole("button", { name: "Start Practice Paper (1 Question)" }).click();
+    await page.getByRole("button", { name: "Start Offline Practice Paper (1 Question)" }).click();
     await expect(page.getByRole("heading", { name: "Question 1 of 1" })).toBeVisible();
     await expect(page.getByText("What is the equivalent resistance")).toBeVisible();
   });
@@ -111,13 +111,13 @@ test.describe("the Practice Setup", () => {
     await page.getByText("Chapter Focus").click();
     await page.getByRole("checkbox", { name: "Ch 8: Heredity" }).check();
     await expect(page.getByText(/No Questions in the Offline Question Bank match these choices/)).toBeVisible();
-    await expect(page.getByRole("button", { name: "Start Practice Paper" })).toBeDisabled();
+    await expect(page.getByRole("button", { name: /Start Offline Practice Paper/ })).toHaveCount(0);
   });
 
   test("a Subject with no bank Questions needs an internet connection", async ({ page }) => {
     await chooseSubject(page, "Chemistry", "12");
     await expect(page.getByText("Practice papers for this subject need an internet connection.")).toBeVisible();
-    await expect(page.getByRole("button", { name: "Start Practice Paper" })).toBeDisabled();
+    await expect(page.getByRole("button", { name: /Start Offline Practice Paper/ })).toHaveCount(0);
   });
 
   test("a Language Subject offers Passage Mode, Seen and Unseen to start", async ({ page }) => {

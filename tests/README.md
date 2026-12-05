@@ -17,7 +17,7 @@ Then:
 npm test
 ```
 
-`npm test` builds the site into `dist/`, type-checks, runs the unit tests (Vitest), then runs these browser tests against `dist/` with a local server it starts automatically (`scripts/serve.mjs`, which serves `dist/` the way Cloudflare does). To run only the browser tests against the last build, use `npm run test:browser`. To look at the site yourself, run `npm run build` and `npm run serve`, then open http://localhost:4173/uttar/ for the Landing Page, or http://localhost:4173/uttar/app/ for the app. See `docs/development.md` for the project layout.
+`npm test` builds the site into `dist/` (the app in Vite's test mode, with Cloudflare's always-passing Turnstile test site key from `apps/app/.env.test`; the tests stand in for the Turnstile script and the Worker), type-checks, runs the unit tests (Vitest), then runs these browser tests against `dist/` with a local server it starts automatically (`scripts/serve.mjs`, which serves `dist/` the way Cloudflare does). To run only the browser tests against the last build, use `npm run test:browser`. To look at the site yourself, run `npm run build` and `npm run serve`, then open http://localhost:4173/uttar/ for the Landing Page, or http://localhost:4173/uttar/app/ for the app. See `docs/development.md` for the project layout.
 
 The Worker (`/uttar/api/*`) isn't served by `scripts/serve.mjs`; its unit tests are in `worker/src/`.
 

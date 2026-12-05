@@ -24,11 +24,29 @@ Done in the Cloudflare dashboard, on Prashna's account:
 
 ## Logs
 
-Workers Logs are on (`observability` in `wrangler.jsonc`, so a deploy keeps them on). Read them in the Cloudflare dashboard under the Worker's Observability tab, or live with `npx wrangler tail`. They hold Cloudflare's invocation log for each request the Worker handles (`/uttar/api/*` and `/`). Static files (the Landing Page, the app and the notes) are served without running the Worker, so they aren't logged.
+Workers Logs are on (`observability` in `wrangler.jsonc`, so a deploy keeps them on). Read them in the Cloudflare dashboard under the Worker's Observability tab, or live with `npx wrangler tail`. They hold Cloudflare's invocation log for each request the Worker handles (`/uttar/api/*` and `/`). The Worker's own `paper attempt` lines are there too (see above). Static files (the Landing Page, the app and the notes) are served without running the Worker, so they aren't logged.
 
 ## AI Practice Papers
 
-Arrive with #9: Uttar's own Gemini key and Turnstile widget (`docs/adr/0002`).
+`POST /uttar/api/paper` (`worker/src/paperRoute.ts`, `docs/adr/0002`) needs, once, in the Cloudflare dashboard or with Wrangler. Uttar has its own key, widget and cap, separate from Prashna's:
+
+- **Gemini key** (paid tier): `npx wrangler secret put GEMINI_API_KEY`.
+- **Turnstile**: make a widget for Uttar in the Cloudflare dashboard (Turnstile → Add widget, managed mode) with the hostname `uttar.ambik99.workers.dev`. Put its site key (public) in `TURNSTILE_SITE_KEY` in `apps/app/src/practice/aiPaper.ts`, and its secret key in the Worker with `npx wrangler secret put TURNSTILE_SECRET_KEY`. Until the site key is set, the app says the bot check could not load and offers the Offline Question Bank. The app sends the action `paper`, and the Worker accepts a token only when Cloudflare confirms that action and a hostname listed in `TURNSTILE_HOSTNAMES` (`vars` in `wrangler.jsonc`). A new hostname (a custom domain, or the preview hostnames) must be added both to the widget's domains and to `TURNSTILE_HOSTNAMES`.
+- **Limits**: nothing to set up. 5 AI Practice Papers an hour for each IP address and $3 a day for Uttar (India time), counted by the `LIMITS` Durable Object in `wrangler.jsonc`, which is created on the first deploy. Each pull request preview gets its own, empty copy.
+
+Pull request previews need the same two secrets to write papers.
+
+For `npm run dev`, use Cloudflare's Turnstile test keys, which always pass. Put the secrets in `.dev.vars` (never committed), and build the app with the test site key (`VITE_TURNSTILE_SITE_KEY=1x00000000000000000000AA npm run dev`):
+
+```
+GEMINI_API_KEY=...
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+TURNSTILE_HOSTNAMES=localhost,example.com
+```
+
+(The test secret reports the hostname `example.com` and no action; the Worker lets that through only for the test secret's results.)
+
+Each attempt is logged as a `paper attempt` line with its cost, the model's finish reason and any problem with the answer, so the cost per paper can be read off real generations. No paper text or IP address is logged.
 
 ## GitHub Pages
 

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   QUESTION_FORMATS,
   buildOfflinePaper,
@@ -10,9 +10,12 @@ import {
   type SchoolClass,
   type Subject,
 } from "@uttar/content";
+import { botCheckToken, failed, requestPaper, type AiPaperFailure } from "../practice/aiPaper.ts";
 import { duration, langOf, plural } from "../practice/display.ts";
 
-// The Practice tab: choose a Class and Subject, then the Practice Setup.
+// The Practice tab: choose a Class and Subject, then the Practice Setup, then
+// start an AI Practice Paper (written by the Worker) or a Practice Paper from
+// the Offline Question Bank.
 
 interface Props {
   onStart: (paper: PracticePaper) => void;
@@ -110,6 +113,8 @@ function PracticeSetup({ subject, onBack, onStart }: { subject: Subject; onBack:
   const [count, setCount] = useState(Math.min(5, subject.maxQuestions));
   const [chapters, setChapters] = useState<string[]>([]);
   const [passageMode, setPassageMode] = useState<PassageMode>("both");
+  const [ai, setAi] = useState<"idle" | "writing" | AiPaperFailure>("idle");
+  const botCheck = useRef<HTMLDivElement>(null);
   const subjectChapters = chaptersFor(subject.id);
 
   const built = useMemo(
@@ -140,6 +145,32 @@ function PracticeSetup({ subject, onBack, onStart }: { subject: Subject; onBack:
   ];
 
   const paperSize = built.kind === "paper" ? built.paper.questions.length : 0;
+
+  const startAiPaper = async () => {
+    if (!navigator.onLine) {
+      setAi(failed("offline"));
+      return;
+    }
+    setAi("writing");
+    let token: string;
+    try {
+      token = await botCheckToken(botCheck.current!);
+    } catch (error) {
+      setAi(failed(error instanceof Error && error.message === "bot-check" ? "bot-check" : "bot-check-unavailable"));
+      return;
+    }
+    const result = await requestPaper({
+      schoolClass: subject.schoolClass,
+      subjectId: subject.id,
+      count,
+      formats,
+      chapters,
+      passageMode,
+      turnstileToken: token,
+    });
+    if (result.ok) onStart(result.paper);
+    else setAi(result);
+  };
 
   return (
     <div className="practice-setup">
@@ -248,24 +279,38 @@ function PracticeSetup({ subject, onBack, onStart }: { subject: Subject; onBack:
         </details>
 
         <div className="start">
-          {built.kind === "needs-internet" && <p className="note">Practice papers for this subject need an internet connection.</p>}
+          <button type="button" className="button-primary" disabled={ai === "writing"} onClick={() => void startAiPaper()}>
+            Start AI Practice Paper ({plural(count, "Question")})
+          </button>
+          <div ref={botCheck} className="bot-check" />
+          {ai === "writing" && (
+            <p className="notice" role="status">
+              Writing your AI Practice Paper… This can take up to a minute.
+            </p>
+          )}
+          {typeof ai === "object" && (
+            <p className="note" role="alert">
+              {ai.message}
+              {built.kind === "paper" && " You can practise from the Offline Question Bank meanwhile."}
+            </p>
+          )}
+
+          <p className="field-label">Or, without the internet</p>
+          {built.kind === "needs-internet" && <p className="muted">Practice papers for this subject need an internet connection.</p>}
           {built.kind === "no-match" && (
-            <p className="note">No Questions in the Offline Question Bank match these choices. Try more Question Formats or Chapters.</p>
+            <p className="muted">No Questions in the Offline Question Bank match these choices. Try more Question Formats or Chapters.</p>
           )}
           {built.kind === "paper" && paperSize < count && (
-            <p className="note">
+            <p className="muted">
               The Offline Question Bank has only {plural(paperSize, "Question")} that match these choices, so the Practice Paper will
               have {paperSize}.
             </p>
           )}
-          <button
-            type="button"
-            className="button-primary"
-            disabled={built.kind !== "paper"}
-            onClick={() => built.kind === "paper" && onStart(built.paper)}
-          >
-            {built.kind === "paper" ? `Start Practice Paper (${plural(paperSize, "Question")})` : "Start Practice Paper"}
-          </button>
+          {built.kind === "paper" && (
+            <button type="button" className="button-quiet" disabled={ai === "writing"} onClick={() => onStart(built.paper)}>
+              Start Offline Practice Paper ({plural(paperSize, "Question")})
+            </button>
+          )}
         </div>
       </section>
     </div>

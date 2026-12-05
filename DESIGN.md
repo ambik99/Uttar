@@ -195,6 +195,6 @@ Copied from Prashna (`apps/app/public/theme.js` and `theme-toggle.css`): the "Cl
 
 ### Don't:
 - **Don't** introduce a second accent colour or use red for anything but errors and destruction.
-- **Don't** load fonts, scripts or styles from another site at run time.
+- **Don't** load fonts, scripts or styles from another site at run time. The one exception is Cloudflare Turnstile's script, which loads only when a Student starts an AI Practice Paper (`docs/adr/0002`).
 - **Don't** show a CBSE or NCERT logo, or present Uttar as an official product.
 - **Don't** use countdown pressure, rankings or coaching hype in the interface.

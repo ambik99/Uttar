@@ -1,6 +1,6 @@
 // The Practice Paper schema (CONTEXT.md: Practice Paper, Question, Question Format,
 // Section, Marking Scheme). The app checks Offline Question Bank papers with it,
-// and the Worker will check AI Practice Papers with it (#9).
+// and the Worker checks AI Practice Papers with it (worker/src/paper.ts).
 
 import { z } from "zod";
 import { SubjectId } from "./catalogue.ts";
