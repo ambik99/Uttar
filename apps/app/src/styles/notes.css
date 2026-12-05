@@ -1,0 +1,201 @@
+/* The Notes tab: Chapters, Topics, Diagrams and Elaborate. Values from
+   tokens.css (DESIGN.md). */
+
+.notes {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.save-offline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+}
+
+/* ---- Chapters ---- */
+
+.chapter-list {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.chapter-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--control-md);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .chapter-button:hover {
+    border-color: var(--color-border-strong);
+  }
+}
+
+.chapter-status {
+  flex: none;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+}
+
+.chapter-status.ready {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.coming-soon {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+}
+
+.report-mistake {
+  justify-self: start;
+  font-size: var(--text-sm);
+}
+
+/* ---- Topics ---- */
+
+.topic-nav ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.topic-nav button {
+  min-height: var(--control-sm);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-sm);
+  text-align: start;
+  cursor: pointer;
+}
+
+.topic-nav button[aria-current="true"] {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-soft-text);
+  font-weight: var(--weight-semibold);
+}
+
+.topic {
+  overflow-wrap: anywhere;
+}
+
+.topic-title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+.topic-part {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.topic-part ul:not(.formulas),
+.topic-part ol {
+  display: grid;
+  gap: var(--space-1);
+  padding-left: var(--space-5);
+}
+
+.definitions {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.definitions dt {
+  font-weight: var(--weight-semibold);
+}
+
+.formulas {
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-6);
+  border-radius: var(--radius-md);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-soft-text);
+  font-weight: var(--weight-medium);
+}
+
+.examples > li {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.example-question {
+  font-weight: var(--weight-medium);
+}
+
+.example-solution {
+  color: var(--color-text-muted);
+}
+
+/* Diagrams are drawn on a light card in both themes: their colours are fixed. */
+.diagram {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.diagram-drawing svg {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+.diagram figcaption {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.elaborate-button {
+  justify-self: start;
+}
+
+.elaborate {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+}
+
+.elaborate[hidden] {
+  display: none;
+}
+
+.topic-steps {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
