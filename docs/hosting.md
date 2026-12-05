@@ -7,7 +7,7 @@ Uttar is served by Cloudflare as a Worker with static files, on Prashna's Cloudf
 - The site root, https://uttar.ambik99.workers.dev/, redirects to `/uttar/`.
 - Health check: https://uttar.ambik99.workers.dev/uttar/api/health answers `{ "ok": true }`.
 
-The Cloudflare project is connected to the GitHub repo. Every push to `main` deploys, and every pull request gets its own preview link, posted as a comment on the pull request. Wrangler runs `npm run build` first (the `build` block in `wrangler.jsonc`) and uploads the built site in `dist/` with the Worker (see `docs/development.md`).
+Once the repo is connected to Cloudflare (see "Connecting the repo" below), every push to `main` deploys, and every pull request gets its own preview link, posted as a comment on the pull request. Wrangler runs `npm run build` first (the `build` block in `wrangler.jsonc`) and uploads the built site in `dist/` with the Worker (see `docs/development.md`).
 
 `wrangler.jsonc` holds the settings: folder URLs open their `index.html` (and a folder URL without its trailing slash redirects to the one with it), missing files answer 404, and only `/uttar/api/*` and `/` run the Worker; everything else is served straight from `dist/`.
 

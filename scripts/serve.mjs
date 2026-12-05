@@ -1,7 +1,7 @@
 // Minimal static server that serves dist/ the way Cloudflare does: files by
 // path, a folder's index.html for folder URLs, and a redirect to add the
-// trailing slash to a folder URL (html_handling "auto-trailing-slash"). Like
-// the Worker, it redirects / to /uttar/. No dependencies; /uttar/api/* is not
+// trailing slash to a folder URL (html_handling "auto-trailing-slash", a 307).
+// Like the Worker, it redirects / to /uttar/ (a 302). No dependencies; /uttar/api/* is not
 // served here (use `npm run dev` for the Worker).
 //
 // Usage: node scripts/serve.mjs [port]
@@ -49,14 +49,14 @@ async function resolvePath(pathname) {
 
 createServer(async (req, res) => {
   const pathname = (req.url || "/").split("?")[0];
-  const found = pathname === "/" ? { redirect: "/uttar/" } : await resolvePath(pathname);
+  const found = pathname === "/" ? { redirect: "/uttar/", status: 302 } : await resolvePath(pathname);
   if (!found) {
     res.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
     res.end("Not found");
     return;
   }
   if (found.redirect) {
-    res.writeHead(307, { location: found.redirect });
+    res.writeHead(found.status ?? 307, { location: found.redirect });
     res.end();
     return;
   }

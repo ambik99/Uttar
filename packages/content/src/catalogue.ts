@@ -5,8 +5,9 @@ import { z } from "zod";
 import { chapterData } from "./chapters.ts";
 import { subjectData } from "./subjects.ts";
 
-export const ClassLevel = z.enum(["10", "12"]);
-export type ClassLevel = z.infer<typeof ClassLevel>;
+/** The Class: Class 10 or Class 12 (CONTEXT.md). */
+export const SchoolClass = z.enum(["10", "12"]);
+export type SchoolClass = z.infer<typeof SchoolClass>;
 
 export const Stream = z.enum(["Core", "Science", "Commerce", "Humanities", "Language", "Skill"]);
 export type Stream = z.infer<typeof Stream>;
@@ -15,27 +16,32 @@ export type Stream = z.infer<typeof Stream>;
 export const Language = z.enum(["english", "hindi", "sanskrit", "bengali"]);
 export type Language = z.infer<typeof Language>;
 
-export const Subject = z.strictObject({
-  /** Stable id, for example "10-science". Saved data and notes folders use it. */
-  id: z.string().regex(/^(10|12)-[a-z0-9-]+$/),
-  classLevel: ClassLevel,
-  name: z.string().min(1),
-  /** The CBSE subject code, for example "086". */
-  code: z.string().regex(/^\d{3}$/),
-  stream: Stream,
-  /** The most Questions a Practice Paper for this Subject may have. */
-  maxQuestions: z.int().positive(),
-  totalMarks: z.int().positive(),
-  durationMinutes: z.int().positive(),
-  /** Set only for a Language Subject. */
-  language: Language.optional(),
-  /** The Subject's Section Pattern, as CBSE writes it. */
-  sectionPattern: z.string().min(1),
-});
+/** A Subject's stable id, for example "10-science": its Class, then a slug. Saved data and notes folders use it. */
+export const SubjectId = z.string().regex(/^(10|12)-[a-z0-9-]+$/);
+export type SubjectId = z.infer<typeof SubjectId>;
+
+export const Subject = z
+  .strictObject({
+    id: SubjectId,
+    schoolClass: SchoolClass,
+    name: z.string().min(1),
+    /** The CBSE subject code, for example "086". */
+    code: z.string().regex(/^\d{3}$/),
+    stream: Stream,
+    /** The most Questions a Practice Paper for this Subject may have. */
+    maxQuestions: z.int().positive(),
+    totalMarks: z.int().positive(),
+    durationMinutes: z.int().positive(),
+    /** Set only for a Language Subject. */
+    language: Language.optional(),
+    /** The Subject's Section Pattern, as CBSE writes it. */
+    sectionPattern: z.string().min(1),
+  })
+  .refine((s) => s.id.startsWith(`${s.schoolClass}-`), { message: "The id must start with the Subject's Class." });
 export type Subject = z.infer<typeof Subject>;
 
 export const ChapterList = z.strictObject({
-  subjectId: z.string().min(1),
+  subjectId: SubjectId,
   chapters: z.array(z.string().min(1)).min(1),
 });
 export type ChapterList = z.infer<typeof ChapterList>;
@@ -46,8 +52,8 @@ export const chapterLists: readonly ChapterList[] = Object.entries(chapterData).
   ChapterList.parse({ subjectId, chapters }),
 );
 
-export function subjectsFor(classLevel: ClassLevel): Subject[] {
-  return subjects.filter((s) => s.classLevel === classLevel);
+export function subjectsFor(schoolClass: SchoolClass): Subject[] {
+  return subjects.filter((s) => s.schoolClass === schoolClass);
 }
 
 /** The Chapters of a Subject, in syllabus order; empty for an unknown Subject. */
