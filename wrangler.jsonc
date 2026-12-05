@@ -26,5 +26,8 @@
       "enabled": true,
       "invocation_logs": true
     }
-  }
+  },
+  // Needed by `wrangler preview`, which Cloudflare runs for pull requests.
+  // It can stay empty while the Worker has no bindings of its own.
+  "previews": {}
 }
