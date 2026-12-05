@@ -6,12 +6,14 @@ The app is built with Vite + React + TypeScript and the Landing Page with Astro 
 
 | Folder | What it is |
 |---|---|
-| `apps/app/` | The app in Vite + React + TypeScript (`@uttar/app`), served at `/uttar/app/`. A placeholder until #5. |
+| `apps/app/` | The app in Vite + React + TypeScript (`@uttar/app`), served at `/uttar/app/`. Its shell (top bar, Practice · Notes · Results tabs, About) is in `src/`; the panels are placeholders until #5. |
+| `apps/app/public/` | Plain files served as they are: `tokens.css` (every design value, see `DESIGN.md`), `fonts.css` and `fonts/` (self-hosted Inter, Noto Sans Devanagari and Noto Sans Bengali), `theme.js` and `theme-toggle.css` (the light and dark theme, copied from Prashna), `manifest.json` and the उ icons. |
 | `apps/landing/` | The Landing Page in Astro + Tailwind (`@uttar/landing`), served at `/uttar/`. A placeholder until #11. |
 | `packages/content/` | Zod schemas and data shared by the app, the Worker and the notes script (`@uttar/content`): the Subject catalogue (`subjects.ts`) and chapter lists (`chapters.ts`), checked by the `Subject` and `ChapterList` schemas in `catalogue.ts`; placeholder `PracticePaper` and `ChapterNotes` schemas that later tickets fill in. |
 | `content/notes/` | The checked Chapter Notes, one JSON file per Chapter: `content/notes/<subject-id>/<chapter-slug>.json` (`docs/adr/0003`). Empty until #6. |
 | `worker/` | The Cloudflare Worker. It answers `/uttar/api/*` and redirects `/` to `/uttar/`; Cloudflare serves everything else from `dist/`. |
 | `scripts/assemble.mjs` | Puts the served site together in `dist/uttar/`: the Landing Page, the app at `app/`, and the notes at `notes/`. |
+| `scripts/make-icons.mjs` | Draws the उ icons into `apps/app/public/` with the app's own Devanagari font. Run `node scripts/make-icons.mjs` after changing the accent colour. |
 | `scripts/serve.mjs` | Serves `dist/` the way Cloudflare does, for the browser tests and for looking at the site. |
 | `index.html` | Today's app, still published on GitHub Pages until #12. Not part of the build. |
 

@@ -43,7 +43,7 @@ A Friend Code leaves the device only when the Student copies it on purpose.
 
 ## Brand Commitments
 
-- Name: Uttar (उत्तर). Icon: the Devanagari उ, in the same style as Prashna's प्र icon but with Uttar's own accent colour, so the two read as siblings. The accent colour and tokens are set in the design foundations ticket (#4).
+- Name: Uttar (उत्तर). Icon: the Devanagari उ, in the same style as Prashna's प्र icon but with Uttar's own accent colour, so the two read as siblings. The accent is a deep teal (#0f5a5c); every design value is in `DESIGN.md` and `apps/app/public/tokens.css`.
 - The single call to action on the Landing Page is **Get the App**; never "Download".
 - Plain, encouraging words for a student, not exam-coaching hype, countdown pressure or rankings.
 

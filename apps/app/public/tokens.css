@@ -1,0 +1,142 @@
+/*
+ * Uttar design values, in the shape of Prashna's tokens.css. Every colour,
+ * type size, spacing step, radius and shadow in the app comes from here.
+ * Components use the semantic names (--color-surface, --color-accent ...),
+ * never raw colours. See DESIGN.md.
+ *
+ * Uttar shares Prashna's warm neutrals and structure; its one accent is a
+ * deep teal where Prashna's is ink navy, so the two read as siblings.
+ *
+ * The interface follows the device's light or dark mode until the Student
+ * chooses one (theme.js sets <html data-theme>).
+ */
+
+:root,
+.theme-light {
+  color-scheme: light;
+
+  /* Surfaces: warm off-white page, white cards */
+  --color-bg: #f6f4ef;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1eee7;
+  --color-border: #e3dfd5;
+  --color-border-strong: #8c8576;
+
+  /* Text */
+  --color-text: #1b2030;
+  --color-text-muted: #4b5262;
+  --color-text-subtle: #5f6676;
+
+  /* Deep teal, the single accent */
+  --color-accent: #0f5a5c;
+  --color-accent-hover: #17706f;
+  --color-accent-soft: #e1efee;
+  --color-accent-soft-hover: #d0e6e4;
+  --color-accent-soft-text: #0f5a5c;
+  --color-on-accent: #ffffff;
+
+  /* Status. Red is only for errors and destructive actions. */
+  --color-danger: #b42318;
+  --color-danger-soft: #fbe9e7;
+  --color-danger-soft-hover: #f6d6d2;
+  --color-success: #1d6b38;
+  --color-success-soft: #e5f2e8;
+  --color-success-soft-hover: #d3e9d9;
+  --color-warning: #7a4f00;
+  --color-warning-soft: #f8eed6;
+  --color-warning-border: #ecd9a6;
+
+  --color-focus: #1b7a78;
+  --color-overlay: rgba(17, 19, 24, 0.5);
+
+  --shadow-sm: 0 1px 2px rgba(27, 32, 48, 0.05);
+  --shadow-md: 0 4px 16px rgba(27, 32, 48, 0.06);
+  --shadow-lg: 0 20px 48px rgba(27, 32, 48, 0.18);
+}
+
+/* Dark theme: chosen with the toggle, or following the device (theme.js). */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #111318;
+  --color-surface: #191c23;
+  --color-surface-muted: #20242d;
+  --color-border: #2c313c;
+  --color-border-strong: #6b7385;
+
+  --color-text: #eceef2;
+  --color-text-muted: #b4bac6;
+  --color-text-subtle: #9aa1af;
+
+  --color-accent: #8fd3cc;
+  --color-accent-hover: #aee2dc;
+  --color-accent-soft: #173234;
+  --color-accent-soft-hover: #1e3f41;
+  --color-accent-soft-text: #b5e3dd;
+  --color-on-accent: #111318;
+
+  --color-danger: #f0857a;
+  --color-danger-soft: #3a1d1b;
+  --color-danger-soft-hover: #4a2522;
+  --color-success: #7fd39a;
+  --color-success-soft: #16301f;
+  --color-success-soft-hover: #1d3d28;
+  --color-warning: #e8c072;
+  --color-warning-soft: #33290f;
+  --color-warning-border: #4d3e17;
+
+  --color-focus: #8fd3cc;
+  --color-overlay: rgba(0, 0, 0, 0.6);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.5);
+}
+
+:root {
+  /* Type. The Noto faces follow Inter so Hindi, Sanskrit and Bengali text in
+     any part of the app uses them (fonts.css limits each to its script). */
+  --font-ui: "Inter", "Noto Sans Devanagari", "Noto Sans Bengali", system-ui, -apple-system, "Segoe UI", Roboto,
+    sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  /* Devanagari and Bengali need taller lines than Latin text. */
+  --leading-indic: 1.7;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --duration-fast: 150ms;
+
+  /* Layout */
+  --content-width: 960px;
+  --top-bar-height: 56px;
+  --tab-bar-height: 64px;
+}
