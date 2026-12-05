@@ -30,8 +30,22 @@ interface GeminiResponse {
   usageMetadata?: { promptTokenCount?: number; candidatesTokenCount?: number; thoughtsTokenCount?: number };
 }
 
+/** Give up on a call after this long, so a stuck call counts as a failed one. */
+const TIMEOUT_MS = 100_000;
+
 export function geminiModel(apiKey: string, fetcher: typeof fetch = fetch): CallModel {
   return async (prompt, schema) => {
+    try {
+      return await call(apiKey, fetcher, prompt, schema);
+    } catch (error) {
+      // Unreachable, timed out or an unreadable body: a failed call, which the route may retry.
+      throw error instanceof ModelError ? error : new ModelError("Gemini could not be reached");
+    }
+  };
+}
+
+async function call(apiKey: string, fetcher: typeof fetch, prompt: string, schema: object): Promise<ModelAnswer> {
+  {
     const response = await fetcher(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
       method: "POST",
       headers: { "content-type": "application/json", "x-goog-api-key": apiKey },
@@ -44,6 +58,7 @@ export function geminiModel(apiKey: string, fetcher: typeof fetch = fetch): Call
           thinkingConfig: { thinkingLevel: "low" },
         },
       }),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     if (!response.ok) {
       // The body may echo the request; keep only the status in the error.
@@ -56,7 +71,7 @@ export function geminiModel(apiKey: string, fetcher: typeof fetch = fetch): Call
       .map((part) => part.text ?? "")
       .join("");
     return { text, cost: cost(body.usageMetadata), finishReason: candidate?.finishReason ?? "" };
-  };
+  }
 }
 
 function cost(usage: GeminiResponse["usageMetadata"] = {}): number {

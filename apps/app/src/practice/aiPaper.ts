@@ -3,7 +3,7 @@
 // Only the Practice Setup and the bot-check token leave the device. Adapted
 // from Prashna's apps/app/src/aiPaper.ts.
 
-import { AI_PAPERS_PER_HOUR, PaperError, PracticePaper, type PaperRequest } from "@uttar/content";
+import { PAPER_ERROR_MESSAGES, PaperError, PracticePaper, TURNSTILE_ACTION, type PaperRequest } from "@uttar/content";
 
 /** The app is at /uttar/app/; the API is beside it at /uttar/api/. */
 export const PAPER_URL = `${(import.meta.env?.BASE_URL ?? "/uttar/app/").replace(/app\/$/, "")}api/paper`;
@@ -15,8 +15,6 @@ export const PAPER_URL = `${(import.meta.env?.BASE_URL ?? "/uttar/app/").replace
  * Empty until then: the bot check can't load and the app offers the Offline Question Bank.
  */
 export const TURNSTILE_SITE_KEY: string = import.meta.env?.VITE_TURNSTILE_SITE_KEY || "";
-/** Checked by the Worker (worker/src/turnstile.ts), so a token from another form can't be used here. */
-export const TURNSTILE_ACTION = "paper";
 
 // The one script Uttar loads from another site, and only when a Student asks
 // for an AI Practice Paper (DESIGN.md, docs/adr/0002).
@@ -24,17 +22,15 @@ const TURNSTILE_SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?
 
 /** Writing a paper takes a while; give up after this long. */
 const TIMEOUT_MS = 120_000;
+/** How long the bot check may take, a box to tick included. */
+const BOT_CHECK_TIMEOUT_MS = 90_000;
 
 export type AiPaperError = PaperError | "offline" | "bot-check-unavailable";
 
 /** What the Student is told when an AI Practice Paper can't be had. Never silent. */
 export const ERROR_MESSAGES: Record<AiPaperError, string> = {
-  "bad-request": "Uttar could not ask for this AI Practice Paper. Please choose the Subject again.",
-  "bot-check": "The bot check did not pass. Please try again.",
+  ...PAPER_ERROR_MESSAGES,
   "bot-check-unavailable": "The bot check could not load. Check your internet connection and try again.",
-  "rate-limit": `You can have ${AI_PAPERS_PER_HOUR} AI Practice Papers an hour. Please try again later.`,
-  "daily-limit": "Uttar has written all the AI Practice Papers it can today. Please try again tomorrow.",
-  failed: "The AI Practice Paper could not be written. Please try again.",
   offline: "You're offline. AI Practice Papers need the internet.",
 };
 
@@ -132,6 +128,7 @@ export async function botCheckToken(container: HTMLElement): Promise<string> {
         "error-callback": () => reject(new Error("bot-check")),
       });
       turnstile.execute(id);
+      window.setTimeout(() => reject(new Error("bot-check")), BOT_CHECK_TIMEOUT_MS);
     });
   } finally {
     if (id) turnstile.remove(id);

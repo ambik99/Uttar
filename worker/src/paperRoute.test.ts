@@ -148,13 +148,14 @@ describe("POST /uttar/api/paper", () => {
     answers = [answer('{"questions": [', 0.05, "MAX_TOKENS"), good()];
     const { body } = await ask();
     expect(body.ok).toBe(true);
-    expect(logs[0]?.details).toMatchObject({ attempt: 1, finishReason: "MAX_TOKENS" });
+    expect(logs[0]?.details).toMatchObject({ call: 1, finishReason: "MAX_TOKENS" });
   });
 
-  it("asks again once when an error stops the model", async () => {
-    answers = [new ModelError("Gemini answered 503"), good()];
+  it("asks again once when an error stops the model, or Gemini can't be reached", async () => {
+    answers = [new ModelError("Gemini answered 503"), good(), new ModelError("Gemini could not be reached"), good()];
     expect((await ask()).status).toBe(200);
-    expect(prompts).toHaveLength(2);
+    expect((await ask()).status).toBe(200);
+    expect(prompts).toHaveLength(4);
   });
 
   it("does not retry when today's budget is spent", async () => {
@@ -165,12 +166,12 @@ describe("POST /uttar/api/paper", () => {
     expect(prompts).toHaveLength(1);
   });
 
-  it("logs each attempt with its cost, but no paper text and no IP address", async () => {
+  it("logs each call to the model with its cost, but no paper text and no IP address", async () => {
     answers = [answer("not json", 0.02), good(20, 0.03)];
     await ask();
     expect(logs.map((l) => l.details)).toEqual([
-      expect.objectContaining({ attempt: 1, cost: 0.02, subjectId: "10-science", count: 20, problem: expect.any(String) }),
-      expect.objectContaining({ attempt: 2, cost: 0.03, problem: null }),
+      expect.objectContaining({ call: 1, cost: 0.02, subjectId: "10-science", count: 20, problem: expect.any(String) }),
+      expect.objectContaining({ call: 2, cost: 0.03, problem: null }),
     ]);
     const logged = JSON.stringify(logs);
     expect(logged).not.toContain("203.0.113.7");

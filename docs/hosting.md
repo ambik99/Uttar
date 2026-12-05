@@ -24,7 +24,7 @@ Done in the Cloudflare dashboard, on Prashna's account:
 
 ## Logs
 
-Workers Logs are on (`observability` in `wrangler.jsonc`, so a deploy keeps them on). Read them in the Cloudflare dashboard under the Worker's Observability tab, or live with `npx wrangler tail`. They hold Cloudflare's invocation log for each request the Worker handles (`/uttar/api/*` and `/`). The Worker's own `paper attempt` lines are there too (see above). Static files (the Landing Page, the app and the notes) are served without running the Worker, so they aren't logged.
+Workers Logs are on (`observability` in `wrangler.jsonc`, so a deploy keeps them on). Read them in the Cloudflare dashboard under the Worker's Observability tab, or live with `npx wrangler tail`. They hold Cloudflare's invocation log for each request the Worker handles (`/uttar/api/*` and `/`). The Worker's own `paper call` lines are there too (see above). Static files (the Landing Page, the app and the notes) are served without running the Worker, so they aren't logged.
 
 ## AI Practice Papers
 
@@ -46,7 +46,7 @@ TURNSTILE_HOSTNAMES=localhost,example.com
 
 (The test secret reports the hostname `example.com` and no action; the Worker lets that through only for the test secret's results.)
 
-Each attempt is logged as a `paper attempt` line with its cost, the model's finish reason and any problem with the answer, so the cost per paper can be read off real generations. No paper text or IP address is logged.
+Each call to Gemini is logged as a `paper call` line with its cost, the model's finish reason and any problem with the answer, so the cost per paper can be read off real generations. No paper text or IP address is logged.
 
 ## GitHub Pages
 

@@ -33,6 +33,9 @@ describe("sectionFor", () => {
     ]);
     expect(sectionFor("12-phy", "competency")).toBe("Section D");
     expect(sectionFor("12-phy", "long")).toBe("Section E");
+    // "Passage/Cartoon/Map" in Section D comes before the Long Answers in E.
+    expect(sectionFor("12-pol", "competency")).toBe("Section D");
+    expect(sectionFor("12-pol", "long")).toBe("Section E");
   });
 });
 
@@ -42,7 +45,7 @@ describe("buildPrompt", () => {
     expect(prompt).toContain("Class 10 Science (CBSE code 086)");
     expect(prompt).toContain("exactly 20 Questions");
     expect(prompt).toContain("10 MCQ (1 mark each)");
-    expect(prompt).toContain("4 Short Answer (3 marks each)");
+    expect(prompt).toContain("4 Short Answer (3 marks each, 50–80 words)");
     expect(prompt).toContain("Ch 11: Electricity");
     expect(prompt).not.toContain("Ch 1: Chemical Reactions");
     expect(prompt).toContain("Sec A: 20 MCQs/A-R (1M)");

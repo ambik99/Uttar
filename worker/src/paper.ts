@@ -57,13 +57,15 @@ export function formatCounts(count: number, formats: readonly QuestionFormatId[]
 /**
  * The Section a format goes in, as in the Offline Question Bank: objective
  * Questions in A, Short Answers in C, then Long Answers and Case-Based Questions
- * in D and E, in the order the Subject's Section Pattern has them.
+ * in D and E, in the order the Subject's Section Pattern has them. The letters
+ * keep the formats in the pattern's order; they can't match every pattern's
+ * own letters, since Uttar's five formats don't include its 2-mark or Map Questions.
  */
 export function sectionFor(subjectId: string, format: QuestionFormatId): string {
   if (format === "mcq" || format === "ar") return "Section A";
   if (format === "short") return "Section C";
   const pattern = subjects.find((s) => s.id === subjectId)?.sectionPattern ?? "";
-  const caseAt = pattern.search(/Case|Source/);
+  const caseAt = pattern.search(/Case|Source|Passage/);
   const longAt = pattern.search(/\bLA\b/);
   const caseFirst = caseAt >= 0 && longAt >= 0 && caseAt < longAt;
   if (format === "competency") return caseFirst ? "Section D" : "Section E";
@@ -120,7 +122,8 @@ export function buildPrompt(plan: PaperPlan): string {
   const language = LANGUAGE_WORDS[subject.language ?? "english"];
   const mix = Object.entries(counts).map(([f, n]) => {
     const format = questionFormat(f as QuestionFormatId);
-    return `- ${n} ${format.name} (${format.marks} ${format.marks === 1 ? "mark" : "marks"} each)`;
+    const words = format.words ? `, ${format.words} words` : "";
+    return `- ${n} ${format.name} (${format.marks} ${format.marks === 1 ? "mark" : "marks"} each${words})`;
   });
   return [
     `You are a senior CBSE board examiner. Write a Practice Paper for Class ${subject.schoolClass} ${subject.name} (CBSE code ${subject.code}), for a student preparing for the board exam.`,
@@ -134,7 +137,7 @@ export function buildPrompt(plan: PaperPlan): string {
     ...plan.chapters.map((c) => `- ${c}`),
     "",
     "Answer with one JSON object with \"questions\", a list. Each Question has every field; use \"\", [] or -1 for a field its format doesn't use:",
-    '- "format": "mcq" (four options, one correct), "ar" (Assertion–Reason), "competency" (a case or passage with an objective question on it), "short" (written, 50–80 words) or "long" (written, 100–120 words).',
+    '- "format": "mcq" (four options, one correct), "ar" (Assertion–Reason), "competency" (a case or passage with an objective question on it), "short" or "long" (written answers, of the length given above).',
     '- "chapter" and "topic": the Chapter it comes from and a short name for its Topic.',
     '- "question": the question. For "ar", write "" (Uttar adds the standard instruction).',
     `- "passage" and "passageType": for "competency" only, the case or passage the question is about, and its type: ${plan.passageTypes.map((t) => `"${t}"`).join(" or ")}. Otherwise "" and "None".`,

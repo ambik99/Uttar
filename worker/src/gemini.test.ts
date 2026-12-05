@@ -35,6 +35,15 @@ describe("geminiModel", () => {
     });
   });
 
+  it("raises a ModelError when Google can't be reached or answers with something unreadable", async () => {
+    const unreachable = (async () => {
+      throw new TypeError("fetch failed");
+    }) as unknown as typeof fetch;
+    await expect(geminiModel("test-key", unreachable)("p", {})).rejects.toBeInstanceOf(ModelError);
+    const garbled = (async () => new Response("<html>", { status: 200 })) as unknown as typeof fetch;
+    await expect(geminiModel("test-key", garbled)("p", {})).rejects.toBeInstanceOf(ModelError);
+  });
+
   it("raises a ModelError when Google answers with an error", async () => {
     const google = fakeGoogle(429, { error: { message: "quota" } });
     await expect(geminiModel("test-key", google.fetcher)("p", {})).rejects.toBeInstanceOf(ModelError);

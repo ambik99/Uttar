@@ -4,8 +4,9 @@
 
 export type VerifyBotCheck = (token: string, ip: string) => Promise<boolean>;
 
-/** The action the app's widget sends (apps/app/src/practice/aiPaper.ts). */
-export const TURNSTILE_ACTION = "paper";
+import { TURNSTILE_ACTION } from "@uttar/content";
+
+export { TURNSTILE_ACTION };
 const MAX_TOKEN_LENGTH = 2048;
 const TIMEOUT_MS = 10_000;
 

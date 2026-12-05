@@ -10,7 +10,7 @@
 
 import { AI_PAPERS_PER_HOUR } from "@uttar/content";
 
-export const PAPERS_PER_HOUR = AI_PAPERS_PER_HOUR;
+const PAPERS_PER_HOUR = AI_PAPERS_PER_HOUR;
 export const DAILY_BUDGET_DOLLARS = 3;
 const HOUR = 60 * 60 * 1000;
 

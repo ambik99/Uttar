@@ -45,3 +45,15 @@ export type PaperResponse = { ok: true; paper: PracticePaper } | { ok: false; er
 
 /** The starting limits (docs/adr/0002), shared so the app's messages match the Worker. */
 export const AI_PAPERS_PER_HOUR = 5;
+
+/** What a Student is told for each refusal, by the Worker and the app alike. */
+export const PAPER_ERROR_MESSAGES: Record<PaperError, string> = {
+  "bad-request": "Uttar could not ask for this AI Practice Paper. Please choose the Subject again.",
+  "bot-check": "The bot check did not pass. Please try again.",
+  "rate-limit": `You can have ${AI_PAPERS_PER_HOUR} AI Practice Papers an hour. Please try again later.`,
+  "daily-limit": "Uttar has written all the AI Practice Papers it can today. Please try again tomorrow.",
+  failed: "The AI Practice Paper could not be written. Please try again.",
+};
+
+/** The Turnstile action the app's widget sends and the Worker checks, so a token from another form can't be used. */
+export const TURNSTILE_ACTION = "paper";

@@ -172,5 +172,7 @@ test("the built site holds no Gemini key and never calls Gemini itself", () => {
     for (const secret of ["GEMINI_API_KEY", "generativelanguage", "x-goog-api-key", "TURNSTILE_SECRET_KEY"]) {
       expect(text.includes(secret), `${secret} in ${file}`).toBe(false);
     }
+    // The shape of a Google API key.
+    expect(/AIza[0-9A-Za-z_-]{35}/.test(text), `a Google API key in ${file}`).toBe(false);
   }
 });
