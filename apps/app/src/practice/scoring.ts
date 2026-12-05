@@ -38,3 +38,8 @@ export function withSelfMark(result: Result, questionId: string, marks: number):
   const clamped = Math.min(question.marks, Math.max(0, Math.round(marks)));
   return { ...result, selfMarks: { ...result.selfMarks, [questionId]: clamped } };
 }
+
+/** Accuracy as shown to the Student: "—" when the paper has no objective Questions. */
+export function accuracyText(score: Score): string {
+  return score.accuracy === null ? "—" : `${score.accuracy}%`;
+}

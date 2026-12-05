@@ -32,22 +32,23 @@ export interface PracticeChoices {
   passageMode: PassageMode;
 }
 
-export type OfflinePaperResult =
-  /** `asked` may be more than the paper has, when the bank has fewer matching Questions. */
-  | { kind: "paper"; paper: PracticePaper; asked: number }
+export type OfflinePaperOutcome =
+  /** The paper may have fewer Questions than asked for, when the bank has fewer that match. */
+  | { kind: "paper"; paper: PracticePaper }
   /** The Subject has bank Questions, but none match the choices. */
   | { kind: "no-match" }
   /** The Subject has no bank Questions at all. */
   | { kind: "needs-internet" };
 
-function passageAllowed(question: Question, mode: PassageMode): boolean {
+/** Whether a Question's passage suits the Passage Mode of a Language Subject. */
+export function passageAllowed(question: Question, mode: PassageMode): boolean {
   if (mode === "unseen") return question.passageType !== "Seen Extract";
   if (mode === "seen") return question.passageType !== "Unseen Passage";
   return true;
 }
 
 /** The bank Questions that match the choices, up to the Question Count, in Section order. */
-export function buildOfflinePaper(choices: PracticeChoices): OfflinePaperResult {
+export function buildOfflinePaper(choices: PracticeChoices): OfflinePaperOutcome {
   const bank = bankQuestionsFor(choices.subjectId);
   if (bank.length === 0) return { kind: "needs-internet" };
 
@@ -69,6 +70,5 @@ export function buildOfflinePaper(choices: PracticeChoices): OfflinePaperResult 
   return {
     kind: "paper",
     paper: { version: PRACTICE_PAPER_VERSION, subjectId: choices.subjectId, source: "offline-bank", questions },
-    asked: choices.count,
   };
 }

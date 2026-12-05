@@ -129,7 +129,7 @@ The same as Prashna's.
 ### Named Rules
 **The One Teal Rule.** Deep teal is the only accent. It marks the single primary action in a view and the selected state. If a second element wants to be teal, it should be a wash or an outline instead.
 
-**The Red Means Wrong Rule.** Red is reserved for errors and destructive actions. Never for emphasis, decoration or brand.
+**The Red Means Wrong Rule.** Red is reserved for errors, wrong answers on the Scorecard, and destructive actions. Never for emphasis, decoration or brand.
 
 ## Typography
 

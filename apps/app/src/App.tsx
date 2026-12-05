@@ -15,6 +15,8 @@ import {
   loadFriends,
   loadResults,
   loadStudentName,
+  newAttempt,
+  resultFromAttempt,
   saveAttempt,
   saveFriends,
   saveResults,
@@ -23,9 +25,9 @@ import {
   type Friend,
   type Result,
 } from "./practice/deviceData.ts";
-import { clock, duration, plural } from "./practice/format.ts";
+import { clock, duration, plural } from "./practice/display.ts";
 import { friendCodeFor, subjectOf } from "./practice/friendCode.ts";
-import { scoreOf, withSelfMark } from "./practice/scoring.ts";
+import { accuracyText, scoreOf, withSelfMark } from "./practice/scoring.ts";
 
 // The app: the Practice, Notes and Results tabs, and the Exam Screen in place
 // of the tabs while an Attempt is in progress. Everything the Student does is
@@ -73,30 +75,13 @@ export function App() {
   }, [inExam]);
 
   const start = (paper: PracticePaper) => {
-    setAttempt({
-      version: 1,
-      id: `attempt-${Date.now()}`,
-      paper,
-      startedAt: new Date().toISOString(),
-      currentIndex: 0,
-      answers: {},
-      markedForReview: [],
-      secondsElapsed: 0,
-    });
+    setAttempt(newAttempt(paper, new Date()));
     window.scrollTo(0, 0);
   };
 
   const submit = () => {
     if (!attempt) return;
-    const result: Result = {
-      version: 1,
-      id: attempt.id.replace(/^attempt-/, "result-"),
-      paper: attempt.paper,
-      answers: attempt.answers,
-      selfMarks: {},
-      secondsElapsed: attempt.secondsElapsed,
-      submittedAt: new Date().toISOString(),
-    };
+    const result = resultFromAttempt(attempt, new Date());
     setResults([result, ...results]);
     setAttempt(null);
     setExamDialog(null);
@@ -119,7 +104,7 @@ export function App() {
     const message = [
       "My Uttar Scorecard",
       `Class ${subject.schoolClass} • ${subject.name} (${subject.code})`,
-      `Score ${score.score}/${score.maximum} • Accuracy ${score.accuracy === null ? "—" : `${score.accuracy}%`} • Time ${clock(result.secondsElapsed)}`,
+      `Score ${score.score}/${score.maximum} • Accuracy ${accuracyText(score)} • Time ${clock(result.secondsElapsed)}`,
       `Friend Code: ${code}`,
     ].join("\n");
     toast.show((await copy(message)) ? "Friend Code copied. Paste it to your friends." : `Copy your Friend Code: ${code}`);

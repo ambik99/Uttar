@@ -1,13 +1,11 @@
 import { isObjective, questionFormat, sectionsOf, subjects, type Question } from "@uttar/content";
 import type { Attempt } from "../practice/deviceData.ts";
-import { langOf, plural, wordCount } from "../practice/format.ts";
+import { OPTION_LETTERS, langOf, plural, wordCount } from "../practice/display.ts";
 import { Dialog } from "./Dialog.tsx";
 
 // The Exam Screen (CONTEXT.md): one Question at a time, Mark for Review, and
 // the Question Palette beside it (in a drawer on phones). The Timer, Exit and
 // Submit sit in the top bar.
-
-const LETTERS = ["A", "B", "C", "D"];
 
 export const isAnswered = (attempt: Attempt, question: Question) => {
   const answer = attempt.answers[question.id];
@@ -66,26 +64,28 @@ export function ExamScreen({ attempt, onChange, onSubmit, paletteOpen, onPalette
           </p>
         </div>
 
-        <div lang={lang} className="question-content">
+        <div className="question-content">
           {question.passage && (
             <div className="passage">
               {question.passageType && <p className="passage-type">{question.passageType}</p>}
-              <p>{question.passage}</p>
+              <p lang={lang}>{question.passage}</p>
             </div>
           )}
           {question.format === "ar" && (
             <dl className="assertion-reason">
               <div>
                 <dt>Assertion (A)</dt>
-                <dd>{question.assertion}</dd>
+                <dd lang={lang}>{question.assertion}</dd>
               </div>
               <div>
                 <dt>Reason (R)</dt>
-                <dd>{question.reason}</dd>
+                <dd lang={lang}>{question.reason}</dd>
               </div>
             </dl>
           )}
-          <p className="question-text">{question.question}</p>
+          <p lang={lang} className="question-text">
+            {question.question}
+          </p>
 
           {isObjective(question) ? (
             <fieldset className="options">
@@ -99,20 +99,21 @@ export function ExamScreen({ attempt, onChange, onSubmit, paletteOpen, onPalette
                     onChange={() => setAnswer(i)}
                   />
                   <span className="option-letter" aria-hidden="true">
-                    {LETTERS[i]}
+                    {OPTION_LETTERS[i]}
                   </span>
-                  <span>{option}</span>
+                  <span lang={lang}>{option}</span>
                 </label>
               ))}
             </fieldset>
           ) : (
             <label className="field">
               <span className="field-label">
-                Write your {format.name} ({question.format === "short" ? "50–80" : "100–120"} words)
+                Write your {format.name} ({format.words} words)
               </span>
               <textarea
+                lang={lang}
                 className="input answer-box"
-                rows={question.format === "short" ? 6 : 10}
+                rows={question.marks * 2}
                 value={typeof answer === "string" ? answer : ""}
                 onChange={(e) => setAnswer(e.target.value)}
               />

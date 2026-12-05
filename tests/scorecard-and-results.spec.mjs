@@ -5,7 +5,12 @@ import { APP, SCIENCE, answerAndSubmitScience, nextQuestion, startSciencePaper, 
 // (docs/feature-inventory.md). Known-good values for Science's paper: MCQ
 // right (1), A–R wrong, both written answers unmarked, Case skipped: 1 of 14.
 
-const stat = (page, name) => page.getByRole("term").filter({ hasText: name }).locator("xpath=following-sibling::dd");
+// The value of a Scorecard statistic: the definition in the group whose term is `name`.
+const stat = (page, name) =>
+  page
+    .locator(".stats > div")
+    .filter({ has: page.getByRole("term").filter({ hasText: new RegExp(`^${name}$`) }) })
+    .getByRole("definition");
 const question = (page, n) => page.getByRole("article", { name: `Question ${n}` });
 
 test("the Scorecard marks objective Questions automatically, with explanations", async ({ page }) => {

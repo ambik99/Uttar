@@ -18,14 +18,16 @@ export interface QuestionFormatInfo {
   description: string;
   /** Objective Questions are marked automatically; written ones by Self-Marking. */
   objective: boolean;
+  /** For written Questions: how long the answer should be. */
+  words?: string;
 }
 
 export const QUESTION_FORMATS: readonly QuestionFormatInfo[] = [
   { id: "mcq", name: "MCQ", marks: 1, description: "Four options, one correct", objective: true },
   { id: "ar", name: "Assertion–Reason", marks: 1, description: "Judge an Assertion and its Reason", objective: true },
   { id: "competency", name: "Competency/Case", marks: 4, description: "A case or source with a question on it", objective: true },
-  { id: "short", name: "Short Answer", marks: 3, description: "A written answer of 50–80 words", objective: false },
-  { id: "long", name: "Long Answer", marks: 5, description: "A written answer of 100–120 words", objective: false },
+  { id: "short", name: "Short Answer", marks: 3, description: "A written answer of 50–80 words", objective: false, words: "50–80" },
+  { id: "long", name: "Long Answer", marks: 5, description: "A written answer of 100–120 words", objective: false, words: "100–120" },
 ];
 
 export function questionFormat(id: QuestionFormatId): QuestionFormatInfo {

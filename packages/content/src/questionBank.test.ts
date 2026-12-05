@@ -4,6 +4,7 @@ import {
   Question,
   buildOfflinePaper,
   bankQuestionsFor,
+  passageAllowed,
   chaptersFor,
   questionBank,
   type QuestionFormatId,
@@ -54,7 +55,6 @@ describe("an Offline Question Bank paper", () => {
     expect(result.paper.questions.map((q) => q.section)).toEqual([
       "Section A", "Section A", "Section C", "Section D", "Section E",
     ]);
-    expect(result.asked).toBe(5);
   });
 
   it("uses only the chosen Question Formats", () => {
@@ -73,7 +73,6 @@ describe("an Offline Question Bank paper", () => {
     const result = buildOfflinePaper({ ...choices, count: 20 });
     if (result.kind !== "paper") throw new Error(result.kind);
     expect(result.paper.questions).toHaveLength(5);
-    expect(result.asked).toBe(20);
   });
 
   it("takes no more Questions than asked for", () => {
@@ -97,5 +96,22 @@ describe("an Offline Question Bank paper", () => {
     const result = buildOfflinePaper({ ...choices, subjectId: "12-phy", count: 33 });
     if (result.kind !== "paper") throw new Error(result.kind);
     for (const q of result.paper.questions) expect(ids.has(q.id)).toBe(true);
+  });
+});
+
+describe("Passage Mode", () => {
+  const withPassage = (passageType: "Unseen Passage" | "Seen Extract") =>
+    Question.parse({ ...bankQuestionsFor("10-science")[0], passageType, passage: "A passage." });
+
+  it("keeps only Unseen Passages, only Seen Extracts, or both", () => {
+    expect(passageAllowed(withPassage("Unseen Passage"), "unseen")).toBe(true);
+    expect(passageAllowed(withPassage("Seen Extract"), "unseen")).toBe(false);
+    expect(passageAllowed(withPassage("Seen Extract"), "seen")).toBe(true);
+    expect(passageAllowed(withPassage("Unseen Passage"), "seen")).toBe(false);
+    expect(passageAllowed(withPassage("Seen Extract"), "both")).toBe(true);
+  });
+
+  it("keeps Questions with no passage in every mode", () => {
+    expect(passageAllowed(bankQuestionsFor("10-science")[0]!, "seen")).toBe(true);
   });
 });

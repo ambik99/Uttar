@@ -1,15 +1,13 @@
 import { useState } from "react";
-import { isObjective, questionFormat, type Question } from "@uttar/content";
+import { isObjective, questionFormat, type ObjectiveQuestion, type Question, type WrittenQuestion } from "@uttar/content";
 import type { Result } from "../practice/deviceData.ts";
 import { friendCodeFor, subjectOf } from "../practice/friendCode.ts";
-import { clock, dateTime, langOf, plural, topicLinks } from "../practice/format.ts";
-import { marksFor, scoreOf } from "../practice/scoring.ts";
+import { OPTION_LETTERS, clock, dateTime, langOf, plural, topicLinks } from "../practice/display.ts";
+import { accuracyText, marksFor, scoreOf } from "../practice/scoring.ts";
 
 // The Scorecard (CONTEXT.md) for one Result: score, Accuracy, time, the
 // Friend Code, and every Question with its Marking Scheme. Written Questions
 // are marked here by the Student (Self-Marking).
-
-const LETTERS = ["A", "B", "C", "D"];
 
 interface Props {
   result: Result;
@@ -53,7 +51,7 @@ export function Scorecard({ result, studentName, onSelfMark, onShare, onBack }: 
           </div>
           <div>
             <dt>Accuracy</dt>
-            <dd>{score.accuracy === null ? "—" : `${score.accuracy}%`}</dd>
+            <dd>{accuracyText(score)}</dd>
           </div>
           <div>
             <dt>Time taken</dt>
@@ -99,19 +97,19 @@ export function Scorecard({ result, studentName, onSelfMark, onShare, onBack }: 
                 <span>{questionFormat(question.format).name}</span>
                 <span>{question.topic}</span>
               </p>
-              <div lang={lang}>
-                {question.format === "ar" && (
-                  <p className="muted">
-                    A: {question.assertion} R: {question.reason}
-                  </p>
-                )}
-                <p className="question-text">{question.question}</p>
-                {isObjective(question) ? (
-                  <ObjectiveMarking result={result} question={question} />
-                ) : (
-                  <WrittenMarking result={result} question={question} onSelfMark={onSelfMark} index={index} />
-                )}
-              </div>
+              {question.format === "ar" && (
+                <p className="muted">
+                  A: <span lang={lang}>{question.assertion}</span> R: <span lang={lang}>{question.reason}</span>
+                </p>
+              )}
+              <p lang={lang} className="question-text">
+                {question.question}
+              </p>
+              {isObjective(question) ? (
+                <ObjectiveMarking result={result} question={question} lang={lang} />
+              ) : (
+                <WrittenMarking result={result} question={question} onSelfMark={onSelfMark} index={index} lang={lang} />
+              )}
               <p className="topic-links">
                 <span className="field-label">Topic Links</span>
                 {topicLinks(subject, question.topic).map((link) => (
@@ -128,7 +126,7 @@ export function Scorecard({ result, studentName, onSelfMark, onShare, onBack }: 
   );
 }
 
-function ObjectiveMarking({ result, question }: { result: Result; question: Extract<Question, { correctIndex: number }> }) {
+function ObjectiveMarking({ result, question, lang }: { result: Result; question: ObjectiveQuestion; lang: string | undefined }) {
   const chosen = result.answers[question.id];
   const status =
     typeof chosen !== "number" ? "Skipped (0 marks)" : chosen === question.correctIndex ? `Correct (${plural(question.marks, "mark")})` : "Incorrect (0 marks)";
@@ -141,10 +139,10 @@ function ObjectiveMarking({ result, question }: { result: Result; question: Extr
         {question.options.map((option, i) => (
           <li key={i} data-correct={i === question.correctIndex} data-chosen={i === chosen}>
             <span className="option-letter" aria-hidden="true">
-              {LETTERS[i]}
+              {OPTION_LETTERS[i]}
             </span>
             <span>
-              {option}
+              <span lang={lang}>{option}</span>
               {i === question.correctIndex && <strong> — correct answer</strong>}
               {i === chosen && i !== question.correctIndex && <strong> — your answer</strong>}
               {i === chosen && i === question.correctIndex && <strong> (your answer)</strong>}
@@ -153,7 +151,7 @@ function ObjectiveMarking({ result, question }: { result: Result; question: Extr
         ))}
       </ul>
       <p className="explanation">
-        <span className="field-label">Explanation</span> {question.explanation}
+        <span className="field-label">Explanation</span> <span lang={lang}>{question.explanation}</span>
       </p>
     </>
   );
@@ -164,11 +162,13 @@ function WrittenMarking({
   question,
   onSelfMark,
   index,
+  lang,
 }: {
   result: Result;
-  question: Extract<Question, { modelAnswer: string }>;
+  question: WrittenQuestion;
   onSelfMark: (questionId: string, marks: number) => void;
   index: number;
+  lang: string | undefined;
 }) {
   const answer = result.answers[question.id];
   const given = result.selfMarks[question.id];
@@ -176,15 +176,23 @@ function WrittenMarking({
     <>
       <div className="written-block">
         <p className="field-label">Your answer</p>
-        <p className="pre-wrap">{typeof answer === "string" && answer.trim() ? answer : "Not answered."}</p>
+        {typeof answer === "string" && answer.trim() ? (
+          <p lang={lang} className="pre-wrap">
+            {answer}
+          </p>
+        ) : (
+          <p>Not answered.</p>
+        )}
       </div>
       <div className="written-block">
         <p className="field-label">Model Answer</p>
-        <p className="pre-wrap">{question.modelAnswer}</p>
+        <p lang={lang} className="pre-wrap">
+          {question.modelAnswer}
+        </p>
       </div>
       <div className="written-block">
         <p className="field-label">Value Points</p>
-        <ul className="value-points">
+        <ul lang={lang} className="value-points">
           {question.valuePoints.map((point) => (
             <li key={point}>{point}</li>
           ))}

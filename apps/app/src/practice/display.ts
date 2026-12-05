@@ -30,6 +30,9 @@ export function langOf(subject: Subject): string | undefined {
   return { hindi: "hi", sanskrit: "sa", bengali: "bn", english: undefined }[subject.language ?? "english"];
 }
 
+/** The letters beside a Question's four options. */
+export const OPTION_LETTERS = ["A", "B", "C", "D"] as const;
+
 export function wordCount(text: string): number {
   return text.trim().split(/\s+/).filter(Boolean).length;
 }

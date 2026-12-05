@@ -49,7 +49,7 @@ export function TopBar({ tab, onTab, onAbout, exam }: Props) {
               <button type="button" className="top-button" onClick={exam.onExit}>
                 Exit
               </button>
-              <button type="button" className="button-primary top-submit" onClick={exam.onSubmit}>
+              <button type="button" className="button-quiet top-submit" onClick={exam.onSubmit}>
                 Submit
               </button>
             </>

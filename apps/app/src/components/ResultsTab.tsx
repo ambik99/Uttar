@@ -1,8 +1,8 @@
 import { useState } from "react";
-import type { Friend, Result } from "../practice/deviceData.ts";
+import { friendFromCode, type Friend, type Result } from "../practice/deviceData.ts";
 import { FRIEND_CODE_EXAMPLE, codeNameFor, parseFriendCode, subjectByCode, subjectOf } from "../practice/friendCode.ts";
-import { clock, dateTime } from "../practice/format.ts";
-import { scoreOf } from "../practice/scoring.ts";
+import { clock, dateTime } from "../practice/display.ts";
+import { accuracyText, scoreOf } from "../practice/scoring.ts";
 import { ConfirmDialog } from "./Dialog.tsx";
 
 // Results (CONTEXT.md): every submitted Attempt on this device, newest first,
@@ -52,8 +52,7 @@ export function ResultsTab(props: Props) {
                       Class {subject.schoolClass} • {subject.name} ({subject.code})
                     </p>
                     <p className="muted">
-                      {dateTime(result.submittedAt)} • Score {score.score} / {score.maximum} • Accuracy{" "}
-                      {score.accuracy === null ? "—" : `${score.accuracy}%`} • {clock(result.secondsElapsed)}
+                      {dateTime(result.submittedAt)} • Score {score.score} / {score.maximum} • Accuracy {accuracyText(score)} • {clock(result.secondsElapsed)}
                     </p>
                   </div>
                   <div className="row-actions">
@@ -115,17 +114,7 @@ function Compare(props: Props & { onRemove: (friend: Friend) => void }) {
       setError(code.trim() ? parsed.message : `Paste a friend's Friend Code, like ${FRIEND_CODE_EXAMPLE}.`);
       return;
     }
-    const { name, schoolClass, subjectCode, score, maximum } = parsed.friend;
-    props.onAddFriend({
-      version: 1,
-      id: `friend-${Date.now()}`,
-      name,
-      schoolClass,
-      subjectCode,
-      score,
-      maximum,
-      addedAt: new Date().toISOString(),
-    });
+    props.onAddFriend(friendFromCode(parsed.friend, new Date()));
     setCode("");
     setError("");
   };
@@ -187,7 +176,7 @@ function Compare(props: Props & { onRemove: (friend: Friend) => void }) {
             onChange={(e) => setCode(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && add()}
           />
-          <button type="button" className="button-primary" onClick={add}>
+          <button type="button" className="button-quiet" onClick={add}>
             Add Friend Score
           </button>
         </div>

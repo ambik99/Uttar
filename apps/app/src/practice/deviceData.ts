@@ -5,6 +5,7 @@
 
 import { z } from "zod";
 import { PracticePaper, SchoolClass, isObjective } from "@uttar/content";
+import type { ParsedFriend } from "./friendCode.ts";
 
 export const DEVICE_DATA_VERSION = 1;
 
@@ -57,6 +58,39 @@ export const Friend = z.strictObject({
   addedAt: z.iso.datetime(),
 });
 export type Friend = z.infer<typeof Friend>;
+
+/** A new Attempt at a Practice Paper: the first Question, no answers, the Timer at 0. */
+export function newAttempt(paper: PracticePaper, now: Date): Attempt {
+  return {
+    version: DEVICE_DATA_VERSION,
+    id: `attempt-${now.getTime()}`,
+    paper,
+    startedAt: now.toISOString(),
+    currentIndex: 0,
+    answers: {},
+    markedForReview: [],
+    secondsElapsed: 0,
+  };
+}
+
+/** The Result of submitting an Attempt. Written Questions wait for Self-Marking. */
+export function resultFromAttempt(attempt: Attempt, now: Date): Result {
+  return {
+    version: DEVICE_DATA_VERSION,
+    id: `result-${now.getTime()}`,
+    paper: attempt.paper,
+    answers: attempt.answers,
+    selfMarks: {},
+    secondsElapsed: attempt.secondsElapsed,
+    submittedAt: now.toISOString(),
+  };
+}
+
+/** A friend's score, kept from their Friend Code. */
+export function friendFromCode(parsed: ParsedFriend, now: Date): Friend {
+  const { name, schoolClass, subjectCode, score, maximum } = parsed;
+  return { version: DEVICE_DATA_VERSION, id: `friend-${now.getTime()}`, name, schoolClass, subjectCode, score, maximum, addedAt: now.toISOString() };
+}
 
 const StudentName = z.string().max(40);
 

@@ -10,7 +10,7 @@ import {
   type SchoolClass,
   type Subject,
 } from "@uttar/content";
-import { duration, langOf, plural } from "../practice/format.ts";
+import { duration, langOf, plural } from "../practice/display.ts";
 
 // The Practice tab: choose a Class and Subject, then the Practice Setup.
 

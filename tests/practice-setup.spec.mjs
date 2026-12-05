@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { APP, chooseSubject } from "./helpers.mjs";
+import { APP, chooseSubject, tab } from "./helpers.mjs";
 
 // Subjects and the Practice Setup (docs/feature-inventory.md: Subjects,
 // Practice Setup, Offline Question Bank).
@@ -132,4 +132,16 @@ test.describe("the Practice Setup", () => {
     await chooseSubject(page, "Science");
     await expect(page.getByRole("group", { name: "Passage Mode" })).toHaveCount(0);
   });
+});
+
+test("there is no API key, provider or model setting anywhere", async ({ page }) => {
+  await page.goto(APP);
+  await page.getByRole("button", { name: "Science", exact: true }).click();
+  for (const tabName of ["Practice", "Notes", "Results"]) {
+    await tab(page, tabName).click();
+    await expect(page.getByText(/API key|Test key|AI provider|Gemini|OpenAI/i)).toHaveCount(0);
+    await expect(page.getByLabel(/key|provider|model/i)).toHaveCount(0);
+  }
+  await page.getByRole("button", { name: "About", exact: true }).click();
+  await expect(page.getByRole("dialog").getByText(/API key|Test key/i)).toHaveCount(0);
 });

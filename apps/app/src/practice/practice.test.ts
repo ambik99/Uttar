@@ -3,7 +3,11 @@ import { buildOfflinePaper, type PracticePaper } from "@uttar/content";
 import { friendCodeFor, parseFriendCode } from "./friendCode.ts";
 import { scoreOf, withSelfMark } from "./scoring.ts";
 import {
+  Attempt,
+  Result as ResultSchema,
   loadAttempt,
+  newAttempt,
+  resultFromAttempt,
   loadFriends,
   loadResults,
   loadStudentName,
@@ -119,6 +123,31 @@ describe("Friend Codes", () => {
       expect(parsed.ok, bad).toBe(false);
       if (!parsed.ok) expect(parsed.message.length).toBeGreaterThan(0);
     }
+  });
+});
+
+describe("an Attempt and its Result", () => {
+  const now = new Date("2026-12-06T09:30:00.000Z");
+
+  it("starts at the first Question with no answers and the Timer at 0", () => {
+    const attempt = newAttempt(sciencePaper(), now);
+    expect(Attempt.safeParse(attempt).success).toBe(true);
+    expect(attempt).toMatchObject({ currentIndex: 0, answers: {}, markedForReview: [], secondsElapsed: 0, startedAt: now.toISOString() });
+  });
+
+  it("becomes a Result with its answers and time, and no Self-Marking yet", () => {
+    const paper = sciencePaper();
+    const attempt = { ...newAttempt(paper, now), answers: { [paper.questions[0]!.id]: 1 }, secondsElapsed: 75 };
+    const submitted = resultFromAttempt(attempt, new Date("2026-12-06T09:31:15.000Z"));
+    expect(ResultSchema.safeParse(submitted).success).toBe(true);
+    expect(submitted).toMatchObject({
+      paper,
+      answers: attempt.answers,
+      selfMarks: {},
+      secondsElapsed: 75,
+      submittedAt: "2026-12-06T09:31:15.000Z",
+    });
+    expect(submitted.id).not.toBe(attempt.id);
   });
 });
 
