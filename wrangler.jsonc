@@ -1,0 +1,30 @@
+// Cloudflare serves the built site in dist/ (put together by `npm run build`,
+// see scripts/assemble.mjs). Everything is under /uttar/ (docs/adr/0004).
+// Folder URLs open their index.html. Only /uttar/api/* and the site root run
+// the Worker (worker/src/index.ts); / redirects to /uttar/. Every pull request
+// gets a preview link (docs/hosting.md).
+{
+  "name": "uttar",
+  "main": "./worker/src/index.ts",
+  "compatibility_date": "2026-11-01",
+  // Wrangler runs this before `deploy`, `preview` and `dev`.
+  "build": {
+    "command": "npm run build",
+    "watch_dir": ["apps/app/src", "apps/app/public", "apps/landing/src", "apps/landing/public", "packages/content/src", "content/notes"]
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none",
+    "run_worker_first": ["/uttar/api/*", "/"]
+  },
+  // Workers Logs, kept here so a deploy doesn't turn them off: the Worker's
+  // own lines and Cloudflare's log of each request it handles (docs/hosting.md).
+  "observability": {
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true
+    }
+  }
+}

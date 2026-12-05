@@ -1,0 +1,15 @@
+node_modules/
+.DS_Store
+Thumbs.db
+.scratch/
+test-results/
+playwright-report/
+
+# Builds
+dist/
+apps/*/dist/
+apps/landing/.astro/
+.wrangler/
+
+# Local Worker secrets (docs/hosting.md)
+.dev.vars
