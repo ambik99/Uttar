@@ -1,0 +1,264 @@
+{
+  "10-math-std": [
+    {
+      "id": "10-math-std-bank-1",
+      "format": "mcq",
+      "marks": 1,
+      "section": "Section A",
+      "chapter": "Ch 1: Real Numbers",
+      "topic": "Real Numbers & Euclid's Lemma",
+      "question": "If two positive integers a and b are written as a = x³y² and b = xy³, where x, y are prime numbers, then HCF(a, b) is:",
+      "options": [
+        "xy",
+        "xy²",
+        "x³y³",
+        "x²y²"
+      ],
+      "correctIndex": 1,
+      "explanation": "HCF is the product of the smallest power of each common prime factor. Here, smallest power of x is x¹ and smallest power of y is y², so HCF(a, b) = xy²."
+    },
+    {
+      "id": "10-math-std-bank-2",
+      "format": "ar",
+      "marks": 1,
+      "section": "Section A",
+      "chapter": "Ch 4: Quadratic Equations",
+      "topic": "Quadratic Equations — Discriminant",
+      "question": "Choose the correct option for the Assertion (A) and Reason (R) below.",
+      "assertion": "The quadratic equation 2x² - 4x + 3 = 0 has no real roots.",
+      "reason": "A quadratic equation ax² + bx + c = 0 has no real roots when its discriminant D = b² - 4ac < 0.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and R is the correct explanation of A.",
+        "Both A and R are true but R is NOT the correct explanation of A.",
+        "Assertion (A) is true but Reason (R) is false.",
+        "Assertion (A) is false but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "explanation": "Here a = 2, b = -4, c = 3. Discriminant D = (-4)² - 4(2)(3) = 16 - 24 = -8 < 0. Hence, no real roots exist and R accurately explains A."
+    },
+    {
+      "id": "10-math-std-bank-3",
+      "format": "competency",
+      "marks": 4,
+      "section": "Section E",
+      "chapter": "Ch 9: Some Applications of Trigonometry",
+      "topic": "Applications of Trigonometry (Heights & Distances)",
+      "passageType": "Case Study",
+      "passage": "A lighthouse of height 60 m stands vertically on a sea cliff. From the top of the lighthouse, the angles of depression of two ships approaching the cliff directly behind one another are observed to be 30° and 45°.",
+      "question": "Based on the given scenario, what is the distance between the two ships? (Use √3 = 1.732)",
+      "options": [
+        "43.92 m",
+        "60.00 m",
+        "103.92 m",
+        "34.64 m"
+      ],
+      "correctIndex": 0,
+      "explanation": "Distance of nearer ship (45°): d₁ = 60 / tan 45° = 60 m. Distance of farther ship (30°): d₂ = 60 / tan 30° = 60√3 = 60 × 1.732 = 103.92 m. Distance between ships = d₂ - d₁ = 103.92 - 60 = 43.92 m."
+    },
+    {
+      "id": "10-math-std-bank-4",
+      "format": "short",
+      "marks": 3,
+      "section": "Section C",
+      "chapter": "Ch 5: Arithmetic Progressions",
+      "topic": "Arithmetic Progressions",
+      "question": "Find the sum of the first 22 terms of an AP in which d = 7 and the 22nd term is 149.",
+      "modelAnswer": "1. Given: n = 22, common difference d = 7, and a₂₂ = 149.\n2. Using aₙ = a + (n - 1)d => 149 = a + (22 - 1)(7) => 149 = a + 147 => a = 2.\n3. Sum of n terms: S₂₂ = (22/2)(a + a₂₂) = 11(2 + 149) = 11 × 151 = 1661.",
+      "valuePoints": [
+        "Identify a_n = a + (n-1)d formula (1M)",
+        "Calculate first term a = 2 accurately (1M)",
+        "Apply S_n = n/2 (a + l) to get 1661 (1M)"
+      ]
+    },
+    {
+      "id": "10-math-std-bank-5",
+      "format": "long",
+      "marks": 5,
+      "section": "Section D",
+      "chapter": "Ch 6: Triangles",
+      "topic": "Triangles — Basic Proportionality Theorem (Thales Theorem)",
+      "question": "State and prove Basic Proportionality Theorem (Thales Theorem). Using it, prove that a line drawn through the mid-point of one side of a triangle parallel to another side bisects the third side.",
+      "modelAnswer": "1. Statement: If a line is drawn parallel to one side of a triangle to intersect the other two sides in distinct points, the other two sides are divided in the same ratio.\n2. Construction: In △ABC, DE || BC. Join BE, CD and draw DM ⊥ AC, EN ⊥ AB.\n3. Proof: ar(△ADE)/ar(△BDE) = AD/DB and ar(△ADE)/ar(△CDE) = AE/EC. Since △BDE and △CDE lie on the same base DE and between parallels DE || BC, their areas are equal, giving AD/DB = AE/EC.\n4. Application: Since D is mid-point of AB, AD/DB = 1 => AE/EC = 1 => AE = EC.",
+      "valuePoints": [
+        "Correct statement & neat labelled figure (1M)",
+        "Given, To Prove, Construction steps (1M)",
+        "Area ratio derivation proving AD/DB = AE/EC (2M)",
+        "Deduction for mid-point bisection (1M)"
+      ]
+    }
+  ],
+  "10-science": [
+    {
+      "id": "10-science-bank-1",
+      "format": "mcq",
+      "marks": 1,
+      "section": "Section A",
+      "chapter": "Ch 1: Chemical Reactions and Equations",
+      "topic": "Chemical Reactions & Equations",
+      "question": "When ferrous sulphate crystals are heated strongly in a dry boiling tube, the colour changes from green to reddish-brown due to the formation of:",
+      "options": [
+        "Ferrous oxide (FeO)",
+        "Ferric oxide (Fe₂O₃)",
+        "Sulphur trioxide (SO₃)",
+        "Ferrous sulphide (FeS)"
+      ],
+      "correctIndex": 1,
+      "explanation": "2FeSO₄(s) → Fe₂O₃(s) + SO₂(g) + SO₃(g). Green hydrated ferrous sulphate decomposes thermally into reddish-brown ferric oxide (Fe₂O₃) with pungent SO₂ and SO₃ gases."
+    },
+    {
+      "id": "10-science-bank-2",
+      "format": "ar",
+      "marks": 1,
+      "section": "Section A",
+      "chapter": "Ch 9: Light – Reflection and Refraction",
+      "topic": "Light — Reflection & Refraction",
+      "question": "Choose the correct option for the Assertion (A) and Reason (R) below.",
+      "assertion": "A convex mirror is always preferred as a rear-view mirror in vehicles.",
+      "reason": "A convex mirror always forms a virtual, erect, and diminished image and provides a wider field of view.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and R is the correct explanation of A.",
+        "Both A and R are true but R is NOT the correct explanation of A.",
+        "Assertion (A) is true but Reason (R) is false.",
+        "Assertion (A) is false but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "explanation": "Convex mirrors diverge light rays outward, giving drivers a significantly wider field of view while keeping images upright (erect)."
+    },
+    {
+      "id": "10-science-bank-3",
+      "format": "competency",
+      "marks": 4,
+      "section": "Section E",
+      "chapter": "Ch 11: Electricity",
+      "topic": "Electricity — Ohm's Law & Series/Parallel Circuits",
+      "passageType": "Case Study",
+      "passage": "A student connects three resistors of resistances 2 Ω, 3 Ω, and 6 Ω in parallel across a 6 V battery with an ammeter in the main branch.",
+      "question": "What is the equivalent resistance of the combination and the total current read by the ammeter?",
+      "options": [
+        "1 Ω and 6 A",
+        "11 Ω and 0.54 A",
+        "1 Ω and 1 A",
+        "3 Ω and 2 A"
+      ],
+      "correctIndex": 0,
+      "explanation": "1/Rp = 1/2 + 1/3 + 1/6 = (3 + 2 + 1)/6 = 1 => Rp = 1 Ω. By Ohm's law, I = V / Rp = 6 / 1 = 6 A."
+    },
+    {
+      "id": "10-science-bank-4",
+      "format": "short",
+      "marks": 3,
+      "section": "Section C",
+      "chapter": "Ch 5: Life Processes",
+      "topic": "Life Processes — Human Heart Double Circulation",
+      "question": "Why is it necessary to separate oxygenated and deoxygenated blood in mammals and birds? Explain double circulation briefly.",
+      "modelAnswer": "1. Mammals and birds are warm-blooded animals with high energy needs to maintain a constant body temperature.\n2. Separating oxygenated and deoxygenated blood prevents mixing and ensures highly efficient oxygen supply to body tissues.\n3. Double circulation: Blood passes through the heart twice in one complete cycle — pulmonary circulation (heart to lungs and back) and systemic circulation (heart to body and back).",
+      "valuePoints": [
+        "High energy demand for thermoregulation (1M)",
+        "Prevention of mixing for efficient O2 delivery (1M)",
+        "Definition of pulmonary & systemic circulation (1M)"
+      ]
+    },
+    {
+      "id": "10-science-bank-5",
+      "format": "long",
+      "marks": 5,
+      "section": "Section D",
+      "chapter": "Ch 4: Carbon and its Compounds",
+      "topic": "Carbon & Its Compounds — Ethanol & Ethanoic Acid",
+      "question": "Write the chemical equation for esterification and saponification reactions. How can ethanol and ethanoic acid be distinguished chemically?",
+      "modelAnswer": "1. Esterification: CH₃COOH + C₂H₅OH → CH₃COOC₂H₅ + H₂O (in presence of Conc. H₂SO₄, sweet-smelling ethyl ethanoate).\n2. Saponification: CH₃COOC₂H₅ + NaOH → CH₃COONa + C₂H₅OH.\n3. Chemical Test: Add sodium hydrogen carbonate (NaHCO₃) to both. Ethanoic acid produces brisk effervescence of CO₂ gas (turns lime water milky), whereas ethanol shows no reaction.",
+      "valuePoints": [
+        "Balanced esterification equation with catalyst (1.5M)",
+        "Balanced saponification equation (1.5M)",
+        "Sodium bicarbonate test with observation (2M)"
+      ]
+    }
+  ],
+  "12-phy": [
+    {
+      "id": "12-phy-bank-1",
+      "format": "mcq",
+      "marks": 1,
+      "section": "Section A",
+      "chapter": "Ch 1: Electric Charges and Fields",
+      "topic": "Electrostatics — Gauss's Law",
+      "question": "A point charge +q is placed at the centre of a cube of side L. The electric flux emerging from any one face of the cube is:",
+      "options": [
+        "q / ε₀",
+        "q / 6ε₀",
+        "q / 4ε₀",
+        "6q / ε₀"
+      ],
+      "correctIndex": 1,
+      "explanation": "By Gauss's Law, total flux through the closed cube is Φ = q / ε₀. By symmetry across 6 identical faces, flux through one face is q / 6ε₀."
+    },
+    {
+      "id": "12-phy-bank-2",
+      "format": "ar",
+      "marks": 1,
+      "section": "Section A",
+      "chapter": "Ch 11: Dual Nature of Radiation and Matter",
+      "topic": "Dual Nature of Radiation & Matter",
+      "question": "Choose the correct option for the Assertion (A) and Reason (R) below.",
+      "assertion": "Photoelectric current increases linearly with an increase in intensity of incident light (above threshold frequency).",
+      "reason": "Higher intensity means a larger number of photons striking the metal surface per unit time, ejecting more photoelectrons.",
+      "options": [
+        "Both Assertion (A) and Reason (R) are true and R is the correct explanation of A.",
+        "Both A and R are true but R is NOT the correct explanation of A.",
+        "Assertion (A) is true but Reason (R) is false.",
+        "Assertion (A) is false but Reason (R) is true."
+      ],
+      "correctIndex": 0,
+      "explanation": "In Einstein's quantum picture, one photon ejects one electron. Increasing intensity increases photon flux, thereby increasing photoelectron emission rate proportionally."
+    },
+    {
+      "id": "12-phy-bank-3",
+      "format": "competency",
+      "marks": 4,
+      "section": "Section D",
+      "chapter": "Ch 9: Ray Optics and Optical Instruments",
+      "topic": "Ray Optics — Lens Maker's Formula",
+      "passageType": "Case Study",
+      "passage": "An equiconvex lens made of crown glass (μ = 1.5) has a focal length of 20 cm in air. The lens is then completely immersed in water (μ_w = 1.33).",
+      "question": "What happens to the focal length of the equiconvex lens when immersed in water?",
+      "options": [
+        "It increases to approximately 78.2 cm (remains converging).",
+        "It decreases to 5 cm.",
+        "It becomes negative (acts as a diverging lens).",
+        "It remains unchanged at 20 cm."
+      ],
+      "correctIndex": 0,
+      "explanation": "By Lens Maker's formula, fw / fa = (μg - 1) / (μg/μw - 1) = 0.5 / (1.5/1.33 - 1) ≈ 0.5 / 0.1278 ≈ 3.91 => fw ≈ 78.2 cm."
+    },
+    {
+      "id": "12-phy-bank-4",
+      "format": "short",
+      "marks": 3,
+      "section": "Section C",
+      "chapter": "Ch 4: Moving Charges and Magnetism",
+      "topic": "Moving Charges & Magnetism — Biot-Savart Law",
+      "question": "Using Biot-Savart Law, derive an expression for the magnetic field at the centre of a circular current-carrying coil of radius R having N turns.",
+      "modelAnswer": "1. According to Biot-Savart Law, dB = (μ₀ / 4π) · (I dl sinθ / r²).\n2. For a circular loop, dl ⊥ r (θ = 90°) and r = R.\n3. Integrating over the circumference (∮ dl = 2πR) for N turns: B = (μ₀ I / 4πR²) · (2πR) · N = μ₀ N I / 2R.",
+      "valuePoints": [
+        "Biot-Savart vector/scalar expression (1M)",
+        "Perpendicularity condition & integration (1M)",
+        "Final result B = μ₀NI / 2R with direction (1M)"
+      ]
+    },
+    {
+      "id": "12-phy-bank-5",
+      "format": "long",
+      "marks": 5,
+      "section": "Section E",
+      "chapter": "Ch 10: Wave Optics",
+      "topic": "Wave Optics — Young's Double Slit Experiment (YDSE)",
+      "question": "Derive the expression for fringe width in Young's Double Slit Experiment. How does fringe width change if (i) screen distance is doubled, and (ii) monochromatic red light is replaced by blue light?",
+      "modelAnswer": "1. Path difference at point P at distance y from central maxima: Δx = y·d / D.\n2. For bright fringes, y·d / D = nλ => yₙ = nλD / d.\n3. Fringe width β = yₙ₊₁ - yₙ = λD / d.\n4. Effects: (i) If D is doubled, β doubles. (ii) Since λ_blue < λ_red, fringe width β decreases.",
+      "valuePoints": [
+        "Path difference derivation Δx = yd/D (2M)",
+        "Fringe width β = λD/d formula (1M)",
+        "Effect of doubling D & changing wavelength (2M)"
+      ]
+    }
+  ]
+}

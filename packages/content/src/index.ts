@@ -3,3 +3,4 @@
 export * from "./catalogue.ts";
 export * from "./chapterNotes.ts";
 export * from "./practicePaper.ts";
+export * from "./questionBank.ts";
