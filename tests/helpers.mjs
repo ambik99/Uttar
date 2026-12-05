@@ -24,7 +24,7 @@ export async function chooseSubject(page, name, schoolClass = "10") {
 /** Starts Class 10 Science's paper with every Question Format (5 Questions). */
 export async function startSciencePaper(page) {
   await chooseSubject(page, "Science");
-  await page.getByRole("button", { name: "Start Practice Paper (5 Questions)" }).click();
+  await page.getByRole("button", { name: "Start Offline Practice Paper (5 Questions)" }).click();
   await expect(page.getByRole("heading", { name: "Question 1 of 5" })).toBeVisible();
 }
 

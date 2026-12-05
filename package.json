@@ -15,10 +15,11 @@
     "typecheck": "tsc -p packages/content && tsc -p worker && tsc -p apps/app && tsc -p apps/landing",
     "serve": "node scripts/serve.mjs",
     "dev": "wrangler dev",
-    "test": "npm run build && npm run typecheck && npm run test:unit && npm run test:browser",
+    "test": "npm run build:test && npm run typecheck && npm run test:unit && npm run test:browser",
     "test:unit": "vitest run",
     "test:browser": "playwright test",
-    "test:install-browsers": "playwright install chromium"
+    "test:install-browsers": "playwright install chromium",
+    "build:test": "npm run build:test -w apps/app && npm run build -w apps/landing && node scripts/assemble.mjs"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261125.1",

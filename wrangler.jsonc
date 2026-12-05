@@ -27,7 +27,25 @@
       "invocation_logs": true
     }
   },
+  // Counts AI Practice Papers and spending for the cost controls (worker/src/limits.ts).
+  "durable_objects": {
+    "bindings": [{ "name": "LIMITS", "class_name": "LimitsObject" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LimitsObject"] }],
+  // Secrets, set with `wrangler secret put`: GEMINI_API_KEY and
+  // TURNSTILE_SECRET_KEY (see docs/hosting.md).
+  //
+  // TURNSTILE_HOSTNAMES: the hostnames a Turnstile token may come from,
+  // comma-separated. The Worker refuses tokens solved anywhere else. Never
+  // add localhost here; local development uses .dev.vars.
+  "vars": {
+    "TURNSTILE_HOSTNAMES": "uttar.ambik99.workers.dev"
+  },
   // Needed by `wrangler preview`, which Cloudflare runs for pull requests.
-  // It can stay empty while the Worker has no bindings of its own.
-  "previews": {}
+  // Each preview gets its own, empty LimitsObject.
+  "previews": {
+    "durable_objects": {
+      "bindings": [{ "name": "LIMITS", "class_name": "LimitsObject" }]
+    }
+  }
 }

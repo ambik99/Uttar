@@ -72,7 +72,7 @@ test("Accuracy shows — when a paper has no objective Questions", async ({ page
   await page.goto(APP);
   await page.getByRole("button", { name: "Science", exact: true }).click();
   for (const name of [/^MCQ/, /^Assertion–Reason/, /^Competency\/Case/]) await page.getByRole("checkbox", { name }).uncheck();
-  await page.getByRole("button", { name: "Start Practice Paper (2 Questions)" }).click();
+  await page.getByRole("button", { name: "Start Offline Practice Paper (2 Questions)" }).click();
   await submitAttempt(page);
   await expect(stat(page, "Accuracy")).toHaveText("—");
 });
