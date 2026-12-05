@@ -9,12 +9,11 @@ import { PAPER_ERROR_MESSAGES, PaperError, PracticePaper, TURNSTILE_ACTION, type
 export const PAPER_URL = `${(import.meta.env?.BASE_URL ?? "/uttar/app/").replace(/app\/$/, "")}api/paper`;
 
 /**
- * Uttar's Turnstile widget (public), set when the widget is made (docs/hosting.md).
- * VITE_TURNSTILE_SITE_KEY replaces it, for example with Cloudflare's
- * always-passing test key 1x00000000000000000000AA for local development.
- * Empty until then: the bot check can't load and the app offers the Offline Question Bank.
+ * Uttar's Turnstile widget (public; docs/hosting.md). VITE_TURNSTILE_SITE_KEY
+ * replaces it, for example with Cloudflare's always-passing test key
+ * 1x00000000000000000000AA for local development.
  */
-export const TURNSTILE_SITE_KEY: string = import.meta.env?.VITE_TURNSTILE_SITE_KEY || "";
+export const TURNSTILE_SITE_KEY: string = import.meta.env?.VITE_TURNSTILE_SITE_KEY || "0x4AAAAAAGhgU0aOXSkpfMv3";
 
 // The one script Uttar loads from another site, and only when a Student asks
 // for an AI Practice Paper (DESIGN.md, docs/adr/0002).
