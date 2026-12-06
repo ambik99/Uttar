@@ -1,32 +1,57 @@
 ---
-// A placeholder until the Landing Page is built (#11). It already offers Get
-// the App, shared with the app: app/get-app.js gives the button its
-// behaviour and turns it into "Open app" once Uttar is installed, and the
-// app's manifest makes this page offer the install prompt too.
+// The Landing Page at /uttar/. It shares the app's theme, Get the App, fonts,
+// tokens and icons, loaded from app/.
 import "../styles.css";
+import Faq from "../components/Faq.astro";
+import Features from "../components/Features.astro";
+import Footer from "../components/Footer.astro";
+import Hero from "../components/Hero.astro";
+import HowItWorks from "../components/HowItWorks.astro";
+import Nav from "../components/Nav.astro";
+import Privacy from "../components/Privacy.astro";
+import Screens from "../components/Screens.astro";
+import Teachers from "../components/Teachers.astro";
 
 const base = import.meta.env.BASE_URL;
+const app = `${base}app/`;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Uttar</title>
-    <link rel="manifest" href={`${base}app/manifest.json`} />
-    <link rel="stylesheet" href={`${base}app/tokens.css`} />
-    <link rel="stylesheet" href={`${base}app/get-app.css`} />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Uttar: board exam practice for CBSE students</title>
+    <meta
+      name="description"
+      content="Practice Papers and Chapter Notes for CBSE Class 10 and 12 board exams. Works offline, free, no sign-up."
+    />
+    <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline src={`${app}theme.js`}></script>
+    <link rel="manifest" href={`${app}manifest.json`} />
+    <link rel="icon" type="image/png" sizes="32x32" href={`${app}icon-32.png`} />
+    <link rel="icon" type="image/png" sizes="16x16" href={`${app}icon-16.png`} />
+    <link rel="apple-touch-icon" sizes="180x180" href={`${app}apple-touch-icon.png`} />
+    <link rel="preload" href={`${app}fonts/inter.woff2`} as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href={`${app}fonts.css`} />
+    <link rel="stylesheet" href={`${app}tokens.css`} />
+    <link rel="stylesheet" href={`${app}get-app.css`} />
+    <link rel="stylesheet" href={`${app}theme-toggle.css`} />
   </head>
-  <body class="mx-auto max-w-xl p-6 font-sans">
-    <h1 class="text-3xl font-bold">Uttar</h1>
-    <p class="mt-4">Board exam practice for CBSE Class 10 and 12 students. The new Uttar is being built.</p>
-    <p class="mt-4">
-      <button type="button" class="rounded-full bg-[var(--color-accent)] px-5 py-2 font-semibold text-[var(--color-on-accent)]" data-get-app data-open-app={`${base}app/`}>
-        Get the App
-      </button>
-    </p>
-    <p class="mt-4"><a class="underline" href={`${base}app/`}>Open the app</a></p>
-    <script is:inline src={`${base}app/get-app.js`}></script>
+  <body>
+    <Nav />
+    <main id="top">
+      <Hero />
+      <Screens />
+      <Features />
+      <HowItWorks />
+      <Privacy />
+      <Faq />
+      <Teachers />
+    </main>
+    <Footer />
+    <script is:inline src={`${app}get-app.js`}></script>
   </body>
 </html>

@@ -1,0 +1,45 @@
+---
+import { contentWidth, panel, sectionSub, sectionTitle } from "../ui.ts";
+
+const FEATURES = [
+  {
+    title: "Practice Papers in the board exam's pattern",
+    text: "Choose your Class and Subject and get a Practice Paper with CBSE's Question Formats: MCQ, Assertion–Reason, Competency/Case, Short Answer and Long Answer, in their Sections.",
+  },
+  {
+    title: "A Marking Scheme for every Question",
+    text: "See the correct option and why, or the Model Answer and Value Points, and learn where marks are won and lost.",
+  },
+  {
+    title: "Chapter Notes, checked by a person",
+    text: "Notes for each Chapter, written in advance and read by a person before they are published. Hindi, Sanskrit and Bengali notes are in their own language.",
+  },
+  {
+    title: "Your Results over time",
+    text: "Every Scorecard is kept on your device. Share a Friend Code to compare scores with a friend.",
+  },
+  {
+    title: "Works offline",
+    text: "Practise from the Offline Question Bank and read the Chapter Notes you have opened or saved, without internet.",
+  },
+  {
+    title: "Free, with no sign-up",
+    text: "No account, no API key, no payment. Open it and start practising.",
+  },
+];
+---
+
+<section class:list={[contentWidth, "pt-96"]} id="features" aria-labelledby="features-title">
+  <h2 id="features-title" class={sectionTitle}>Practise the board exam the way it will be set.</h2>
+  <p class={sectionSub}>Uttar is the student companion to Prashna, the free tool CBSE teachers use to set question papers.</p>
+  <ul class="mt-32 grid grid-cols-3 gap-16 max-md:grid-cols-2 max-sm:grid-cols-1">
+    {
+      FEATURES.map(({ title, text }) => (
+        <li class:list={[panel, "p-20"]}>
+          <h3 class="text-[16px]">{title}</h3>
+          <p class="mt-8 text-[14px] leading-[22px] text-muted">{text}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

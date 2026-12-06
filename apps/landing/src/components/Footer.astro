@@ -1,0 +1,32 @@
+---
+import { CONTACT_EMAIL } from "@uttar/content/contact";
+
+const base = import.meta.env.BASE_URL;
+---
+
+<footer class="mx-auto mt-96 w-[min(960px,calc(100%-48px))] max-sm:w-[calc(100%-32px)] border-t border-line py-32">
+  <div class="flex flex-wrap items-start justify-between gap-24">
+    <div>
+      <a class="inline-flex items-center gap-8 font-[600]" href="#top"
+        ><img class="h-20 w-20 rounded-[5px]" src={`${base}app/icon-192.png`} width="20" height="20" alt="" />Uttar</a
+      >
+      <p class="mt-8 max-w-[280px] text-[13px] leading-[20px] text-muted">
+        Board exam practice for CBSE Class 10 and 12 students. Free, offline, on your own device.
+      </p>
+    </div>
+    <p class="text-[13px] text-muted">
+      Contact: {
+        CONTACT_EMAIL ? (
+          <a class="underline hover:text-fg" href={`mailto:${CONTACT_EMAIL}`}>
+            {CONTACT_EMAIL}
+          </a>
+        ) : (
+          <span>email address coming soon</span>
+        )
+      }
+    </p>
+  </div>
+  <p class="mt-24 flex flex-wrap gap-x-16 gap-y-4 text-[12px] text-subtle">
+    <span>© 2026 Uttar</span><span>Not affiliated with CBSE or NCERT.</span>
+  </p>
+</footer>

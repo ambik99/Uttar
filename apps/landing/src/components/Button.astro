@@ -1,0 +1,32 @@
+---
+// The page's two buttons: the deep-teal Get the App pill (app/get-app.js gives
+// it its behaviour and turns it into "Open app" once Uttar is installed), and
+// a quiet pill linking to href.
+interface Props {
+  getApp?: boolean;
+  href?: string;
+}
+const { getApp = false, href } = Astro.props;
+const base = import.meta.env.BASE_URL;
+
+const classes = [
+  "inline-flex items-center justify-center gap-8 h-48 px-24 rounded-full border-0 text-[15px] font-[600] cursor-pointer whitespace-nowrap",
+  "[transition:background-color_150ms_var(--ease-soft),transform_120ms_var(--ease-soft)] active:scale-97",
+  "max-sm:flex-[1_1_100%]",
+  getApp
+    ? "bg-teal text-on-teal [@media(hover:hover)]:hover:bg-teal-hover"
+    : "bg-teal-soft text-teal-soft-text [@media(hover:hover)]:hover:bg-teal-soft-hover",
+];
+---
+
+{
+  getApp ? (
+    <button type="button" class:list={classes} data-get-app data-open-app={`${base}app/`}>
+      <slot />
+    </button>
+  ) : (
+    <a class:list={classes} href={href}>
+      <slot />
+    </a>
+  )
+}

@@ -5,12 +5,12 @@ import { test, expect } from "@playwright/test";
 test("the site root redirects to the Landing Page", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveURL(/\/uttar\/$/);
-  await expect(page.getByRole("heading", { name: "Uttar" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Uttar", level: 1 })).toBeVisible();
 });
 
 test("the Landing Page leads to the app", async ({ page }) => {
   await page.goto("/uttar/");
-  await page.getByRole("link", { name: "Open the app" }).click();
+  await page.getByRole("link", { name: "Try it in your browser" }).click();
   await expect(page).toHaveURL(/\/uttar\/app\/$/);
   await expect(page.getByRole("heading", { name: "Uttar" })).toBeVisible();
 });

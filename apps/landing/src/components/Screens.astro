@@ -1,0 +1,63 @@
+---
+// Real screenshots of the app, taken by scripts/make-screenshots.mjs.
+import { contentWidth, panel } from "../ui.ts";
+
+const base = import.meta.env.BASE_URL;
+const image = (name: string, width: number) => `${base}images/${name}-${width}.webp`;
+
+const SCREENS = [
+  {
+    id: "exam",
+    title: "The Exam Screen",
+    text: "One Question at a time, with a Timer, the Question Palette and Mark for Review, laid out like the board exam.",
+  },
+  {
+    id: "scorecard",
+    title: "The Scorecard",
+    text: "Objective Questions are marked for you. Mark your written answers yourself against the Model Answer and Value Points.",
+  },
+  {
+    id: "notes",
+    title: "Chapter Notes",
+    text: "Definitions, key formulas, worked examples, marking tips and Diagrams, Topic by Topic.",
+  },
+];
+---
+
+<section class:list={[contentWidth, "grid gap-56"]} aria-label="Screenshots">
+  {
+    SCREENS.map(({ id, title, text }, i) => (
+      <figure class="grid grid-cols-[3fr_1fr] items-center gap-16 max-sm:grid-cols-1">
+        <figcaption class="col-span-2 mb-8 max-w-[560px] max-sm:col-span-1">
+          <h2 class="text-[20px]">{title}</h2>
+          <p class="mt-4 text-muted">{text}</p>
+        </figcaption>
+        <div class:list={[panel, "overflow-hidden p-0 max-sm:order-2"]}>
+          <img
+            src={image(`desktop-${id}`, 960)}
+            srcset={`${image(`desktop-${id}`, 960)} 960w, ${image(`desktop-${id}`, 1920)} 1920w`}
+            sizes="(max-width: 640px) 92vw, (max-width: 960px) 72vw, 700px"
+            width="960"
+            height="600"
+            alt={`${title} on a computer`}
+            loading={i === 0 ? "eager" : "lazy"}
+            decoding="async"
+          />
+        </div>
+        <div class="rounded-[22px] bg-frame p-5 shadow-float max-sm:order-1 max-sm:mx-auto max-sm:w-[min(240px,72%)]">
+          <img
+            class="aspect-[390/844] w-full rounded-[17px] object-cover object-top"
+            src={image(`phone-${id}`, 390)}
+            srcset={`${image(`phone-${id}`, 390)} 390w, ${image(`phone-${id}`, 780)} 780w`}
+            sizes="(max-width: 640px) 240px, (max-width: 960px) 24vw, 230px"
+            width="390"
+            height="844"
+            alt={`${title} on a phone`}
+            loading={i === 0 ? "eager" : "lazy"}
+            decoding="async"
+          />
+        </div>
+      </figure>
+    ))
+  }
+</section>

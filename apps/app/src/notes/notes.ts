@@ -2,11 +2,11 @@
 // (CONTEXT.md: Chapter Notes, Coming Soon, Report a Mistake). A file that
 // fails the schema is a problem to log, never a crash: the Chapter shows Coming Soon.
 
-import { ChapterNotes, NotesIndex, type Subject } from "@uttar/content";
+import { CONTACT_EMAIL, ChapterNotes, NotesIndex, type Subject } from "@uttar/content";
 import { z } from "zod";
 
-/** The maker's contact email, still to be filled in (as in Prashna's issue #20). */
-export const REPORT_MISTAKE_EMAIL = "";
+/** Report a Mistake writes to the maker's contact email, shared with the Landing Page. */
+export const REPORT_MISTAKE_EMAIL = CONTACT_EMAIL;
 
 export function readChapterNotes(
   json: unknown,

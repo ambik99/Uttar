@@ -1,0 +1,20 @@
+---
+import Button from "./Button.astro";
+
+const base = import.meta.env.BASE_URL;
+---
+
+<section class="px-24 pt-80 pb-56 text-center max-sm:px-16 max-sm:pt-48" aria-labelledby="hero-title">
+  <h1 id="hero-title" class="flex flex-col items-center gap-4">
+    <span class="text-[clamp(40px,7vw,56px)] tracking-[-0.03em]">Uttar</span>
+    <span class="text-[18px] font-[500] text-subtle" lang="hi">उत्तर</span>
+  </h1>
+  <p class="mx-auto mt-20 max-w-[560px] text-[clamp(18px,2.4vw,21px)] leading-[1.5] text-pretty">
+    Practice Papers and Chapter Notes for your CBSE Class 10 and 12 board exams. Works offline, free, no sign-up.
+  </p>
+  <div class="mx-auto mt-32 flex max-w-[420px] flex-wrap justify-center gap-12">
+    <Button getApp>Get the App</Button>
+    <Button href={`${base}app/`}>Try it in your browser</Button>
+  </div>
+  <p class="mt-16 text-[13px] text-subtle">Android, iPhone and computers. Not affiliated with CBSE or NCERT.</p>
+</section>

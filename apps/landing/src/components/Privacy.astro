@@ -1,0 +1,15 @@
+---
+import { contentWidth, sectionTitle } from "../ui.ts";
+---
+
+<section class:list={[contentWidth, "pt-96"]} id="privacy" aria-labelledby="privacy-title">
+  <div class="rounded-panel bg-muted-surface px-32 py-48 text-center max-sm:px-20 max-sm:py-36">
+    <h2 id="privacy-title" class:list={[sectionTitle, "mx-auto"]}>Your work stays with you.</h2>
+    <p class="mx-auto mt-12 max-w-[520px] text-[17px] leading-[27px] text-pretty">
+      Your answers and scores stay on your device. Only the request for a practice paper is sent when you ask for one.
+    </p>
+    <p class="mx-auto mt-12 max-w-[520px] text-[14px] leading-[22px] text-muted text-pretty">
+      There is no account. A Friend Code leaves your device only when you copy it to share.
+    </p>
+  </div>
+</section>
