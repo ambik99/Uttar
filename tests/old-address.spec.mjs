@@ -1,6 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { test, expect } from "@playwright/test";
 
 // The old address on GitHub Pages (https://ambik99.github.io/Uttar/) serves the
@@ -32,7 +34,7 @@ test("the old address points Students to the new one", async ({ page }) => {
   await expect(page.getByText("saved papers and results don't move across")).toBeVisible();
 });
 
-test("the old address removes the AI key the old app kept, and keeps the rest", async ({ page }) => {
+test("the old address removes the API key the old app kept, and keeps the rest", async ({ page }) => {
   await page.goto(OLD_ADDRESS);
   await page.evaluate((keys) => {
     for (const key of keys) localStorage.setItem(key, "AIzaSyExampleExampleExampleExample12345");
@@ -40,8 +42,8 @@ test("the old address removes the AI key the old app kept, and keeps the rest", 
   }, OLD_KEY_ENTRIES);
   await page.reload();
   await expect(page.getByRole("heading", { name: "Uttar has moved" })).toBeVisible();
-  const left = await page.evaluate(() => Object.keys(localStorage).sort());
-  expect(left).toEqual(["uttar_saved_papers"]);
+  const remainingEntries = await page.evaluate(() => Object.keys(localStorage).sort());
+  expect(remainingEntries).toEqual(["uttar_saved_papers"]);
 });
 
 test("the old address loads nothing from other sites and asks for no key", async ({ page }) => {
@@ -50,17 +52,19 @@ test("the old address loads nothing from other sites and asks for no key", async
   await page.goto(OLD_ADDRESS);
   expect(requests).toEqual([OLD_ADDRESS]);
   await expect(page.getByRole("textbox")).toHaveCount(0);
-  await expect(page.getByText(/paste|API key/i)).toHaveCount(0);
+  await expect(page.getByText(/paste/i)).toHaveCount(0);
 });
 
 test("no file in the repo asks for or stores an API key", () => {
   // The old app's key prompt, its key entries being written, and OpenRouter's
   // key prefix. Docs (which describe the old app) and this test are left out.
-  const files = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard"], { encoding: "utf8" })
+  const root = fileURLToPath(new URL("..", import.meta.url));
+  const files = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard"], { cwd: root, encoding: "utf8" })
     .split("\n")
     .filter((file) => /\.(html|astro|[cm]?[jt]sx?|json|jsonc)$/.test(file))
-    .filter((file) => !file.startsWith("docs/") && file !== "tests/old-address.spec.mjs" && existsSync(file));
+    .filter((file) => !file.startsWith("docs/") && file !== "tests/old-address.spec.mjs" && existsSync(join(root, file)));
+  expect(files.length).toBeGreaterThan(0);
   const asks = /Set Universal AI Key|sk-or-|setItem\(\s*["'`]uttar_(universal_api_key|gemini_key)/;
-  const offenders = files.filter((file) => asks.test(readFileSync(file, "utf8")));
+  const offenders = files.filter((file) => asks.test(readFileSync(join(root, file), "utf8")));
   expect(offenders).toEqual([]);
 });

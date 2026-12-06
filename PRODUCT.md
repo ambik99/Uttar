@@ -49,7 +49,7 @@ A Friend Code leaves the device only when the Student copies it on purpose.
 
 ## Evidence on Hand
 
-- The old app's feature inventory (`docs/feature-inventory.md`); the old `index.html` itself is in git history (removed in #12).
+- The old app's feature inventory (`docs/feature-inventory.md`); the old `index.html` itself is in git history (replaced in #12 by a page pointing to the new address).
 - The 29 Subjects with their Section Patterns and chapter lists, 15 real Questions in the Offline Question Bank (5 each for Class 10 Mathematics (Standard), Class 10 Science and Class 12 Physics), and 3 hand-written Chapter Notes.
 - The maker's name, contact email (for Report a Mistake) and any quote are pending: use clearly marked placeholders. No testimonials, user counts or endorsements exist; never invent them.
 

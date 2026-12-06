@@ -2,7 +2,7 @@
 <!--
   The old address, https://ambik99.github.io/Uttar/, serves this page from the
   repo root until GitHub Pages is turned off (docs/hosting.md). It points
-  Students to the new Uttar and removes the AI key the old app kept in this
+  Students to the new Uttar and removes the API key the old app kept in this
   address's browser storage. The old app itself is in git history.
 -->
 <html lang="en">
@@ -14,9 +14,10 @@
   <link rel="canonical" href="https://uttar.ambik99.workers.dev/uttar/">
   <meta name="robots" content="noindex">
   <style>
-    :root { color-scheme: light dark; --bg: #f6faf9; --text: #12302c; --muted: #4a6460; --accent: #0f766e; --on-accent: #ffffff; }
+    /* Values copied from apps/app/public/tokens.css: this page can load nothing from elsewhere. */
+    :root { color-scheme: light dark; --bg: #f6f4ef; --text: #1b2030; --muted: #4b5262; --accent: #0f5a5c; --on-accent: #ffffff; --focus: #1b7a78; }
     @media (prefers-color-scheme: dark) {
-      :root { --bg: #0d1716; --text: #e3efed; --muted: #a3bcb8; --accent: #2dd4bf; --on-accent: #062522; }
+      :root { --bg: #111318; --text: #eceef2; --muted: #b4bac6; --accent: #8fd3cc; --on-accent: #111318; --focus: #8fd3cc; }
     }
     body {
       margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; box-sizing: border-box;
@@ -27,22 +28,22 @@
     h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 12px; }
     p { margin: 0 0 16px; color: var(--muted); }
     a.open {
-      display: inline-block; margin: 8px 0 24px; padding: 12px 20px; border-radius: 10px;
+      display: inline-block; margin: 8px 0 24px; padding: 12px 24px; border-radius: 999px;
       background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none;
     }
-    a.open:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+    a.open:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
     .address { color: var(--text); word-break: break-all; }
   </style>
 </head>
 <body>
   <main>
     <h1>Uttar has moved</h1>
-    <p>Uttar now lives at <span class="address">uttar.ambik99.workers.dev/uttar</span>. It's still free, and it no longer needs an AI key: Practice Papers are written for you.</p>
+    <p>Uttar now lives at <span class="address">uttar.ambik99.workers.dev/uttar</span>. It's still free, and it no longer needs an API key: Practice Papers are written for you.</p>
     <a class="open" href="https://uttar.ambik99.workers.dev/uttar/">Open the new Uttar</a>
-    <p>Your saved papers and results don't move across, because browsers keep each address's data apart. If you installed the old Uttar, you can remove it and install the new one.</p>
+    <p>Your saved papers and results don't move across, because browsers keep each address's data apart. The new Uttar can be installed on your phone or computer.</p>
   </main>
   <script>
-    // The old app kept the Student's own AI key here. The new Uttar never asks
+    // The old app kept the Student's own API key here. The new Uttar never asks
     // for one, so remove it from this address.
     try {
       ["uttar_universal_api_key", "uttar_gemini_key", "uttar_ai_provider", "uttar_ai_model", "uttar_custom_model"]
