@@ -1,5 +1,8 @@
 ---
-// A placeholder until the Landing Page is built (#11).
+// A placeholder until the Landing Page is built (#11). It already offers Get
+// the App, shared with the app: app/get-app.js gives the button its
+// behaviour and turns it into "Open app" once Uttar is installed, and the
+// app's manifest makes this page offer the install prompt too.
 import "../styles.css";
 
 const base = import.meta.env.BASE_URL;
@@ -11,10 +14,19 @@ const base = import.meta.env.BASE_URL;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Uttar</title>
+    <link rel="manifest" href={`${base}app/manifest.json`} />
+    <link rel="stylesheet" href={`${base}app/tokens.css`} />
+    <link rel="stylesheet" href={`${base}app/get-app.css`} />
   </head>
   <body class="mx-auto max-w-xl p-6 font-sans">
     <h1 class="text-3xl font-bold">Uttar</h1>
     <p class="mt-4">Board exam practice for CBSE Class 10 and 12 students. The new Uttar is being built.</p>
+    <p class="mt-4">
+      <button type="button" class="rounded-full bg-teal-800 px-5 py-2 font-semibold text-white" data-get-app data-open-app={`${base}app/`}>
+        Get the App
+      </button>
+    </p>
     <p class="mt-4"><a class="underline" href={`${base}app/`}>Open the app</a></p>
+    <script is:inline src={`${base}app/get-app.js`}></script>
   </body>
 </html>

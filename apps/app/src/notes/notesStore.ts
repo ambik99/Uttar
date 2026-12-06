@@ -3,13 +3,12 @@
 // corrected file arrives as soon as it ships, and every good response is kept in
 // the Cache API under NOTES_CACHE; offline, the kept copy is used. Notes are
 // not precached on install: a Chapter is kept once opened, and Save for
-// Offline keeps a whole Subject. The service worker (#10) can serve from the
-// same cache.
+// Offline keeps a whole Subject. The offline copy (sw.ts) leaves notes
+// requests to this file and keeps the cache across updates.
 
 import { chapterSlug, notesFileName, type ChapterNotes } from "@uttar/content";
 import { readChapterNotes, readNotesIndex } from "./notes.ts";
-
-export const NOTES_CACHE = "uttar-notes-v1";
+import { NOTES_CACHE } from "./notesCache.ts";
 
 // The app is at /uttar/app/; the notes are beside it at /uttar/notes/.
 const NOTES_BASE = `${import.meta.env.BASE_URL.replace(/app\/$/, "")}notes/`;

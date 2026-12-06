@@ -8,6 +8,9 @@ export default defineConfig({
   reporter: "list",
   use: {
     baseURL: `http://localhost:${PORT}`,
+    // The offline copy would serve stale files between runs; the tests that
+    // check it (offline.spec.mjs, update-notice.spec.mjs) turn it back on.
+    serviceWorkers: "block",
     trace: "retain-on-failure",
   },
   projects: [{ name: "desktop-chromium", use: { ...devices["Desktop Chrome"] } }],

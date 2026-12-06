@@ -1,0 +1,123 @@
+/* Update Notice (components/UpdateNotice.tsx): a small floating bar at the
+   bottom of the screen, above the phone tab bar, that never covers the app.
+   Copied from Prashna's. Toasts sit above it. */
+
+.update-notice {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-6);
+  z-index: 15;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: calc(100vw - 2 * var(--space-4));
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-base);
+  box-shadow: var(--shadow-lg);
+  animation: update-notice-in 220ms var(--ease-out);
+}
+
+.update-notice[hidden] {
+  display: none;
+}
+
+.update-notice-text {
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  margin-right: var(--space-2);
+}
+
+.update-notice button {
+  min-height: 36px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.update-notice button:active {
+  transform: scale(0.97);
+}
+
+.update-notice button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.update-notice-later {
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.update-notice-refresh {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+@media (hover: hover) {
+  .update-notice-later:hover {
+    background: var(--color-surface-muted);
+  }
+
+  .update-notice-refresh:hover {
+    background: var(--color-accent-hover);
+  }
+}
+
+@keyframes update-notice-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+}
+
+/* Phones: across the screen above the bottom tab bar, with thumb-height
+   buttons; the message wraps rather than pushing Refresh off a narrow screen. */
+@media (max-width: 880px) {
+  .update-notice {
+    left: max(var(--space-3), env(safe-area-inset-left));
+    right: max(var(--space-3), env(safe-area-inset-right));
+    bottom: calc(var(--tab-bar-height) + env(safe-area-inset-bottom) + var(--space-3));
+    transform: none;
+    max-width: none;
+    border-radius: var(--radius-lg);
+    animation-name: update-notice-rise;
+  }
+
+  .update-notice-text {
+    flex: 1;
+    min-width: 0;
+    white-space: normal;
+  }
+
+  .update-notice button {
+    min-height: 44px;
+  }
+}
+
+@keyframes update-notice-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .update-notice {
+    animation: none;
+  }
+
+  .update-notice button {
+    transition: none;
+  }
+}
