@@ -37,7 +37,7 @@ test("the old address points Students to the new one", async ({ page }) => {
 test("the old address removes the API key the old app kept, and keeps the rest", async ({ page }) => {
   await page.goto(OLD_ADDRESS);
   await page.evaluate((keys) => {
-    for (const key of keys) localStorage.setItem(key, "AIzaSyExampleExampleExampleExample12345");
+    for (const key of keys) localStorage.setItem(key, "a student's old key");
     localStorage.setItem("uttar_saved_papers", "[]");
   }, OLD_KEY_ENTRIES);
   await page.reload();
