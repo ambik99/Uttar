@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ChapterList, Subject, chapterLists, chaptersFor, subjects, subjectsFor } from "./index.ts";
+import { ChapterList, Subject, chapterLists, chapterSlug, chaptersFor, subjects, subjectsFor } from "./index.ts";
 import { chapterData } from "./chapters.ts";
 import { subjectData } from "./subjects.ts";
 import { SyllabusSource, syllabusSources } from "./sources.ts";
@@ -37,8 +37,8 @@ describe("the chapter lists", () => {
     }
   });
 
-  it("has 298 Chapters in all", () => {
-    expect(chapterLists.reduce((sum, list) => sum + list.chapters.length, 0)).toBe(298);
+  it("has 397 Chapters in all", () => {
+    expect(chapterLists.reduce((sum, list) => sum + list.chapters.length, 0)).toBe(397);
   });
 
   it("has a chapter list only for known Subjects, each parsing with the ChapterList schema", () => {
@@ -52,6 +52,14 @@ describe("the chapter lists", () => {
   it("has no Chapter twice in one Subject", () => {
     for (const list of chapterLists) {
       expect(new Set(list.chapters).size, list.subjectId).toBe(list.chapters.length);
+    }
+  });
+
+  it("gives every Chapter of a Subject its own notes file name", () => {
+    for (const list of chapterLists) {
+      const slugs = list.chapters.map(chapterSlug);
+      expect(slugs.every((slug) => slug.length > 0), list.subjectId).toBe(true);
+      expect(new Set(slugs).size, list.subjectId).toBe(slugs.length);
     }
   });
 
