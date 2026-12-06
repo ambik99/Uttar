@@ -66,7 +66,7 @@
   color: var(--color-text);
 }
 
-/* A picture of the button to look for, drawn like Safari's own */
+/* A picture of the button to look for */
 .get-app-icon {
   display: grid;
   place-items: center;
@@ -74,7 +74,7 @@
   height: 2.75rem;
   border-radius: var(--radius-md);
   background: var(--color-accent-soft);
-  color: #0a84ff;
+  color: var(--color-accent-soft-text);
 }
 
 .get-app-icon svg {

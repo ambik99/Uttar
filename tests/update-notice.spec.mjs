@@ -86,6 +86,19 @@ test.describe("Update Notice", () => {
     expect(count.reloads).toBe(0);
   });
 
+  test("a notice held back during an Attempt shows once the Attempt is discarded", async ({ page, context }) => {
+    await startSciencePaper(page);
+    await deployNewVersion(context);
+    await returnToApp(page);
+    await expect.poll(() => page.evaluate(() => caches.has("uttar-next"))).toBe(true);
+    await expect(updateNotice(page)).toBeHidden();
+
+    await page.getByRole("button", { name: "Exit" }).click();
+    await page.getByRole("button", { name: "Discard Attempt" }).click();
+    await page.getByRole("dialog", { name: "Discard this Attempt?" }).getByRole("button", { name: "Discard Attempt" }).click();
+    await expect(updateNotice(page)).toBeVisible();
+  });
+
   test("choosing Refresh opens the new version", async ({ page, context }) => {
     await deployNewVersion(context);
     await returnToApp(page);
