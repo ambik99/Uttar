@@ -99,7 +99,7 @@ export function planPaper(request: Omit<PaperRequest, "turnstileToken">): PaperP
   };
 }
 
-const LANGUAGE_WORDS = {
+export const LANGUAGE_WORDS = {
   english: "in English",
   hindi: "in Hindi, in Devanagari script",
   sanskrit: "in Sanskrit, in Devanagari script",

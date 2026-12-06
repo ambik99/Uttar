@@ -10,7 +10,7 @@ export default defineConfig({
     alias: { "cloudflare:workers": fileURLToPath(new URL("./worker/src/testing/cloudflare-workers.ts", import.meta.url)) },
   },
   test: {
-    include: ["packages/*/src/**/*.test.ts", "apps/*/src/**/*.test.ts", "worker/src/**/*.test.ts"],
+    include: ["packages/*/src/**/*.test.ts", "apps/*/src/**/*.test.ts", "worker/src/**/*.test.ts", "scripts/**/*.test.ts"],
     environment: "node",
   },
 });
