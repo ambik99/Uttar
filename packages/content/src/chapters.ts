@@ -1,4 +1,4 @@
-// The chapter list of every Subject, moved from today's index.html (CBSE_CHAPTERS).
+// The chapter list of every Subject, moved from the old app's index.html (CBSE_CHAPTERS).
 // To be checked against the 2026-27 CBSE syllabus (#7). Parsed by the ChapterList schema in catalogue.ts.
 
 export const chapterData: Record<string, readonly string[]> = {

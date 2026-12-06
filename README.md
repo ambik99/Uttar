@@ -1,16 +1,31 @@
-# Uttar (उत्तर) — CBSE Class 10 & 12 AI Exam Practice, Chapter Notes & Diagrams
+# Uttar (उत्तर)
 
-A zero-build, single-page React + Tailwind CSS web application for CBSE Class 10 and Class 12 students.
+Uttar is a free web app that helps Class 10 and Class 12 CBSE students prepare for their board exams. It is the student companion to [Prashna](https://prashna.ambik99.workers.dev/), the free tool that helps CBSE teachers set question papers.
 
-## Features
-- **CBSE Practice Paper Generator:** Covers 29 Class 10 & 12 subjects with official CBSE question limits, mark distributions, and section blueprints (MCQ, Assertion/Reason, Competency/Case-Based, Short Answer, Long Answer).
-- **AI Chapter Notes & SVG Diagrams:** Chapter-wise NCERT syllabus explorer with definitions, formulas, worked examples, marking tips, inline SVG diagrams, and an **Elaborate** deep-dive mode.
-- **CBT Exam Interface:** Live timer, section-grouped question palette, mark-for-review flags, and session persistence in `localStorage`.
-- **On-Spot Scorecard & Solutions:** Auto-grading for objective items, CBSE marking-scheme self-evaluation for subjective answers, and topic links to NCERT, DIKSHA, and Khan Academy.
-- **Peer Score Comparison:** Generate and import `UTTAR-...` challenge codes to compare scores with friends.
-- **Universal BYOK AI Support:** Works with **Google Gemini Direct** (`gemini-3.8-flash`, `gemini-3.6-flash`, `gemini-3.5-flash`, `gemini-4-argon`, etc.) and **OpenRouter** (`sk-or-...`), plus an offline fallback bank.
+**Use it:** https://uttar.ambik99.workers.dev/uttar/
 
-## Deploy on GitHub Pages
-1. Upload all files in this archive (`index.html`, `README.md`, `.gitignore`) to your GitHub repository.
-2. Go to **Settings → Pages**, select the `main` branch and `/ (root)` folder, and click **Save**.
-3. Open your live GitHub Pages URL, click **Set Universal AI Key** in the top bar, and paste your Gemini or OpenRouter API key.
+- **Practice Papers** for 29 Class 10 and Class 12 Subjects, following CBSE's Section Patterns: written fresh with AI, or made from the Offline Question Bank.
+- **The Exam Screen**: a timer, a question palette and mark for review, with the Attempt kept if the page closes.
+- **Self-Marking**: objective Questions marked for you; written answers marked by you against the Model Answer and Value Points.
+- **Chapter Notes**, written in advance and checked by a person, with Diagrams. They work offline.
+- **Results** and **Friend Codes** to compare scores with friends.
+- Installs on a phone or computer and works offline. No sign-up, no account and no API key. Everything a Student saves stays on their device.
+
+Uttar is not affiliated with CBSE or NCERT.
+
+## Developing
+
+Uttar is built like Prashna: the app in Vite + React + TypeScript, the Landing Page in Astro + Tailwind, and a Cloudflare Worker that writes AI Practice Papers with Gemini. Everything is served under `/uttar/`.
+
+```
+npm install
+npm run test:install-browsers   # first time only
+npm test                        # build, type check, unit tests and browser tests
+npm run serve                   # the built site at http://localhost:4173/uttar/
+```
+
+- `docs/development.md`: the project layout and commands.
+- `tests/README.md`: the browser tests.
+- `docs/hosting.md`: Cloudflare, the Worker's secrets, and the old GitHub Pages address.
+- `CONTEXT.md`: the project's vocabulary. `PRODUCT.md`: who Uttar is for. `DESIGN.md`: the design system. `docs/adr/`: the decisions.
+- `AGENTS.md`: how tickets are worked (one branch and one pull request per ticket).

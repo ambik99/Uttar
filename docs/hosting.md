@@ -48,6 +48,10 @@ TURNSTILE_HOSTNAMES=localhost,example.com
 
 Each call to Gemini is logged as a `paper call` line with its cost, the model's finish reason and any problem with the answer, so the cost per paper can be read off real generations. No paper text or IP address is logged.
 
-## GitHub Pages
+## The old address on GitHub Pages
 
-Today's app, `index.html` at the repo root, is still published on GitHub Pages at https://ambik99.github.io/Uttar/ until #12. The `.nojekyll` file stops GitHub from running Jekyll over the new source folders, so Pages serves the files as they are.
+Before the rebuild, Uttar was one `index.html` published on GitHub Pages at https://ambik99.github.io/Uttar/ (from `main`, the repo root). That address now serves a short page, the `index.html` at the repo root, that points Students to https://uttar.ambik99.workers.dev/uttar/. The old app itself is in git history (`git show 9e21d3d:index.html`). `tests/old-address.spec.mjs` checks the page, and that no file in the repo asks for or stores an API key.
+
+Browsers keep each address's saved data apart, so nothing a Student saved on the old address carries over: the Attempt in progress, saved papers and results, Friend Codes, their name, and any AI notes. The new app doesn't read the old `uttar_*` entries even on the same address. The old app also kept each Student's own Gemini or OpenRouter API key in the browser; the new one never asks for a key, and the page on the old address removes the old key entries (`uttar_universal_api_key`, `uttar_gemini_key`, `uttar_ai_provider`, `uttar_ai_model`, `uttar_custom_model`) the next time a Student opens it.
+
+After a few weeks (the maker decides when), turn GitHub Pages off: Settings → Pages → Build and deployment → Source: **None** (or `gh api -X DELETE repos/ambik99/Uttar/pages`). Then delete `index.html` and `.nojekyll` from the repo root and this section's mention of them. Until then, `.nojekyll` stops GitHub from running Jekyll over the repo, so Pages serves the files as they are.

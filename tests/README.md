@@ -21,6 +21,8 @@ npm test
 
 The Worker (`/uttar/api/*`) isn't served by `scripts/serve.mjs`; its unit tests are in `worker/src/`.
 
+`old-address.spec.mjs` checks the page the old GitHub Pages address serves (the repo root's `index.html`, see `docs/hosting.md`), by serving it at its real address with `page.route`. It also checks that no file in the repo asks for or stores an API key.
+
 Service workers are blocked in every test (`playwright.config.mjs`), so the offline copy can't serve stale files between runs. The tests that check it, `offline.spec.mjs` and `update-notice.spec.mjs`, turn it back on with `test.use({ serviceWorkers: "allow" })`. The real-deployment tests in `update-notice.spec.mjs` start their own server, because Playwright's routes can't change `sw.js`.
 
 ## Writing tests

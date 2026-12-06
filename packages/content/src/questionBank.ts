@@ -1,5 +1,5 @@
 // The Offline Question Bank (CONTEXT.md): the 15 real Questions moved from
-// today's index.html, checked by the Question schema when the module loads,
+// the old app's index.html, checked by the Question schema when the module loads,
 // and the Practice Papers made from them. A paper never contains a made-up
 // Question: when the bank has fewer than asked for, the paper is shorter.
 

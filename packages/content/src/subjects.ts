@@ -1,4 +1,4 @@
-// The 29 CBSE board Subjects, moved from today's index.html (CBSE_SUBJECTS).
+// The 29 CBSE board Subjects, moved from the old app's index.html (CBSE_SUBJECTS).
 // To be checked against the 2026-27 CBSE syllabus (#7). Parsed by the Subject schema in catalogue.ts.
 
 export const subjectData = [
