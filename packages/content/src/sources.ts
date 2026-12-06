@@ -7,11 +7,14 @@
 import { z } from "zod";
 import type { SubjectId } from "./catalogue.ts";
 
+/** The CBSE session every source below belongs to. */
+export const SESSION = "2026-27";
+
 export const SyllabusSource = z.strictObject({
   /** The CBSE document, as its title page names it. */
   document: z.string().min(1),
   url: z.url({ protocol: /^https$/ }),
-  session: z.literal("2026-27"),
+  session: z.literal(SESSION),
   /** When the chapter list was last checked against the document (YYYY-MM-DD). */
   checked: z.iso.date(),
   /** Textbooks whose contents gave Chapter titles, with their reprint. */
@@ -25,7 +28,7 @@ const SR_SEC = "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPar
 const SKILL = "https://cbseacademic.nic.in/web_material/Curriculum27/Sec/";
 
 const source = (document: string, url: string, textbooks?: string[]): SyllabusSource =>
-  SyllabusSource.parse({ document, url, session: "2026-27", checked: CHECKED, ...(textbooks ? { textbooks } : {}) });
+  SyllabusSource.parse({ document, url, session: SESSION, checked: CHECKED, ...(textbooks ? { textbooks } : {}) });
 
 export const syllabusSources: Record<SubjectId, SyllabusSource> = {
   "10-math-std": source("Mathematics, Subject Code 041 & 241, Class X (2026-27)", `${SEC}Maths_SecP1X_2026-27.pdf`, ["Mathematics, Class X, NCERT"]),
