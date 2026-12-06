@@ -2,6 +2,7 @@
 
 export * from "./catalogue.ts";
 export * from "./chapterNotes.ts";
+export * from "./contact.ts";
 export * from "./paperRequest.ts";
 export * from "./practicePaper.ts";
 export * from "./questionBank.ts";

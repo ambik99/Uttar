@@ -135,6 +135,8 @@ The same as Prashna's.
 
 **Font:** Inter (variable 100 to 900) for all interface text, followed by Noto Sans Devanagari (Hindi, Sanskrit) and Noto Sans Bengali, all self-hosted from `apps/app/public/fonts/` (SIL Open Font License, the same files as Prashna's). `fonts.css` limits each face to its script with `unicode-range`, so a screen with no Indian-language text never downloads the Noto files. No font or script is fetched from another site.
 
+**Landing Page:** a copy of Prashna's Landing Page, so it also uses its display face, Newsreader (light, for headings), self-hosted in `apps/landing/public/fonts/`, and its own quiet palette, the `--landing-*` values in `tokens.css`, tinted toward Uttar's teal, with Get the App in deep teal. The app itself uses only Inter and the Noto faces.
+
 ### Hierarchy
 - **Title** (600, 1.375rem, 1.25, -0.01em): panel headings.
 - **Wordmark** (600, 1.125rem): "Uttar" beside the उ icon in the top bar.

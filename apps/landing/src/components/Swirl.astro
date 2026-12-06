@@ -1,0 +1,22 @@
+---
+// The colourful swirl behind the screenshots, with a fine grain over it, in
+// Uttar's teals and greens.
+interface Props {
+  alt?: boolean;
+}
+const { alt = false } = Astro.props;
+const gradient = alt
+  ? "before:bg-[repeating-conic-gradient(from_190deg_at_50%_0%,#e9d78a_0deg_6deg,#5fbfb4_10deg_15deg,#9fd8c6_19deg_23deg,#2f8f8a_27deg_30deg,#e9d78a_34deg_40deg)]"
+  : "before:bg-[repeating-conic-gradient(from_8deg_at_50%_6%,#7fcfc4_0deg_7deg,#2f8f8a_11deg_17deg,#e3d68c_21deg_25deg,#7fcfc4_29deg_36deg)]";
+---
+
+<div
+  class:list={[
+    "absolute inset-0 -z-1 overflow-hidden bg-[#7fcfc4]",
+    "before:absolute before:-inset-[20%] before:[filter:blur(22px)_saturate(1.1)]",
+    gradient,
+    "after:absolute after:inset-0 after:opacity-35 after:mix-blend-overlay after:bg-(image:--swirl-noise)",
+  ]}
+  aria-hidden="true"
+>
+</div>

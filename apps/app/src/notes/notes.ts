@@ -2,11 +2,9 @@
 // (CONTEXT.md: Chapter Notes, Coming Soon, Report a Mistake). A file that
 // fails the schema is a problem to log, never a crash: the Chapter shows Coming Soon.
 
-import { ChapterNotes, NotesIndex, type Subject } from "@uttar/content";
+import { CONTACT_EMAIL, ChapterNotes, NotesIndex, type Subject } from "@uttar/content";
 import { z } from "zod";
 
-/** The maker's contact email, still to be filled in (as in Prashna's issue #20). */
-export const REPORT_MISTAKE_EMAIL = "";
 
 export function readChapterNotes(
   json: unknown,
@@ -32,7 +30,7 @@ export function readNotesIndex(json: unknown, subjectId: string): Set<string> {
  * A mailto: link naming the Class, Subject and Chapter. Encoded with
  * encodeURIComponent, because mail apps show a "+" for a space literally.
  */
-export function mistakeMailto(subject: Subject, chapter: string, email = REPORT_MISTAKE_EMAIL): string {
+export function mistakeMailto(subject: Subject, chapter: string, email = CONTACT_EMAIL): string {
   const title = `Uttar: mistake in Class ${subject.schoolClass} ${subject.name}, ${chapter}`;
   const body = [
     `Class: ${subject.schoolClass}`,

@@ -1,0 +1,131 @@
+---
+import CardStack from "./CardStack.astro";
+import FeatureCard from "./FeatureCard.astro";
+import { bars, chip, contentWidth, reveal, sectionHead, sectionSub, sectionTitle, ui } from "../ui.ts";
+
+const key =
+  "grid place-items-center w-50 h-50 rounded-[12px] bg-raised shadow-[var(--landing-shadow-chip),0_6px_14px_-8px_rgba(0,0,0,0.25)] font-display text-[24px] font-[500]";
+const device = `${ui} grid place-items-center gap-6 w-72 h-76 pt-6 text-[11px] font-[500] [&_svg]:w-22 [&_svg]:h-22`;
+const raisedShadow = "shadow-[var(--landing-shadow-chip),0_10px_24px_-12px_rgba(0,0,0,0.3)]";
+const palette = `${ui} grid place-items-center w-34 h-34 text-[13px] font-[600]`;
+const orLine = `${ui} w-full px-12 py-8 font-display text-[12px] text-left`;
+const stat = `${ui} grid gap-2 justify-items-center w-70 py-10 text-[11px] text-muted [&_b]:text-[16px] [&_b]:text-fg [&_b]:font-[600]`;
+---
+
+<section class:list={[contentWidth, "pt-160 max-sm:pt-112"]} id="features" aria-labelledby="features-title">
+  <div class={sectionHead}>
+    <h2 id="features-title" class:list={[sectionTitle, reveal]}>Everything you need to practise, in one place.</h2>
+    <p class:list={[sectionSub, reveal]} style="--delay:.05s">
+      Practise the board exam the way it will be set, mark yourself against the Marking Scheme, and revise from checked notes.
+      Free and private by default.
+    </p>
+  </div>
+  <div class="mt-56 grid grid-cols-3 max-md:grid-cols-2 max-sm:grid-cols-1 gap-8">
+    <FeatureCard title="Sections A to E">
+      <div slot="art" class="flex gap-8" aria-hidden="true">
+        {["A", "B", "C", "D", "E"].map((letter) => <span class={key}>{letter}</span>)}
+      </div>
+      Every Practice Paper follows its Subject's Section Pattern.
+    </FeatureCard>
+    <FeatureCard title="CBSE Question Formats" delay=".06s">
+      <CardStack slot="art" meta={["Section A · MCQ", "[1 Mark]"]} text="Heating ferrous sulphate crystals turns them reddish-brown due to…" />
+      MCQ, Assertion–Reason, Competency/Case, Short Answer and Long Answer.
+    </FeatureCard>
+    <FeatureCard title="The Exam Screen" delay=".12s">
+      <div slot="art" class="grid gap-10 justify-items-center" aria-hidden="true">
+        <span class:list={[chip, "font-display text-[14px]!"]}>12:40</span>
+        <div class="flex gap-6">
+          <span class:list={[palette, "bg-chip-total!"]}>1</span>
+          <span class:list={[palette, "bg-chip-total!"]}>2</span>
+          <span class:list={[palette, "bg-chip-left!"]}>3</span>
+          <span class={palette}>4</span>
+          <span class={palette}>5</span>
+        </div>
+      </div>
+      One Question at a time, with a Timer, the Question Palette and Mark for Review.
+    </FeatureCard>
+
+    <FeatureCard title="Self-Marking">
+      <div slot="art" class="grid gap-6 justify-items-center w-220" aria-hidden="true">
+        <div class={orLine}>Model Answer: Ethanoic acid reacts with ethanol to form an ester.</div>
+        <span class="font-display text-[12px] font-[600] tracking-[0.2em] text-muted">VALUE POINTS</span>
+        <div class="flex gap-6"><span class={chip}>Reactants <b>1M</b></span><span class={chip}>Ester formed <b>1M</b></span></div>
+      </div>
+      Mark your written answers against the Model Answer and Value Points.
+    </FeatureCard>
+    <FeatureCard title="On any device" delay=".06s">
+      <div slot="art" class="flex gap-10" aria-hidden="true">
+        <span class={device}><svg><use href="#i-android"></use></svg>Android</span>
+        <span class={device}><svg><use href="#i-phone"></use></svg>iPhone</span>
+        <span class={device}><svg><use href="#i-laptop"></use></svg>Computer</span>
+      </div>
+      Get the App on Android, iPhone or a computer, or use it in the browser.
+    </FeatureCard>
+    <FeatureCard title="AI Practice Papers" delay=".12s">
+      <div slot="art" class:list={[ui, "w-230 px-12 py-10 text-left"]} aria-hidden="true">
+        <div class="flex items-center gap-8 text-[13px]">
+          <svg class="w-14 h-14 opacity-60"><use href="#i-flask"></use></svg>Class 10 · Science<kbd
+            class="ml-auto font-[inherit] text-[10px] text-muted">10 Qs</kbd
+          >
+        </div>
+        <div class="mt-8 px-8 py-6 rounded-[6px] bg-tint-3 text-[11px] text-muted [&_b]:text-fg [&_b]:font-[500]">
+          <b>Chapter Focus</b> · Ch 11: Electricity
+        </div>
+      </div>
+      A fresh Practice Paper for your Practice Setup, with no API key to set up.
+    </FeatureCard>
+
+    <FeatureCard title="Hindi, Sanskrit and Bengali">
+      <div slot="art" class="grid gap-8 justify-items-center" aria-hidden="true">
+        <span class:list={[ui, "px-14 py-8 text-[13px]"]}>uttar</span>
+        <svg class="w-14 h-14 opacity-50"><use href="#i-swap"></use></svg>
+        <span class:list={[ui, "px-14 py-8 text-[18px]"]}><span lang="hi">उत्तर</span> · <span lang="bn">উত্তর</span></span>
+      </div>
+      Language Subjects show in their own script, set in the same line as English.
+    </FeatureCard>
+    <FeatureCard title="Marking Scheme" delay=".06s">
+      <div
+        slot="art"
+        class:list={["relative w-132 h-160 p-12 rounded-[4px] bg-white text-on-white [transform:rotate(-3deg)]", raisedShadow]}
+        aria-hidden="true"
+      >
+        <h4 class="font-display text-[9px] text-center tracking-[0.04em]">MARKING SCHEME</h4>
+        <div class:list={[bars, "mt-10! [&>i]:h-4!"]}><i></i><i></i><i></i><i></i><i></i></div>
+        <span
+          class="absolute -right-22 top-62 px-10 py-5 rounded-[999px] bg-teal text-on-teal text-[11px] font-[500] [transform:rotate(3deg)] shadow-float"
+          >(B) Fe₂O₃</span
+        >
+      </div>
+      The correct option and why, for every objective Question, as soon as you Submit.
+    </FeatureCard>
+    <FeatureCard title="Your Results" delay=".12s">
+      <div slot="art" class="flex gap-8" aria-hidden="true">
+        <span class={stat}><b>11/14</b>Score</span>
+        <span class={stat}><b>80%</b>Accuracy</span>
+        <span class={stat}><b>18:05</b>Time</span>
+      </div>
+      Every Scorecard is kept on your device, newest first.
+    </FeatureCard>
+
+    <FeatureCard title="Chapter Notes">
+      <CardStack slot="art" meta={["Class 10 · Science", "Topic 1 of 1"]} text="Ohm's Law & V–I Characteristics" />
+      Definitions, key formulas, worked examples and Diagrams, checked by a person.
+    </FeatureCard>
+    <FeatureCard title="Friend Code" delay=".06s">
+      <div slot="art" class="grid gap-8 justify-items-center" aria-hidden="true">
+        <span class:list={[chip, "font-[ui-monospace,monospace] text-[11px]!"]}>UTTAR-10-086-11OF14-ASHA</span>
+        <span class:list={[chip, "bg-chip-total!"]}>You <b>11</b> · Asha <b>9</b></span>
+      </div>
+      Share your score with a friend and see theirs beside yours.
+    </FeatureCard>
+    <FeatureCard title="Works offline" delay=".12s">
+      <div slot="art" class="grid gap-8 justify-items-center" aria-hidden="true">
+        <span
+          class="relative w-64 h-48 rounded-[4px_8px_8px_8px] bg-[linear-gradient(#5cc1b5,#1b8a85)] shadow-[0_6px_14px_-8px_rgba(15,90,92,0.6)] before:absolute before:left-0 before:-top-7 before:w-26 before:h-10 before:rounded-[4px_4px_0_0] before:bg-[#3faea4]"
+        ></span>
+        <span class={chip}>On this device</span>
+      </div>
+      Chapter Notes you have opened or saved, and the Offline Question Bank, work without internet.
+    </FeatureCard>
+  </div>
+</section>

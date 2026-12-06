@@ -1,0 +1,71 @@
+---
+import Swirl from "./Swirl.astro";
+import { contentWidth, reveal, sectionHead, sectionSub, sectionTitle } from "../ui.ts";
+
+const bigCard = "rounded-[16px] bg-tint-4 overflow-hidden";
+const bigArt = "relative h-460 max-sm:h-380 isolate grid place-items-center p-40 max-sm:p-24 overflow-hidden";
+const bigBody = "pt-20 px-20 pb-24 [&_h3]:flex [&_h3]:gap-8 [&_h3]:items-center [&_h3]:text-[16px] [&_h3]:font-[500] [&_h3]:text-fg-90 [&_p]:mt-6 [&_p]:text-[14px] [&_p]:text-muted";
+const phoneFrame = "w-[52%] max-sm:w-[62%] mt-[56%] aspect-[390/844] p-6 rounded-[30px] bg-frame shadow-[0_18px_40px_-12px_rgba(0,0,0,0.45)]";
+const phoneImg = "h-full w-full object-cover object-top rounded-[24px] bg-white";
+const row =
+  "mt-8 px-12 py-10 rounded-[9px] bg-raised shadow-chip flex items-center justify-between gap-8 text-[12px] font-[500] [&_small]:block [&_small]:mt-2 [&_small]:text-[10.5px] [&_small]:font-[400] [&_small]:text-muted";
+const score = "px-8 py-2 rounded-[999px] bg-ok text-on-ok text-[10.5px] whitespace-nowrap";
+---
+
+<section class:list={[contentWidth, "pt-160 max-sm:pt-112"]} id="results" aria-labelledby="results-title">
+  <div class={sectionHead}>
+    <h2 id="results-title" class:list={[sectionTitle, reveal]}>See where marks are won and lost.</h2>
+    <p class:list={[sectionSub, reveal]} style="--delay:.05s">The Scorecard shows every answer beside the Marking Scheme. Your Results stay on your device.</p>
+  </div>
+  <div class="mt-56 grid grid-cols-2 max-md:grid-cols-1 gap-8">
+    <article class:list={[reveal, bigCard]}>
+      <div class={bigArt}>
+        <Swirl />
+        <div class={phoneFrame}>
+          <img
+            class={phoneImg}
+            src="images/phone-scorecard-390.webp"
+            srcset="images/phone-scorecard-390.webp 390w, images/phone-scorecard-780.webp 780w"
+            sizes="220px"
+            width="390"
+            height="844"
+            loading="lazy"
+            alt="The Scorecard on a phone, with the score, Accuracy and the Friend Code"
+          />
+        </div>
+      </div>
+      <div class={bigBody}>
+        <h3>The Scorecard</h3>
+        <p>Objective Questions marked for you, with the correct option and why.</p>
+      </div>
+    </article>
+    <article class:list={[reveal, bigCard]} style="--delay:.08s">
+      <div class={bigArt}>
+        <Swirl alt />
+        <div class="w-full max-w-[340px] p-14 rounded-[12px] bg-panel shadow-[0_18px_40px_-12px_rgba(0,0,0,0.35)]" aria-hidden="true">
+          <div class="flex items-center justify-between text-[12px] font-[500]">
+            Results <span class="text-[11px] text-muted font-[400]">Newest first</span>
+          </div>
+          <div class={row}>
+            <span>Class 10 · Science<small>Self-Marking done · 18 minutes</small></span><span class={score}>11 / 14</span>
+          </div>
+          <div class={row}>
+            <span>Class 10 · Mathematics (Standard)<small>2 written answers to mark</small></span><span class={score}>9 / 14</span>
+          </div>
+          <div class={row}>
+            <span>Class 12 · Physics<small>Needs review: 2 Questions</small></span><span class={score}>10 / 14</span>
+          </div>
+          <div class={row}>
+            <span>Asha's Friend Code<small>Class 10 · Science</small></span><span
+              class="px-8 py-2 rounded-[999px] bg-chip-total text-[10.5px] whitespace-nowrap">9 / 14</span
+            >
+          </div>
+        </div>
+      </div>
+      <div class={bigBody}>
+        <h3>Results and Friend Codes</h3>
+        <p>Every Attempt kept on your device. Share a Friend Code to compare with a friend.</p>
+      </div>
+    </article>
+  </div>
+</section>
