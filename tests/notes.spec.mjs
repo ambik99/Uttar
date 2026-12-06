@@ -22,14 +22,21 @@ const chapterList = (page) => notesPanel(page).getByRole("list", { name: /Chapte
 const openChapter = (page, chapter) => chapterList(page).getByRole("button", { name: chapter }).click();
 const topicHeading = (page, name) => notesPanel(page).getByRole("heading", { name, level: 3 });
 
-test.describe("the 3 checked Chapter Notes", () => {
-  test("Science marks its 2 Chapters with notes and every other Chapter as coming soon", async ({ page }) => {
+test.describe("the checked Chapter Notes", () => {
+  test("Science has notes for all 13 Chapters", async ({ page }) => {
     await openSubject(page, "Science");
-    await expect(notesPanel(page)).toContainText("13 Chapters • 2 with notes");
+    await expect(notesPanel(page)).toContainText("13 Chapters • 13 with notes");
     const items = chapterList(page).getByRole("listitem");
     await expect(items).toHaveCount(13);
-    await expect(items.filter({ hasText: /Notes$/ })).toHaveText([`${LIGHT}Notes`, `${ELECTRICITY}Notes`]);
-    await expect(items.filter({ hasText: /Coming soon$/ })).toHaveCount(11);
+    await expect(items.filter({ hasText: /Notes$/ })).toHaveCount(13);
+  });
+
+  test("Mathematics (Standard) marks its Chapter with notes and every other Chapter as coming soon", async ({ page }) => {
+    await openSubject(page, "Mathematics (Standard)");
+    await expect(notesPanel(page)).toContainText("14 Chapters • 1 with notes");
+    const items = chapterList(page).getByRole("listitem");
+    await expect(items.filter({ hasText: /Notes$/ })).toHaveText(["Ch 8: Introduction to TrigonometryNotes"]);
+    await expect(items.filter({ hasText: /Coming soon$/ })).toHaveCount(13);
   });
 
   test("Electricity shows its Topic with a definition, formulas, a worked example, a marking tip and its Diagram", async ({ page }) => {
@@ -96,8 +103,8 @@ test.describe("the 3 checked Chapter Notes", () => {
 
 test.describe("Coming Soon", () => {
   test("a Chapter without notes says its notes are coming soon", async ({ page }) => {
-    await openSubject(page, "Science");
-    await openChapter(page, "Ch 1: Chemical Reactions and Equations");
+    await openSubject(page, "Mathematics (Standard)");
+    await openChapter(page, "Ch 1: Real Numbers");
     await expect(notesPanel(page).getByText(COMING_SOON)).toBeVisible();
     await expect(notesPanel(page).getByRole("button", { name: "Elaborate" })).toHaveCount(0);
   });
@@ -157,12 +164,12 @@ test.describe("Save for Offline", () => {
     await openSubject(page, "Science");
     await notesPanel(page).getByRole("button", { name: "Save this subject for offline" }).click();
     await expect(notesPanel(page).getByRole("button", { name: "Saved for offline ✓" })).toBeVisible();
-    await expect(page.getByRole("status")).toContainText("Saved 2 Chapters of Science for offline.");
+    await expect(page.getByRole("status")).toContainText("Saved 13 Chapters of Science for offline.");
 
     await context.setOffline(true);
     await notesPanel(page).getByRole("button", { name: "← All Subjects" }).click();
     await notesPanel(page).getByRole("button", { name: "Science", exact: true }).click();
-    await expect(notesPanel(page)).toContainText("13 Chapters • 2 with notes");
+    await expect(notesPanel(page)).toContainText("13 Chapters • 13 with notes");
     await openChapter(page, LIGHT);
     await expect(topicHeading(page, "Image Formation by a Concave Mirror (Object beyond C)")).toBeVisible();
     await expect(notesPanel(page).getByRole("img", { name: /Concave Mirror/ })).toBeVisible();

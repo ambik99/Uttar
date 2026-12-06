@@ -91,7 +91,7 @@ test.describe("working offline", () => {
     await page.reload();
     await tab(page, "Notes").click();
     await notesPanel(page).getByRole("button", { name: "Science", exact: true }).click();
-    await expect(notesPanel(page)).toContainText("13 Chapters • 2 with notes");
+    await expect(notesPanel(page)).toContainText("13 Chapters • 13 with notes");
     await notesPanel(page).getByRole("button", { name: "Ch 11: Electricity" }).click();
     await expect(notesPanel(page).getByRole("heading", { name: "Ohm's Law & V–I Characteristics", level: 3 })).toBeVisible();
   });

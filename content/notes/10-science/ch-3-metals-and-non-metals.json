@@ -1,0 +1,368 @@
+{
+  "version": 1,
+  "subjectId": "10-science",
+  "chapter": "Ch 3: Metals and Non-metals",
+  "language": "english",
+  "summary": "This chapter explores the physical and chemical characteristics of metals and non-metals, detailing their reactivity patterns through the reactivity series. It explains the nature and properties of ionic compounds formed by electron transfer between metals and non-metals. Furthermore, it covers the metallurgical extraction of metals from their ores according to their activity, as well as the mechanisms and preventive methods of corrosion.",
+  "topics": [
+    {
+      "title": "Physical Properties of Metals and Non-metals",
+      "explanation": "Metals and non-metals can be classified based on characteristic physical traits. Metals generally exhibit metallic lustre, high density, high melting points, electrical and thermal conductivity, sonority, malleability, and ductility. Non-metals are typically brittle solids or gases, poor conductors, non-sonorous, and lack lustre. However, several critical exceptions exist within both categories, which are frequently evaluated in board examinations.",
+      "definitions": [
+        {
+          "term": "Malleability",
+          "meaning": "The property of metals that allows them to be beaten or hammered into thin sheets without breaking."
+        },
+        {
+          "term": "Ductility",
+          "meaning": "The ability of a metal to be drawn or stretched into thin, fine wires."
+        },
+        {
+          "term": "Sonorous",
+          "meaning": "The property of metals whereby they produce a ringing sound upon striking a hard surface."
+        },
+        {
+          "term": "Allotropy",
+          "meaning": "The phenomenon in which an element exists in two or more distinct physical forms having identical chemical properties but differing physical structures."
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Identify: (a) A metal that exists as a liquid at room temperature. (b) A non-metal that is lustrous. (c) A non-metal that conducts electricity. (d) Two metals that melt when kept on the palm.",
+          "solution": "Step 1: Identify the liquid metal: Mercury (Hg) is the only liquid metal at room temperature. Step 2: Identify the lustrous non-metal: Iodine (I) is a non-metal with a shiny metallic lustre. Step 3: Identify the electrical conductor non-metal: Graphite (an allotrope of carbon) has free delocalised electrons and conducts electricity. Step 4: Identify the metals with very low melting points: Gallium (Ga) and Caesium (Cs) have melting points close to 30 °C and melt when held in the human palm."
+        }
+      ],
+      "markingTips": [
+        "Mention specific conditions such as 'at room temperature' when naming Mercury as a liquid metal to obtain full credit.",
+        "Always state the specific allotrope 'Graphite' rather than just 'Carbon' when asked for a conductive non-metal."
+      ],
+      "elaborate": {
+        "explanation": "Metals display a lattice of positively charged metal ions surrounded by a sea of mobile valence electrons, which accounts for their exceptional thermal and electrical conductivity, lustre, and ductility. Silver (Ag) and copper (Cu) are the best conductors of heat, whereas lead (Pb) and mercury (Hg) are comparatively poor thermal conductors. Alkali metals like lithium (Li), sodium (Na), and potassium (K) are so soft that they can be cut cleanly with a knife and have very low densities and low melting points. Non-metals typically have low tensile strength and low melting points, except for diamond (an allotrope of carbon), which has an exceptionally high melting point and is the hardest known natural substance.",
+        "steps": [
+          "Step 1: Check the physical state at 25 °C (Hg is liquid metal; Br₂ is liquid non-metal; others are solid or gaseous).",
+          "Step 2: Check mechanical behaviour under stress (metals deform plastically into sheets or wires; solid non-metals shatter due to brittleness).",
+          "Step 3: Test electrical and thermal conductivity (metals conduct well via free electrons; non-metals insulate, except graphite).",
+          "Step 4: Note exceptions systematically (alkali metals are soft; diamond is extremely hard; gallium and caesium have melting points below body temperature)."
+        ],
+        "workedExamples": [
+          {
+            "question": "A student is given three unlabelled elements X, Y, and Z. X is soft, floats on water, and can be cut with a scalpel. Y is brittle, dull, and exists as a solid, but one of its forms conducts electric current. Z is a lustrous liquid at 25 °C. Identify X, Y, and Z and specify the conductive form of Y.",
+            "solution": "Step 1: Element X has low density (floats on water) and low hardness (cut with scalpel). Hence, X is an alkali metal, most typically Sodium (Na) or Potassium (K). Step 2: Element Y is brittle and dull, characteristic of a non-metal. Its conductive form indicates that Y is Carbon (C), and its conductive form is Graphite. Step 3: Element Z is a lustrous liquid at 25 °C, which uniquely defines Mercury (Hg). Therefore: X = Sodium/Potassium, Y = Carbon (Graphite form), Z = Mercury."
+          }
+        ],
+        "commonMistakes": [
+          "Classifying graphite as a metal because it conducts electricity; it is an allotrope of the non-metal carbon.",
+          "Assuming all metals possess high densities and high melting points, thereby forgetting lithium, sodium, potassium, gallium, and caesium."
+        ],
+        "quickRevision": [
+          "Most malleable and ductile metals: Gold (Au) and Silver (Ag).",
+          "Best conductors of heat: Silver (Ag) > Copper (Cu).",
+          "Poorest conductors of heat among metals: Lead (Pb) and Mercury (Hg).",
+          "Liquid non-metal at room temperature: Bromine (Br₂).",
+          "Soft metals with low densities: Li, Na, K.",
+          "Non-metal with high lustre: Iodine (I₂)."
+        ]
+      }
+    },
+    {
+      "title": "Chemical Properties of Metals and the Reactivity Series",
+      "explanation": "Metals show characteristic chemical behaviors by losing electrons to form positive ions (cations). When burned in air, metals react with oxygen to form metal oxides, which are mostly basic, though some like aluminium oxide and zinc oxide are amphoteric. Metals react with water to form metal hydroxides or oxides along with hydrogen gas. They also react with dilute mineral acids to produce metal salts and hydrogen gas, and displace less reactive metals from their aqueous salt solutions.",
+      "definitions": [
+        {
+          "term": "Amphoteric Oxide",
+          "meaning": "A metal oxide that reacts with both acids and bases to produce salt and water, showing both acidic and basic character."
+        },
+        {
+          "term": "Reactivity Series",
+          "meaning": "An arrangement of metals in the decreasing order of their chemical reactivity."
+        },
+        {
+          "term": "Aqua Regia",
+          "meaning": "A freshly prepared mixture of concentrated hydrochloric acid and concentrated nitric acid in a 3:1 volumetric ratio, capable of dissolving noble metals like gold and platinum."
+        }
+      ],
+      "formulas": [
+        "2Cu + O₂ → 2CuO",
+        "4Al + 3O₂ → 2Al₂O₃",
+        "Al₂O₃ + 6HCl → 2AlCl₃ + 3H₂O",
+        "Al₂O₃ + 2NaOH → 2NaAlO₂ + H₂O",
+        "ZnO + 2NaOH → Na₂ZnO₂ + H₂O",
+        "2Na + 2H₂O → 2NaOH + H₂ + Heat",
+        "Ca + 2H₂O → Ca(OH)₂ + H₂",
+        "3Fe + 4H₂O(g) → Fe₃O₄ + 4H₂",
+        "Fe + CuSO₄ → FeSO₄ + Cu"
+      ],
+      "workedExamples": [
+        {
+          "question": "Write balanced chemical equations showing the amphoteric nature of aluminium oxide (Al₂O₃).",
+          "solution": "Step 1: Reaction of Al₂O₃ as a basic oxide with an acid (hydrochloric acid): Al₂O₃ + 6HCl → 2AlCl₃ + 3H₂O (forming aluminium chloride and water). Step 2: Reaction of Al₂O₃ as an acidic oxide with a strong base (sodium hydroxide): Al₂O₃ + 2NaOH → 2NaAlO₂ + H₂O (forming sodium aluminate and water). These two reactions demonstrate that Al₂O₃ neutralises both acids and bases."
+        },
+        {
+          "question": "Why is hydrogen gas usually not evolved when a metal reacts with dilute nitric acid (HNO₃)? Name two metals that can evolve H₂ with very dilute HNO₃.",
+          "solution": "Step 1: Nitric acid (HNO₃) is a powerful oxidising agent. As soon as hydrogen gas (H₂) is produced, HNO₃ rapidly oxidises it to water (H₂O) and is itself reduced to any of the nitrogen oxides such as N₂O, NO, or NO₂. Step 2: Magnesium (Mg) and manganese (Mn) are the two exceptions; they react with extremely dilute (~1%) HNO₃ to evolve hydrogen gas."
+        }
+      ],
+      "markingTips": [
+        "In reactions involving iron and water, use steam and write Fe₃O₄ (iron(II,III) oxide / triferric tetroxide), not Fe₂O₃ or FeO.",
+        "Ensure the formula of sodium aluminate is written accurately as NaAlO₂ and sodium zincate as Na₂ZnO₂.",
+        "Include the gas evolution symbol or state labels when writing displacement reactions to secure full steps credit."
+      ],
+      "elaborate": {
+        "explanation": "Metal reactivity stems from their electropositive nature—their tendency to shed valence electrons. Highly reactive metals like Potassium (K) and Sodium (Na) react vigorously with cold water, producing exothermic heat that immediately ignites the liberated hydrogen; hence they are stored immersed in kerosene oil. Calcium reacts less violently, and the bubbles of hydrogen stick to its surface, causing it to float. Magnesium does not react with cold water but reacts with hot water to form magnesium hydroxide and hydrogen, also floating due to clinging bubbles. Aluminium, iron, and zinc do not react with cold or hot water; they only react with steam. Metals below hydrogen in the reactivity series (Cu, Hg, Ag, Au) do not displace hydrogen from water or dilute non-oxidising acids.",
+        "steps": [
+          "Step 1: Identify the position of the metal relative to hydrogen in the reactivity series: K > Na > Ca > Mg > Al > Zn > Fe > Pb > [H] > Cu > Hg > Ag > Au.",
+          "Step 2: For reactions with water, determine the state needed (cold water for K, Na, Ca; hot water for Mg; steam for Al, Zn, Fe; no reaction for Pb, Cu, Ag, Au).",
+          "Step 3: For displacement reactions, check if the single metal is positioned strictly higher than the metal present in the aqueous salt solution.",
+          "Step 4: Check if the acid is HNO₃; if so, write H₂O and an oxide of nitrogen unless the metal is Mg or Mn with very dilute acid."
+        ],
+        "workedExamples": [
+          {
+            "question": "A piece of clean iron nail is dipped in a blue copper(II) sulphate solution, while a copper strip is placed into an iron(II) sulphate solution. Describe the observations and write the chemical equation for the feasible reaction.",
+            "solution": "Step 1: Consult the reactivity series: Iron (Fe) is placed above Copper (Cu), making iron more reactive than copper. Step 2: In the first beaker, iron displaces copper from copper sulphate: Fe(s) + CuSO₄(aq) → FeSO₄(aq) + Cu(s). Observation: The blue colour of the copper sulphate solution gradually fades and turns light green due to FeSO₄ formation. A reddish-brown deposit of elemental copper forms on the iron nail. Step 3: In the second beaker containing copper strip in iron sulphate, no reaction occurs because copper is less reactive than iron and cannot displace Fe²⁺ ions: Cu(s) + FeSO₄(aq) → No reaction."
+          }
+        ],
+        "commonMistakes": [
+          "Writing H₂ gas as a product when metals like Zn or Cu react with concentrated or dilute HNO₃.",
+          "Writing the product of the reaction between iron and steam as Fe(OH)₃ or Fe₂O₃ instead of magnetic iron oxide Fe₃O₄.",
+          "Failing to mention that calcium and magnesium float during their reaction with water due to adhering H₂ bubbles."
+        ],
+        "quickRevision": [
+          "Reactivity order: K > Na > Ca > Mg > Al > Zn > Fe > Pb > H > Cu > Hg > Ag > Au.",
+          "Amphoteric oxides: Al₂O₃ and ZnO.",
+          "Metals reacting with cold water: K, Na, Ca.",
+          "Metal reacting with hot water: Mg.",
+          "Metals reacting only with steam: Al, Zn, Fe.",
+          "Metals that do not react with water or steam: Pb, Cu, Ag, Au.",
+          "Metals stored under kerosene: Na and K."
+        ]
+      }
+    },
+    {
+      "title": "Reaction of Metals with Non-metals: Ionic Compounds",
+      "explanation": "Metals react with non-metals by transferring valence electrons from metal atoms to non-metal atoms, allowing both to attain stable noble gas electron configurations. The resulting positively charged ions (cations) and negatively charged ions (anions) are held together by strong electrostatic forces of attraction, forming ionic (or electrovalent) compounds. These compounds have characteristic structural, physical, and electrical properties.",
+      "definitions": [
+        {
+          "term": "Ionic Bond",
+          "meaning": "A chemical bond formed by the complete electrostatic transfer of one or more electrons from an electropositive atom (metal) to an electronegative atom (non-metal)."
+        },
+        {
+          "term": "Electrovalency",
+          "meaning": "The number of electrons lost or gained by an atom during the formation of an ionic bond."
+        },
+        {
+          "term": "Ionic Lattice",
+          "meaning": "A regular, repeating three-dimensional array of alternating cations and anions held firmly by electrostatic forces."
+        }
+      ],
+      "formulas": [
+        "Na → Na⁺ + e⁻",
+        "Cl + e⁻ → Cl⁻",
+        "Na⁺ + Cl⁻ → NaCl",
+        "Mg → Mg²⁺ + 2e⁻",
+        "Cl + e⁻ → Cl⁻",
+        "Mg²⁺ + 2[:Cl:⁻] → MgCl₂"
+      ],
+      "workedExamples": [
+        {
+          "question": "Explain the formation of Magnesium Chloride (MgCl₂) by electron transfer between magnesium (atomic number 12) and chlorine (atomic number 17).",
+          "solution": "Step 1: Write electronic configurations: Mg (Z=12) is 2, 8, 2; Cl (Z=17) is 2, 8, 7. Step 2: Determine electron transfer: Magnesium has 2 valence electrons and needs to lose 2 electrons to achieve an octet: Mg → Mg²⁺ + 2e⁻. Each chlorine atom has 7 valence electrons and needs 1 electron to complete its octet: 2Cl + 2e⁻ → 2Cl⁻. Step 3: Combine ions via electrostatic force: One Mg²⁺ ion combines with two Cl⁻ ions to give MgCl₂: [Mg]²⁺ 2[:Cl:::⁻]."
+        },
+        {
+          "question": "Why do ionic compounds have high melting and boiling points?",
+          "solution": "Step 1: Identify the bonding nature: Ionic compounds consist of closely packed oppositely charged ions held together by extremely strong electrostatic forces of attraction throughout a 3D crystal lattice. Step 2: Relate to thermal energy: A significantly large amount of heat energy is required to break these strong inter-ionic attractions. Therefore, ionic compounds possess high melting and boiling points."
+        }
+      ],
+      "markingTips": [
+        "Always represent dots and crosses differently or clearly distinguish electrons when drawing electron transfer between combining atoms.",
+        "Do not show a covalent dash line (such as Na-Cl) for ionic compounds; enclose ions in square brackets with their net charges displayed outside."
+      ],
+      "elaborate": {
+        "explanation": "Ionic compounds exhibit specific physical properties due to the nature of their electrostatic bond: 1. Physical State: They are hard, crystalline solids due to strong forces of attraction between ions, but are brittle; applying external shear stress forces like charges into proximity, causing lattice cleavage due to repulsive forces. 2. Melting and Boiling Points: Exceptionally high due to the immense energy needed to overcome the ionic lattice. 3. Solubility: Generally soluble in polar solvents like water (which solvates and separates the ions) but insoluble in non-polar organic solvents like kerosene and petrol. 4. Electrical Conductivity: In the solid state, ions are locked into fixed positions within the rigid lattice and cannot move; hence they do not conduct electricity. However, when dissolved in water or melted, the electrostatic lattice collapses, releasing free mobile ions that migrate towards electrodes under an electric field to conduct electricity.",
+        "steps": [
+          "Step 1: Write the atomic numbers and ground state electronic configurations of both elements.",
+          "Step 2: Identify the metal atom as the donor (forms cation) and the non-metal atom as the acceptor (forms anion).",
+          "Step 3: Determine the lowest common ratio of electrons lost to electrons gained to achieve octets.",
+          "Step 4: Draw the Lewis electron-dot representation showing the transfer arrows.",
+          "Step 5: Write the final product in ionic formula notation with correct bracketed charges: e.g., [M]ⁿ⁺ [X]ⁿ⁻."
+        ],
+        "workedExamples": [
+          {
+            "question": "Show the formation of Calcium Oxide (CaO) using electron-dot structures. Given atomic numbers: Ca = 20, O = 8. Explain why solid CaO does not conduct electricity whereas molten CaO does.",
+            "solution": "Step 1: Electronic configurations: Ca (Z = 20) = 2, 8, 8, 2; O (Z = 8) = 2, 6. Step 2: Electron transfer: Calcium loses 2 valence electrons: Ca → Ca²⁺ + 2e⁻. Oxygen needs 2 electrons to complete its valence shell: O + 2e⁻ → O²⁻. Step 3: Lewis dot diagram: Ca: + :O::: (with 6 dots) → [Ca]²⁺[:O::::]²⁻ → CaO. Step 4: Conductivity explanation: In solid CaO, Ca²⁺ and O²⁻ ions are firmly bound at lattice sites by strong electrostatic forces, with no free ions available to move and carry charge. In the molten state, thermal energy disrupts the lattice, enabling Ca²⁺ and O²⁻ ions to move freely under an applied voltage, thereby conducting electric current."
+          }
+        ],
+        "commonMistakes": [
+          "Writing that ionic solids conduct electricity because they have 'free electrons'; current in ionic systems is carried solely by mobile ions, not electrons.",
+          "Neglecting to put brackets and correct ionic charges on the non-metal anion in Lewis structures.",
+          "Stating that ionic compounds dissolve in kerosene; they are insoluble in non-polar solvents."
+        ],
+        "quickRevision": [
+          "Bond type: Electrostatic attraction between positive cations and negative anions.",
+          "Physical state: Hard, crystalline, and brittle solids.",
+          "Melting/Boiling points: High (strong electrostatic forces).",
+          "Solubility: Soluble in polar solvents (water); insoluble in non-polar solvents (kerosene, petrol).",
+          "Conductivity: Non-conductors in solid state; good conductors in aqueous solution and molten state."
+        ]
+      }
+    },
+    {
+      "title": "Occurrence and Extraction of Metals (Metallurgy)",
+      "explanation": "Metals are found in the Earth's crust either in the native (free) state or as chemical compounds. Metallurgy encompasses the scientific and technological processes used to extract pure metals economically from their ores. Extraction strategies depend directly on the metal's position in the reactivity series: metals at the bottom are extracted by thermal reduction; metals in the middle by reduction using carbon or aluminium; and metals at the top by electrolytic reduction.",
+      "definitions": [
+        {
+          "term": "Mineral",
+          "meaning": "Naturally occurring inorganic elements or compounds found in the Earth's crust."
+        },
+        {
+          "term": "Ore",
+          "meaning": "A mineral from which a metal can be extracted profitably, conveniently, and on a commercial scale."
+        },
+        {
+          "term": "Gangue",
+          "meaning": "The undesirable earthy, sandy, and rocky impurities (such as silica, clay) associated with an ore in deposits."
+        },
+        {
+          "term": "Roasting",
+          "meaning": "The process of heating a concentrated sulphide ore strongly in the presence of excess air to convert it into a metal oxide."
+        },
+        {
+          "term": "Calcination",
+          "meaning": "The process of heating a concentrated carbonate or hydrated ore strongly in limited supply or complete absence of air to convert it into a metal oxide."
+        },
+        {
+          "term": "Thermite Reaction",
+          "meaning": "The highly exothermic reduction of a metal oxide (such as iron(III) oxide) by aluminium powder, producing the metal in a molten state."
+        }
+      ],
+      "formulas": [
+        "2HgS + 3O₂ + Heat → 2HgO + 2SO₂",
+        "2HgO + Heat → 2Hg + O₂",
+        "2ZnS + 3O₂ + Heat → 2ZnO + 2SO₂",
+        "ZnCO₃ + Heat → ZnO + CO₂",
+        "ZnO + C → Zn + CO",
+        "Fe₂O₃ + 2Al → 2Fe(l) + Al₂O₃ + Heat",
+        "3MnO₂ + 4Al → 3Mn(l) + 2Al₂O₃ + Heat",
+        "Cathode (Electrolytic Reduction): Na⁺ + e⁻ → Na",
+        "Anode (Electrolytic Reduction): 2Cl⁻ → Cl₂ + 2e⁻",
+        "Anode (Refining Cu): Cu(s) → Cu²⁺(aq) + 2e⁻",
+        "Cathode (Refining Cu): Cu²⁺(aq) + 2e⁻ → Cu(s)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Differentiate between Roasting and Calcination using suitable balanced chemical equations for zinc ores.",
+          "solution": "Step 1: Distinguish roasting and calcination: Roasting is applied to sulphide ores in the presence of excess oxygen, releasing sulphur dioxide (SO₂) gas. Calcination is applied to carbonate ores in the absence or limited supply of oxygen, releasing carbon dioxide (CO₂) gas. Step 2: Chemical equation for roasting zinc blende (ZnS): 2ZnS(s) + 3O₂(g) + Heat → 2ZnO(s) + 2SO₂(g). Step 3: Chemical equation for calcination of calamine (ZnCO₃): ZnCO₃(s) + Heat → ZnO(s) + CO₂(g)."
+        },
+        {
+          "question": "Why can highly reactive metals like sodium, magnesium, and aluminium not be extracted from their oxides by heating with carbon?",
+          "solution": "Step 1: Compare chemical affinities: Highly reactive metals (K, Na, Ca, Mg, Al) have a far greater chemical affinity for oxygen than carbon has. Step 2: Conclude reduction feasibility: Carbon is unable to remove oxygen from these stable oxides. Hence, they cannot be reduced by carbon and must instead be extracted by electrolytic reduction of their molten chlorides or oxides."
+        }
+      ],
+      "markingTips": [
+        "Clearly indicate 'presence of excess air' for roasting and 'limited/absence of air' for calcination to prevent mark deductions.",
+        "In the electrolytic refining of copper, explicitly identify: Anode = Impure copper; Cathode = Strip of pure copper; Electrolyte = Acidified copper sulphate solution."
+      ],
+      "elaborate": {
+        "explanation": "Metallurgical steps depend on reactivity: 1. Low Reactivity Metals (e.g., Hg, Cu): Extracted simply by heating their sulphide ores in air. Cinnabar (HgS) is first roasted to HgO, which spontaneously decomposes on further heating into liquid mercury. 2. Medium Reactivity Metals (e.g., Fe, Zn, Pb): Occur mainly as sulphides or carbonates. They are first converted to oxides via roasting or calcination because oxides are far easier to reduce. Reduction is then performed using reducing agents like carbon (coke) or reactive metals like aluminium. The thermite reaction (Fe₂O₃ + 2Al) produces so much heat that iron melts, making it useful for joining railway tracks or cracked machine parts. 3. High Reactivity Metals (e.g., Na, Mg, Al): Extracted exclusively by electrolytic reduction of molten salts (e.g., molten NaCl). Aqueous solutions cannot be used because water would be reduced at the cathode instead of the metal ion. 4. Refining: Crude metals are purified by electrolytic refining. In copper refining, impure copper is the anode, pure copper is the cathode, and acidified CuSO₄ is the electrolyte. Pure copper transfers to the cathode, while soluble impurities enter the solution and insoluble impurities settle as 'anode mud'.",
+        "steps": [
+          "Step 1: Crushing and concentration of ore to remove rocky gangue.",
+          "Step 2: Classify ore based on metal reactivity (low, medium, or high).",
+          "Step 3: Convert ore to oxide (use roasting for sulphides, calcination for carbonates).",
+          "Step 4: Reduce oxide to crude metal (use thermal decomposition for low reactivity; carbon or aluminium reduction for medium reactivity; molten electrolysis for high reactivity).",
+          "Step 5: Purify crude metal using electrolytic refining."
+        ],
+        "workedExamples": [
+          {
+            "question": "During the electrolytic refining of an impure copper metal: (a) Name the materials used for the anode and the cathode. (b) Name the electrolyte. (c) Write the reactions occurring at both electrodes. (d) What happens to soluble and insoluble impurities?",
+            "solution": "Step 1: Electrode identification: (a) Anode = Thick block of impure copper; Cathode = Thin strip of pure copper. Step 2: Electrolyte identification: (b) Acidified aqueous solution of Copper(II) sulphate (CuSO₄ + dilute H₂SO₄). Step 3: Electrode reactions: (c) At the Anode (Oxidation): Cu(s) → Cu²⁺(aq) + 2e⁻; At the Cathode (Reduction): Cu²⁺(aq) + 2e⁻ → Cu(s). Step 4: Fate of impurities: (d) Soluble impurities dissolve into the electrolyte solution; insoluble impurities (containing noble metals like Ag, Au, Pt) fall to the bottom below the anode and collect as 'anode mud'."
+          }
+        ],
+        "commonMistakes": [
+          "Attempting the electrolytic reduction of sodium using aqueous sodium chloride; H₂ gas evolves at the cathode instead of sodium metal because hydrogen is easier to reduce than sodium.",
+          "Swapping the anode and cathode configurations in electrolytic refining diagrams.",
+          "Forgetting that aluminium in the thermite process acts as a reducing agent, not as a fuel."
+        ],
+        "quickRevision": [
+          "Extraction of cinnabar (HgS): 2HgS + 3O₂ → 2HgO + 2SO₂; 2HgO + Heat → 2Hg + O₂.",
+          "Roasting: Sulphide ore + O₂ → Oxide + SO₂.",
+          "Calcination: Carbonate ore + Heat → Oxide + CO₂.",
+          "Thermite reaction: Fe₂O₃ + 2Al → 2Fe(l) + Al₂O₃ + Heat (used for railway track welding).",
+          "Electrolytic refining of Cu: Anode = Impure Cu; Cathode = Pure Cu; Residue = Anode mud."
+        ]
+      }
+    },
+    {
+      "title": "Corrosion and Its Prevention",
+      "explanation": "Corrosion is the slow, unintended chemical or electrochemical destruction of metal surfaces when exposed to environmental agents such as moisture, air (oxygen), and acidic gases. The most prevalent form is the rusting of iron, which requires both oxygen and water. Other metals also corrode: copper develops a green patina of basic copper carbonate, and silver tarnishes to form a black surface film of silver sulphide. Corrosion can be prevented using protective barriers, sacrificial protection, and alloying.",
+      "definitions": [
+        {
+          "term": "Corrosion",
+          "meaning": "The natural degradation of refined metals into chemically stable oxides, hydroxides, or sulphides through reaction with atmospheric gases and moisture."
+        },
+        {
+          "term": "Rust",
+          "meaning": "A loose, reddish-brown flaky substance composed of hydrated iron(III) oxide with the general chemical formula Fe₂O₃·xH₂O."
+        },
+        {
+          "term": "Galvanisation",
+          "meaning": "A metallurgical method of protecting iron and steel from rusting by coating them with a thin sacrificial layer of molten zinc."
+        },
+        {
+          "term": "Alloy",
+          "meaning": "A homogeneous mixture of two or more metals, or a metal and a non-metal, prepared to enhance mechanical properties and corrosion resistance."
+        },
+        {
+          "term": "Amalgam",
+          "meaning": "Any alloy in which one of the constituent metals is mercury."
+        }
+      ],
+      "formulas": [
+        "4Fe + 3O₂ + 2xH₂O → 2Fe₂O₃·xH₂O",
+        "2Cu + O₂ + CO₂ + H₂O → CuCO₃·Cu(OH)₂",
+        "2Ag + H₂S → Ag₂S + H₂"
+      ],
+      "workedExamples": [
+        {
+          "question": "A copper vessel gradually loses its shiny brown surface and acquires a green coating when exposed to air. Name the green substance and explain its chemical formation.",
+          "solution": "Step 1: Identify the atmospheric components reacting with copper: Copper slowly reacts with moist carbon dioxide, oxygen, and water vapour present in air. Step 2: Name the resulting product: The green coating is basic copper carbonate, a mixture represented chemically as CuCO₃·Cu(OH)₂. Step 3: Write the reaction equation: 2Cu(s) + H₂O(l) + CO₂(g) + O₂(g) → CuCO₃·Cu(OH)₂(s)."
+        },
+        {
+          "question": "Why does galvanised iron resist rusting even after the protective zinc layer is scratched or broken?",
+          "solution": "Step 1: Compare electrode reactivities: Zinc (Zn) is more reactive (higher in the reactivity series) than iron (Fe). Step 2: Explain sacrificial protection: Even if the outer zinc layer is scratched, zinc continues to oxidise preferentially before iron (Zn → Zn²⁺ + 2e⁻). The zinc sacrifices itself to provide cathodic protection to the underlying iron, thereby preventing iron from oxidising to rust."
+        }
+      ],
+      "markingTips": [
+        "Write the exact formula of rust as Fe₂O₃·xH₂O; writing only Fe₂O₃ or FeO results in mark deductions.",
+        "Always specify the alloy constituents alongside their practical properties (e.g., Solder = Lead + Tin, characterised by a low melting point)."
+      ],
+      "elaborate": {
+        "explanation": "The corrosion of metals depends on their chemical reactivity and environment: 1. Iron: Rusting requires the simultaneous presence of both liquid water (or water vapour) and oxygen gas. This is demonstrated using three test tubes: Tube A (iron nail in contact with both air and water) rusts; Tube B (iron nail in boiled distilled water sealed with an oil layer to exclude dissolved air) does not rust; Tube C (iron nail sealed in dry air with anhydrous calcium chloride as a desiccant) does not rust. 2. Silver: Silver does not react directly with atmospheric oxygen, but reacts with trace hydrogen sulphide (H₂S) gas in polluted air to form a black layer of silver sulphide (Ag₂S). 3. Prevention Methods: Surface coating with paint, grease, or enamel creates a physical barrier. Galvanisation coats steel/iron with zinc. Tin plating provides a non-toxic barrier for food cans. Alloying modifies the chemical properties permanently: Pure iron is very soft and stretches easily when hot, but adding 0.05% carbon makes it hard and strong. Stainless steel (Iron + Nickel + Chromium) is hard and never rusts under ordinary conditions.",
+        "steps": [
+          "Step 1: Identify the metal undergoing atmospheric exposure (Fe, Cu, or Ag).",
+          "Step 2: Determine the reacting environmental gas: O₂ + H₂O for Fe (rusting); CO₂ + H₂O + O₂ for Cu (green patina); H₂S for Ag (black tarnish).",
+          "Step 3: Select an appropriate prevention strategy: Barrier method (paint/grease), sacrificial coating (galvanisation), or material modification (alloying).",
+          "Step 4: For alloys, recall the specific compositions: Steel (Fe + C), Stainless Steel (Fe + Ni + Cr), Brass (Cu + Zn), Bronze (Cu + Sn), Solder (Pb + Sn)."
+        ],
+        "workedExamples": [
+          {
+            "question": "State the composition and one distinctive property for each of the following alloys: (a) Brass, (b) Bronze, (c) Solder, (d) Stainless Steel.",
+            "solution": "Step 1: Brass: Composition is Copper (Cu, ~70%) and Zinc (Zn, ~30%). Distinctive property: Malleable, decorative, more corrosion-resistant than pure copper, and non-magnetic. Step 2: Bronze: Composition is Copper (Cu, ~90%) and Tin (Sn, ~10%). Distinctive property: Highly ductile, tough, resistant to corrosion by seawater, and rings sonorously (used for statues, medals, and bells). Step 3: Solder: Composition is Lead (Pb, ~50%) and Tin (Sn, ~50%). Distinctive property: Remarkably low melting point, making it suitable for welding electrical wires. Step 4: Stainless Steel: Composition is Iron (Fe, ~74%), Chromium (Cr, ~18%), and Nickel (Ni, ~8%) with trace Carbon. Distinctive property: High tensile strength, high hardness, and completely resistant to rusting."
+          }
+        ],
+        "commonMistakes": [
+          "Believing that iron rusts in boiled water without an oil seal; boiled water still absorbs atmospheric air unless sealed with a layer of oil.",
+          "Confusing the composition of Brass (Cu + Zn) with Bronze (Cu + Sn).",
+          "Assuming that 24-carat pure gold is used for making daily ornaments; 24-carat gold is too soft, so 22-carat gold (alloyed with 2 parts copper or silver) is used instead."
+        ],
+        "quickRevision": [
+          "Rust formula: Fe₂O₃·xH₂O (hydrated ferric oxide).",
+          "Necessary conditions for rusting: Simultaneous presence of oxygen (air) and water (moisture).",
+          "Green coating on copper: CuCO₃·Cu(OH)₂ (basic copper carbonate).",
+          "Black coating on silver: Ag₂S (silver sulphide).",
+          "Galvanisation: Coating iron with Zinc (Zn).",
+          "Brass: Cu + Zn; Bronze: Cu + Sn; Solder: Pb + Sn (low melting point).",
+          "Pure gold = 24 carats; Jewellery gold = 22 carats (22 parts Au + 2 parts Cu/Ag)."
+        ]
+      }
+    }
+  ]
+}

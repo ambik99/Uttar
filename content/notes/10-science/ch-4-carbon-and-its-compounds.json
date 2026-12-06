@@ -1,0 +1,433 @@
+{
+  "version": 1,
+  "subjectId": "10-science",
+  "chapter": "Ch 4: Carbon and its Compounds",
+  "language": "english",
+  "summary": "This chapter covers the covalent bonding and unique versatile nature of carbon, including catenation and tetravalency, which give rise to a vast variety of organic compounds. It details the classification, homologous series, and IUPAC nomenclature of hydrocarbons and functional groups, along with their key chemical properties such as combustion, oxidation, addition, and substitution. Finally, it explores the preparation, properties, and reactions of ethanol and ethanoic acid, concluding with the micelle mechanism and cleansing action of soaps and synthetic detergents.",
+  "topics": [
+    {
+      "title": "Bonding in Carbon: The Covalent Bond and Allotropes",
+      "explanation": "Carbon has an atomic number of 6 with an electronic configuration of (2, 4). To achieve a stable noble gas configuration, it cannot gain four electrons to form C⁴⁻ because a nucleus with 6 protons cannot stably hold 10 electrons, nor can it lose four electrons to form C⁴⁺ because an extraordinarily large amount of ionization energy is required. Consequently, carbon overcomes this limitation by sharing its valence electrons with other carbon atoms or atoms of other elements, resulting in covalent bonds. Covalently bonded molecules possess strong intramolecular bonds within the molecule but relatively weak intermolecular forces, which accounts for their characteristically low melting points, low boiling points, and non-conducting nature due to the absence of free ions or electrons. Carbon also exhibits allotropy, existing in diverse structural forms such as diamond, graphite, and buckminsterfullerene (C₆₀). In diamond, each carbon atom is bonded tetrahedrally to four other carbon atoms forming a rigid, hard three-dimensional network. In graphite, each carbon atom is bonded to three others in hexagonal layers held by weak van der Waals forces, leaving one free valence electron per atom that renders graphite an excellent conductor of electricity.",
+      "definitions": [
+        {
+          "term": "Covalent Bond",
+          "meaning": "A chemical bond formed by the mutual sharing of one or more pairs of electrons between two atoms to achieve a stable electronic configuration."
+        },
+        {
+          "term": "Allotropy",
+          "meaning": "The property of an element to exist in two or more different physical forms in the same physical state, having identical chemical properties but different physical structures."
+        },
+        {
+          "term": "Fullerene",
+          "meaning": "An allotrope of carbon consisting of carbon atoms arranged in soccer-ball-like spherical cages, the most prominent being buckminsterfullerene (C₆₀)."
+        }
+      ],
+      "formulas": [
+        "Single covalent bond: 1 shared pair of electrons (e.g., H–H in H₂)",
+        "Double covalent bond: 2 shared pairs of electrons (e.g., O=O in O₂)",
+        "Triple covalent bond: 3 shared pairs of electrons (e.g., N≡N in N₂)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Explain why diamond has a very high melting point, whereas graphite is soft and slippery. Support your answer with their structural differences.",
+          "solution": "In diamond, each carbon atom is covalently bonded to four other carbon atoms in a compact, rigid three-dimensional tetrahedral lattice. Breaking this extensive network of strong covalent bonds requires an enormous amount of thermal energy, giving diamond an exceptionally high melting point. In contrast, graphite consists of planar hexagonal layers where each carbon atom is bonded to only three others. The individual two-dimensional layers are held together by weak intermolecular van der Waals forces, allowing them to slide over one another easily under mechanical pressure, which makes graphite soft, slippery, and suitable as a solid lubricant."
+        },
+        {
+          "question": "Draw the electron dot structure of a molecule of water (H₂O) and state the number of covalent bonds present.",
+          "solution": "Oxygen has an atomic number of 8 with valence electrons = 6. Hydrogen has an atomic number of 1 with valence electron = 1. The oxygen atom shares one electron with each of the two hydrogen atoms to complete its octet (8 electrons), while each hydrogen atom completes its duplet (2 electrons). Representation: H : Ö : H (with two lone pairs of non-bonding electrons remaining on the oxygen atom). Therefore, there are 2 single covalent bonds and 2 lone pairs in a water molecule."
+        }
+      ],
+      "markingTips": [
+        "In electron dot structures, always verify and show both shared electron pairs and unshared lone pairs (for example, two lone pairs on oxygen in H₂O).",
+        "When explaining why carbon cannot form C⁴⁺ or C⁴⁻, explicitly mention both factors: the energy barrier of removing 4 electrons and the inability of 6 protons to hold 10 electrons."
+      ],
+      "elaborate": {
+        "explanation": "Covalent bonding allows elements with intermediate electronegativities to attain stable octets without extreme energetic penalties. Carbon atoms can form single, double, or triple covalent bonds with other carbon atoms or heteroatoms like nitrogen, oxygen, and sulfur. In allotropes, structural arrangement dictates physical behaviour: diamond is the hardest natural substance known because of its uniform sp³-like 3D tetrahedral framework with no mobile electrons, making it an electrical insulator. Graphite features hexagonal sheets where each carbon shares electrons with three neighbours, leaving the fourth valence electron delocalized along the layers; these mobile electrons facilitate electrical conductivity along the plane. Fullerenes represent molecular allotropes; C₆₀ contains 20 six-membered rings and 12 five-membered rings arranged in a truncated icosahedron.",
+        "steps": [
+          "Determine the valence electrons of each participating atom using their atomic numbers.",
+          "Identify the central atom (typically carbon, or the atom requiring the most electrons to complete its valence shell).",
+          "Arrange outer atoms symmetrically around the central atom and place one shared pair of dots/crosses per single bond.",
+          "Add double or triple shared pairs if atoms still have incomplete octets after single bonding.",
+          "Distribute the remaining non-bonding valence electrons as lone pairs to ensure every hydrogen has 2 electrons and all other atoms have 8 electrons."
+        ],
+        "workedExamples": [
+          {
+            "question": "Illustrate the formation of a nitrogen molecule (N₂) using an electron dot structure and calculate the total number of shared electrons.",
+            "solution": "Nitrogen has atomic number 7 with electronic configuration (2, 5). Each nitrogen atom needs 3 electrons to complete its octet. Two nitrogen atoms mutually share 3 pairs of electrons: :N:::N: or :N≡N:. The total number of shared pairs is 3, which equals 6 shared electrons forming one stable triple covalent bond, with one non-bonding lone pair on each nitrogen atom."
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting to show non-bonding valence electrons (lone pairs) on heteroatoms such as oxygen in H₂O or nitrogen in NH₃.",
+          "Stating that graphite conducts electricity because it has free ions, whereas it conducts solely due to delocalized, free electrons between planar sheets."
+        ],
+        "quickRevision": [
+          "Carbon is tetravalent and forms covalent bonds exclusively via electron sharing.",
+          "C⁴⁺ is energetically impossible; C⁴⁻ is electrostatically unstable for 6 nuclear protons.",
+          "Diamond: tetrahedral 3D network, electrical insulator, hardest natural substance.",
+          "Graphite: hexagonal layers, weak interlayer forces, slippery solid lubricant, good electrical conductor."
+        ]
+      }
+    },
+    {
+      "title": "Versatile Nature of Carbon, Hydrocarbons, and Isomerism",
+      "explanation": "The enormous number of organic compounds (numbering over several millions) arises primarily from two unique properties of carbon: catenation and tetravalency. Catenation is the remarkable ability of carbon atoms to form strong, stable covalent bonds with other carbon atoms, producing long linear chains, branched chains, or closed cyclic rings. Carbon exhibits the strongest catenation among all elements because the C–C single bond is extremely strong and stable due to carbon's small atomic size, which allows the nucleus to hold shared electron pairs tightly. Its tetravalency allows it to bond simultaneously with four other monovalent atoms or groups. Hydrocarbons are organic compounds composed entirely of hydrogen and carbon. They are classified into saturated hydrocarbons (alkanes), in which all carbon-carbon bonds are single bonds, and unsaturated hydrocarbons (alkenes and alkynes), which contain at least one carbon-carbon double or triple bond respectively. Compounds sharing identical molecular formulas but possessing distinct structural arrangements of atoms are defined as structural isomers.",
+      "definitions": [
+        {
+          "term": "Catenation",
+          "meaning": "The unique property of an element to form covalent bonds with other atoms of the same element, leading to chains, branches, or rings."
+        },
+        {
+          "term": "Tetravalency",
+          "meaning": "The state of having four valence electrons available for covalent chemical bonding."
+        },
+        {
+          "term": "Saturated Hydrocarbon",
+          "meaning": "A hydrocarbon containing only single covalent bonds between adjacent carbon atoms."
+        },
+        {
+          "term": "Unsaturated Hydrocarbon",
+          "meaning": "A hydrocarbon containing at least one carbon-carbon double bond or triple bond."
+        },
+        {
+          "term": "Structural Isomerism",
+          "meaning": "The phenomenon wherein compounds have identical molecular formulas but different structural formulas."
+        }
+      ],
+      "formulas": [
+        "General formula of Alkanes: CₙH₂ₙ₊₂ (where n ≥ 1)",
+        "General formula of Alkenes: CₙH₂ₙ (where n ≥ 2)",
+        "General formula of Alkynes: CₙH₂ₙ₋₂ (where n ≥ 2)",
+        "General formula of Cycloalkanes: CₙH₂ₙ (where n ≥ 3)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Draw and name all the structural isomers of butane (C₄H₁₀).",
+          "solution": "Butane has two structural isomers: 1. Straight-chain isomer: n-Butane (or butane), structural formula: CH₃–CH₂–CH₂–CH₃. 2. Branched-chain isomer: 2-Methylpropane (or isobutane), where three carbon atoms form the parent chain and one methyl branch is on carbon-2, structural formula: CH₃–CH(CH₃)–CH₃. Both have the identical molecular formula C₄H₁₀."
+        },
+        {
+          "question": "Write the molecular formula and structural formula of cyclohexane and benzene. State the number of single and double bonds in benzene.",
+          "solution": "Cyclohexane has the molecular formula C₆H₁₂; its structure is a closed ring of 6 carbon atoms each bonded to 2 hydrogen atoms by single covalent bonds (total 18 single bonds). Benzene has the molecular formula C₆H₆; its structure is a six-membered hexagonal carbon ring with alternating single and double bonds. In a benzene molecule, there are 9 single covalent bonds (6 C–H bonds and 3 C–C bonds) and 3 double covalent bonds (3 C=C bonds), totaling 12 covalent bonds."
+        }
+      ],
+      "markingTips": [
+        "Remember that isomerism starts only from butane (C₄H₁₀). Methane, ethane, and propane do not form structural isomers because their carbons cannot be rearranged into branches.",
+        "Always write complete expanded or condensed structural formulas showing all hydrogens when answering isomer questions."
+      ],
+      "elaborate": {
+        "explanation": "The stability of carbon compounds compared to silicon compounds illustrates the role of atomic radius in catenation. Silicon forms chains with hydrogen up to 7 or 8 atoms (silanes), but these bonds are weak, reactive, and unstable due to silicon's larger atomic radius. In contrast, the C–C bond energy is exceptionally high (approx. 348 kJ/mol), making carbon chains completely inert to spontaneous breakdown under normal conditions. Unsaturated hydrocarbons are considerably more chemically reactive than saturated alkanes because the second and third bonds of multiple bonds have weaker orbital overlap and readily undergo addition reactions. Structural isomers display distinct physical properties such as boiling points and melting points because branching decreases the molecular surface area, thereby weakening intermolecular van der Waals forces.",
+        "steps": [
+          "To draw structural isomers of an alkane CₙH₂ₙ₊₂: First, draw the longest continuous straight carbon chain with all n carbon atoms.",
+          "Reduce the parent chain length by one carbon atom (n - 1) and attach the remaining single carbon as a methyl group (–CH₃) to internal positions (carbon-2, carbon-3, etc.), avoiding the terminal ends.",
+          "Shift the methyl branch across symmetrical non-terminal positions to identify distinct isomers.",
+          "Reduce the parent chain length by two carbon atoms (n - 2) and attach two methyl groups or one ethyl group at valid internal positions.",
+          "Complete the four valencies of every carbon atom by attaching the appropriate number of hydrogen atoms."
+        ],
+        "workedExamples": [
+          {
+            "question": "Draw all structural isomers of pentane (C₅H₁₂) and give their IUPAC names.",
+            "solution": "Pentane has three structural isomers: 1. Pentane (n-pentane): CH₃–CH₂–CH₂–CH₂–CH₃. 2. 2-Methylbutane (isopentane): CH₃–CH(CH₃)–CH₂–CH₃ (a four-carbon parent chain with a methyl branch at C-2). 3. 2,2-Dimethylpropane (neopentane): C(CH₃)₄ (a three-carbon parent chain with two methyl branches at C-2)."
+          }
+        ],
+        "commonMistakes": [
+          "Drawing bent or curved chains and treating them as different isomers; rotating a single bond does not alter connectivity.",
+          "Attaching branches to the terminal carbon atoms (C-1 or C-n), which merely extends the main continuous chain."
+        ],
+        "quickRevision": [
+          "Catenation + Tetravalency = Millions of organic compounds.",
+          "Alkanes: CₙH₂ₙ₊₂ (single bonds, saturated).",
+          "Alkenes: CₙH₂ₙ (double bond, unsaturated).",
+          "Alkynes: CₙH₂ₙ₋₂ (triple bond, unsaturated).",
+          "Pentane has 3 isomers: pentane, 2-methylbutane, and 2,2-dimethylpropane."
+        ]
+      }
+    },
+    {
+      "title": "Functional Groups, Homologous Series, and Nomenclature",
+      "explanation": "In hydrocarbon chains, one or more hydrogen atoms can be replaced by other heteroatoms such as oxygen, nitrogen, sulfur, or halogens. A heteroatom or a specific group of atoms containing heteroatoms that confers characteristic chemical properties to an organic compound, regardless of the length and nature of the carbon chain, is called a functional group. A homologous series is a family of organic compounds containing the same functional group, sharing the same general molecular formula, and having identical chemical properties. Consecutive members of any homologous series differ from each other by a single –CH₂– (methylene) unit and by a molecular mass of 14 u. As the molecular mass increases within a homologous series, a gradual gradation in physical properties is observed; for example, boiling points, melting points, and densities increase systematically due to stronger intermolecular forces, while solubility in water typically decreases as the non-polar hydrocarbon chain lengthens.",
+      "definitions": [
+        {
+          "term": "Heteroatom",
+          "meaning": "An atom other than carbon or hydrogen (such as oxygen, chlorine, bromine, or nitrogen) that replaces hydrogen in a hydrocarbon chain."
+        },
+        {
+          "term": "Functional Group",
+          "meaning": "An atom or group of bonded atoms that defines the chemical reactivity and properties of a particular organic compound."
+        },
+        {
+          "term": "Homologous Series",
+          "meaning": "A series of structurally related organic compounds with the same functional group, where successive members differ by a –CH₂– unit."
+        }
+      ],
+      "formulas": [
+        "Haloalkane: –X (–Cl, –Br, –I), Prefix: 'chloro-', 'bromo-'",
+        "Alcohol: –OH, Suffix: '-ol'",
+        "Aldehyde: –CHO (–C(=O)H), Suffix: '-al'",
+        "Ketone: >C=O (–C(=O)–), Suffix: '-one'",
+        "Carboxylic Acid: –COOH (–C(=O)OH), Suffix: '-oic acid'"
+      ],
+      "workedExamples": [
+        {
+          "question": "A compound has the molecular formula C₃H₆O. Write the structural formulas and IUPAC names of two functional isomers representing an aldehyde and a ketone.",
+          "solution": "Molecular formula C₃H₆O: 1. Aldehyde isomer: CH₃–CH₂–CHO, IUPAC Name: Propanal (functional group –CHO is terminal at carbon-1). 2. Ketone isomer: CH₃–CO–CH₃, IUPAC Name: Propanone (functional group >C=O is non-terminal at carbon-2). Both compounds have the same molecular formula C₃H₆O but possess different functional groups, exhibiting functional isomerism."
+        },
+        {
+          "question": "Identify which of the following compounds belong to the same homologous series: CH₄, C₂H₆, C₂H₄, C₃H₆, C₄H₁₀, C₃H₄.",
+          "solution": "We group compounds by comparing them to the general hydrocarbon formulas: 1. Alkanes (CₙH₂ₙ₊₂): CH₄ (n=1), C₂H₆ (n=2), and C₄H₁₀ (n=4) belong to the alkane homologous series. 2. Alkenes (CₙH₂ₙ): C₂H₄ (n=2) and C₃H₆ (n=3) belong to the alkene homologous series. 3. Alkynes (CₙH₂ₙ₋₂): C₃H₄ (n=3) belongs to the alkyne homologous series."
+        }
+      ],
+      "markingTips": [
+        "When naming aldehydes, carboxylic acids, and ketones, always include the functional group carbon atom in the total count of the parent carbon chain.",
+        "Propanone is the simplest possible ketone; a ketone must have at least 3 carbon atoms because the carbonyl group (>C=O) must be flanked by two carbon atoms."
+      ],
+      "elaborate": {
+        "explanation": "Homologous series demonstrate uniformity in organic chemistry. Since chemical reactivity is governed entirely by the functional group, all members of a series undergo identical types of chemical transformations (for example, all alcohols react with sodium to evolve hydrogen gas). Physical properties, however, depend on molecular mass and surface area. With each added –CH₂– group, the molecular mass increases by 14 u (Carbon = 12 u, 2 × Hydrogen = 2 u). This mass increment increases the total number of electrons, enhancing London dispersion forces between molecules, which consistently elevates boiling and melting points. For nomenclature, IUPAC rules require identifying the longest carbon chain containing the principal functional group, numbering the chain from the end closest to the functional group, and replacing the terminal '-e' of the alkane name with the specific functional suffix.",
+        "steps": [
+          "Identify the principal functional group present in the molecule to determine the suffix or prefix.",
+          "Find the longest continuous carbon chain containing the carbon atom of the functional group (if applicable); this defines the root word (meth-, eth-, prop-, but-, pent-, hex-).",
+          "Number the carbon chain from the end that gives the functional group carbon or substituent the lowest possible locant number.",
+          "Identify any alkyl branches or halo-substituents and assign them position numbers.",
+          "Combine prefixes, root word, primary suffix (-an-, -en-, -yn-), and secondary suffix (e.g., -ol, -al, -oic acid), dropping the terminal 'e' of '-ane' if the suffix begins with a vowel."
+        ],
+        "workedExamples": [
+          {
+            "question": "Name the following organic compounds according to IUPAC nomenclature: (i) CH₃–CH₂–CH₂–CHO, (ii) CH₃–CH(OH)–CH₃, (iii) CH₃–CH₂–COOH, (iv) CH₃–C≡C–H.",
+            "solution": "(i) CH₃–CH₂–CH₂–CHO has 4 carbons including the –CHO carbon, no double bonds in the parent chain, and an aldehyde suffix '-al': Butanal. (ii) CH₃–CH(OH)–CH₃ has a 3-carbon parent chain with an –OH group on carbon-2: Propan-2-ol. (iii) CH₃–CH₂–COOH has 3 carbons including the –COOH carbon, single bonds, and a carboxylic suffix '-oic acid': Propanoic acid. (iv) CH₃–C≡C–H has 3 carbons with a triple bond: Propyne."
+          }
+        ],
+        "commonMistakes": [
+          "Naming CH₃–CHO as 'methanal' instead of 'ethanal'; students often fail to count the carbon inside the –CHO functional group.",
+          "Writing 'propanoic acid' as C₃H₇COOH instead of C₂H₅COOH; C₃H₇COOH actually has 4 carbons (butanoic acid)."
+        ],
+        "quickRevision": [
+          "Homologues differ by a –CH₂– group and a molecular mass of 14 u.",
+          "Chemical properties remain similar; physical properties show a regular gradation.",
+          "Aldehydes (–CHO) and Carboxylic acids (–COOH) are always terminal functional groups (carbon-1).",
+          "Ketones (>C=O) require a minimum of 3 carbon atoms (simplest: propanone)."
+        ]
+      }
+    },
+    {
+      "title": "Chemical Properties of Carbon Compounds",
+      "explanation": "Carbon compounds undergo four primary chemical reactions: combustion, oxidation, addition, and substitution. During combustion, carbon and its compounds burn in oxygen to produce carbon dioxide, water vapour, heat, and light. Saturated hydrocarbons undergo complete combustion with a clean, non-sooty blue flame, whereas unsaturated hydrocarbons burn with a yellow, smoky flame due to unburnt carbon particles (soot) caused by higher carbon percentages. Incomplete combustion of saturated hydrocarbons due to restricted air supply also yields a sooty flame and toxic carbon monoxide. Oxidation involves the forced chemical addition of oxygen using strong oxidizing agents: alcohols are oxidized to carboxylic acids using alkaline potassium permanganate (KMnO₄) or acidified potassium dichromate (K₂Cr₂O₇) with heating. Addition reactions occur exclusively in unsaturated hydrocarbons, where reagents such as hydrogen gas add across double or triple bonds in the presence of catalysts like nickel (Ni) or palladium (Pd) to yield saturated hydrocarbons; this reaction is industrially employed in the hydrogenation of vegetable oils. Substitution reactions are characteristic of saturated hydrocarbons: in the presence of sunlight, chlorine atoms sequentially replace hydrogen atoms one by one in a rapid photochemical process.",
+      "definitions": [
+        {
+          "term": "Combustion",
+          "meaning": "An exothermic chemical reaction in which a carbon compound burns completely in the presence of oxygen to produce carbon dioxide, water, heat, and light."
+        },
+        {
+          "term": "Oxidizing Agent",
+          "meaning": "A chemical substance (such as alkaline KMnO₄ or acidified K₂Cr₂O₇) that supplies oxygen or removes hydrogen to oxidize another substance."
+        },
+        {
+          "term": "Addition Reaction",
+          "meaning": "A reaction where two or more reactant molecules combine to form a single product without the loss of any atoms, characteristic of unsaturated hydrocarbons."
+        },
+        {
+          "term": "Substitution Reaction",
+          "meaning": "A chemical reaction in which one type of atom or group of atoms replaces another atom or group on a carbon chain, characteristic of saturated hydrocarbons."
+        },
+        {
+          "term": "Hydrogenation",
+          "meaning": "The catalytic addition of dihydrogen (H₂) to unsaturated organic compounds in the presence of nickel, palladium, or platinum catalysts."
+        }
+      ],
+      "formulas": [
+        "Combustion: CH₄ + 2O₂ → CO₂ + 2H₂O + Heat + Light",
+        "Oxidation: CH₃CH₂OH + 2[O] (alkaline KMnO₄ + heat or acidified K₂Cr₂O₇ + heat) → CH₃COOH + H₂O",
+        "Hydrogenation: R₂C=CR₂ + H₂ (Ni catalyst, heat) → R₂CH–CHR₂",
+        "Substitution: CH₄ + Cl₂ (sunlight) → CH₃Cl + HCl"
+      ],
+      "workedExamples": [
+        {
+          "question": "How can you chemically distinguish between a saturated cooking oil and animal fat using a simple laboratory test?",
+          "solution": "We can distinguish between them using the Bromine Water Test. Vegetable cooking oils are unsaturated hydrocarbons containing double bonds. When vegetable oil is shaken with reddish-brown bromine water, it undergoes an addition reaction and rapidly decolourizes the bromine water. Animal fats are saturated hydrocarbons containing only single bonds; they do not react with bromine water under ordinary conditions, leaving the reddish-brown colour unchanged."
+        },
+        {
+          "question": "Write the sequential chemical equations for the substitution reaction of methane with chlorine in the presence of sunlight until all hydrogen atoms are displaced.",
+          "solution": "In the presence of sunlight, chlorine replaces hydrogen atoms step-by-step: 1. CH₄ + Cl₂ (sunlight) → CH₃Cl (Chloromethane) + HCl. 2. CH₃Cl + Cl₂ (sunlight) → CH₂Cl₂ (Dichloromethane) + HCl. 3. CH₂Cl₂ + Cl₂ (sunlight) → CHCl₃ (Trichloromethane / Chloroform) + HCl. 4. CHCl₃ + Cl₂ (sunlight) → CCl₄ (Tetrachloromethane / Carbon tetrachloride) + HCl."
+        }
+      ],
+      "markingTips": [
+        "In the oxidation of ethanol, always specify the reaction conditions: 'alkaline KMnO₄ + heat' OR 'acidified K₂Cr₂O₇ + heat'; omitting 'heat' or the chemical medium costs marks.",
+        "Highlight that addition reactions require a catalyst such as 'Ni' or 'Pd' and are exclusive to unsaturated hydrocarbons."
+      ],
+      "elaborate": {
+        "explanation": "Combustion efficiency is governed by the carbon-to-hydrogen ratio. Methane has a C:H ratio of 1:4 and burns cleanly with excess oxygen, producing high heat output. Unsaturated hydrocarbons like ethyne (C₂H₂) have a C:H ratio of 1:1; the proportion of carbon is high, meaning complete oxidation requires higher quantities of oxygen. In air (approx. 21% O₂), unburnt carbon glows incandescently yellow and forms soot. However, when pure oxygen is supplied instead of air, an oxy-acetylene torch achieves complete combustion, reaching temperatures above 3000 °C suitable for welding metals. In addition reactions, the π-bond of the alkene/alkyne breaks readily, providing two new single bonding sites for incoming hydrogen, halogen, or water molecules. Industrial hydrogenation converts polyunsaturated vegetable oils (healthy liquids) into saturated solid fats (vanaspati ghee), which contain trans-fats and saturated chains known to raise blood cholesterol.",
+        "steps": [
+          "To predict the outcome of a hydrocarbon reaction: Check if the hydrocarbon is saturated (CₙH₂ₙ₊₂) or unsaturated (CₙH₂ₙ or CₙH₂ₙ₋₂).",
+          "If saturated and exposed to halogens with sunlight: Apply substitution by replacing one hydrogen with one halogen atom and releasing HX.",
+          "If unsaturated and reacted with H₂/catalyst or Br₂: Apply addition across the multiple bond, reducing a double bond to a single bond or a triple bond to a double/single bond.",
+          "If alcohol is treated with alkaline KMnO₄ or acidified K₂Cr₂O₇ with heat: Convert the –CH₂OH terminal group directly into a –COOH carboxylic acid group.",
+          "Balance mass and write all necessary catalysts, heat symbols, and conditions over the reaction arrow."
+        ],
+        "workedExamples": [
+          {
+            "question": "Why is an oxy-acetylene flame used for welding metals instead of a mixture of air and acetylene?",
+            "solution": "Acetylene (ethyne, C₂H₂) is an unsaturated alkyne with a very high carbon-to-hydrogen ratio. When burned in air, the 21% oxygen content is insufficient to achieve complete combustion, producing a smoky, yellow, low-temperature flame due to soot. When mixed with pure oxygen, complete combustion occurs according to the reaction: 2C₂H₂ + 5O₂ → 4CO₂ + 2H₂O + enormous heat. This achieves a clean flame with temperatures over 3000 °C, which is hot enough to melt and weld steel."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing combustion with oxidation; combustion destroys the carbon chain to yield CO₂ and H₂O, whereas controlled chemical oxidation converts functional groups (e.g., ethanol to ethanoic acid) preserving chain length.",
+          "Writing that saturated hydrocarbons undergo addition reactions; saturated hydrocarbons only undergo combustion and substitution."
+        ],
+        "quickRevision": [
+          "Saturated: Blue flame, substitution reaction with Cl₂ in sunlight.",
+          "Unsaturated: Sooty yellow flame, addition reaction with H₂ (Ni catalyst) or Br₂.",
+          "Oxidation: Alkaline KMnO₄ + heat converts ethanol (C₂H₅OH) to ethanoic acid (CH₃COOH).",
+          "Vegetable oils (unsaturated) + H₂ (Ni, heat) → Vegetable ghee (saturated)."
+        ]
+      }
+    },
+    {
+      "title": "Important Carbon Compounds: Ethanol and Ethanoic Acid",
+      "explanation": "Ethanol (C₂H₅OH) and ethanoic acid (CH₃COOH) are two commercially and chemically vital organic compounds. Ethanol is a clear, colourless liquid with a pleasant odour and a boiling point of 351 K (78 °C), completely miscible with water in all proportions. It is a neutral compound that does not affect litmus paper. Ethanol reacts vigorously with sodium metal to liberate hydrogen gas, and when heated with concentrated sulfuric acid (conc. H₂SO₄) at 443 K (170 °C), it undergoes intramolecular dehydration to form ethene. Ethanoic acid (commonly known as acetic acid) is a colourless liquid with a pungent vinegar smell and a boiling point of 391 K (118 °C). A 5–8% aqueous solution of ethanoic acid is known as vinegar. Pure ethanoic acid has a melting point of 290 K (17 °C) and readily freezes into ice-like crystals during cold weather, earning the name glacial acetic acid. Ethanoic acid is a weak acid that turns blue litmus red and reacts with alcohols in the presence of concentrated sulfuric acid to produce sweet, fruity-smelling compounds called esters (esterification). Saponification is the alkaline hydrolysis of these esters back into carboxylate salts and alcohol. Ethanoic acid also reacts with metal carbonates and hydrogencarbonates with brisk effervescence, producing carbon dioxide gas.",
+      "definitions": [
+        {
+          "term": "Esterification",
+          "meaning": "The condensation reaction between a carboxylic acid and an alcohol in the presence of an acid catalyst to form a fruity-smelling ester and water."
+        },
+        {
+          "term": "Saponification",
+          "meaning": "The alkaline hydrolysis of an ester using a strong base (like NaOH) to yield the sodium salt of a carboxylic acid (soap) and an alcohol."
+        },
+        {
+          "term": "Glacial Acetic Acid",
+          "meaning": "Pure anhydrous ethanoic acid, so named because it solidifies into an ice-like crystalline mass at temperatures below 290 K (17 °C)."
+        },
+        {
+          "term": "Dehydrating Agent",
+          "meaning": "A chemical substance, such as concentrated sulfuric acid, that removes the elements of water (H₂O) from a chemical compound."
+        },
+        {
+          "term": "Denatured Alcohol",
+          "meaning": "Ethanol rendered unfit for human drinking by adding poisonous substances like methanol, pyridine, and copper sulfate (for colour)."
+        }
+      ],
+      "formulas": [
+        "Reaction with Sodium: 2C₂H₅OH + 2Na → 2C₂H₅ONa (Sodium ethoxide) + H₂↑",
+        "Dehydration of Ethanol: C₂H₅OH (conc. H₂SO₄, 443 K) → CH₂=CH₂ + H₂O",
+        "Esterification: CH₃COOH + C₂H₅OH (conc. H₂SO₄) ⇌ CH₃COOC₂H₅ (Ethyl ethanoate) + H₂O",
+        "Saponification: CH₃COOC₂H₅ + NaOH → CH₃COONa + C₂H₅OH",
+        "Reaction with Carbonates: 2CH₃COOH + Na₂CO₃ → 2CH₃COONa + H₂O + CO₂↑",
+        "Reaction with Hydrogencarbonates: CH₃COOH + NaHCO₃ → CH₃COONa + H₂O + CO₂↑"
+      ],
+      "workedExamples": [
+        {
+          "question": "A carboxylic acid 'A' (molecular formula C₂H₄O₂) reacts with an alcohol 'B' on heating in the presence of concentrated H₂SO₄ to form a sweet-smelling compound 'C'. When 'C' is treated with NaOH, it regenerates alcohol 'B' and forms compound 'D'. Identify A, B, C, and D, and write the balanced chemical equations involved.",
+          "solution": "Compound 'A' with formula C₂H₄O₂ is ethanoic acid (CH₃COOH). Compound 'B' that reacts with it to form a sweet-smelling ester is ethanol (C₂H₅OH). Compound 'C' is ethyl ethanoate (CH₃COOC₂H₅). Compound 'D' formed upon alkaline hydrolysis is sodium ethanoate (CH₃COONa). Balanced equations: 1. Esterification: CH₃COOH + C₂H₅OH (conc. H₂SO₄) ⇌ CH₃COOC₂H₅ + H₂O. 2. Saponification: CH₃COOC₂H₅ + NaOH → CH₃COONa + C₂H₅OH."
+        },
+        {
+          "question": "Describe a chemical test to distinguish between ethanol and ethanoic acid using sodium hydrogencarbonate (NaHCO₃).",
+          "solution": "Take 2 mL of both compounds in separate test tubes. Add a pinch of solid sodium hydrogencarbonate (NaHCO₃) to each tube. The tube containing ethanoic acid shows brisk effervescence due to the evolution of carbon dioxide gas (CH₃COOH + NaHCO₃ → CH₃COONa + H₂O + CO₂↑), which turns lime water milky. Ethanol does not react with sodium hydrogencarbonate, showing no effervescence."
+        }
+      ],
+      "markingTips": [
+        "For the dehydration of ethanol, write the exact temperature: '443 K' or '170 °C' alongside concentrated H₂SO₄; mentioning only H₂SO₄ without temperature leads to lost marks.",
+        "Always state the sensory observation (e.g., 'sweet/fruity smell' for ester formation, and 'brisk effervescence' for CO₂ evolution with carbonates)."
+      ],
+      "elaborate": {
+        "explanation": "Ethanol acts as an important solvent, disinfectant, and industrial raw material, but intake severely depresses the central nervous system, impairs motor coordination, and can lead to metabolic intoxication. Industrially, it is denatured with methanol (which is metabolized by the liver to toxic methanal, causing blindness and death) to prevent tax evasion and consumption. Ethanoic acid behaves as a typical carboxylic acid, but because it is a weak electrolyte, it does not completely dissociate in aqueous solution (unlike strong mineral acids like HCl). In esterification, concentrated H₂SO₄ acts in a dual role: as an acid catalyst that protonates the carbonyl oxygen to accelerate nucleophilic attack, and as a hygroscopic dehydrating agent that absorbs product water, shifting the dynamic equilibrium forward in accordance with Le Chatelier's principle.",
+        "steps": [
+          "To test for an organic acid (–COOH): Add sodium carbonate (Na₂CO₃) or sodium hydrogencarbonate (NaHCO₃); observe brisk effervescence of CO₂ gas that turns lime water milky.",
+          "To test for an alcohol (–OH): Add a clean piece of sodium metal; observe steady effervescence of H₂ gas that burns with a pop sound.",
+          "To form an ester: Warm equal volumes of carboxylic acid and alcohol with 2–3 drops of concentrated H₂SO₄ in a water bath, pour the contents into a beaker of water, and smell the characteristic fruity aroma.",
+          "To hydrolyse an ester (saponification): Boil the ester with dilute NaOH solution; the fruity smell disappears as the salt and alcohol form."
+        ],
+        "workedExamples": [
+          {
+            "question": "What is the role of concentrated sulfuric acid in: (i) the reaction of ethanol to ethene, and (ii) the reaction of ethanoic acid with ethanol?",
+            "solution": "(i) In the conversion of ethanol to ethene at 443 K, concentrated sulfuric acid acts as a powerful dehydrating agent that removes a molecule of water from ethanol: C₂H₅OH → CH₂=CH₂ + H₂O. (ii) In the esterification reaction between ethanoic acid and ethanol, concentrated sulfuric acid acts both as an acid catalyst to speed up the reaction and as a dehydrating agent to absorb the water formed, driving the reversible equilibrium toward higher ester yield."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing the tests: Believing ethanol also reacts with NaHCO₃ to release hydrogen gas; ethanol reacts with active sodium metal (Na), but NOT with metal carbonates or hydrogencarbonates.",
+          "Omitting the reversible equilibrium arrow (⇌) in the esterification reaction equation."
+        ],
+        "quickRevision": [
+          "Ethanol: C₂H₅OH, neutral, reacts with Na to give H₂, dehydrates to ethene at 443 K with conc. H₂SO₄.",
+          "Ethanoic acid: CH₃COOH, weak acid, 5–8% in water is vinegar, freezes at 290 K (glacial).",
+          "Esterification: Acid + Alcohol (conc. H₂SO₄) ⇌ Ester (fruity smell) + H₂O.",
+          "Saponification: Ester + NaOH → Soap (CH₃COONa) + Alcohol.",
+          "Identification test: Ethanoic acid produces brisk effervescence of CO₂ with NaHCO₃; ethanol does not."
+        ]
+      }
+    },
+    {
+      "title": "Soaps and Synthetic Detergents",
+      "explanation": "Soaps are sodium or potassium salts of long-chain fatty carboxylic acids (such as stearic acid, palmitic acid, or oleic acid). A soap molecule possesses a dual-character structure consisting of two distinct parts: a long, non-polar hydrocarbon tail that is hydrophobic (water-repelling and oil-soluble), and a short, ionic carboxylate head (–COO⁻Na⁺) that is hydrophilic (water-attracting and insoluble in oil). Most dirt on clothing is oily and greasy in nature and does not dissolve in water. When soap is added to water, the hydrophobic hydrocarbon tails dissolve in the oil droplet while the ionic heads project outward into the surrounding water. This orientation forms a stable spherical aggregate known as a micelle. The negatively charged ionic heads on the micelle surface repel one another electrostatically, preventing the droplets from coalescing into larger drops and forming a stable colloidal emulsion that can be rinsed away with water. Hard water contains dissolved calcium (Ca²⁺) and magnesium (Mg²⁺) salts. When soap is added to hard water, it reacts with these divalent cations to precipitate an insoluble, curdy white substance called scum, which wastes soap and hampers cleaning. Synthetic detergents are sodium salts of long-chain alkyl sulfonic acids or alkyl hydrogen sulfates; their ionic heads (such as –SO₃⁻Na⁺) do not form insoluble precipitates with Ca²⁺ or Mg²⁺, enabling them to lather freely and clean effectively even in hard water.",
+      "definitions": [
+        {
+          "term": "Soap",
+          "meaning": "A sodium or potassium salt of a long-chain fatty carboxylic acid produced by the alkaline hydrolysis of fats or oils."
+        },
+        {
+          "term": "Synthetic Detergent",
+          "meaning": "A cleansing agent consisting of a sodium salt of long-chain alkyl benzene sulfonic acid or alkyl sulfates that functions effectively in both soft and hard water."
+        },
+        {
+          "term": "Micelle",
+          "meaning": "A spherical colloidal aggregate of soap or detergent molecules formed in water, with hydrophobic tails trapped inward and hydrophilic heads oriented outwards."
+        },
+        {
+          "term": "Hydrophobic",
+          "meaning": "Water-repelling; substances or molecular parts (such as long hydrocarbon chains) that do not dissolve in water but dissolve in non-polar oils."
+        },
+        {
+          "term": "Hydrophilic",
+          "meaning": "Water-attracting; ionic or polar groups (such as –COO⁻Na⁺ or –SO₃⁻Na⁺) that dissolve readily in water."
+        },
+        {
+          "term": "Scum",
+          "meaning": "An insoluble curdy white precipitate formed when the sodium ions in soap are replaced by calcium or magnesium ions present in hard water."
+        }
+      ],
+      "formulas": [
+        "Example of Soap molecule: Sodium Stearate, C₁₇H₃₅COO⁻Na⁺",
+        "Example of Soap molecule: Sodium Palmitate, C₁₅H₃₁COO⁻Na⁺",
+        "Scum Formation: 2C₁₇H₃₅COO⁻Na⁺ + Ca²⁺ → (C₁₇H₃₅COO)₂Ca↓ (insoluble scum) + 2Na⁺",
+        "Scum Formation: 2C₁₇H₃₅COO⁻Na⁺ + Mg²⁺ → (C₁₇H₃₅COO)₂Mg↓ (insoluble scum) + 2Na⁺",
+        "Example of Synthetic Detergent: Sodium lauryl sulfate, CH₃(CH₂)₁₁OSO₃⁻Na⁺"
+      ],
+      "workedExamples": [
+        {
+          "question": "Explain the mechanism of cleansing action of soaps with reference to micelle formation. Why does pure water alone fail to clean greasy clothes?",
+          "solution": "Grease and oily dirt are non-polar organic substances that are insoluble in polar water molecules. When soap is dissolved in water, its molecules orient themselves at the oil-water interface. The non-polar hydrophobic hydrocarbon tail dissolves into the central oily dirt droplet, while the ionic polar head (–COO⁻Na⁺) remains pointed outward in contact with the polar water molecules. A three-dimensional spherical cluster called a micelle is formed, trapping the oily dirt at its core. When agitated mechanically or rinsed with running water, the repulsive forces between like charges on the outer ionic heads keep the micelles suspended as a colloidal emulsion without settling. Consequently, the trapped oily dirt is pulled away from the fabric surface into the water and flushed away."
+        },
+        {
+          "question": "A person washes clothes using hard water with (a) soap and (b) detergent. What observations will be made in each case? Give reasons.",
+          "solution": "In case (a) with soap: Little to no lather is initially formed; instead, a curdy white insoluble precipitate (scum) appears. This is because soap molecules react with Ca²⁺ and Mg²⁺ ions in hard water forming insoluble calcium/magnesium stearates, wasting large amounts of soap. In case (b) with detergent: Copious lather is formed easily and cleaning is efficient without any scum formation. This occurs because the charged sulfonate heads (–SO₃⁻Na⁺) of synthetic detergents do not form insoluble precipitates with Ca²⁺ and Mg²⁺ ions present in hard water."
+        }
+      ],
+      "markingTips": [
+        "In micelle diagrams and written answers, clearly label both parts: the 'hydrophobic hydrocarbon tail (oil-soluble)' and the 'hydrophilic ionic head (water-soluble)'.",
+        "When describing scum, always mention the specific ions responsible for water hardness: Ca²⁺ and Mg²⁺ ions."
+      ],
+      "elaborate": {
+        "explanation": "Soap cannot form micelles in non-polar organic solvents like ethanol or hexane because the hydrocarbon tail is soluble in non-polar solvents while the ionic head is insoluble; the soap molecules either dissolve uniformly or invert. The critical micelle concentration (CMC) is the minimum concentration above which micelle formation spontaneously occurs. Micelles remain suspended in water as a stable colloidal dispersion because their outer shells consist entirely of negatively charged carboxylate ions (–COO⁻), creating strong electrostatic repulsion that prevents aggregation and precipitation. While synthetic detergents clean efficiently in both hard and soft water, their branched hydrocarbon chains were historically non-biodegradable, accumulating in water bodies and creating persistent foaming pollution. Modern synthetic detergents use unbranched, linear hydrocarbon chains that soil bacteria can degrade rapidly.",
+        "steps": [
+          "Draw the structure of a single soap molecule showing the zigzag hydrocarbon chain (hydrophobic tail) and the circular charged head –COO⁻Na⁺ (hydrophilic head).",
+          "Draw a central circular droplet of grease/oil.",
+          "Surround the oil droplet with soap molecules, pointing all hydrocarbon tails inward into the oil and all ionic heads outward into the water.",
+          "Indicate the negative charges (–COO⁻) around the exterior perimeter to illustrate electrostatic repulsion between micelles.",
+          "Explain the role of mechanical agitation in lifting the trapped micelle emulsion away from the fabric fibers."
+        ],
+        "workedExamples": [
+          {
+            "question": "Would you be able to check if water is hard by using a synthetic detergent? Justify your answer.",
+            "solution": "No, you cannot check whether water is hard by using a synthetic detergent. Synthetic detergents lather abundantly and form foam readily in both soft water and hard water because their sulfonate or sulfate ionic ends do not precipitate upon encountering Ca²⁺ or Mg²⁺ ions. To test for water hardness, one must use ordinary soap: hard water forms an insoluble curdy precipitate (scum) and refuses to lather, while soft water lathers readily."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing hydrophilic and hydrophobic ends; stating that the ionic head dissolves in oil and the tail in water.",
+          "Claiming that detergents are superior because they are biodegradable; many synthetic detergents with branched chains are less biodegradable than natural soaps."
+        ],
+        "quickRevision": [
+          "Soap molecule: Hydrophobic tail (oil-soluble hydrocarbon) + Hydrophilic head (water-soluble –COO⁻Na⁺).",
+          "Cleansing mechanism: Micelles trap oily dirt in the interior; outer ionic charge repulsion keeps the emulsion suspended.",
+          "Hard water problem: Ca²⁺ and Mg²⁺ react with soap to form insoluble scum.",
+          "Synthetic detergents: Have –SO₃⁻Na⁺ or –SO₄⁻Na⁺ groups; do not form scum in hard water."
+        ]
+      }
+    }
+  ]
+}

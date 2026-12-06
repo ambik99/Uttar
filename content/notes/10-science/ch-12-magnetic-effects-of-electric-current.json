@@ -1,0 +1,289 @@
+{
+  "version": 1,
+  "subjectId": "10-science",
+  "chapter": "Ch 12: Magnetic Effects of Electric Current",
+  "language": "english",
+  "summary": "This chapter examines the magnetic effects produced by electric currents, explaining the pattern and nature of magnetic fields around straight conductors, circular coils, and solenoids. It describes the mechanical force experienced by a current-carrying wire in an external magnetic field as governed by Fleming's Left-Hand Rule. Furthermore, the chapter details the components, parallel layout, and vital safety mechanisms—such as earthing, circuit breakers, and fuses—used in domestic alternating-current electric circuits.",
+  "topics": [
+    {
+      "title": "Magnetic Field and Field Lines",
+      "explanation": "A magnetic field is a vector quantity representing the region around a magnet or electric current where magnetic forces can be detected. It possesses both magnitude and direction, represented visually by continuous, closed magnetic field lines. Outside a magnet, field lines emerge from the North pole and enter the South pole, whereas inside the magnet, they travel from the South pole to the North pole.",
+      "definitions": [
+        {
+          "term": "Magnetic Field",
+          "meaning": "The region surrounding a magnet or current-carrying conductor in which its magnetic force can be experienced by another magnetic substance or moving charge."
+        },
+        {
+          "term": "Magnetic Field Lines",
+          "meaning": "Imaginary continuous closed curves used to depict a magnetic field such that the tangent drawn at any point gives the direction of the magnetic field at that point."
+        }
+      ],
+      "formulas": [
+        "1 T = 1 N · A⁻¹ · m⁻¹"
+      ],
+      "workedExamples": [
+        {
+          "question": "Why do two magnetic field lines never intersect each other? Explain with a reason.",
+          "solution": "If two magnetic field lines were to intersect at a given point, a magnetic compass needle placed at that point of intersection would have to point in two different directions simultaneously. Because a compass needle can only point in one unique direction at any single location, two magnetic field lines can never cross each other."
+        }
+      ],
+      "markingTips": [
+        "Always draw directional arrows on magnetic field lines (North to South externally, South to North internally); field lines drawn without arrows score zero marks in CBSE diagrams.",
+        "Remember to state that field lines are closed continuous loops and their relative closeness signifies the relative strength of the field."
+      ],
+      "elaborate": {
+        "explanation": "Hans Christian Oersted discovered in 1820 that an electric current in a wire deflects a nearby magnetic needle, establishing electromagnetism. The strength of a magnetic field is quantitatively given in the SI unit tesla (T). Field lines indicate magnetic flux density: regions where lines are packed closely together represent a stronger magnetic field, such as near the poles of a bar magnet, while widely spaced lines indicate a weaker field.",
+        "steps": [
+          "Place a bar magnet on a fixed sheet of white paper and trace its boundary.",
+          "Place a plotting compass near the North pole; mark the positions of its two ends with pencil dots.",
+          "Shift the compass so that its tail occupies the dot previously made by its tip, and repeat until the South pole is reached.",
+          "Join the dots with a smooth curve and mark an arrow pointing from North to South along the line."
+        ],
+        "workedExamples": [
+          {
+            "question": "A student places a compass needle near a bar magnet. At what position will the compass needle experience the maximum deflection, and why?",
+            "solution": "The compass needle experiences maximum deflection near the poles of the bar magnet. This occurs because the magnetic field lines are crowded most densely near the magnetic poles, indicating that the magnetic field strength is greatest at these locations."
+          }
+        ],
+        "commonMistakes": [
+          "Drawing field lines terminating abruptly on the pole faces rather than continuing inside the magnet as closed loops.",
+          "Assuming field strength is uniform everywhere around a bar magnet instead of recognizing it varies with line density."
+        ],
+        "quickRevision": [
+          "Field lines emerge from North and merge at South outside the magnet.",
+          "Field lines are closed continuous loops.",
+          "Relative density of field lines represents magnetic field strength.",
+          "No two magnetic field lines can ever intersect."
+        ]
+      }
+    },
+    {
+      "title": "Magnetic Field due to a Straight Conductor and Circular Loop",
+      "explanation": "An electric current flowing through a metallic conductor generates a magnetic field around it. For a straight current-carrying wire, the field lines form concentric circles centered on the wire, whose direction is given by the Right-Hand Thumb Rule. When the wire is bent into a circular loop, the concentric circles become larger with distance, appearing as straight, uniform, parallel lines at the center of the loop.",
+      "definitions": [
+        {
+          "term": "Right-Hand Thumb Rule",
+          "meaning": "A rule stating that if you hold a current-carrying conductor in your right hand with the thumb pointing in the direction of conventional current, the curled fingers point in the direction of the magnetic field lines."
+        },
+        {
+          "term": "Concentric Magnetic Field Lines",
+          "meaning": "Circular field lines sharing a common center along the axis of a straight current-carrying wire."
+        }
+      ],
+      "formulas": [
+        "B ∝ I",
+        "B ∝ 1 / r",
+        "B_center ∝ (n · I) / R"
+      ],
+      "workedExamples": [
+        {
+          "question": "A horizontal wire carries a current directed from South to North. Determine the direction of the magnetic field at a point situated vertically below the wire.",
+          "solution": "Applying the Right-Hand Thumb Rule: Point the thumb of the right hand horizontally towards North (direction of current). The fingers curl underneath the wire towards the East. Therefore, the direction of the magnetic field at a point directly below the wire is towards the East."
+        }
+      ],
+      "markingTips": [
+        "Clearly differentiate between conventional current (positive charge flow) and electron flow; conventional current must be used when applying the Right-Hand Thumb Rule.",
+        "When calculating or describing factors affecting field strength at the center of a circular coil, explicitly state that field strength is directly proportional to both the current and the number of turns (n)."
+      ],
+      "elaborate": {
+        "explanation": "For a straight conductor, the magnetic field strength (B) is directly proportional to the current (I) and inversely proportional to the distance (r) from the wire: B ∝ I / r. For a circular coil of radius R carrying current I with n turns, every segment contributes to the magnetic field at the center in the same direction. Consequently, the net field is n times as strong as that produced by a single turn loop, since currents in all turns circulate in the identical sense.",
+        "steps": [
+          "Identify the direction of conventional current in the given conductor.",
+          "Align the outstretched thumb of your right hand along this current direction.",
+          "Observe the natural curling direction of your four fingers around the conductor.",
+          "The direction in which your fingers point at the designated location represents the magnetic field vector."
+        ],
+        "workedExamples": [
+          {
+            "question": "A circular coil of wire consisting of 100 turns, each of radius 8.0 cm, carries a current of 0.40 A. If the number of turns is doubled while keeping the radius and current unchanged, how does the magnetic field at the center change?",
+            "solution": "The magnetic field B at the center of a circular coil is directly proportional to the number of turns n (B ∝ n). If the number of turns is doubled from n = 100 to n' = 200, the new magnetic field B' will be: B' = 2 · B. Thus, the magnetic field at the center doubles in strength."
+          }
+        ],
+        "commonMistakes": [
+          "Using the left hand instead of the right hand for the thumb rule.",
+          "Assuming magnetic field increases as distance from the straight wire increases (forgetting the inverse relationship B ∝ 1/r)."
+        ],
+        "quickRevision": [
+          "Straight wire: Field lines are concentric circles.",
+          "Right-Hand Thumb Rule gives magnetic field direction.",
+          "Field strength increases with current (B ∝ I) and decreases with distance (B ∝ 1/r).",
+          "In a circular coil with n turns, the magnetic field at the center is n times that of a single turn."
+        ]
+      }
+    },
+    {
+      "title": "Magnetic Field due to a Solenoid and Electromagnets",
+      "explanation": "A solenoid is a long coil consisting of many closely spaced circular turns of insulated copper wire wrapped in the shape of a cylinder. When current passes through it, the magnetic field pattern produced resembles that of a bar magnet, displaying distinct North and South magnetic poles. Inside the solenoid, the field lines are parallel straight lines, which indicates that the magnetic field is uniform at all internal points.",
+      "definitions": [
+        {
+          "term": "Solenoid",
+          "meaning": "A cylindrical coil of many tightly wound turns of insulated copper wire that generates an internal uniform magnetic field when carrying an electric current."
+        },
+        {
+          "term": "Electromagnet",
+          "meaning": "A temporary magnet consisting of a soft iron core placed inside a current-carrying solenoid, which retains magnetism only while the current flows."
+        },
+        {
+          "term": "Permanent Magnet",
+          "meaning": "A magnet made from hard ferromagnetic materials like carbon steel or alnico that retains its magnetic properties for a long duration even after the external magnetizing field is removed."
+        }
+      ],
+      "formulas": [
+        "B_solenoid ∝ n · I",
+        "n = N / L"
+      ],
+      "workedExamples": [
+        {
+          "question": "State two differences between an electromagnet and a permanent magnet.",
+          "solution": "1. An electromagnet behaves as a temporary magnet whose magnetic field can easily be switched on or off by controlling the electric current, whereas a permanent magnet produces a continuous magnetic field that cannot be switched off at will. 2. The magnetic strength of an electromagnet can be varied by altering the current or the number of turns per unit length, whereas the strength of a permanent magnet is fixed and cannot be easily changed."
+        }
+      ],
+      "markingTips": [
+        "Whenever asked about the field inside a solenoid, use the precise term 'uniform' and explain that this is evidenced by 'parallel and equidistant straight field lines'.",
+        "Specify 'soft iron' rather than merely 'iron' when explaining the core of an electromagnet, because soft iron has high magnetic permeability and low retentivity."
+      ],
+      "elaborate": {
+        "explanation": "Inside a long current-carrying solenoid, the magnetic fields from individual turns reinforce each other along the central axis, while cancelling each other radially. This produces a strong, uniform magnetic field directed along the axis. Placing a soft iron core inside dramatically amplifies the magnetic field because soft iron magnetizes strongly by induction. As soon as the current is interrupted, soft iron quickly demagnetizes, making it ideal for electric bells, relays, and scrap cranes. In contrast, steel retains magnetism permanently and is used to manufacture permanent bar magnets.",
+        "steps": [
+          "To determine the polarity of a solenoid face using the Clock Face Rule: Look at the face of the coil along its axis.",
+          "If current flows in a clockwise direction, that face acquires South (S) polarity.",
+          "If current flows in an anticlockwise direction, that face acquires North (N) polarity.",
+          "Verify that internal field lines run from South to North, and external lines run from North to South."
+        ],
+        "workedExamples": [
+          {
+            "question": "What happens to the magnetic field inside a current-carrying solenoid when: (a) a soft iron rod is inserted inside it, (b) the direction of current is reversed?",
+            "solution": "(a) When a soft iron rod is inserted inside the solenoid, the magnetic field strength inside increases substantially due to the high magnetic permeability of soft iron. (b) When the direction of current is reversed, the magnitude of the magnetic field remains identical, but the magnetic polarity of the ends of the solenoid is reversed (the North pole becomes the South pole and vice versa)."
+          }
+        ],
+        "commonMistakes": [
+          "Claiming that the magnetic field inside a solenoid is zero (confusing it with an electrostatic field inside a conductor).",
+          "Stating that steel can be used to make electromagnets; steel retains magnetism permanently and fails as an electromagnet core."
+        ],
+        "quickRevision": [
+          "A current-carrying solenoid behaves just like a bar magnet.",
+          "Field inside a long solenoid is uniform, strong, and parallel.",
+          "Electromagnets use soft iron cores for rapid magnetization and demagnetization.",
+          "Field strength increases with current I and number of turns per unit length n."
+        ]
+      }
+    },
+    {
+      "title": "Force on a Current-Carrying Conductor in a Magnetic Field",
+      "explanation": "When an electric conductor carrying current is positioned inside a magnetic field, it experiences a mechanical force perpendicular to both the conductor and the magnetic field lines. This force arises from the interaction between the external magnetic field and the magnetic field generated by the current. The magnitude of this force reaches its maximum when the conductor is perpendicular to the magnetic field, and drops to zero when the conductor lies parallel to the field lines.",
+      "definitions": [
+        {
+          "term": "Fleming's Left-Hand Rule",
+          "meaning": "A rule stating that if the thumb, forefinger, and middle finger of the left hand are stretched mutually perpendicular to each other, such that the forefinger points in the direction of the magnetic field and the middle finger points in the direction of current, then the thumb points in the direction of motion or mechanical force acting on the conductor."
+        },
+        {
+          "term": "Magnetic Force on a Moving Charge",
+          "meaning": "The deflecting force exerted by an external magnetic field on a free electrical charge moving through that field with a component of velocity perpendicular to the field lines."
+        }
+      ],
+      "formulas": [
+        "F = B · I · L · sin θ",
+        "F_max = B · I · L (when θ = 90°)",
+        "F_min = 0 (when θ = 0° or 180°)"
+      ],
+      "workedExamples": [
+        {
+          "question": "An electron enters a uniform magnetic field directed into the page at right angles to it, traveling from West to East. What is the direction of the force experienced by the electron?",
+          "solution": "1. Identify the direction of the magnetic field (B): Directed into the page. 2. Identify the direction of conventional current (I): Since the electron is negatively charged and moves towards the East, the conventional current is directed opposite to electron motion, towards the West. 3. Apply Fleming's Left-Hand Rule: Point the forefinger into the page and the middle finger towards the West. The thumb points vertically downwards towards the bottom of the page. Hence, the force acting on the electron is directed towards the South (downwards)."
+        }
+      ],
+      "markingTips": [
+        "Always state that the direction of conventional current is opposite to the motion of electrons or negative ions; confusing this is the most common reason for lost marks.",
+        "Explicitly mention that all three fingers (thumb, forefinger, middle finger) are stretched 'mutually perpendicular to one another' when stating Fleming's Left-Hand Rule."
+      ],
+      "elaborate": {
+        "explanation": "French physicist André-Marie Ampère suggested that if a current-carrying wire exerts a force on a magnet, the magnet must exert an equal and opposite force on the wire. The force magnitude depends on: magnetic field strength B, current I, wire length L, and the sine of the angle θ between the wire and field: F = B · I · L · sin θ. If θ = 90° (conductor perpendicular to field), force is maximum. If θ = 0° or 180° (conductor parallel to field), force is zero. Positively charged particles (like alpha particles or protons) create current in their direction of travel, whereas negatively charged particles (like electrons) create current in the reverse direction.",
+        "steps": [
+          "Identify the direction of the magnetic field lines (Forefinger).",
+          "Determine the direction of conventional current (Middle finger): same direction as positive charge motion, opposite to negative charge motion.",
+          "Stretch the thumb, forefinger, and middle finger of the left hand mutually at 90° angles to one another.",
+          "Align forefinger with field and middle finger with current; the thumb then reveals the direction of the mechanical force."
+        ],
+        "workedExamples": [
+          {
+            "question": "A positively charged alpha particle projected towards the West is deflected towards the North by a magnetic field. What is the direction of the magnetic field?",
+            "solution": "1. Direction of motion of alpha particle = West, so direction of conventional current (middle finger) = West. 2. Direction of deflection/force (thumb) = North. 3. Apply Fleming's Left-Hand Rule: Stretch the left hand so that the thumb points North and middle finger points West. The forefinger naturally points vertically upwards, out of the page. Therefore, the direction of the magnetic field is vertically upwards (upward out of the plane)."
+          }
+        ],
+        "commonMistakes": [
+          "Using the right hand instead of the left hand for Fleming's rule.",
+          "Setting the current direction along the direction of electron motion rather than opposite to it.",
+          "Assuming a force exists when a current-carrying wire is placed parallel to the magnetic field (the force is zero when θ = 0°)."
+        ],
+        "quickRevision": [
+          "Forefinger = Magnetic Field, Middle finger = Current, Thumb = Force/Motion (FBI mnemonic).",
+          "F is maximum when conductor is perpendicular to field (θ = 90°).",
+          "F is zero when conductor is parallel to field (θ = 0° or 180°).",
+          "Current direction is opposite to the motion of negative charges."
+        ]
+      }
+    },
+    {
+      "title": "Domestic Electric Circuits",
+      "explanation": "Electric power is supplied to houses through mains using three wires: the Live wire (high potential, 220 V), the Neutral wire (zero potential, 0 V), and the Earth wire (safety wire, 0 V). In India, the potential difference between live and neutral wires is 220 V with an alternating current frequency of 50 Hz. Appliances are connected in parallel across the live and neutral lines to ensure that each receives full mains voltage and can operate independently with dedicated switches.",
+      "definitions": [
+        {
+          "term": "Earth Wire",
+          "meaning": "A safety wire with green or yellow insulation connected to a metal plate buried deep in the earth, which provides a low-resistance path for leakage current to prevent electric shocks."
+        },
+        {
+          "term": "Electric Fuse",
+          "meaning": "A safety device containing a thin wire with a low melting point and high resistance that melts and breaks the circuit when current exceeds a safe rated value."
+        },
+        {
+          "term": "Short-Circuiting",
+          "meaning": "An abnormal condition where the live wire comes into direct physical contact with the neutral wire, causing the circuit resistance to drop to near zero and leading to an extremely high current."
+        },
+        {
+          "term": "Overloading",
+          "meaning": "A condition where the total current drawn from a circuit exceeds the safe carrying capacity of the wires, caused by connecting too many high-power appliances to a single socket or by sudden voltage spikes."
+        }
+      ],
+      "formulas": [
+        "V = 220 V",
+        "f = 50 Hz",
+        "I = P / V"
+      ],
+      "workedExamples": [
+        {
+          "question": "An electric oven rated at 2 kW, 220 V is operated in a domestic circuit rated for 5 A. What will happen when the oven is switched on? Justify with calculation.",
+          "solution": "1. Calculate the current drawn by the electric oven: P = 2 kW = 2000 W, V = 220 V. Using I = P / V: I = 2000 W / 220 V ≈ 9.09 A. 2. Compare with circuit rating: The current drawn by the oven (9.09 A) significantly exceeds the safe current rating of the circuit (5 A). 3. Conclusion: The circuit will be overloaded. As a result, the protective fuse wire will overheat and melt (or the MCB will trip), breaking the circuit to prevent fire hazards and wiring damage."
+        }
+      ],
+      "markingTips": [
+        "Always state standard Indian mains values accurately: Voltage = 220 V, Frequency = 50 Hz.",
+        "Do not confuse short-circuiting with overloading; describe short-circuiting as direct contact of live and neutral wires with zero resistance, and overloading as drawing excessive current by connecting too many appliances."
+      ],
+      "elaborate": {
+        "explanation": "Power from the pole enters via the service fuse into the electricity meter, then passes through the main switch and distribution board. Domestic circuits use two separate supply lines: a 15 A power line for heavy appliances (geysers, air conditioners, ovens) and a 5 A line for low-power loads (bulbs, fans, televisions). The earth wire connects the metallic casings of appliances to the ground. If insulation fails and the live wire touches the metal body, the fault current flows directly into the earth rather than through the human body, keeping the appliance casing at ground potential (0 V) and tripping the circuit safety device.",
+        "steps": [
+          "Determine total power consumption: P_total = P₁ + P₂ + ... + P_n.",
+          "Determine line voltage: V = 220 V.",
+          "Compute total operating current drawn: I = P_total / V.",
+          "Compare operating current I with fuse rating I_rated; if I > I_rated, the circuit will overload and blow the fuse."
+        ],
+        "workedExamples": [
+          {
+            "question": "Explain three reasons why domestic appliances are connected in parallel rather than in series.",
+            "solution": "1. Independent Operation: In a parallel circuit, each appliance has its own independent switch; turning off or disconnecting one appliance does not interrupt the operation of the other appliances. 2. Full Voltage Supply: Each appliance receives the full rated mains voltage (220 V), allowing each to perform at its rated power capacity. 3. Low Equivalent Resistance: Connecting appliances in parallel reduces the overall equivalent resistance of the domestic installation, preventing excessive voltage drops across the wiring."
+          }
+        ],
+        "commonMistakes": [
+          "Connecting the fuse or switch to the neutral wire instead of the live wire (switches and fuses must always be on the live wire).",
+          "Believing that earthing prevents overloading (earthing prevents electric shocks from casing leakages; fuses protect against overloading)."
+        ],
+        "quickRevision": [
+          "Live wire: 220 V (red/brown insulation); Neutral wire: 0 V (black/blue insulation).",
+          "Earth wire (green/yellow insulation) provides low-resistance path to protect against shock.",
+          "Domestic supply parameters: 220 V, 50 Hz AC.",
+          "All domestic appliances are wired in parallel with individual switches on the live wire."
+        ]
+      }
+    }
+  ]
+}
