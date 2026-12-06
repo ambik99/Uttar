@@ -22,29 +22,21 @@ import { z } from "zod";
 import type { CallModel, ModelSettings } from "../worker/src/gemini.ts";
 
 /**
- * The models the notes can be written with, chosen with --model. Notes are
- * written once and checked by hand, so a stronger model than the Worker's
- * flash-lite is worth its price: it saves the checker's time. Prices in US
- * dollars per million tokens, from https://aistudio.google.com/docs/pricing
- * on 2026-12-07 (gemini-3.8-flash's double on 2027-01-01).
+ * The model the notes are written with. Notes are written once and checked by
+ * hand, so a stronger model than the Worker's flash-lite is worth its price: it
+ * saves the checker's time. In the trial on Science Chapter 1 (2026-12-07),
+ * flash-lite wrote one Topic and a factual error ($0.006); this model covered
+ * every section correctly ($0.05); gemini-4-carbon timed out twice at 10 minutes.
+ * Prices in US dollars per million tokens, from
+ * https://aistudio.google.com/docs/pricing on 2026-12-07; they double on 2027-01-01.
  */
-export const NOTES_MODELS = {
-  "gemini-4-carbon": {
-    model: "gemini-4-carbon",
-    price: { input: 4, output: 20 },
-    thinkingLevel: "high",
-    maxOutputTokens: 65_536,
-    timeoutMs: 600_000,
-  },
-  "gemini-3.8-flash": {
-    model: "gemini-3.8-flash",
-    price: { input: 0.75, output: 3.75 },
-    thinkingLevel: "high",
-    maxOutputTokens: 65_536,
-    timeoutMs: 600_000,
-  },
-} satisfies Record<string, ModelSettings>;
-export const DEFAULT_NOTES_MODEL = "gemini-4-carbon";
+export const NOTES_MODEL: ModelSettings = {
+  model: "gemini-3.8-flash",
+  price: { input: 0.75, output: 3.75 },
+  thinkingLevel: "high",
+  maxOutputTokens: 65_536,
+  timeoutMs: 600_000,
+};
 
 /** Each Chapter gets this many calls to the model: the first and one retry. */
 const MAX_CALLS = 2;
