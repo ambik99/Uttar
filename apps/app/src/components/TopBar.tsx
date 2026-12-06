@@ -1,10 +1,12 @@
 import { AppTabs, type AppTab } from "./AppTabs.tsx";
 
 // The top bar: the उ icon and name, the tabs (moved to the bottom of the
-// screen on phones by the stylesheet), the theme toggle and About. During an
-// Attempt the tabs and About give way to the Timer, the Question Palette
-// button, Exit and Submit. The bar itself stays, so the theme toggle that
-// theme.js set up is never re-created.
+// screen on phones by the stylesheet), the theme toggle, Get the App and
+// About. During an Attempt the tabs, Get the App and About give way to the
+// Timer, the Question Palette button, Exit and Submit. The bar itself stays,
+// so the theme toggle that theme.js set up is never re-created, and nor is
+// Get the App, which get-app.js sets up once (and hides once Uttar is
+// installed); during an Attempt the stylesheet hides it.
 
 export interface ExamControls {
   timer: string;
@@ -41,6 +43,10 @@ export function TopBar({ tab, onTab, onAbout, exam }: Props) {
           {/* theme.js turns this into the light and dark theme toggle. It is
               set up once, so it must stay in the first render, empty. */}
           <button type="button" data-theme-toggle></button>
+          {/* get-app.js gives this its behaviour, so it too stays in every render. */}
+          <button type="button" className="top-button get-app-button" data-get-app>
+            Get the App
+          </button>
           {exam ? (
             <>
               <button type="button" className="top-button palette-toggle" onClick={exam.onPalette}>

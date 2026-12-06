@@ -21,9 +21,13 @@
     <link rel="stylesheet" href="fonts.css" />
     <link rel="stylesheet" href="tokens.css" />
     <link rel="stylesheet" href="theme-toggle.css" />
+    <link rel="stylesheet" href="get-app.css" />
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="./src/main.tsx"></script>
+    <!-- Get the App, shared with the Landing Page. It runs after the app's
+         script above, which renders the top bar's Get the App button. -->
+    <script defer src="get-app.js"></script>
   </body>
 </html>

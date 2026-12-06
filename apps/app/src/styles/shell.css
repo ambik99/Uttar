@@ -117,6 +117,12 @@ button {
   transform: scale(0.97);
 }
 
+/* Get the App is set up once by get-app.js, so it stays in the top bar and
+   is only hidden during an Attempt. get-app.js hides it once installed. */
+.top-bar[data-exam] .get-app-button {
+  display: none;
+}
+
 /* ---- Tabs: in the top bar on a desktop ---- */
 
 .app-tabs {

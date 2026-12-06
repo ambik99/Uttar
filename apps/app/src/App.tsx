@@ -10,6 +10,7 @@ import { ResultsTab } from "./components/ResultsTab.tsx";
 import { Scorecard } from "./components/Scorecard.tsx";
 import { Toast, useToast } from "./components/Toast.tsx";
 import { TopBar } from "./components/TopBar.tsx";
+import { UpdateNotice } from "./components/UpdateNotice.tsx";
 import {
   deviceStorage,
   loadAttempt,
@@ -252,6 +253,7 @@ export function App() {
         }}
       />
       <AboutDialog open={aboutOpen} onClose={() => setAboutOpen(false)} />
+      <UpdateNotice inAttempt={attempt !== null} />
       <Toast message={toast.message} />
     </>
   );

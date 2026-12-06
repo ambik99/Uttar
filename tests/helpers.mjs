@@ -49,3 +49,31 @@ export async function answerAndSubmitScience(page) {
   await page.getByLabel(/Write your Long Answer/).fill("Esterification makes an ester.");
   await submitAttempt(page);
 }
+
+// Waits until the app's offline copy is stored and answering this page, as
+// it is after a Student's first visit. Needs { serviceWorkers: "allow" }.
+export async function waitForOfflineCopy(page) {
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+    if (!navigator.serviceWorker.controller) {
+      await new Promise((done) => navigator.serviceWorker.addEventListener("controllerchange", done, { once: true }));
+    }
+  });
+}
+
+// The install manifest the page links to, and the addresses an installed
+// app uses, resolved the way the browser resolves them: start_url and scope
+// against the manifest's address, id against start_url's origin (and
+// start_url itself when there is no id). Installing has no on-screen
+// controls, so this reads the page's <head> link.
+export async function readManifest(page, request) {
+  const url = new URL(await page.locator('link[rel="manifest"]').getAttribute("href"), page.url());
+  const manifest = await (await request.get(url.href)).json();
+  const startUrl = new URL(manifest.start_url, url);
+  const installed = {
+    opens: startUrl.pathname,
+    scope: new URL(manifest.scope, url).pathname,
+    identity: manifest.id === undefined ? startUrl.pathname : new URL(manifest.id, startUrl.origin).pathname,
+  };
+  return { url, manifest, installed };
+}
