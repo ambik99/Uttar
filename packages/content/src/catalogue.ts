@@ -16,6 +16,14 @@ export type Stream = z.infer<typeof Stream>;
 export const Language = z.enum(["english", "hindi", "sanskrit", "bengali"]);
 export type Language = z.infer<typeof Language>;
 
+/** How a prompt to the AI names each language: for Practice Papers and Chapter Notes. */
+export const LANGUAGE_WORDS: Record<Language, string> = {
+  english: "in English",
+  hindi: "in Hindi, in Devanagari script",
+  sanskrit: "in Sanskrit, in Devanagari script",
+  bengali: "in Bengali, in Bengali script",
+};
+
 /** A Subject's stable id, for example "10-science": its Class, then a slug. Saved data and notes folders use it. */
 export const SubjectId = z.string().regex(/^(10|12)-[a-z0-9-]+$/);
 export type SubjectId = z.infer<typeof SubjectId>;

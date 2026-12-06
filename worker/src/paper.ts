@@ -13,6 +13,7 @@ import {
   questionFormat,
   subjects,
   type PaperRequest,
+  LANGUAGE_WORDS,
   type PassageType,
   type Question,
   type QuestionFormatId,
@@ -98,13 +99,6 @@ export function planPaper(request: Omit<PaperRequest, "turnstileToken">): PaperP
     passageTypes,
   };
 }
-
-const LANGUAGE_WORDS = {
-  english: "in English",
-  hindi: "in Hindi, in Devanagari script",
-  sanskrit: "in Sanskrit, in Devanagari script",
-  bengali: "in Bengali, in Bengali script",
-} as const;
 
 /** The standard CBSE options for every Assertion–Reason Question. */
 export const AR_OPTIONS = [

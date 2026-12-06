@@ -44,6 +44,22 @@ describe("geminiModel", () => {
     await expect(geminiModel("test-key", garbled)("p", {})).rejects.toBeInstanceOf(ModelError);
   });
 
+  it("can use another model, with its own price, thinking level and output cap", async () => {
+    const google = fakeGoogle(200, {
+      candidates: [{ content: { parts: [{ text: "{}" }] }, finishReason: "STOP" }],
+      usageMetadata: { promptTokenCount: 1_000_000, candidatesTokenCount: 1_000_000 },
+    });
+    const settings = { model: "gemini-test-pro", price: { input: 2, output: 12 }, thinkingLevel: "high", maxOutputTokens: 65_536, timeoutMs: 300_000 };
+    const answer = await geminiModel("test-key", google.fetcher, settings)("Write notes", { type: "OBJECT" });
+
+    expect(answer.cost).toBe(2 + 12);
+    const { url, init } = google.calls[0]!;
+    expect(url).toBe("https://generativelanguage.googleapis.com/v1beta/models/gemini-test-pro:generateContent");
+    const body = JSON.parse(String(init.body));
+    expect(body.generationConfig.maxOutputTokens).toBe(65_536);
+    expect(body.generationConfig.thinkingConfig).toEqual({ thinkingLevel: "high" });
+  });
+
   it("raises a ModelError when Google answers with an error", async () => {
     const google = fakeGoogle(429, { error: { message: "quota" } });
     await expect(geminiModel("test-key", google.fetcher)("p", {})).rejects.toBeInstanceOf(ModelError);
