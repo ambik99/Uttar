@@ -9,13 +9,21 @@
 import { existsSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { CHAPTER_NOTES_VERSION, ChapterNotes, chapterSlug, chaptersFor, subjects, type Subject } from "@uttar/content";
+import {
+  CHAPTER_NOTES_VERSION,
+  ChapterNotes,
+  LANGUAGE_WORDS,
+  chapterSlug,
+  chaptersFor,
+  subjects,
+  type Subject,
+} from "@uttar/content";
 import { sanitizeSvg } from "@uttar/content/sanitizeSvg";
+import { z } from "zod";
 import type { CallModel } from "../worker/src/gemini.ts";
-import { LANGUAGE_WORDS } from "../worker/src/paper.ts";
 
-/** Each Chapter gets this many tries: the first and one retry. */
-const TRIES = 2;
+/** Each Chapter gets this many calls to the model: the first and one retry. */
+const MAX_CALLS = 2;
 
 export interface GenerateOptions {
   subjectId: string;
@@ -56,7 +64,7 @@ export async function generateNotes(options: GenerateOptions): Promise<GenerateR
 
     let problem = "";
     let notes: ChapterNotes | undefined;
-    for (let attempt = 1; attempt <= TRIES && !notes; attempt++) {
+    for (let call = 1; call <= MAX_CALLS && !notes; call++) {
       try {
         const answer = await options.callModel(buildNotesPrompt(subject, chapter), notesResponseSchema());
         result.cost += answer.cost;
@@ -66,7 +74,7 @@ export async function generateNotes(options: GenerateOptions): Promise<GenerateR
       } catch (error) {
         problem = error instanceof Error ? error.message : String(error);
       }
-      if (!notes) options.log(`${chapter}: try ${attempt} failed: ${problem}`);
+      if (!notes) options.log(`${chapter}: call ${call} failed: ${problem}`);
     }
 
     if (!notes) {
@@ -115,7 +123,7 @@ export function buildNotesPrompt(subject: Subject, chapter: string): string {
     '  - "definitions": the key terms, each with "term" and "meaning".',
     '  - "formulas": each formula as plain text with Unicode symbols (for example "V = I × R"), or [].',
     '  - "workedExamples": board-style questions, each with "question" and a step-by-step "solution", or [].',
-    '  - "markingTips": what earns and loses marks in the board exam on this topic.',
+    '  - "markingTips": what earns and loses marks in the board exam on this topic, at least one.',
     '  - "diagramSvg" and "diagramCaption": a simple labelled diagram as one <svg> element with a viewBox, no scripts, styles or links, and its caption; or "" and "".',
     '  - "elaborate": the deeper section a student opens with Elaborate: "explanation" (fuller than the one above), "steps" (how to solve or answer, step by step), "workedExamples" (harder ones), "commonMistakes", and "quickRevision" (short points to revise from, at least one).',
   ].join("\n");
@@ -125,6 +133,8 @@ export function buildNotesPrompt(subject: Subject, chapter: string): string {
 export function notesResponseSchema() {
   const text = { type: "STRING" };
   const texts = { type: "ARRAY", items: text };
+  // The lists ChapterNotes needs at least one of.
+  const someTexts = { ...texts, minItems: 1 };
   const object = (properties: Record<string, object>) => {
     const order = Object.keys(properties);
     return { type: "OBJECT", properties, required: order, propertyOrdering: order };
@@ -136,12 +146,12 @@ export function notesResponseSchema() {
     definitions: { type: "ARRAY", items: object({ term: text, meaning: text }) },
     formulas: texts,
     workedExamples: examples,
-    markingTips: texts,
+    markingTips: someTexts,
     diagramSvg: text,
     diagramCaption: text,
-    elaborate: object({ explanation: text, steps: texts, workedExamples: examples, commonMistakes: texts, quickRevision: texts }),
+    elaborate: object({ explanation: text, steps: texts, workedExamples: examples, commonMistakes: texts, quickRevision: someTexts }),
   });
-  return object({ summary: text, topics: { type: "ARRAY", items: topic } });
+  return object({ summary: text, topics: { type: "ARRAY", items: topic, minItems: 1 } });
 }
 
 export type ReadNotesResult = { ok: true; notes: ChapterNotes } | { ok: false; problem: string };
@@ -154,12 +164,12 @@ export function readNotes(
   chapter: string,
   parser: Pick<DOMParser, "parseFromString">,
 ): ReadNotesResult {
-  if (finishReason !== "STOP") return { ok: false, problem: `the model stopped early (${finishReason || "no reason given"})` };
+  if (finishReason !== "STOP") return { ok: false, problem: `The model stopped early (${finishReason || "no reason given"})` };
   let answer: unknown;
   try {
     answer = JSON.parse(text);
   } catch {
-    return { ok: false, problem: "the answer is not JSON" };
+    return { ok: false, problem: "The answer is not JSON" };
   }
   const raw = (answer ?? {}) as { summary?: unknown; topics?: unknown };
   const parsed = ChapterNotes.safeParse({
@@ -167,22 +177,20 @@ export function readNotes(
     subjectId: subject.id,
     chapter,
     language: subject.language ?? "english",
-    ...(filled(raw.summary) ? { summary: raw.summary } : {}),
+    ...(isNonBlank(raw.summary) ? { summary: raw.summary } : {}),
     topics: Array.isArray(raw.topics) ? raw.topics.map((topic) => tidyTopic(topic, parser)) : raw.topics,
   });
-  if (!parsed.success) {
-    const issue = parsed.error.issues[0]!;
-    return { ok: false, problem: `the answer doesn't match the Chapter Notes schema at ${issue.path.join(".") || "the top"}: ${issue.message}` };
-  }
-  return { ok: true, notes: parsed.data };
+  return parsed.success ? { ok: true, notes: parsed.data } : { ok: false, problem: z.prettifyError(parsed.error) };
 }
 
-const filled = (value: unknown) => typeof value === "string" && value.trim() !== "";
-const strings = (value: unknown) => (Array.isArray(value) ? value.filter(filled) : value);
-const examples = (value: unknown) =>
+const isNonBlank = (value: unknown) => typeof value === "string" && value.trim() !== "";
+const withoutBlanks = (value: unknown) => (Array.isArray(value) ? value.filter(isNonBlank) : value);
+/** A list of pairs (term and meaning, question and solution) without the pairs that have a blank half. */
+const completePairs = (value: unknown, first: string, second: string) =>
   Array.isArray(value)
-    ? value.filter((e: { question?: unknown; solution?: unknown }) => filled(e?.question) || filled(e?.solution))
+    ? value.filter((pair: Record<string, unknown> | null) => isNonBlank(pair?.[first]) && isNonBlank(pair?.[second]))
     : value;
+const completeExamples = (value: unknown) => completePairs(value, "question", "solution");
 
 /** One Topic from the model's flat shape into the schema's: blanks dropped, the Diagram sanitised or left out. */
 function tidyTopic(value: unknown, parser: Pick<DOMParser, "parseFromString">): unknown {
@@ -191,25 +199,24 @@ function tidyTopic(value: unknown, parser: Pick<DOMParser, "parseFromString">): 
     value as Record<string, unknown>;
   const topic: Record<string, unknown> = {
     ...rest,
-    definitions: Array.isArray(definitions)
-      ? definitions.filter((d: { term?: unknown; meaning?: unknown }) => filled(d?.term) || filled(d?.meaning))
-      : definitions,
-    markingTips: strings(markingTips),
+    definitions: completePairs(definitions, "term", "meaning"),
+    markingTips: withoutBlanks(markingTips),
   };
-  const keptFormulas = strings(formulas);
+  const keptFormulas = withoutBlanks(formulas);
   if (!Array.isArray(keptFormulas) || keptFormulas.length > 0) topic.formulas = keptFormulas;
-  const keptExamples = examples(workedExamples);
+  const keptExamples = completeExamples(workedExamples);
   if (!Array.isArray(keptExamples) || keptExamples.length > 0) topic.workedExamples = keptExamples;
   const svg = typeof diagramSvg === "string" ? sanitizeSvg(diagramSvg, parser) : "";
-  if (svg) topic.diagram = { svg, caption: diagramCaption };
+  // A Diagram needs both its drawing and its caption.
+  if (svg && isNonBlank(diagramCaption)) topic.diagram = { svg, caption: diagramCaption };
   if (typeof elaborate === "object" && elaborate !== null) {
     const e = elaborate as Record<string, unknown>;
     topic.elaborate = {
       ...e,
-      steps: strings(e.steps),
-      workedExamples: examples(e.workedExamples),
-      commonMistakes: strings(e.commonMistakes),
-      quickRevision: strings(e.quickRevision),
+      steps: withoutBlanks(e.steps),
+      workedExamples: completeExamples(e.workedExamples),
+      commonMistakes: withoutBlanks(e.commonMistakes),
+      quickRevision: withoutBlanks(e.quickRevision),
     };
   } else {
     topic.elaborate = elaborate;

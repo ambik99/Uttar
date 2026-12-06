@@ -140,6 +140,25 @@ describe("generateNotes", () => {
     expect(readNotes("10-science", ELECTRICITY).topics[0]!.diagram).toBeUndefined();
   });
 
+  it("drops a Diagram without a caption and half-written examples and definitions, rather than losing the Chapter", async () => {
+    const topic = modelTopic({
+      diagramSvg: '<svg viewBox="0 0 10 10"><circle r="4"/></svg>',
+      diagramCaption: " ",
+      definitions: [
+        { term: "Resistance", meaning: "Opposition to current." },
+        { term: "Ohm", meaning: "" },
+      ],
+      workedExamples: [{ question: "Find I.", solution: "" }],
+    });
+    const result = await run(fakeModel(goodAnswer(topic)).call);
+
+    expect(result.written).toEqual(["Ch 11: Electricity"]);
+    const written = readNotes("10-science", ELECTRICITY).topics[0]!;
+    expect(written.diagram).toBeUndefined();
+    expect(written.definitions).toEqual([{ term: "Resistance", meaning: "Opposition to current." }]);
+    expect(written).not.toHaveProperty("workedExamples");
+  });
+
   it("asks for a Language Subject's notes in its language, and drops empty formulas and worked examples", async () => {
     const model = fakeModel(goodAnswer(modelTopic({ formulas: [], workedExamples: [{ question: "", solution: "" }] })));
     await run(model.call, { subjectId: "10-hindi-a", chapterSlug: "क्षितिज-पाठ-1-सूरदास-के-पद" });
