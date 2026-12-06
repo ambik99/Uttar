@@ -1,7 +1,7 @@
 // What Uttar keeps on the Student's device, each in a versioned Zod schema
 // (CONTEXT.md: Attempt, Result, Friend Code, Student Name). Reading never
 // throws: corrupt, unknown-version or wrongly shaped data is ignored, and a
-// list keeps its good entries. Today's app's uttar_* keys are not read.
+// list keeps its good entries. The old app's uttar_* keys are not read.
 
 import { z } from "zod";
 import { PracticePaper, SchoolClass, isObjective } from "@uttar/content";

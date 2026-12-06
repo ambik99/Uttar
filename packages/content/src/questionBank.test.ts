@@ -14,7 +14,7 @@ import bankData from "./questionBankData.json" with { type: "json" };
 const ALL_FORMATS: QuestionFormatId[] = ["mcq", "ar", "competency", "short", "long"];
 
 describe("the Offline Question Bank", () => {
-  it("has the 15 real Questions from today's app: 5 each for three Subjects", () => {
+  it("has the 15 real Questions from the old app: 5 each for three Subjects", () => {
     expect(questionBank).toHaveLength(15);
     expect(bankQuestionsFor("10-math-std")).toHaveLength(5);
     expect(bankQuestionsFor("10-science")).toHaveLength(5);

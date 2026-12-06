@@ -38,7 +38,7 @@ test("an Attempt saved by an unknown version is ignored", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Choose a Subject" })).toBeVisible();
 });
 
-test("today's app's saved keys are not read", async ({ page }) => {
+test("the old app's saved keys are not read", async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem("uttar_saved_papers", JSON.stringify([{ id: "old" }]));
     localStorage.setItem("uttar_student_name", "Aarav Sharma");

@@ -1,7 +1,7 @@
 /// <reference lib="dom" />
 // Makes a Diagram's SVG safe to put in the page (CONTEXT.md: Diagram). Diagrams
 // are sanitised when they are generated and again here, before they are shown.
-// Ported from today's index.html, with the element check made case-blind (SVG
+// Ported from the old app's index.html, with the element check made case-blind (SVG
 // keeps "foreignObject" in camel case) and links checked with spaces removed.
 //
 // Kept out of index.ts because it needs the DOM: the app imports it as

@@ -1,6 +1,6 @@
-# Feature inventory (today's `index.html`)
+# Feature inventory (the old `index.html`)
 
-Every feature of Uttar as it stands before the rebuild, written in the glossary's vocabulary (see `CONTEXT.md`), with what the rebuild does with it. It expands the "Feature inventory" in the design (`docs/superpowers/specs/2026-12-04-uttar-rebuild-design.md`). The browser tests written with the rebuild (#5 onwards) check the kept features through the interface, the way a Student uses Uttar.
+Every feature of Uttar as it stood before the rebuild (the single-file `index.html`, removed in #12 and kept in git history; read it with `git show 9e21d3d:index.html`), written in the glossary's vocabulary (see `CONTEXT.md`), with what the rebuild does with it. It expands the "Feature inventory" in the design (`docs/superpowers/specs/2026-12-04-uttar-rebuild-design.md`). The browser tests written with the rebuild (#5 onwards) check the kept features through the interface, the way a Student uses Uttar.
 
 **Plan column:**
 

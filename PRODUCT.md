@@ -23,7 +23,7 @@ Uttar is not affiliated with CBSE or NCERT. It shows no CBSE or NCERT logo and n
 ## Operating Context
 
 - Used as an installable web app (PWA) on Android, iPhone and desktop. Everything is served under `/uttar/`: the Landing Page at `/uttar/`, the app at `/uttar/app/` (`docs/adr/0004`).
-- Today it is one `index.html` on GitHub Pages that compiles React in the browser and asks each Student for their own Gemini or OpenRouter key. The rebuild (spec #1) replaces it.
+- It replaced the old Uttar, one `index.html` on GitHub Pages that compiled React in the browser and asked each Student for their own Gemini or OpenRouter key (spec #1). That address now only points to the new one (`docs/hosting.md`).
 - Hosting is Cloudflare: a Worker on Prashna's Cloudflare account, at `uttar.ambik99.workers.dev` for now. A shared domain serving both apps (`/prashna/` and `/uttar/`) comes later.
 
 ## Capabilities and Constraints
@@ -49,7 +49,7 @@ A Friend Code leaves the device only when the Student copies it on purpose.
 
 ## Evidence on Hand
 
-- Today's app, `index.html`, and its feature inventory (`docs/feature-inventory.md`).
+- The old app's feature inventory (`docs/feature-inventory.md`); the old `index.html` itself is in git history (removed in #12).
 - The 29 Subjects with their Section Patterns and chapter lists, 15 real Questions in the Offline Question Bank (5 each for Class 10 Mathematics (Standard), Class 10 Science and Class 12 Physics), and 3 hand-written Chapter Notes.
 - The maker's name, contact email (for Report a Mistake) and any quote are pending: use clearly marked placeholders. No testimonials, user counts or endorsements exist; never invent them.
 
