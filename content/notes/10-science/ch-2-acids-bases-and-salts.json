@@ -1,0 +1,284 @@
+{
+  "version": 1,
+  "subjectId": "10-science",
+  "chapter": "Ch 2: Acids, Bases and Salts",
+  "language": "english",
+  "summary": "This chapter examines the chemical properties of acids and bases, their identification using indicators, their ionic behaviour in water, and the pH scale used to measure acid-base strength along with its daily life applications. It also details the classification of salts, the phenomenon of water of crystallisation, and the industrial synthesis, properties, and applications of five essential commercial compounds: sodium hydroxide, bleaching powder, baking soda, washing soda, and plaster of Paris.",
+  "topics": [
+    {
+      "title": "Indicators and Chemical Properties of Acids and Bases",
+      "explanation": "Acids and bases can be identified using acid-base indicators such as litmus, phenolphthalein, methyl orange, and olfactory indicators like vanilla and clove. Acids react with active metals to liberate hydrogen gas, and with metal carbonates and hydrogencarbonates to release carbon dioxide gas along with salt and water. Bases react with certain amphoteric metals like zinc to form salts and hydrogen gas, neutralize acids to yield salt and water, and react with non-metallic oxides to produce salt and water, confirming the acidic nature of non-metallic oxides.",
+      "definitions": [
+        {
+          "term": "Acid-Base Indicator",
+          "meaning": "A substance that exhibits different distinct colours in acidic and basic media, used to test for the presence of acids or bases."
+        },
+        {
+          "term": "Olfactory Indicator",
+          "meaning": "A substance whose characteristic odour varies in acidic or basic media, used to identify acids and bases (e.g., onion, vanilla essence, and clove oil)."
+        },
+        {
+          "term": "Neutralisation Reaction",
+          "meaning": "The chemical reaction between an acid and a base that produces a salt and water by mutual destruction of their characteristic properties."
+        }
+      ],
+      "formulas": [
+        "Acid + Metal → Salt + H₂↑",
+        "Base + Metal → Salt + H₂↑",
+        "Acid + Metal Carbonate → Salt + H₂O + CO₂↑",
+        "Acid + Metal Hydrogencarbonate → Salt + H₂O + CO₂↑",
+        "Acid + Base → Salt + H₂O",
+        "Metallic Oxide + Acid → Salt + H₂O",
+        "Non-Metallic Oxide + Base → Salt + H₂O"
+      ],
+      "workedExamples": [
+        {
+          "question": "A gas produced by the reaction of dilute hydrochloric acid on zinc granules is passed through a soap solution. Soap bubbles filled with this gas rise in the air and burn with a 'pop' sound when a burning splinter is brought near them. Identify the gas and write the balanced chemical equation.",
+          "solution": "Step 1: Identify the gas: The gas that is lighter than air and burns with a characteristic 'pop' sound is hydrogen gas (H₂). Step 2: Write the balanced chemical equation: Zn(s) + 2HCl(aq) → ZnCl₂(aq) + H₂(g)."
+        },
+        {
+          "question": "A white powder 'X' reacts with dilute hydrochloric acid to liberate a colourless, odourless gas that turns lime water milky. If the gas is passed in excess through the lime water, the milkiness disappears. Identify the gas and write the balanced chemical equations for both stages.",
+          "solution": "Step 1: Identify the gas: The gas that turns lime water milky is carbon dioxide (CO₂). Step 2: Write reaction of CO₂ with lime water: Ca(OH)₂(aq) + CO₂(g) → CaCO₃(s) + H₂O(l) (white precipitate makes it milky). Step 3: Write reaction with excess CO₂: CaCO₃(s) + H₂O(l) + CO₂(g) → Ca(HCO₃)₂(aq) (soluble calcium hydrogencarbonate causes milkiness to disappear)."
+        }
+      ],
+      "markingTips": [
+        "Always mention the state symbols in the lime water test equations to secure full marks (CaCO₃ is solid/precipitate, Ca(HCO₃)₂ is aqueous).",
+        "Specify that zinc reacts with sodium hydroxide to form sodium zincate: write the formula explicitly as Na₂ZnO₂, not NaZnO₂."
+      ],
+      "elaborate": {
+        "explanation": "Acids have a sour taste and change blue litmus to red, while bases have a bitter taste, feel soapy to the touch, and turn red litmus blue. Natural indicators include litmus (extracted from lichens) and turmeric. Synthetic indicators include phenolphthalein (colourless in acid, pink in base) and methyl orange (red in acid, yellow in base). Olfactory indicators retain their scent in acidic media but lose it in basic media. When metals react with acids, hydrogen gas is displaced, which can be confirmed by bringing a lighted candle near the gas bubbles to produce a pop sound. Not all metals react with bases; only metals with amphoteric character like zinc and aluminium react with strong alkalis like NaOH. The reaction between metallic oxides and acids confirms that basic oxides are metallic in nature, whereas non-metallic oxides such as carbon dioxide and sulphur dioxide react with bases to yield salt and water, demonstrating their acidic nature.",
+        "steps": [
+          "Step 1: Identify the class of reactants involved (metal, carbonate, hydrogencarbonate, metallic oxide, or non-metallic oxide).",
+          "Step 2: Predict the products according to the standard general word equations.",
+          "Step 3: Write correct chemical formulas for the products using ion valencies (e.g., Zn²⁺ and ZnO₂²⁻ for sodium zincate).",
+          "Step 4: Balance all atoms on both sides of the reaction and indicate gas evolution (↑) or precipitate formation (↓)."
+        ],
+        "workedExamples": [
+          {
+            "question": "Write a balanced chemical equation for the reaction of zinc with hot, concentrated sodium hydroxide solution. Name the salt formed.",
+            "solution": "Step 1: Identify the reactants: Zinc (Zn) and sodium hydroxide (NaOH). Step 2: Formulate products: Sodium zincate and hydrogen gas. Step 3: Write and balance equation: Zn(s) + 2NaOH(aq) → Na₂ZnO₂(aq) + H₂(g). Step 4: Name the salt: The salt formed is Sodium Zincate."
+          }
+        ],
+        "commonMistakes": [
+          "Writing incorrect chemical formula for sodium zincate (e.g., writing NaZnO instead of Na₂ZnO₂).",
+          "Forgetting that excess CO₂ passed through lime water causes the milkiness to clear due to formation of soluble Ca(HCO₃)₂.",
+          "Claiming all metals react with bases to liberate hydrogen gas, whereas only specific amphoteric metals like Zn and Al do."
+        ],
+        "quickRevision": [
+          "Acids turn blue litmus red, phenolphthalein colourless, methyl orange red.",
+          "Bases turn red litmus blue, phenolphthalein pink, methyl orange yellow.",
+          "Metal + Acid → Salt + H₂↑ (tested with a burning splinter popping).",
+          "CO₂ turns lime water milky (CaCO₃) and clears on excess (Ca(HCO₃)₂).",
+          "2NaOH + Zn → Na₂ZnO₂ + H₂↑."
+        ]
+      }
+    },
+    {
+      "title": "Common Characteristics of Acids and Bases, and Dilution",
+      "explanation": "All acids generate hydrogen ions, H⁺(aq), or hydronium ions, H₃O⁺, when dissolved in water, which are responsible for their acidic properties and electrical conductivity. Bases produce hydroxide ions, OH⁻(aq), in water; bases that are soluble in water are called alkalis. Dry acid gases or pure molten covalent compounds do not dissociate into ions, so they fail to conduct electricity or change the colour of dry litmus paper. Dilution of a concentrated acid or base with water is a highly exothermic process that reduces the concentration of ions per unit volume.",
+      "definitions": [
+        {
+          "term": "Hydronium Ion",
+          "meaning": "The hydrated hydrogen ion (H₃O⁺) formed when a free hydrogen ion associates with a polar water molecule."
+        },
+        {
+          "term": "Alkali",
+          "meaning": "A base that dissolves in water to release hydroxide ions, OH⁻(aq) (e.g., NaOH, KOH, Ca(OH)₂)."
+        },
+        {
+          "term": "Dilution",
+          "meaning": "The process of reducing the concentration of H⁺(aq) or OH⁻(aq) ions per unit volume by adding an acid or base to water."
+        }
+      ],
+      "formulas": [
+        "HCl(g) + H₂O(l) → H₃O⁺(aq) + Cl⁻(aq)",
+        "NaOH(s) --(H₂O)→ Na⁺(aq) + OH⁻(aq)",
+        "Ca(OH)₂(s) --(H₂O)→ Ca²⁺(aq) + 2OH⁻(aq)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Why does an aqueous solution of hydrochloric acid conduct electricity, whereas an aqueous solution of glucose or alcohol does not?",
+          "solution": "Step 1: Explain the mechanism of conduction in liquids: Conduction of electricity in liquids requires the presence of mobile, charged particles (ions). Step 2: Compare HCl with glucose/alcohol: In an aqueous solution, hydrochloric acid ionises completely to produce mobile hydronium ions (H₃O⁺) and chloride ions (Cl⁻), which carry electric current: HCl + H₂O → H₃O⁺ + Cl⁻. Step 3: Contrast with glucose: Glucose (C₆H₁₂O₆) and alcohol (C₂H₅OH) are covalent compounds that do not dissociate into ions in water, hence they cannot conduct electricity."
+        },
+        {
+          "question": "Explain why dry hydrogen chloride gas does not change the colour of dry blue litmus paper, but moist blue litmus paper turns red.",
+          "solution": "Step 1: State the requirement for acidic behavior: The acidic character of an acid is due to the presence of H⁺(aq) or H₃O⁺ ions, which can only be formed in the presence of water. Step 2: Analyze dry conditions: Dry HCl gas does not furnish H⁺ ions in the absence of moisture, so dry blue litmus paper shows no colour change. Step 3: Analyze moist conditions: When moist litmus paper is exposed to HCl gas, HCl dissolves in water to form H₃O⁺ and Cl⁻ ions, which turn the litmus paper red."
+        }
+      ],
+      "markingTips": [
+        "Never state that water should be added to concentrated acid; always write that acid must be added slowly to water with constant stirring.",
+        "Remember to use H⁺(aq) or H₃O⁺ rather than isolated H⁺ alone, because bare protons cannot exist freely in aqueous solution."
+      ],
+      "elaborate": {
+        "explanation": "The acidic nature of a substance depends strictly on the presence of hydrated protons or hydronium ions (H₃O⁺). In the absence of water, acids behave as covalent molecular species and do not show acidic traits. When a concentrated acid is diluted, the process releases a significant amount of heat (exothermic). If water is added directly into concentrated acid, the sudden generation of localized heat can cause the mixture to splash out violently, potentially causing chemical burns, or break the glass container due to excessive local heating. Therefore, concentrated acid must always be added dropwise to water with continuous stirring. Dilution decreases the number of H₃O⁺ or OH⁻ ions per unit volume, lowering the solution's ionic concentration.",
+        "steps": [
+          "Step 1: Check whether water is present before determining acidic or basic behaviour.",
+          "Step 2: Represent the dissociation of acids as generating H₃O⁺(aq) and bases as generating OH⁻(aq).",
+          "Step 3: State that electrical conductivity requires free ions; covalent molecules that do not ionise fail to conduct.",
+          "Step 4: When describing dilution, specify that the acid is added to water, not water to acid, and emphasize continuous stirring to dissipate heat."
+        ],
+        "workedExamples": [
+          {
+            "question": "While diluting an acid, why is it recommended that the acid should be added to water and not water to the acid?",
+            "solution": "Step 1: Identify the nature of the reaction: The process of dissolving an acid in water is highly exothermic. Step 2: State the consequence of adding water to acid: If water is poured into concentrated acid, a large amount of localized heat is generated instantaneously, which may cause the acid mixture to splash out and cause chemical burns. Step 3: Mention structural danger: The glass container may break due to excessive localized thermal expansion. Step 4: State the safe procedure: Adding acid slowly to a large volume of water with constant stirring allows the heat generated to dissipate safely throughout the water."
+          }
+        ],
+        "commonMistakes": [
+          "Stating that glucose contains hydrogen and therefore acts as an acid, ignoring that it does not release H⁺ ions in solution.",
+          "Writing the dangerous dilution method of pouring water into concentrated acid.",
+          "Omitting the (aq) phase subscript when writing H⁺ ions."
+        ],
+        "quickRevision": [
+          "Acids produce H₃O⁺(aq) in water; bases produce OH⁻(aq) in water.",
+          "Dry acids do not show acidic properties because ionisation requires water.",
+          "Aqueous acids conduct electricity via mobile ions; glucose and alcohol do not.",
+          "Always add acid slowly to water with continuous stirring during dilution."
+        ]
+      }
+    },
+    {
+      "title": "The pH Scale and Its Importance in Everyday Life",
+      "explanation": "The strength of acids and bases is measured quantitatively on a scale called the pH scale, which measures hydrogen ion concentration in solution. The scale ranges from 0 (very acidic) to 14 (very alkaline), with 7 indicating a neutral solution. A universal indicator, a mixture of several indicators, displays different colours across this spectrum. The pH level plays a critical role in living systems: the human body operates within a narrow pH range of 7.0 to 7.8, stomach acid maintains digestion at around pH 1.2 to 2.0, tooth decay begins when mouth pH falls below 5.5, and acid rain with pH below 5.6 threatens aquatic ecosystems.",
+      "definitions": [
+        {
+          "term": "pH Scale",
+          "meaning": "A scale ranging from 0 to 14 used for measuring the hydrogen ion concentration in a solution, where 'p' stands for the German word 'potenz' meaning power."
+        },
+        {
+          "term": "Universal Indicator",
+          "meaning": "A pH indicator composed of a blend of several dyes that shows different distinct colour changes over the entire pH scale from 0 to 14."
+        },
+        {
+          "term": "Acid Rain",
+          "meaning": "Precipitation with a pH of less than 5.6 caused by atmospheric pollution from sulfur dioxide and nitrogen oxides."
+        },
+        {
+          "term": "Antacid",
+          "meaning": "A mild basic substance (such as magnesium hydroxide or sodium hydrogencarbonate) used to neutralize excess hydrochloric acid in the stomach."
+        }
+      ],
+      "formulas": [
+        "pH < 7 indicates an Acidic Solution",
+        "pH = 7 indicates a Neutral Solution",
+        "pH > 7 indicates a Basic Solution",
+        "Higher [H⁺] concentration → Lower pH value",
+        "Higher [OH⁻] concentration → Higher pH value"
+      ],
+      "workedExamples": [
+        {
+          "question": "You have two solutions, A and B. The pH of solution A is 6 and the pH of solution B is 8. Which solution has more hydrogen ion concentration? Which of these is acidic and which one is basic?",
+          "solution": "Step 1: Recall the relationship between pH and [H⁺]: The pH value is inversely related to hydrogen ion concentration; a lower pH represents a higher hydrogen ion concentration. Step 2: Compare [H⁺] concentration: Solution A (pH = 6) has a lower pH than solution B (pH = 8), therefore solution A has a higher hydrogen ion concentration. Step 3: Classify solutions: Solution A has pH < 7, so it is acidic. Solution B has pH > 7, so it is basic."
+        },
+        {
+          "question": "Explain how tooth decay is related to the pH of the mouth. How can it be prevented?",
+          "solution": "Step 1: State the critical pH threshold: Tooth decay begins when the pH of the mouth falls below 5.5. Step 2: Explain the biological cause: Bacteria present in the mouth feed on sugar and food particles remaining after eating, producing acids that lower the mouth pH. Step 3: Explain the damage: The acid corrodes tooth enamel, which is made of calcium hydroxyapatite (a crystalline form of calcium phosphate), leading to cavities. Step 4: State preventive measures: Using toothpastes, which are generally basic, neutralizes the excess acid and prevents tooth decay, alongside regular cleaning after meals."
+        }
+      ],
+      "markingTips": [
+        "Remember that lower pH means higher [H⁺] concentration; do not invert this relationship in comparative questions.",
+        "Specify the exact pH threshold values tested by CBSE: body range (7.0 to 7.8), acid rain (pH < 5.6), tooth decay (pH < 5.5)."
+      ],
+      "elaborate": {
+        "explanation": "The concept of pH relies on hydrogen ion activity. Even basic solutions contain H⁺(aq) ions, but their OH⁻(aq) ion concentration is significantly higher, rendering them alkaline. Strong acids like HCl, HNO₃, and H₂SO₄ completely dissociate in water, yielding high [H⁺] and low pH values (0 to 2). Weak acids like CH₃COOH and H₂CO₃ ionise only partially, yielding lower [H⁺] and pH values between 3 and 6. In living organisms, physiological systems are tightly regulated: aquatic life cannot survive if acid rain lowers river pH below tolerable levels; farmers add slaked lime (Ca(OH)₂) or chalk (CaCO₃) to treat excessively acidic agricultural soil; antacids such as milk of magnesia (Mg(OH)₂) neutralize hyperacidity; and plants like nettles inject methanoic acid into skin as a defense mechanism, which can be neutralized by rubbing with basic dock leaf sap.",
+        "steps": [
+          "Step 1: Check the given pH value: if pH < 7 it is acidic, if pH = 7 it is neutral, and if pH > 7 it is basic.",
+          "Step 2: Relate pH value to [H⁺] and [OH⁻]: lower pH means greater [H⁺] and lesser [OH⁻]; higher pH means greater [OH⁻] and lesser [H⁺].",
+          "Step 3: For physiological and environmental questions, cite the specific threshold value (e.g., pH < 5.5 for tooth decay, pH < 5.6 for acid rain, 7.0–7.8 for biological survival).",
+          "Step 4: Propose an appropriate neutralising agent: basic substances (lime, antacid, dock leaf) for acid excess, and acidic materials for basic excess."
+        ],
+        "workedExamples": [
+          {
+            "question": "Fresh milk has a pH of 6. How do you think the pH will change as it turns into curd? Why does a milkman add a very small amount of baking soda to fresh milk?",
+            "solution": "Step 1: Explain the change in pH during curdling: When milk turns into curd, lactic acid is formed by bacterial fermentation. The formation of acid increases [H⁺], causing the pH to decrease below 6. Step 2: Explain why baking soda is added: Baking soda (NaHCO₃) is a mild base. Adding it makes the milk slightly alkaline (shifts pH slightly above 6). Step 3: Explain the benefit to the milkman: The alkaline medium prevents the milk from souring quickly, allowing it to stay fresh longer for transport and sale."
+          }
+        ],
+        "commonMistakes": [
+          "Thinking basic solutions do not contain any H⁺ ions; basic solutions do have H⁺ ions, but [OH⁻] > [H⁺].",
+          "Confusing the effect of baking soda on milk: it shifts pH higher (more alkaline), delaying acidification into curd.",
+          "Forgetting that calcium hydroxyapatite is the chemical name of tooth enamel."
+        ],
+        "quickRevision": [
+          "pH < 7 is acidic, pH = 7 is neutral, pH > 7 is basic.",
+          "Lower pH corresponds to higher [H⁺] concentration.",
+          "Human body operates safely at pH 7.0 to 7.8.",
+          "Acid rain occurs when rainwater pH falls below 5.6.",
+          "Tooth decay starts when mouth pH drops below 5.5.",
+          "Bee stings and nettle stings inject methanoic acid; dock leaves or baking soda neutralize them."
+        ]
+      }
+    },
+    {
+      "title": "Salts, Water of Crystallisation, and Important Chemical Compounds",
+      "explanation": "Salts are ionic compounds produced by neutralization reactions. Depending on the strength of parent acids and bases, salts can be neutral, acidic, or basic. Sodium chloride serves as an essential raw material for manufacturing important industrial chemicals. Through the chlor-alkali process, brine yields sodium hydroxide, chlorine gas, and hydrogen gas. Other major salts include bleaching powder (CaOCl₂), baking soda (NaHCO₃), washing soda (Na₂CO₃·10H₂O), and plaster of Paris (CaSO₄·½H₂O). Water of crystallisation refers to fixed water molecules chemically bonded in a crystal structure, which can be driven off by heating.",
+      "definitions": [
+        {
+          "term": "Water of Crystallisation",
+          "meaning": "The fixed number of water molecules chemically bonded within one formula unit of a salt in its crystalline form."
+        },
+        {
+          "term": "Chlor-Alkali Process",
+          "meaning": "The industrial electrolysis of an aqueous sodium chloride solution (brine) to produce sodium hydroxide, chlorine gas, and hydrogen gas."
+        },
+        {
+          "term": "Plaster of Paris",
+          "meaning": "Calcium sulphate hemihydrate (CaSO₄·½H₂O), prepared by carefully heating gypsum to 373 K."
+        },
+        {
+          "term": "Efflorescence",
+          "meaning": "The loss of water of crystallisation from a hydrated salt when exposed to dry air."
+        }
+      ],
+      "formulas": [
+        "2NaCl(aq) + 2H₂O(l) → 2NaOH(aq) + Cl₂(g)↑ + H₂(g)↑",
+        "Ca(OH)₂(s) + Cl₂(g) → CaOCl₂(s) + H₂O(l)",
+        "NaCl + H₂O + CO₂ + NH₃ → NH₄Cl + NaHCO₃",
+        "2NaHCO₃(s) --(Heat)→ Na₂CO₃(s) + H₂O(g) + CO₂(g)↑",
+        "Na₂CO₃(s) + 10H₂O(l) → Na₂CO₃·10H₂O(s)",
+        "CaSO₄·2H₂O(s) --(373 K)→ CaSO₄·½H₂O(s) + 1½H₂O(g)",
+        "CaSO₄·½H₂O(s) + 1½H₂O(l) → CaSO₄·2H₂O(s)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Name the products formed at the anode and cathode during the electrolysis of brine. Write the balanced chemical equation for the process and state one use of each product.",
+          "solution": "Step 1: Identify products by electrode: At the anode (positive electrode), chlorine gas (Cl₂) is released. At the cathode (negative electrode), hydrogen gas (H₂) is released. Sodium hydroxide (NaOH) solution is formed near the cathode. Step 2: Write the balanced chemical equation: 2NaCl(aq) + 2H₂O(l) → 2NaOH(aq) + Cl₂(g)↑ + H₂(g)↑. Step 3: State uses: Chlorine (Cl₂) is used in water treatment, PVC, and disinfectants. Hydrogen (H₂) is used as rocket fuel, in hydrogenation of oils, and for ammonia synthesis. Sodium hydroxide (NaOH) is used for degreasing metals, soap making, and paper manufacturing."
+        },
+        {
+          "question": "A dry powder 'P' smells strongly of chlorine. It is manufactured by reacting dry slaked lime with gas 'Q'. Identify 'P' and 'Q'. Write the balanced chemical equation for its preparation and mention two uses of 'P'.",
+          "solution": "Step 1: Identify 'P' and 'Q': The powder that smells of chlorine is bleaching powder, 'P' = Calcium oxychloride (CaOCl₂). The gas used is chlorine, 'Q' = Cl₂. Step 2: Write the chemical equation: Ca(OH)₂(s) + Cl₂(g) → CaOCl₂(s) + H₂O(l). Step 3: State two uses of bleaching powder: (i) For bleaching cotton and linen in textile industries and wood pulp in paper factories; (ii) As an oxidising agent in chemical industries and as a disinfectant for water purification."
+        }
+      ],
+      "markingTips": [
+        "Always state the temperature for heating gypsum as 373 K (or 100 °C); heating above 373 K forms dead burnt plaster (anhydrous CaSO₄) which has no setting properties.",
+        "Distinguish clearly between baking soda (pure NaHCO₃) and baking powder (a mixture of NaHCO₃ and a mild edible tartaric acid)."
+      ],
+      "elaborate": {
+        "explanation": "Salts are classified based on the nature of their parent compounds: strong acid + strong base forms a neutral salt (pH = 7, e.g., NaCl); strong acid + weak base forms an acidic salt (pH < 7, e.g., NH₄Cl); weak acid + strong base forms a basic salt (pH > 7, e.g., CH₃COONa, Na₂CO₃). In the chlor-alkali process, Cl₂ is collected at the anode and H₂ at the cathode, while NaOH solution remains near the cathode. Baking soda (NaHCO₃) is produced industrially by the Solvay process. When heated during cooking, it releases CO₂, causing dough to rise, but leaves a bitter residue of Na₂CO₃. To eliminate bitterness, baking powder is prepared by adding a mild edible organic acid (like tartaric acid), which neutralizes the sodium carbonate to form pleasant-tasting sodium tartrate. Washing soda is prepared by recrystallising anhydrous sodium carbonate with ten molecules of water of crystallisation. Water of crystallisation gives hydrated salts their specific crystal shape and colour (e.g., CuSO₄·5H₂O is blue; upon heating, it loses water to become white anhydrous CuSO₄). Plaster of Paris is calcium sulphate hemihydrate; two formula units share one molecule of water (2CaSO₄·H₂O).",
+        "steps": [
+          "Step 1: Determine the parent acid and parent base of a given salt to deduce its pH category.",
+          "Step 2: Balance reactions involving the Solvay process, heating of baking soda, and hydration of washing soda.",
+          "Step 3: For Plaster of Paris preparation, strictly verify the reaction temperature is controlled at 373 K.",
+          "Step 4: Express water of crystallisation with dot notation, such as CuSO₄·5H₂O, FeSO₄·7H₂O, and Na₂CO₃·10H₂O."
+        ],
+        "workedExamples": [
+          {
+            "question": "Explain the chemical difference between baking soda and baking powder. Why is baking powder preferred over baking soda for baking cakes?",
+            "solution": "Step 1: Define chemical compositions: Baking soda is pure sodium hydrogencarbonate (NaHCO₃). Baking powder is a mixture containing baking soda (NaHCO₃) and a mild edible acid, such as tartaric acid. Step 2: Show reaction on heating baking soda alone: 2NaHCO₃ --(Heat)→ Na₂CO₃ + H₂O + CO₂↑. The sodium carbonate (Na₂CO₃) produced is basic and imparts a bitter taste to the cake. Step 3: Show reaction of baking powder during baking: NaHCO₃ + H⁺ (from tartaric acid) → CO₂↑ + H₂O + Sodium salt of tartaric acid. Step 4: Conclude preference: Carbon dioxide causes the cake to rise and become soft and spongy, while the tartaric acid neutralizes Na₂CO₃, preventing bitterness."
+          }
+        ],
+        "commonMistakes": [
+          "Writing the formula of plaster of Paris as CaSO₄·2H₂O instead of CaSO₄·½H₂O.",
+          "Confusing the products at the electrodes during the chlor-alkali process (chlorine is discharged at the anode, hydrogen at the cathode).",
+          "Omitting the water of crystallisation in washing soda and writing only Na₂CO₃ instead of Na₂CO₃·10H₂O."
+        ],
+        "quickRevision": [
+          "Chlor-alkali process: Brine → NaOH + Cl₂(anode) + H₂(cathode).",
+          "Bleaching powder: Ca(OH)₂ + Cl₂ → CaOCl₂ + H₂O.",
+          "Baking soda: NaHCO₃, mild non-corrosive base used in cooking and soda-acid fire extinguishers.",
+          "Baking powder = NaHCO₃ + edible tartaric acid (prevents bitterness by neutralising Na₂CO₃).",
+          "Washing soda: Na₂CO₃·10H₂O, used for removing permanent hardness of water and in glass/soap manufacture.",
+          "Plaster of Paris: CaSO₄·½H₂O, obtained by heating gypsum (CaSO₄·2H₂O) at 373 K; sets into hard gypsum on adding water."
+        ]
+      }
+    }
+  ]
+}

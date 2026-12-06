@@ -1,0 +1,291 @@
+{
+  "version": 1,
+  "subjectId": "10-science",
+  "chapter": "Ch 1: Chemical Reactions and Equations",
+  "language": "english",
+  "summary": "This chapter covers the fundamentals of chemical reactions, demonstrating how symbolic and balanced chemical equations satisfy the law of conservation of mass. It systematically classifies chemical reactions into combination, decomposition, displacement, double displacement, and oxidation-reduction (redox) reactions. Additionally, it highlights everyday manifestations of redox processes, specifically examining the causes and prevention of corrosion and rancidity.",
+  "topics": [
+    {
+      "title": "Chemical Reactions and Balanced Chemical Equations",
+      "explanation": "A chemical reaction is a process where the original substances transform into one or more new substances with completely altered chemical identities and properties. A chemical equation represents this chemical change symbolically using chemical formulae of the reactants and products. In accordance with the Law of Conservation of Mass, matter can neither be created nor destroyed in a chemical reaction. Consequently, the total number of atoms of each element on the reactant side must strictly equal the total number of atoms of that element on the product side, necessitating the balancing of skeletal equations using whole-number stoichiometric coefficients.",
+      "definitions": [
+        {
+          "term": "Chemical Reaction",
+          "meaning": "A process in which one or more substances (reactants) undergo bond breaking and bond making to form entirely new substances (products) possessing distinct physical and chemical properties."
+        },
+        {
+          "term": "Chemical Equation",
+          "meaning": "The qualitative and quantitative symbolic representation of a chemical reaction using the symbols and formulae of the participating reactants and products."
+        },
+        {
+          "term": "Balanced Chemical Equation",
+          "meaning": "A chemical equation in which the total number of atoms of each participating element is equal on both the reactant and product sides."
+        },
+        {
+          "term": "Law of Conservation of Mass",
+          "meaning": "A fundamental scientific law stating that the total mass of the products formed in a chemical reaction equals the total mass of the reactants consumed, meaning mass is conserved."
+        }
+      ],
+      "formulas": [
+        "2Mg(s) + O₂(g) → 2MgO(s)",
+        "3Fe(s) + 4H₂O(g) → Fe₃O₄(s) + 4H₂(g)",
+        "Zn(s) + H₂SO₄(aq) → ZnSO₄(aq) + H₂(g)↑"
+      ],
+      "workedExamples": [
+        {
+          "question": "Translate the following chemical statement into a balanced chemical equation with state symbols: Iron metal reacts with steam to form solid iron(II,III) oxide and hydrogen gas.",
+          "solution": "Step 1: Write down the skeletal equation: Fe + H₂O → Fe₃O₄ + H₂. Step 2: Balance oxygen atoms first since it has the maximum count on the product side (4 atoms in Fe₃O₄); place coefficient 4 before H₂O: Fe + 4H₂O → Fe₃O₄ + H₂. Step 3: Balance hydrogen atoms; there are 8 atoms on the LHS (4 × 2), so place coefficient 4 before H₂ on the RHS: Fe + 4H₂O → Fe₃O₄ + 4H₂. Step 4: Balance iron atoms; there are 3 atoms on the RHS, so place coefficient 3 before Fe on the LHS: 3Fe + 4H₂O → Fe₃O₄ + 4H₂. Step 5: Append physical state symbols: 3Fe(s) + 4H₂O(g) → Fe₃O₄(s) + 4H₂(g)."
+        }
+      ],
+      "markingTips": [
+        "Always write state symbols (s, l, g, aq) whenever a question asks for a 'complete' or 'balanced chemical equation with state symbols'; missing state symbols frequently costs 0.5 to 1 mark.",
+        "Never modify the chemical formula subscripts (e.g., never change H₂O to H₂O₄ or Fe to Fe₃) while balancing equations; only stoichiometric coefficients preceding the formulae can be adjusted."
+      ],
+      "elaborate": {
+        "explanation": "A chemical reaction is confirmed experimentally by distinct observable indicators: change in state, change in colour, evolution of a gas, change in temperature, or formation of a precipitate. For instance, when dilute sulphuric acid is poured onto zinc granules, effervescence is seen due to hydrogen gas evolution, and the conical flask becomes hot, proving an exothermic chemical reaction. Balancing equations is carried out systematically via the hit-and-trial method. To convey deeper information, reaction conditions such as temperature, pressure, or catalyst are noted above or below the arrow.",
+        "steps": [
+          "Step 1: Write down the skeletal word equation and replace chemical names with accurate molecular formulae enclosed in imaginary boxes.",
+          "Step 2: Count and list the number of atoms of each individual element present on both the reactant side (LHS) and product side (RHS).",
+          "Step 3: Begin balancing with the compound containing the greatest number of atoms, prioritising the element with the highest atom count.",
+          "Step 4: Balance the remaining elements one by one, keeping elementary substances like H₂ or O₂ for the final step.",
+          "Step 5: Verify that the total number of atoms of each element on LHS equals RHS, and write physical state designations: (s) for solid, (l) for liquid, (g) for gas, and (aq) for aqueous solution."
+        ],
+        "workedExamples": [
+          {
+            "question": "Balance the skeletal equation for the industrial preparation of ammonia: N₂(g) + H₂(g) ⇌ NH₃(g), and calculate the total number of reactant molecules required to form 4 molecules of ammonia.",
+            "solution": "Step 1: Count atoms: LHS has 2 N and 2 H; RHS has 1 N and 3 H. Step 2: Balance nitrogen by placing 2 before NH₃: N₂ + H₂ ⇌ 2NH₃. Step 3: Balance hydrogen; RHS now has 2 × 3 = 6 H atoms, so place 3 before H₂: N₂(g) + 3H₂(g) ⇌ 2NH₃(g). Step 4: According to the balanced stoichiometry, 1 molecule of N₂ and 3 molecules of H₂ (total 4 reactant molecules) produce 2 molecules of NH₃. Step 5: Therefore, to produce 4 molecules of NH₃, the required reactant molecules are doubled: (1 × 2) = 2 molecules of N₂ and (3 × 2) = 6 molecules of H₂, giving a total of 2 + 6 = 8 reactant molecules."
+          }
+        ],
+        "commonMistakes": [
+          "Altering the subscripts of compounds instead of adding coefficients (e.g., writing Na₂Cl₂ instead of 2NaCl).",
+          "Confusing the liquid state symbol (l) with the aqueous state symbol (aq); (aq) specifically denotes a solute dissolved in water, whereas (l) represents a pure liquid state."
+        ],
+        "quickRevision": [
+          "Law of Conservation of Mass dictates that mass of reactants = mass of products.",
+          "Observable characteristics of a reaction: gas evolution, temperature change, colour change, state change, and precipitate formation.",
+          "Notations: (s) = solid, (l) = liquid, (g) = gas, (aq) = aqueous, ↑ = gas liberated, ↓ = precipitate formed, Δ = heat supplied."
+        ]
+      }
+    },
+    {
+      "title": "Types of Chemical Reactions: Combination and Decomposition",
+      "explanation": "A combination reaction occurs when two or more substances (elements or compounds) combine chemically to yield a single product. Many combination reactions release heat into the surroundings, classifying them as exothermic reactions; for example, the slaking of quicklime to produce calcium hydroxide. In contrast, a decomposition reaction is the breakdown of a single reactant into two or more simpler substances. Decomposition reactions demand continuous energy input in the form of heat (thermal decomposition), electricity (electrolytic decomposition), or light (photochemical decomposition), meaning they are inherently endothermic processes.",
+      "definitions": [
+        {
+          "term": "Combination Reaction",
+          "meaning": "A chemical reaction in which two or more elements or compounds unite to form a single new compound."
+        },
+        {
+          "term": "Exothermic Reaction",
+          "meaning": "A chemical reaction accompanied by the evolution or release of heat energy into the surrounding environment."
+        },
+        {
+          "term": "Decomposition Reaction",
+          "meaning": "A chemical reaction in which a single compound breaks down into two or more simpler substances upon the application of energy."
+        },
+        {
+          "term": "Endothermic Reaction",
+          "meaning": "A chemical reaction that absorbs energy from its surroundings in the form of heat, light, or electricity to proceed."
+        },
+        {
+          "term": "Photochemical Decomposition",
+          "meaning": "A decomposition reaction activated and driven by radiant energy from light (photons)."
+        }
+      ],
+      "formulas": [
+        "CaO(s) + H₂O(l) → Ca(OH)₂(aq) + Heat",
+        "Ca(OH)₂(aq) + CO₂(g) → CaCO₃(s)↓ + H₂O(l)",
+        "2FeSO₄(s) —Δ→ Fe₂O₃(s) + SO₂(g) + SO₃(g)",
+        "CaCO₃(s) —Δ→ CaO(s) + CO₂(g)",
+        "2Pb(NO₃)₂(s) —Δ→ 2PbO(s) + 4NO₂(g) + O₂(g)",
+        "2H₂O(l) —(Electric Current)→ 2H₂(g) + O₂(g)",
+        "2AgCl(s) —(Sunlight)→ 2Ag(s) + Cl₂(g)",
+        "2AgBr(s) —(Sunlight)→ 2Ag(s) + Br₂(g)"
+      ],
+      "workedExamples": [
+        {
+          "question": "A substance 'X' is widely used for whitewashing walls. (a) Name the substance 'X' and state its chemical formula. (b) Write the reaction of 'X' with water. (c) Why do walls develop a shiny white finish after two to three days of applying 'X'?",
+          "solution": "(a) The substance 'X' is calcium oxide (commonly known as quicklime), and its chemical formula is CaO. (b) The chemical reaction with water is: CaO(s) + H₂O(l) → Ca(OH)₂(aq) + Heat. (c) The aqueous calcium hydroxide [slaked lime, Ca(OH)₂] applied to the wall reacts slowly with atmospheric carbon dioxide (CO₂) over two to three days to form an insoluble thin layer of calcium carbonate (CaCO₃), which imparts a brilliant shiny finish: Ca(OH)₂(aq) + CO₂(g) → CaCO₃(s) + H₂O(l)."
+        }
+      ],
+      "markingTips": [
+        "In the electrolysis of water, explicitly highlight that the volume of gas collected at the cathode (H₂) is double that collected at the anode (O₂) because water contains hydrogen and oxygen in a 2:1 ratio by volume.",
+        "When describing the thermal decomposition of ferrous sulphate, explicitly note the colour transition: green ferrous sulphate crystals (FeSO₄·7H₂O) first lose water to turn white, and then decompose to form reddish-brown Fe₂O₃ along with gases emitting a characteristic burning sulphur odor."
+      ],
+      "elaborate": {
+        "explanation": "Combination reactions build complex substances: burning coal [C(s) + O₂(g) → CO₂(g)] and synthesis of water [2H₂(g) + O₂(g) → 2H₂O(l)] are typical examples. Respiration is also an exothermic combination/combustion breakdown: C₆H₁₂O₆(aq) + 6O₂(aq) → 6CO₂(aq) + 6H₂O(l) + Energy. Decomposition reactions represent the structural reverse of combination reactions. Thermal decomposition relies on thermal energy, as seen when white lead nitrate powder is heated, yielding a yellow residue of lead(II) oxide (PbO), brown pungent fumes of nitrogen dioxide (NO₂), and colourless oxygen gas (O₂). Electrolytic decomposition splits compounds via electrical work: acidulated water yields 2 volumes of H₂ gas at the negative cathode and 1 volume of O₂ gas at the positive anode. Photodecomposition breaks compounds using photons; silver chloride turns from white to grey, and silver bromide turns pale yellow to grey, reactions utilized in traditional black-and-white photography.",
+        "steps": [
+          "Step 1: Inspect the reactants and products: a single product indicates combination; a single reactant breaking into multiple products indicates decomposition.",
+          "Step 2: Identify thermal energy involvement: if heat is evolved (solution warms up), classify it as exothermic; if continuous heat/electricity/light is consumed, classify it as endothermic.",
+          "Step 3: When writing decomposition reactions, place the energy source over the yield arrow: Δ for heat, 'Electric Current' for electrolysis, or 'Sunlight' for photolysis.",
+          "Step 4: Record sensory signatures: NO₂ produces reddish-brown fumes; SO₂ and SO₃ produce suffocating burning sulphur gas; Fe₂O₃ is reddish-brown; PbO is yellow."
+        ],
+        "workedExamples": [
+          {
+            "question": "During the electrolysis of water: (a) Name the gases liberated at the cathode and anode. (b) Why is the volume of gas collected at one electrode double the volume collected at the other? (c) Why are a few drops of dilute H₂SO₄ added to water before passing electric current?",
+            "solution": "(a) Hydrogen gas (H₂) is liberated at the negative cathode, and Oxygen gas (O₂) is liberated at the positive anode. (b) Water (H₂O) contains two atoms of hydrogen chemically bonded to one atom of oxygen. The stoichiometric decomposition reaction 2H₂O(l) → 2H₂(g) + O₂(g) reveals that 2 moles of H₂ gas are produced for every 1 mole of O₂ gas; by Avogadro's law, 2 volumes of hydrogen gas are collected for every 1 volume of oxygen gas. (c) Pure distilled water is a non-electrolyte with extremely poor electrical conductivity. Adding dilute sulphuric acid (H₂SO₄) provides free mobile ions (H⁺ and SO₄²⁻), rendering the water conducting."
+          }
+        ],
+        "commonMistakes": [
+          "Assigning hydrogen collection to the anode and oxygen to the cathode. Remember: Cations (H⁺) migrate to the Cathode (-), while Anions (O²⁻) migrate to the Anode (+).",
+          "Failing to differentiate quicklime (CaO), slaked lime [Ca(OH)₂], and limestone (CaCO₃)."
+        ],
+        "quickRevision": [
+          "Combination: A + B → AB (exothermic examples: quicklime slaking, natural gas combustion, respiration).",
+          "Decomposition: AB → A + B (endothermic; requires heat, light, or electricity).",
+          "Thermal decomposition: 2FeSO₄(s) —Δ→ Fe₂O₃(s) + SO₂(g) + SO₃(g); 2Pb(NO₃)₂(s) —Δ→ 2PbO(s) + 4NO₂(g) + O₂(g).",
+          "Photolysis: 2AgCl(s) —Sunlight→ 2Ag(s) + Cl₂(g) (basis of black-and-white photography)."
+        ]
+      }
+    },
+    {
+      "title": "Types of Chemical Reactions: Displacement and Double Displacement",
+      "explanation": "A displacement reaction is a chemical reaction in which a more reactive element displaces a less reactive element from its aqueous salt solution, governed by the reactivity series of metals. For instance, iron dips into copper sulphate solution to displace copper, producing iron(II) sulphate and copper metal. A double displacement reaction involves a mutual exchange of ions between two aqueous compounds to produce two entirely new compounds. When one of the products generated is insoluble in water, it precipitates out as a solid phase; such reactions are termed precipitation reactions.",
+      "definitions": [
+        {
+          "term": "Displacement Reaction",
+          "meaning": "A chemical reaction in which a chemically more reactive element displaces a less reactive element from its aqueous compound solution."
+        },
+        {
+          "term": "Reactivity Series",
+          "meaning": "An arrangement of metals placed in the decreasing order of their chemical reactivities."
+        },
+        {
+          "term": "Double Displacement Reaction",
+          "meaning": "A chemical process in which two reacting ionic compounds exchange their positive and negative ions to form two new compounds."
+        },
+        {
+          "term": "Precipitate",
+          "meaning": "An insoluble solid substance that separates out from an aqueous liquid phase during a chemical reaction."
+        },
+        {
+          "term": "Precipitation Reaction",
+          "meaning": "Any chemical transformation that results in the formation of an insoluble solid precipitate."
+        }
+      ],
+      "formulas": [
+        "Fe(s) + CuSO₄(aq) → FeSO₄(aq) + Cu(s)",
+        "Zn(s) + CuSO₄(aq) → ZnSO₄(aq) + Cu(s)",
+        "Pb(s) + CuCl₂(aq) → PbCl₂(aq) + Cu(s)",
+        "Na₂SO₄(aq) + BaCl₂(aq) → BaSO₄(s)↓ + 2NaCl(aq)",
+        "Pb(NO₃)₂(aq) + 2KI(aq) → PbI₂(s)↓ + 2KNO₃(aq)",
+        "AgNO₃(aq) + NaCl(aq) → AgCl(s)↓ + NaNO₃(aq)"
+      ],
+      "workedExamples": [
+        {
+          "question": "An iron nail is immersed in an aqueous copper sulphate solution for 30 minutes. (a) What changes do you observe in the colour of the solution and on the surface of the iron nail? (b) Write the balanced chemical equation and name the reaction type.",
+          "solution": "(a) The original deep blue colour of the copper sulphate solution gradually fades to light pale green due to the formation of ferrous sulphate (FeSO₄) in solution. A reddish-brown coating of displaced copper metal is deposited on the surface of the iron nail. (b) The balanced chemical equation is: Fe(s) + CuSO₄(aq) → FeSO₄(aq) + Cu(s). This is classified as a single displacement reaction because iron is more reactive than copper."
+        }
+      ],
+      "markingTips": [
+        "Explicitly specify the colour of precipitates formed: barium sulphate (BaSO₄) is a white precipitate, lead(II) iodide (PbI₂) is a yellow precipitate, and silver chloride (AgCl) is a white precipitate.",
+        "Do not predict a displacement reaction if the incoming elemental metal is lower in the reactivity series than the metal in the aqueous salt; state 'No Reaction' clearly (e.g., Cu(s) + FeSO₄(aq) → No Reaction)."
+      ],
+      "elaborate": {
+        "explanation": "Single displacement reactions depend entirely on metal reactivity: K > Na > Ca > Mg > Al > Zn > Fe > Pb > [H] > Cu > Hg > Ag > Au. Zinc is more reactive than copper, so adding zinc to copper sulphate yields colourless zinc sulphate and reddish-brown copper: Zn(s) + CuSO₄(aq) → ZnSO₄(aq) + Cu(s). Similarly, lead displaces copper from copper chloride: Pb(s) + CuCl₂(aq) → PbCl₂(aq) + Cu(s). In double displacement reactions, two aqueous ionic compounds exchange partner ions: AB(aq) + CD(aq) → AD(s/aq) + CB(aq). When colourless sodium sulphate reacts with colourless barium chloride, barium cations (Ba²⁺) and sulphate anions (SO₄²⁻) form an insoluble white precipitate of BaSO₄, leaving sodium chloride dissolved in the solution.",
+        "steps": [
+          "Step 1: Check reactants: if one reactant is an element and the other is a compound, evaluate a single displacement reaction using the reactivity series.",
+          "Step 2: If the isolated element sits higher in the reactivity series than the cation in the salt, write the displaced element as a neutral product and pair the more reactive element with the anion.",
+          "Step 3: If both reactants are aqueous ionic compounds, list their respective cations and anions.",
+          "Step 4: Swap ionic partners: pair Cation 1 with Anion 2 and Cation 2 with Anion 1, balancing ionic valencies to write neutral molecular formulae.",
+          "Step 5: Identify if any product is water-insoluble; append (↓) or (s) for the precipitate."
+        ],
+        "workedExamples": [
+          {
+            "question": "A student mixes 2 mL of lead(II) nitrate solution with 2 mL of potassium iodide solution in a test tube. (a) What is the colour of the precipitate formed? Name the precipitated compound. (b) Write the balanced chemical equation. (c) Classify this reaction into two distinct reaction types.",
+            "solution": "(a) A brilliant yellow precipitate is formed; the compound precipitated is lead(II) iodide (PbI₂). (b) Balanced chemical equation: Pb(NO₃)₂(aq) + 2KI(aq) → PbI₂(s)↓ + 2KNO₃(aq). (c) Reaction classifications: 1. Double displacement reaction (due to mutual exchange of Pb²⁺ and K⁺ cations with NO₃⁻ and I⁻ anions). 2. Precipitation reaction (due to the formation of insoluble solid PbI₂)."
+          }
+        ],
+        "commonMistakes": [
+          "Writing incorrect formulae for precipitates, such as PbI instead of PbI₂ or Ba₂(SO₄)₂ instead of BaSO₄.",
+          "Assuming double displacement always involves electron transfer; double displacement involves ion exchange without changes in oxidation states."
+        ],
+        "quickRevision": [
+          "Displacement: More reactive element displaces less reactive element from its salt solution.",
+          "Reactivity order: Zn > Fe > Pb > Cu.",
+          "Double displacement: AB + CD → AD + CB (exchange of ions).",
+          "BaSO₄ = White precipitate; PbI₂ = Yellow precipitate; AgCl = White precipitate."
+        ]
+      }
+    },
+    {
+      "title": "Oxidation, Reduction, Corrosion, and Rancidity",
+      "explanation": "Oxidation refers to the gain of oxygen or loss of hydrogen by a chemical species, whereas reduction refers to the loss of oxygen or gain of hydrogen. A reaction where oxidation and reduction occur concurrently is called a redox reaction. The substance that gains oxygen (or loses hydrogen) is oxidized and behaves as the reducing agent, while the substance that loses oxygen (or gains hydrogen) is reduced and behaves as the oxidizing agent. In daily life, uncontrolled atmospheric redox reactions lead to corrosion (gradual destructive eating away of metal surfaces) and rancidity (aerial oxidation of lipids and fats in foodstuffs).",
+      "definitions": [
+        {
+          "term": "Oxidation",
+          "meaning": "The chemical process involving the gain of oxygen or the loss of hydrogen (or loss of electrons) by a substance."
+        },
+        {
+          "term": "Reduction",
+          "meaning": "The chemical process involving the loss of oxygen or the gain of hydrogen (or gain of electrons) by a substance."
+        },
+        {
+          "term": "Redox Reaction",
+          "meaning": "A chemical reaction in which oxidation and reduction take place concurrently between the reacting species."
+        },
+        {
+          "term": "Oxidizing Agent",
+          "meaning": "A substance that facilitates oxidation by supplying oxygen or removing hydrogen, and consequently gets reduced itself."
+        },
+        {
+          "term": "Reducing Agent",
+          "meaning": "A substance that facilitates reduction by supplying hydrogen or removing oxygen, and consequently gets oxidized itself."
+        },
+        {
+          "term": "Corrosion",
+          "meaning": "The slow, natural degradation and eating away of refined metals due to chemical attacks by airborne moisture, oxygen, carbon dioxide, or acids."
+        },
+        {
+          "term": "Rancidity",
+          "meaning": "The slow aerial oxidation of fats and oils in food items characterized by the production of unpleasant smells and altered offensive tastes."
+        }
+      ],
+      "formulas": [
+        "2Cu(s) + O₂(g) —Δ→ 2CuO(s)",
+        "CuO(s) + H₂(g) —Δ→ Cu(s) + H₂O(l)",
+        "ZnO(s) + C(s) → Zn(s) + CO(g)",
+        "MnO₂(s) + 4HCl(aq) → MnCl₂(aq) + 2H₂O(l) + Cl₂(g)",
+        "Fe₂O₃·xH₂O (Hydrated iron(III) oxide / Rust)"
+      ],
+      "workedExamples": [
+        {
+          "question": "In the reaction: CuO(s) + H₂(g) —Δ→ Cu(s) + H₂O(l), identify: (a) the substance oxidized, (b) the substance reduced, (c) the oxidizing agent, and (d) the reducing agent.",
+          "solution": "(a) Substance oxidized: H₂ (hydrogen gains oxygen to form H₂O). (b) Substance reduced: CuO (copper(II) oxide loses oxygen to form elemental Cu). (c) Oxidizing agent: CuO (it supplies the oxygen required for oxidation, undergoing reduction). (d) Reducing agent: H₂ (it removes oxygen from CuO, undergoing oxidation)."
+        }
+      ],
+      "markingTips": [
+        "Always identify the oxidizing agent, reducing agent, substance oxidized, and substance reduced exclusively from the reactants; products must never be named as agents or species oxidized/reduced.",
+        "When explaining rusting of iron, explicitly state that both air (oxygen) and water (moisture) are simultaneously essential; mentioning only one condition results in loss of marks."
+      ],
+      "elaborate": {
+        "explanation": "When brown copper powder is heated in air, it oxidizes to form a black surface layer of copper(II) oxide: 2Cu + O₂ —Δ→ 2CuO. Passing hydrogen gas over this heated black oxide reverses the process, reducing CuO back to brown copper while H₂ oxidizes to H₂O. In everyday life, corrosion severely damages infrastructure: iron reacts with moist oxygen to form reddish-brown hydrated ferric oxide [Fe₂O₃·xH₂O], silver reacts with traces of hydrogen sulphide gas in air to form black silver sulphide (Ag₂S), and copper reacts with moist atmospheric carbon dioxide to form a green coating of basic copper carbonate [CuCO₃·Cu(OH)₂]. Corrosion is prevented via barrier protection (painting, greasing), galvanisation (coating iron with sacrificial zinc), and alloying. Rancidity degrades the taste and aroma of oily foods; prevention methods include adding antioxidants (such as BHA/BHT), hermetic vacuum packaging, refrigeration, and purging packaging bags with unreactive nitrogen gas (N₂).",
+        "steps": [
+          "Step 1: Write down the balanced chemical equation representing the redox transformation.",
+          "Step 2: Trace oxygen and hydrogen shifts between reactants and products across the reaction arrow.",
+          "Step 3: Label the reactant gaining oxygen or losing hydrogen as the 'substance oxidized'.",
+          "Step 4: Label the reactant losing oxygen or gaining hydrogen as the 'substance reduced'.",
+          "Step 5: Assign roles: the substance oxidized functions as the 'reducing agent'; the substance reduced functions as the 'oxidizing agent'.",
+          "Step 6: For food preservation and anti-corrosion inquiries, match the degradation mechanism with its chemical prevention technique."
+        ],
+        "workedExamples": [
+          {
+            "question": "Identify the substance oxidized, substance reduced, oxidizing agent, and reducing agent in the reaction: MnO₂(s) + 4HCl(aq) → MnCl₂(aq) + 2H₂O(l) + Cl₂(g).",
+            "solution": "Step 1: Track oxygen changes: MnO₂ loses oxygen to form MnCl₂, meaning MnO₂ undergoes reduction. Step 2: Track hydrogen changes: HCl loses hydrogen to form Cl₂ (chlorine is oxidized as hydrogen is stripped away from it), meaning HCl undergoes oxidation. Step 3: Substance oxidized = HCl. Step 4: Substance reduced = MnO₂. Step 5: Oxidizing agent = MnO₂ (it causes oxidation of HCl while being reduced). Step 6: Reducing agent = HCl (it causes reduction of MnO₂ while being oxidized)."
+          }
+        ],
+        "commonMistakes": [
+          "Writing products (such as Cu, Cl₂, or Fe₂O₃) as the substance oxidized or reduced instead of the corresponding reactants.",
+          "Assuming rusting occurs in moisture-free oxygen or air-free boiled water; rusting requires simultaneous exposure to both oxygen and water."
+        ],
+        "quickRevision": [
+          "Oxidation = Gain of O, Loss of H; Reduction = Loss of O, Gain of H.",
+          "Oxidizing agent gets reduced; Reducing agent gets oxidized.",
+          "Rust formula: Fe₂O₃·xH₂O (hydrated iron(III) oxide).",
+          "Tarnish colours: Silver = black (Ag₂S); Copper = green basic carbonate [CuCO₃·Cu(OH)₂].",
+          "Rancidity prevention: Flush food packets with inert N₂ gas, use airtight containers, refrigerate, or add antioxidants."
+        ]
+      }
+    }
+  ]
+}

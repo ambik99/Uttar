@@ -1,0 +1,246 @@
+{
+  "version": 1,
+  "subjectId": "10-science",
+  "chapter": "Ch 6: Control and Coordination",
+  "language": "english",
+  "summary": "Control and coordination in living organisms is achieved through the coordinated actions of the nervous system and endocrine system in animals, alongside chemical coordination by phytohormones in plants. This chapter covers the structure and transmission mechanisms of neurons, reflex arcs, the human brain, plant tropisms and nastic movements, and animal hormones with their feedback regulation.",
+  "topics": [
+    {
+      "title": "Animals – Nervous System, Neurons, and Reflex Action",
+      "explanation": "Animals perceive and respond to their environment using specialized neural tissues. The fundamental structural and functional unit is the neuron, which detects stimuli via receptors, converts information into an electrical impulse, and conveys it across specialized junctions called synapses via neurotransmitters. Reflex actions represent instantaneous, involuntary motor responses to potentially harmful stimuli, mediated by an efficient pathway called the reflex arc that passes through the spinal cord before conscious processing by the brain occurs.",
+      "definitions": [
+        {
+          "term": "Neuron",
+          "meaning": "The specialized structural and functional unit of the nervous system that conducts electrical and chemical signals throughout the body."
+        },
+        {
+          "term": "Synapse",
+          "meaning": "The microscopic functional gap between the axon terminal of one neuron and the dendrite of the next neuron where electrical signals are converted into chemical signals."
+        },
+        {
+          "term": "Reflex Action",
+          "meaning": "An automatic, rapid, and involuntary response to an environmental stimulus that does not require conscious intervention by the brain."
+        },
+        {
+          "term": "Reflex Arc",
+          "meaning": "The anatomical neural pathway traversed by nerve impulses during a reflex action, comprising receptor, sensory neuron, relay neuron, motor neuron, and effector."
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Trace the sequence of events and neural pathway when a person accidentally touches a burning candle.",
+          "solution": "1. Thermoreceptors in the skin of the finger detect excessive heat. 2. Dendrites generate an electrical impulse that travels along the sensory neuron to the spinal cord. 3. In the spinal cord, a relay neuron transmits the signal to a motor neuron across synapses. 4. The motor neuron carries the impulse to the effector muscle of the arm. 5. The arm muscles contract, instantly pulling the hand away from the flame. Pathway: Heat Receptor → Sensory Neuron → Spinal Cord (Relay Neuron) → Motor Neuron → Effector Muscle."
+        }
+      ],
+      "markingTips": [
+        "Always state clearly that transmission across the synaptic cleft is chemical, whereas transmission along the axon is electrical.",
+        "In reflex arc questions, draw or write the direction of flow using explicit arrows: Receptor → Sensory Neuron → Relay Neuron → Motor Neuron → Effector."
+      ],
+      "elaborate": {
+        "explanation": "Nerve impulses are initiated when environmental energy triggers chemical alterations in specialized receptors (such as gustatory receptors for taste, olfactory receptors for smell, photoreceptors for light, and phonoreceptors for sound). These chemical changes generate an electrical potential across the dendritic membrane. The impulse travels through the cyton (cell body) and traverses the length of the axon. At the axon terminal, the electrical impulse mobilizes neurotransmitter-containing vesicles to release chemical messengers into the synaptic cleft. These molecules diffuse across the gap and bind to specific receptors on the post-synaptic dendritic membrane, setting off a new electrical impulse. Reflex arcs evolved primarily because the brain's complex neural processing networks take considerable time to deliberate; reflex arcs establish a direct circuit at the level of the spinal cord to safeguard tissues against injury, while parallel signals ascend to the brain for cognitive processing.",
+        "steps": [
+          "Step 1: Identify the stimulus and its corresponding sensory receptor.",
+          "Step 2: Trace the sensory (afferent) neuron carrying the impulse to the CNS.",
+          "Step 3: Locate the integration point (relay neuron inside the grey matter of the spinal cord).",
+          "Step 4: Trace the motor (efferent) neuron conducting the command signal away from the CNS.",
+          "Step 5: Identify the effector organ (muscle or gland) and describe the physical response."
+        ],
+        "workedExamples": [
+          {
+            "question": "Explain the physiological reason why electrical impulses cannot jump directly across the synapse without chemical messengers.",
+            "solution": "The physical discontinuity of the synaptic cleft prevents direct electrical conductance because air and interstitial fluid do not sustain the specialized membrane ion gradients required for electrical conduction. Specialized calcium-dependent chemical transmitters (neurotransmitters) are required to bridge this physical gap, thereby ensuring unidirectional flow of information from the axon terminal of the pre-synaptic neuron to the dendrite of the post-synaptic neuron."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing sensory neurons with motor neurons; sensory neurons carry signals toward the CNS, whereas motor neurons carry instructions away from the CNS to effectors.",
+          "Incorrectly stating that the brain plays no role whatsoever in reflex action; the brain is informed via ascending tracts, but the reflex response is triggered independently by the spinal cord first."
+        ],
+        "quickRevision": [
+          "Pathway: Dendrite → Cyton → Axon → Axon terminal → Synaptic cleft (chemical) → Next Dendrite.",
+          "Reflex arc: Receptor → Sensory Neuron → Relay Neuron (Spinal Cord) → Motor Neuron → Effector (Muscle/Gland).",
+          "Sensory receptors: Gustatory (taste), Olfactory (smell), Photoreceptors (vision), Phonoreceptors (hearing), Thermoreceptors (heat/cold)."
+        ]
+      }
+    },
+    {
+      "title": "Human Brain, Spinal Cord, and Nervous Tissue Protection",
+      "explanation": "The Central Nervous System (CNS) consists of the brain and spinal cord, acting as the primary processing and control center of the body. The human brain is divided into three major structural and functional regions: the forebrain, the midbrain, and the hindbrain. The forebrain is the seat of consciousness, thinking, voluntary actions, and sensory integration. The midbrain and hindbrain control involuntary vital actions, balance, and autonomic reflexes. Delicate neural tissues are shielded from mechanical trauma by bony cases, protective membranes (meninges), and shock-absorbing cerebrospinal fluid (CSF).",
+      "definitions": [
+        {
+          "term": "Forebrain",
+          "meaning": "The principal thinking and sensory integration region of the brain, composed mainly of the cerebrum, responsible for memory, reasoning, and voluntary actions."
+        },
+        {
+          "term": "Cerebellum",
+          "meaning": "A region of the hindbrain responsible for precision of voluntary actions, maintenance of posture, and body equilibrium."
+        },
+        {
+          "term": "Medulla Oblongata",
+          "meaning": "The lower portion of the hindbrain that controls autonomic, involuntary vital functions including blood pressure, salivation, heartbeat, and vomiting."
+        },
+        {
+          "term": "Cerebrospinal Fluid (CSF)",
+          "meaning": "A protective fluid present in the ventricles of the brain and central canal of the spinal cord that cushions against mechanical shocks."
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Identify the specific part of the human brain responsible for: (a) maintaining posture and balance while cycling, (b) regulating salivation and vomiting, and (c) the feeling of satiety after a meal.",
+          "solution": "(a) Maintaining posture and balance while cycling: Cerebellum (part of the hindbrain). (b) Regulating salivation and vomiting: Medulla oblongata (part of the hindbrain). (c) Sensation of satiety (hunger control): Forebrain (specifically the hypothalamus/cerebral association centers)."
+        }
+      ],
+      "markingTips": [
+        "Do not write just 'hindbrain' if the question asks for posture control; specifically write 'cerebellum'.",
+        "Mention both the cranium (bony skull) and cerebrospinal fluid (CSF) whenever asked about the protective mechanisms of the brain."
+      ],
+      "elaborate": {
+        "explanation": "The brain is organized into functional zones. The forebrain (predominantly the cerebrum) possesses separate sensory areas for receiving signals (vision, audition, smell), motor areas for sending voluntary commands to skeletal muscles, and association areas that combine sensory inputs with stored memories to make conscious decisions. The midbrain coordinates involuntary head, eye, and trunk movements in response to visual and auditory stimuli. The hindbrain includes the pons (which aids in respiration regulation), the cerebellum (which coordinates muscular precision and equilibrium, enabling activities like walking a straight line or threading a needle), and the medulla oblongata (which controls involuntary visceral activities including peristalsis, blood vessel diameter, and swallowing). The spinal cord emerges from the medulla oblongata and runs inside the vertebral column, directing peripheral nerve communication via 31 pairs of spinal nerves and 12 pairs of cranial nerves that form the Peripheral Nervous System (PNS).",
+        "steps": [
+          "Step 1: Determine whether the target action is voluntary, involuntary, or related to motor precision/posture.",
+          "Step 2: Assign voluntary decisions, sensory perceptions, and intellect to the forebrain (cerebrum).",
+          "Step 3: Assign involuntary, autonomic, life-support reflexes to the medulla oblongata.",
+          "Step 4: Assign muscle coordination, equilibrium, and precision of voluntary movement to the cerebellum.",
+          "Step 5: Verify the structural protective layer involved (cranium, meninges, CSF, or vertebral column)."
+        ],
+        "workedExamples": [
+          {
+            "question": "Distinguish between voluntary actions and reflex actions based on their control centers, consciousness, and speed of response.",
+            "solution": "1. Control Center: Voluntary actions are initiated and controlled by the forebrain (cerebrum), whereas reflex actions are mediated chiefly by the spinal cord. 2. Consciousness: Voluntary actions involve conscious awareness, decision-making, and prior deliberation; reflex actions are involuntary and occur without prior conscious thought. 3. Speed: Voluntary actions are comparatively slower due to synaptic processing in the brain; reflex actions are instantaneous to avert tissue damage."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing involuntary actions controlled by the medulla (e.g., heartbeat, peristalsis) with reflex actions controlled by the spinal cord (e.g., knee jerk, pulling hand from heat).",
+          "Assuming that the spinal cord only acts as a cable; it also serves as an independent reflex integration center."
+        ],
+        "quickRevision": [
+          "Forebrain (Cerebrum): Conscious thought, voluntary control, memory, reasoning, sensory interpretation.",
+          "Midbrain: Visual and auditory reflex processing.",
+          "Hindbrain: Cerebellum (balance, posture, motor precision), Pons (respiratory modulation), Medulla (involuntary vitals: BP, heartbeat, vomiting, swallowing).",
+          "Protection: Cranium (skull), Vertebral Column (backbone), Meninges, and Cerebrospinal Fluid (CSF)."
+        ]
+      }
+    },
+    {
+      "title": "Coordination in Plants – Tropisms and Phytohormones",
+      "explanation": "Plants lack nervous systems and specialized muscle tissues, yet they respond to environmental cues via chemical coordination. Plant movements are classified into two categories: growth-independent nastic movements and growth-dependent directional movements termed tropisms. Nastic movements occur rapidly due to changes in cell turgor pressure caused by water movement, as seen in the sensitive plant Mimosa pudica. Tropisms are slow, directional growth responses towards (positive) or away from (negative) environmental stimuli such as light (phototropism), gravity (geotropism), chemicals (chemotropism), and water (hydrotropism). These responses are orchestrated by chemical regulators called plant hormones or phytohormones.",
+      "definitions": [
+        {
+          "term": "Tropism",
+          "meaning": "A directional growth movement of a plant organ in response to an external directional stimulus."
+        },
+        {
+          "term": "Nastic Movement",
+          "meaning": "A non-directional, growth-independent movement of a plant part in response to an external stimulus, mediated by rapid changes in cellular turgor."
+        },
+        {
+          "term": "Auxin",
+          "meaning": "A plant growth promoter synthesized at the tips of shoots and roots that induces cell elongation and mediates phototropic and geotropic bending."
+        },
+        {
+          "term": "Phytohormones",
+          "meaning": "Naturally occurring organic chemical substances synthesized in minute quantities that regulate physiological processes and growth in plants."
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Explain the mechanism by which auxins cause a plant shoot to bend towards a unidirectional light source.",
+          "solution": "1. Auxin is synthesized at the growing tip of the shoot. 2. When light illuminates the shoot from one side, auxin diffuses away from light toward the shaded side of the stem. 3. The increased concentration of auxin on the shaded side stimulates cells in that region to elongate significantly faster than cells on the illuminated side. 4. This unequal rate of cell elongation causes the stem to bend towards the light source, exhibiting positive phototropism."
+        }
+      ],
+      "markingTips": [
+        "Always state that auxin diffuses towards the shaded side and causes faster cell elongation on that side, not cell division.",
+        "Specify that the drooping of leaves in Mimosa pudica is growth-independent and caused by changes in the amount of water (turgor pressure) inside the cells."
+      ],
+      "elaborate": {
+        "explanation": "Phytohormones coordinate physiological responses across plant tissues. There are five major classes: 1. Auxins: Promote cell elongation, apical dominance, and root initiation. 2. Gibberellins: Promote internodal stem elongation, break seed dormancy, and promote fruit growth. 3. Cytokinins: Promote rapid cell division (cytokinesis); present in high concentrations in actively dividing tissues like root tips, embryos, and developing fruits. 4. Abscisic Acid (ABA): A primary growth inhibitor and stress hormone that promotes stomatal closure under water deficit and induces leaf wilting/abscission. 5. Ethylene: Promotes fruit ripening and senescence. Tendrils of climbing plants exhibit thigmotropism (response to touch): contact with a support causes auxin to redistribute to the side away from the support, accelerating growth on the outer side and causing the tendril to wrap around the object.",
+        "steps": [
+          "Step 1: Identify whether the plant response is growth-dependent (tropic) or growth-independent (nastic).",
+          "Step 2: If tropic, specify the stimulus (light, gravity, chemical, water, or touch) and direction (positive or negative).",
+          "Step 3: State the phytohormone involved (Auxin, Gibberellin, Cytokinin, or Abscisic Acid).",
+          "Step 4: Describe the physiological cellular change (differential cell elongation, cell division, or turgor pressure alteration via water movement).",
+          "Step 5: Conclude with the resulting directional bend or mechanical movement."
+        ],
+        "workedExamples": [
+          {
+            "question": "(a) Give an example of positive chemotropism in plants. (b) Name the plant hormone that causes wilting of leaves and explain its adaptive role.",
+            "solution": "(a) The growth of the pollen tube through the style towards the female gametophyte (ovule) in response to chemical secretions is an example of positive chemotropism. (b) Abscisic acid (ABA) causes the wilting of leaves. It acts as an environmental stress hormone; during severe water shortage, ABA triggers rapid stomatal closure, reducing transpirational water loss and ensuring plant survival during drought."
+          }
+        ],
+        "commonMistakes": [
+          "Assuming that folding of Mimosa pudica is caused by auxins; it is driven entirely by rapid turgor pressure alterations via ion and water shifts at the pulvinus base.",
+          "Confusing Cytokinin function with Gibberellin function; Cytokinin specifically stimulates cell division, whereas Gibberellin stimulates stem elongation."
+        ],
+        "quickRevision": [
+          "Phototropism: Shoots (+), Roots (-).",
+          "Geotropism: Shoots (-), Roots (+).",
+          "Chemotropism: Growth of pollen tube towards ovule (+).",
+          "Auxin: Cell elongation, phototropic bending on shaded side.",
+          "Gibberellin: Stem and internode elongation.",
+          "Cytokinin: Promotes cell division (found in fruits and seeds).",
+          "Abscisic Acid (ABA): Growth inhibition, stomatal closure, leaf wilting."
+        ]
+      }
+    },
+    {
+      "title": "Hormones in Animals and Endocrine Feedback Mechanisms",
+      "explanation": "Animals possess an endocrine system consisting of ductless glands that release specialized chemical messengers called hormones directly into the bloodstream. Unlike the nervous system, which provides rapid, localized, point-to-point electrical signaling, the endocrine system delivers systemic, longer-lasting physiological regulation across multiple organ systems. Hormones govern crucial functions including metabolic rates, growth, secondary sexual characteristics, and mineral homeostasis. The quantity and timing of hormone release are strictly regulated by internal self-adjusting negative feedback mechanisms.",
+      "definitions": [
+        {
+          "term": "Endocrine Gland",
+          "meaning": "A ductless organ that synthesizes and secretes hormones directly into the circulatory system to act on specific target organs."
+        },
+        {
+          "term": "Hormone",
+          "meaning": "A chemical substance produced in minute quantities by an endocrine gland that travels via blood to regulate metabolic and physiological activities of target tissues."
+        },
+        {
+          "term": "Feedback Mechanism",
+          "meaning": "A homeostatic regulatory loop in which the concentration of a substance or physiological response modulates the rate of its own hormonal production."
+        },
+        {
+          "term": "Adrenaline",
+          "meaning": "An emergency hormone secreted by the adrenal glands that coordinates the body's acute fight-or-flight response under stress."
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Explain how the pancreas uses a negative feedback mechanism to regulate rising blood glucose levels after a carbohydrate-rich meal.",
+          "solution": "1. When blood sugar levels rise following digestion, specialized beta cells of the islets of Langerhans in the pancreas detect the increase. 2. The pancreas responds by secreting the hormone insulin into the bloodstream. 3. Insulin promotes the uptake of glucose by body cells and stimulates liver and muscle tissues to convert excess glucose into stored glycogen. 4. As blood glucose falls back to its normal set-point, the stimulus for insulin secretion diminishes. 5. Consequently, the pancreas reduces its insulin output, completing the self-regulating negative feedback cycle."
+        }
+      ],
+      "markingTips": [
+        "Always state that insulin lowers blood glucose levels; never write that insulin 'digests' or 'produces' sugar.",
+        "Link iodine deficiency directly to reduced thyroxin synthesis and subsequent enlargement of the thyroid gland (goitre) to earn full marks."
+      ],
+      "elaborate": {
+        "explanation": "Key endocrine glands and their secretions: 1. Pituitary Gland: Located at the base of the brain; secretes Growth Hormone (GH), which regulates generalized body growth; hyposecretion during childhood causes dwarfism, while hypersecretion causes gigantism. 2. Thyroid Gland: Secretes Thyroxin, which regulates basal carbohydrate, protein, and fat metabolism for balanced body growth. Dietary iodine is chemically required for thyroxin synthesis; deficiency causes goitre (swelling of the neck). 3. Adrenal Glands: Located atop both kidneys; secrete Adrenaline during acute stress. Adrenaline increases heart rate, elevates arterial blood pressure, dilates bronchioles to maximize oxygen intake, and redirects blood from the digestive tract and skin to skeletal muscles by constricting surrounding arterioles. 4. Pancreas: Secretes Insulin (lowers blood glucose) and Glucagon (elevates blood glucose). Hyposecretion of insulin results in Diabetes mellitus. 5. Testes and Ovaries: Testes secrete Testosterone (initiates male puberty and spermatogenesis), and ovaries secrete Oestrogen and Progesterone (govern female secondary sexual characteristics and the menstrual cycle).",
+        "steps": [
+          "Step 1: Identify the stimulus or deviation in internal homeostasis (e.g., elevated blood sugar or sudden danger).",
+          "Step 2: Identify the sensing endocrine gland (e.g., pancreas or adrenal medulla).",
+          "Step 3: Name the secreted hormone and its transport medium (bloodstream).",
+          "Step 4: Detail the target organs and their physiological cellular adaptations.",
+          "Step 5: Explain the shutdown or reversal of the secretion loop once balance is restored (negative feedback)."
+        ],
+        "workedExamples": [
+          {
+            "question": "A person experiences a sudden fright due to an approaching ferocious dog. Describe the physiological changes triggered by the endocrine system to manage this emergency.",
+            "solution": "1. The adrenal glands secrete adrenaline directly into the bloodstream. 2. The heart beats faster, supplying more oxygen and glucose to skeletal muscles. 3. Blood flow to the skin and digestive tract is reduced as smooth muscles around their small arteries contract, shunting blood to skeletal muscles. 4. The breathing rate accelerates due to the contraction of the diaphragm and rib cage muscles. 5. Liver cells break down glycogen into glucose, releasing it into circulation. 6. These coordinated responses equip the individual to either fight or flee from the danger."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing the role of insulin: writing that insulin 'breaks down' glucose during respiration rather than facilitating its absorption and conversion into glycogen.",
+          "Believing hormones act instantaneously like electrical impulses; hormonal responses take longer to trigger and persist for longer durations than nerve impulses."
+        ],
+        "quickRevision": [
+          "Pituitary: Growth Hormone (Deficiency → Dwarfism; Excess → Gigantism).",
+          "Thyroid: Thyroxin (Requires Iodine; Deficiency → Goitre).",
+          "Pancreas: Insulin (Regulates blood sugar; Deficiency → Diabetes mellitus).",
+          "Adrenal Gland: Adrenaline (Fight-or-flight response, accelerates heart and breathing rates).",
+          "Testes: Testosterone (Male secondary sexual characteristics and sperm production).",
+          "Ovaries: Oestrogen (Female secondary sexual characteristics and menstrual regulation).",
+          "Feedback Mechanism: Keeps hormone concentrations strictly within optimal homeostatic limits."
+        ]
+      }
+    }
+  ]
+}
