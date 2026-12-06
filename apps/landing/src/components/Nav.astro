@@ -1,10 +1,12 @@
 ---
+import { contentWidth } from "../ui.ts";
+
 const base = import.meta.env.BASE_URL;
 const link = "text-[14px] font-[500] text-muted transition-colors duration-150 hover:text-fg";
 ---
 
 <header class="sticky top-0 z-50 border-b border-line bg-panel">
-  <div class="mx-auto flex h-56 w-[min(960px,calc(100%-48px))] max-sm:w-[calc(100%-32px)] items-center gap-24">
+  <div class:list={[contentWidth, "flex h-56 items-center gap-24"]}>
     <a class="inline-flex items-center gap-8 text-[18px] font-[600] tracking-[-0.01em]" href="#top">
       <img class="h-28 w-28 rounded-[7px]" src={`${base}app/icon-192.png`} width="28" height="28" alt="" />Uttar
     </a>

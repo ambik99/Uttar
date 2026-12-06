@@ -1,21 +1,14 @@
 ---
-import { contentWidth, panel } from "../ui.ts";
+import { contentWidth } from "../ui.ts";
 
 /** Prashna, Uttar's sibling for teachers (docs/hosting.md in Prashna's repo). */
 const PRASHNA_URL = "https://prashna.ambik99.workers.dev/";
 ---
 
 <section class:list={[contentWidth, "pt-96"]} aria-labelledby="teachers-title">
-  <div class:list={[panel, "flex flex-wrap items-center justify-between gap-16 p-24"]}>
-    <div class="max-w-[560px]">
-      <h2 id="teachers-title" class="text-[18px]">Are you a teacher?</h2>
-      <p class="mt-4 text-[14px] leading-[22px] text-muted">
-        Prashna (<span lang="hi">प्रश्न</span>) helps CBSE teachers design question papers and marking schemes. Also free.
-      </p>
-    </div>
-    <a
-      class="inline-flex h-44 items-center rounded-full px-20 text-[14px] font-[600] text-teal-soft-text bg-teal-soft [@media(hover:hover)]:hover:bg-teal-soft-hover"
-      href={PRASHNA_URL}>Prashna for teachers</a
-    >
-  </div>
+  <h2 id="teachers-title" class="text-[18px]">Are you a teacher?</h2>
+  <p class="mt-4 max-w-[560px] text-[14px] leading-[22px] text-muted">
+    Prashna (<span lang="hi">प्रश्न</span>) helps CBSE teachers design question papers and marking schemes. Also free.
+    <a class="font-[600] text-teal-soft-text underline underline-offset-2" href={PRASHNA_URL}>Prashna for teachers</a>
+  </p>
 </section>

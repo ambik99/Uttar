@@ -21,7 +21,6 @@
   --breakpoint-sm: 641px;
   --breakpoint-md: 861px;
 
-  --font-body: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 @theme inline {
@@ -49,6 +48,8 @@
   --shadow-float: var(--shadow-lg);
 
   --ease-soft: var(--ease-out);
+  --default-transition-timing-function: var(--ease-out);
+  --default-transition-duration: var(--duration-fast);
 }
 
 @layer base {
@@ -63,9 +64,12 @@
     }
   }
   body {
+    /* Clear the notch and rounded corners (viewport-fit=cover). */
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
     background: var(--color-bg);
     color: var(--color-text);
-    font-family: var(--font-body);
+    font-family: var(--font-ui);
     font-size: 15px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
@@ -76,12 +80,12 @@
     line-height: 1.25;
   }
   :lang(hi) {
-    line-height: 1.7;
+    line-height: var(--leading-indic);
   }
   :focus-visible {
     outline: 2px solid var(--color-focus);
     outline-offset: 2px;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
   }
   img {
     max-width: 100%;

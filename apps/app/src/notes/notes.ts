@@ -5,8 +5,6 @@
 import { CONTACT_EMAIL, ChapterNotes, NotesIndex, type Subject } from "@uttar/content";
 import { z } from "zod";
 
-/** Report a Mistake writes to the maker's contact email, shared with the Landing Page. */
-export const REPORT_MISTAKE_EMAIL = CONTACT_EMAIL;
 
 export function readChapterNotes(
   json: unknown,
@@ -32,7 +30,7 @@ export function readNotesIndex(json: unknown, subjectId: string): Set<string> {
  * A mailto: link naming the Class, Subject and Chapter. Encoded with
  * encodeURIComponent, because mail apps show a "+" for a space literally.
  */
-export function mistakeMailto(subject: Subject, chapter: string, email = REPORT_MISTAKE_EMAIL): string {
+export function mistakeMailto(subject: Subject, chapter: string, email = CONTACT_EMAIL): string {
   const title = `Uttar: mistake in Class ${subject.schoolClass} ${subject.name}, ${chapter}`;
   const body = [
     `Class: ${subject.schoolClass}`,

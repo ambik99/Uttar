@@ -40,7 +40,7 @@ test("Try it in your browser opens the app", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Choose a Subject" })).toBeVisible();
 });
 
-test("Get the App installs the app at /uttar/app/", async ({ page, request }) => {
+test("Get the App on the Landing Page installs the app that opens at /uttar/app/", async ({ page, request }) => {
   await page.goto(LANDING);
   await expect(page.getByRole("button", { name: "Get the App", exact: true })).toBeVisible();
 
@@ -49,7 +49,7 @@ test("Get the App installs the app at /uttar/app/", async ({ page, request }) =>
   expect(installed.scope).toBe(APP);
 });
 
-test("the page asks nothing of other sites, and every file it asks for is there", async ({ page }) => {
+test("the Landing Page asks nothing of other sites, and every file it asks for is there", async ({ page }) => {
   const requests = [];
   const failures = [];
   page.on("request", (request) => requests.push(request.url()));
@@ -72,7 +72,7 @@ test("the page asks nothing of other sites, and every file it asks for is there"
   expect(failures).toEqual([]);
 });
 
-test("the page shows the privacy promise, the FAQ and that Uttar is not affiliated with CBSE", async ({ page }) => {
+test("the Landing Page shows the privacy promise, the FAQ and that Uttar is not affiliated with CBSE", async ({ page }) => {
   await page.goto(LANDING);
 
   await expect(page.getByRole("heading", { name: "Uttar", level: 1 })).toBeVisible();
