@@ -1,57 +1,77 @@
 ---
-// The Landing Page at /uttar/. It shares the app's theme, Get the App, fonts,
-// tokens and icons, loaded from app/.
+// The Landing Page at /uttar/, a copy of Prashna's Landing Page in Uttar's
+// colours and words. It shares the app's theme, Get the App, fonts, tokens and
+// icons, loaded from app/. Every path is relative, so it works under /uttar/.
 import "../styles.css";
-import Faq from "../components/Faq.astro";
+import Closing from "../components/Closing.astro";
 import Features from "../components/Features.astro";
 import Footer from "../components/Footer.astro";
+import Formats from "../components/Formats.astro";
 import Hero from "../components/Hero.astro";
-import HowItWorks from "../components/HowItWorks.astro";
+import Icons from "../components/Icons.astro";
+import Launch from "../components/Launch.astro";
+import Maker from "../components/Maker.astro";
 import Nav from "../components/Nav.astro";
 import Privacy from "../components/Privacy.astro";
-import Screens from "../components/Screens.astro";
-import Teachers from "../components/Teachers.astro";
-
-const base = import.meta.env.BASE_URL;
-const app = `${base}app/`;
+import Results from "../components/Results.astro";
+import Tour from "../components/Tour.astro";
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Uttar: board exam practice for CBSE students</title>
     <meta
       name="description"
-      content="Practice Papers and Chapter Notes for CBSE Class 10 and 12 board exams. Works offline, free, no sign-up."
+      content="Uttar gives CBSE Class 10 and 12 students Practice Papers and Chapter Notes for their board exams. Works offline, free, no sign-up."
     />
-    <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#f6f8f7" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
-    <script is:inline src={`${app}theme.js`}></script>
-    <link rel="manifest" href={`${app}manifest.json`} />
-    <link rel="icon" type="image/png" sizes="32x32" href={`${app}icon-32.png`} />
-    <link rel="icon" type="image/png" sizes="16x16" href={`${app}icon-16.png`} />
-    <link rel="apple-touch-icon" sizes="180x180" href={`${app}apple-touch-icon.png`} />
-    <link rel="preload" href={`${app}fonts/inter.woff2`} as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href={`${app}fonts.css`} />
-    <link rel="stylesheet" href={`${app}tokens.css`} />
-    <link rel="stylesheet" href={`${app}get-app.css`} />
-    <link rel="stylesheet" href={`${app}theme-toggle.css`} />
+    <script is:inline src="app/theme.js"></script>
+    <link rel="manifest" href="app/manifest.json" />
+    <link rel="icon" type="image/png" sizes="32x32" href="app/icon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="app/icon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="app/apple-touch-icon.png" />
+    <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="app/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="app/fonts.css" />
+    <link rel="stylesheet" href="app/tokens.css" />
+    <link rel="stylesheet" href="app/get-app.css" />
+    <link rel="stylesheet" href="app/theme-toggle.css" />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+      // Launch animation: once per browser session, never under reduced
+      // motion. Decided before the first paint so the page never flashes.
+      try {
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches && !sessionStorage.getItem("uttar-launched")) {
+          sessionStorage.setItem("uttar-launched", "1");
+          document.documentElement.classList.add("launching");
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
+    <Icons />
+    <Launch />
     <Nav />
     <main id="top">
       <Hero />
-      <Screens />
+      <Tour />
       <Features />
-      <HowItWorks />
+      <Results />
+      <Formats />
       <Privacy />
-      <Faq />
-      <Teachers />
+      <Maker />
+      <Closing />
     </main>
     <Footer />
-    <script is:inline src={`${app}get-app.js`}></script>
+
+    <script is:inline src="app/get-app.js"></script>
+    <script>
+      import "../landing.ts";
+    </script>
   </body>
 </html>

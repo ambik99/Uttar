@@ -1,33 +1,78 @@
 ---
 import { CONTACT_EMAIL } from "@uttar/content/contact";
-import { contentWidth } from "../ui.ts";
+import { PRASHNA_URL } from "../ui.ts";
 
-const base = import.meta.env.BASE_URL;
+const LINKS = [
+  {
+    title: "Product",
+    links: [
+      ["Open the app", "app/"],
+      ["Features", "#features"],
+      ["Results", "#results"],
+    ],
+  },
+  {
+    title: "Learn",
+    links: [
+      ["How it works", "#top"],
+      ["FAQ", "#faq"],
+      ["Privacy", "#privacy"],
+    ],
+  },
+];
+const item = "text-[13px] text-muted transition-colors duration-150 ease-[ease-out]";
+const list = "mt-16 grid gap-12";
+const heading = "text-[13px] font-[500]";
 ---
 
-<footer class:list={[contentWidth, "mt-96 border-t border-line py-32"]}>
-  <div class="flex flex-wrap items-start justify-between gap-24">
+<footer class="mx-auto w-[min(896px,calc(100%-48px))] max-sm:w-[calc(100%-32px)] pb-32">
+  <div
+    class="grid grid-cols-[1.6fr_repeat(3,1fr)] max-md:grid-cols-2 max-sm:grid-cols-1 gap-32 max-sm:gap-28 py-48 border-y border-tint-5"
+  >
     <div>
-      <a class="inline-flex items-center gap-8 font-[600]" href="#top"
-        ><img class="h-20 w-20 rounded-[5px]" src={`${base}app/icon-192.png`} width="20" height="20" alt="" />Uttar</a
+      <a class="inline-flex items-center gap-6 font-[600]" href="#top"
+        ><img class="w-18 h-18 rounded-[5px]" src="app/icon-192.png" alt="" />Uttar</a
       >
-      <p class="mt-8 max-w-[280px] text-[13px] leading-[20px] text-muted">
-        Board exam practice for CBSE Class 10 and 12 students. Free, with your work kept on your own device.
+      <p class="mt-12 max-w-[220px] text-[13px] leading-[20px] text-muted">
+        Board exam practice for CBSE Class 10 and 12 students. Free, on your own device.
       </p>
     </div>
-    <p class="text-[13px] text-muted">
-      Contact: {
-        CONTACT_EMAIL ? (
-          <a class="underline hover:text-fg" href={`mailto:${CONTACT_EMAIL}`}>
-            {CONTACT_EMAIL}
-          </a>
-        ) : (
-          <span>email address coming soon</span>
-        )
-      }
-    </p>
+    {
+      LINKS.map(({ title, links }) => (
+        <nav aria-label={title}>
+          <h2 class={heading}>{title}</h2>
+          <ul class={list}>
+            {links.map(([label, href]) => (
+              <li class={item}>
+                <a class:list={[item, "hover:text-fg"]} href={href}>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))
+    }
+    <nav aria-label="About">
+      <h2 class={heading}>About</h2>
+      <ul class={list}>
+        <li class={item}><a class:list={[item, "hover:text-fg"]} href="#maker">Made by a teacher</a></li>
+        <li class={item}><a class:list={[item, "hover:text-fg"]} href={PRASHNA_URL}>Prashna for teachers</a></li>
+        <li class={item}>
+          Contact: {
+            CONTACT_EMAIL ? (
+              <a class:list={[item, "hover:text-fg underline"]} href={`mailto:${CONTACT_EMAIL}`}>
+                {CONTACT_EMAIL}
+              </a>
+            ) : (
+              <span>email address coming soon</span>
+            )
+          }
+        </li>
+      </ul>
+    </nav>
   </div>
-  <p class="mt-24 flex flex-wrap gap-x-16 gap-y-4 text-[12px] text-subtle">
+  <div class="pt-24 flex flex-wrap justify-center gap-16 text-[12px] text-muted">
     <span>© 2026 Uttar</span><span>Not affiliated with CBSE or NCERT.</span>
-  </p>
+  </div>
 </footer>

@@ -1,0 +1,48 @@
+---
+// The maker's quote, then the questions students ask.
+import { contentWidth, quoteCard, reveal, sectionHead, sectionTitle } from "../ui.ts";
+
+const FAQ = [
+  { q: "Is Uttar free?", a: "Yes. Uttar is free, with no sign-up, no account and no API key." },
+  {
+    q: "Is Uttar an official CBSE app?",
+    a: "No. Uttar is not affiliated with CBSE or NCERT. It follows the Section Patterns and Question Formats CBSE board exams use.",
+  },
+  {
+    q: "Does it work offline?",
+    a: "Partly. Chapter Notes you have opened or kept with <strong>Save for Offline</strong> open without internet. AI Practice Papers need a connection; offline, the Offline Question Bank covers Class 10 Mathematics (Standard), Class 10 Science and Class 12 Physics so far.",
+  },
+  {
+    q: "Who checks the Chapter Notes?",
+    a: "A person reads every Chapter, each formula, worked example and Diagram, before its notes are published. Until then a Chapter says its notes are coming soon. Spotted a mistake? Use <strong>Report a Mistake</strong> on that Chapter.",
+  },
+];
+const delays = ["", ".06s", "", ".06s"];
+---
+
+<section class:list={[contentWidth, "pt-140"]} id="maker" aria-labelledby="maker-title">
+  <div class={sectionHead}><h2 id="maker-title" class:list={[sectionTitle, reveal]}>Made by a teacher</h2></div>
+  <div class="mt-56 mx-auto grid grid-cols-1 gap-8 w-[min(560px,100%)]">
+    <figure class:list={[reveal, quoteCard]}>
+      <blockquote class="text-[15px] leading-[22px] text-fg-90">“Stay hungry, stay foolish.”</blockquote>
+      <figcaption class="flex items-center gap-12 [&_p]:text-[14px] [&_p]:font-[500] [&_p]:leading-[20px] [&_p+p]:font-[400] [&_p+p]:text-muted">
+        <img class="w-32 h-32 rounded-[999px]" src="app/icon-192.png" alt="" />
+        <div><p>Ambik Mojumder</p><p>Computer Science Faculty, Caesar School</p></div>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class:list={[sectionHead, "mt-120"]} id="faq"><h2 class:list={[sectionTitle, reveal]}>Questions students ask</h2></div>
+  <div class="mt-56 mx-auto grid grid-cols-2 max-md:grid-cols-1 gap-8 w-[min(832px,100%)]">
+    {
+      FAQ.map(({ q, a }, i) => (
+        <div class:list={[reveal, quoteCard]} style={delays[i] ? `--delay:${delays[i]}` : undefined}>
+          <div>
+            <h3 class="text-[15px] font-[500] text-fg">{q}</h3>
+            <p class="mt-8 text-[14px] leading-[21px] text-muted [&_strong]:text-fg-90 [&_strong]:font-[500]" set:html={a} />
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>

@@ -1,6 +1,6 @@
 // Takes the Landing Page's screenshots from the real app, so they always show
-// what Students will get: the Exam Screen, the Scorecard and Chapter Notes, on
-// a phone and on a computer. Copied from Prashna's. Run after changing how the
+// what Students will get: the Practice tab, the Exam Screen, the Scorecard and
+// Chapter Notes, on a phone and on a computer. Copied from Prashna's. Run after changing how the
 // app looks:
 //
 //   npm run build
@@ -33,6 +33,12 @@ function toWebp(png, name, widths) {
   }
 }
 
+// The Practice tab: choosing a Class and Subject.
+async function practiceSetup(page) {
+  await page.goto(APP);
+  await page.getByRole("heading", { name: "Choose a Subject" }).waitFor();
+}
+
 // The Exam Screen mid-Attempt: the MCQ answered, on the Assertion–Reason Question.
 async function examScreen(page) {
   await startSciencePaper(page);
@@ -56,6 +62,7 @@ async function chapterNotes(page) {
 }
 
 const SCREENS = [
+  ["practice", practiceSetup],
   ["exam", examScreen],
   ["scorecard", scorecard],
   ["notes", chapterNotes],

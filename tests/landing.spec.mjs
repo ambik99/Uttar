@@ -18,14 +18,22 @@ test.describe("on a 360px phone", () => {
     const sideways = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(sideways).toBe(0);
 
-    // Clipping the page would hide overflow instead of fixing it, so every
-    // visible element must also end inside the screen.
+    // The page clips sideways overflow, which would hide a mistake instead of
+    // fixing it, so every visible element must also end inside the screen.
+    // Only parts meant to be cropped (the tour's frame, the drifting Subjects)
+    // may reach past it, inside a box of their own that clips them.
     const overflowing = await page.evaluate(() => {
       const width = document.documentElement.clientWidth;
+      const croppedByItsBox = (element) => {
+        for (let box = element.parentElement; box && box !== document.body; box = box.parentElement) {
+          if (getComputedStyle(box).overflowX !== "visible") return true;
+        }
+        return false;
+      };
       return [...document.body.querySelectorAll("*")]
         .filter((element) => {
           const box = element.getBoundingClientRect();
-          return box.width > 0 && box.height > 0 && box.right > width + 0.5 && !element.closest("[aria-hidden=true]");
+          return box.width > 0 && box.height > 0 && box.right > width + 0.5 && !croppedByItsBox(element);
         })
         .map((element) => `${element.tagName.toLowerCase()} ${element.className}`.trim());
     });
@@ -35,14 +43,14 @@ test.describe("on a 360px phone", () => {
 
 test("Try it in your browser opens the app", async ({ page }) => {
   await page.goto(LANDING);
-  await page.getByRole("link", { name: "Try it in your browser" }).click();
+  await page.getByRole("link", { name: "Try it in your browser" }).first().click();
   await expect(page).toHaveURL(new RegExp(`${APP}$`));
   await expect(page.getByRole("heading", { name: "Choose a Subject" })).toBeVisible();
 });
 
 test("Get the App on the Landing Page installs the app that opens at /uttar/app/", async ({ page, request }) => {
   await page.goto(LANDING);
-  await expect(page.getByRole("button", { name: "Get the App", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Get the App", exact: true }).first()).toBeVisible();
 
   const { installed } = await readManifest(page, request);
   expect(installed.opens).toBe(APP);
@@ -75,7 +83,7 @@ test("the Landing Page asks nothing of other sites, and every file it asks for i
 test("the Landing Page shows the privacy promise, the FAQ and that Uttar is not affiliated with CBSE", async ({ page }) => {
   await page.goto(LANDING);
 
-  await expect(page.getByRole("heading", { name: "Uttar", level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Practise your board exam", level: 1 })).toBeVisible();
   await expect(page.getByText(PRIVACY_PROMISE)).toBeVisible();
   await expect(page.getByText("Not affiliated with CBSE or NCERT").first()).toBeVisible();
 
@@ -83,10 +91,11 @@ test("the Landing Page shows the privacy promise, the FAQ and that Uttar is not 
     await expect(page.getByRole("heading", { name: question })).toBeVisible();
   }
 
+  // Screenshots of each, some waiting in the tour until their step.
   for (const screen of ["Exam Screen", "Scorecard", "Chapter Notes"]) {
-    await expect(page.getByRole("img", { name: new RegExp(screen) }).first()).toBeVisible();
+    await expect(page.getByAltText(new RegExp(screen)).first()).toBeAttached();
   }
 
-  await expect(page.getByRole("link", { name: /Prashna/ })).toHaveAttribute("href", "https://prashna.ambik99.workers.dev/");
+  await expect(page.getByRole("link", { name: "Prashna for teachers" })).toHaveAttribute("href", "https://prashna.ambik99.workers.dev/");
   await expect(page.getByRole("contentinfo")).toContainText("Contact");
 });

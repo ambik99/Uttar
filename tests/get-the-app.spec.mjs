@@ -144,11 +144,12 @@ test.describe("running as an installed app", () => {
 });
 
 test.describe("on the Landing Page", () => {
+  // The Landing Page offers Get the App in its top bar, hero and closing.
   test("Get the App opens the browser's install prompt where there is one", async ({ page }) => {
     await page.goto("/uttar/");
     await offerInstallPrompt(page);
 
-    await getTheApp(page).click();
+    await getTheApp(page).first().click();
 
     expect(await installPromptsShown(page)).toBe(1);
   });
@@ -158,7 +159,7 @@ test.describe("on the Landing Page", () => {
     await page.evaluate(() => window.dispatchEvent(new Event("appinstalled")));
 
     await expect(getTheApp(page)).toHaveCount(0);
-    await page.getByRole("link", { name: "Open app" }).click();
+    await page.getByRole("link", { name: "Open app" }).first().click();
     await expect(page).toHaveURL(new RegExp(`${APP}$`));
   });
 });

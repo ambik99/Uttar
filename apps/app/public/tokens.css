@@ -147,3 +147,69 @@
   --top-bar-height: 56px;
   --tab-bar-height: 64px;
 }
+
+/*
+ * Landing Page (apps/landing). Prashna's Landing Page palette (quiet,
+ * near-monochrome) tinted toward Uttar's teal, with the deep teal for Get the
+ * App. Kept here so every design value lives in one file; the Landing Page's
+ * Tailwind theme reads these. In the dark theme the page goes dark; its
+ * screenshots stay as they are.
+ */
+:root,
+.theme-light {
+  --landing-fg: oklch(0.22 0.015 200);
+  --landing-fg-90: oklab(0.22 -0.01 -0.004 / 0.9);
+  --landing-fg-70: oklab(0.22 -0.01 -0.004 / 0.7);
+  --landing-fg-45: oklab(0.22 -0.01 -0.004 / 0.45);
+  --landing-muted: oklch(0.52 0.012 200);
+  --landing-tint-3: oklab(0.3 -0.02 -0.01 / 0.03);
+  --landing-tint-4: oklab(0.3 -0.02 -0.01 / 0.045);
+  --landing-tint-5: oklab(0.3 -0.02 -0.01 / 0.06);
+  --landing-tint-8: oklab(0.3 -0.02 -0.01 / 0.09);
+  --landing-page: #f6f8f7;
+  --landing-raised: oklch(1 0.003 190);
+  --landing-on-fg: oklch(0.97 0.004 190);
+  --landing-fg-hover: oklch(0.32 0.015 200);
+  --landing-accent: #0f5a5c;
+  --landing-accent-hover: #17706f;
+  --landing-on-accent: #ffffff;
+  --landing-ring: #1b7a78;
+  --landing-format: oklab(0.97 -0.005 0 / 0.6);
+  --landing-panel: rgba(240, 245, 244, 0.94);
+  --landing-chip-total: #e1efee;
+  --landing-chip-left: oklch(0.95 0.05 85);
+  --landing-ok-bg: oklch(0.94 0.06 150);
+  --landing-ok-fg: oklch(0.42 0.12 150);
+  /* Icons on the tour's white buttons, dark in both themes. */
+  --landing-on-white: oklch(0.22 0.015 200);
+  --landing-shadow-chip: 0 0 0 1px rgba(15, 50, 52, 0.04), inset 0 0.85px 0.5px #fff, 0 1px 2px rgba(15, 50, 52, 0.09), 0 0 0 1px rgba(15, 50, 52, 0.06);
+  --landing-shadow-float: 0 1px 2px rgba(15, 50, 52, 0.06), 0 4px 12px -4px rgba(15, 50, 52, 0.14);
+}
+
+:root[data-theme="dark"] {
+  --landing-fg: oklch(0.95 0.006 190);
+  --landing-fg-90: oklab(0.95 -0.004 0 / 0.9);
+  --landing-fg-70: oklab(0.95 -0.004 0 / 0.7);
+  --landing-fg-45: oklab(0.95 -0.004 0 / 0.45);
+  --landing-muted: oklch(0.73 0.01 190);
+  --landing-tint-3: oklab(1 0 0 / 0.04);
+  --landing-tint-4: oklab(1 0 0 / 0.05);
+  --landing-tint-5: oklab(1 0 0 / 0.07);
+  --landing-tint-8: oklab(1 0 0 / 0.11);
+  --landing-page: #111318;
+  --landing-raised: #1c2025;
+  --landing-on-fg: oklch(0.22 0.015 200);
+  --landing-fg-hover: oklch(0.85 0.006 190);
+  --landing-accent: #8fd3cc;
+  --landing-accent-hover: #aee2dc;
+  --landing-on-accent: #111318;
+  --landing-ring: #8fd3cc;
+  --landing-format: oklab(1 0 0 / 0.04);
+  --landing-panel: rgba(28, 32, 37, 0.94);
+  --landing-chip-total: #173234;
+  --landing-chip-left: oklch(0.36 0.06 85);
+  --landing-ok-bg: oklch(0.32 0.06 150);
+  --landing-ok-fg: oklch(0.85 0.1 150);
+  --landing-shadow-chip: 0 0 0 1px rgba(255, 255, 255, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 1px 2px rgba(0, 0, 0, 0.4);
+  --landing-shadow-float: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 12px -4px rgba(0, 0, 0, 0.6);
+}
