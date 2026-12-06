@@ -127,7 +127,7 @@ describe("readModelPaper", () => {
 
   it("sets each case's passage type from the Passage Mode for a Language Subject", () => {
     const hindi = planPaper(scienceRequest({ subjectId: "10-hindi-a", chapters: [], passageMode: "seen", formats: ["competency"], count: 1 }));
-    const q = { ...modelQuestion("competency"), chapter: "क्षितिज (गद्य): नेताजी का चश्मा", passageType: "Seen Extract" };
+    const q = { ...modelQuestion("competency"), chapter: "क्षितिज पाठ 7: नेताजी का चश्मा", passageType: "Seen Extract" };
     const read = readModelPaper(modelAnswer([q]), hindi);
     if (!read.ok) throw new Error(read.problem);
     expect(read.paper.questions[0]).toMatchObject({ passageType: "Seen Extract" });

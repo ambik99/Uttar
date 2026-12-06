@@ -110,8 +110,8 @@ test.describe("Coming Soon", () => {
 
   test("a Hindi Chapter is listed in Devanagari and says coming soon", async ({ page }) => {
     await openSubject(page, "Hindi Course A");
-    await openChapter(page, "क्षितिज (काव्य): सूरदास के पद");
-    await expect(notesPanel(page).getByRole("heading", { name: "क्षितिज (काव्य): सूरदास के पद" })).toBeVisible();
+    await openChapter(page, "क्षितिज पाठ 1: सूरदास के पद");
+    await expect(notesPanel(page).getByRole("heading", { name: "क्षितिज पाठ 1: सूरदास के पद" })).toBeVisible();
     await expect(notesPanel(page).getByText(COMING_SOON)).toBeVisible();
   });
 

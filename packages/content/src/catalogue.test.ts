@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { ChapterList, Subject, chapterLists, chaptersFor, subjects, subjectsFor } from "./index.ts";
+import { ChapterList, Subject, chapterLists, chapterSlug, chaptersFor, subjects, subjectsFor } from "./index.ts";
 import { chapterData } from "./chapters.ts";
 import { subjectData } from "./subjects.ts";
+import { SyllabusSource, syllabusSources } from "./sources.ts";
 
 describe("the Subject catalogue", () => {
   it("has 29 Subjects: 11 for Class 10 and 18 for Class 12", () => {
@@ -36,8 +37,8 @@ describe("the chapter lists", () => {
     }
   });
 
-  it("has 298 Chapters in all", () => {
-    expect(chapterLists.reduce((sum, list) => sum + list.chapters.length, 0)).toBe(298);
+  it("has 397 Chapters in all", () => {
+    expect(chapterLists.reduce((sum, list) => sum + list.chapters.length, 0)).toBe(397);
   });
 
   it("has a chapter list only for known Subjects, each parsing with the ChapterList schema", () => {
@@ -54,11 +55,45 @@ describe("the chapter lists", () => {
     }
   });
 
+  it("gives every Chapter of a Subject its own notes file name", () => {
+    for (const list of chapterLists) {
+      const slugs = list.chapters.map(chapterSlug);
+      expect(slugs.every((slug) => slug.length > 0), list.subjectId).toBe(true);
+      expect(new Set(slugs).size, list.subjectId).toBe(slugs.length);
+    }
+  });
+
   it("refuses a chapter list with no Chapters", () => {
     expect(ChapterList.safeParse({ subjectId: "10-science", chapters: [] }).success).toBe(false);
   });
 
   it("has no chapter list for an unknown Subject", () => {
     expect(chaptersFor("10-unknown")).toEqual([]);
+  });
+});
+
+describe("the syllabus sources", () => {
+  it("records a source for every Subject, and only for known Subjects", () => {
+    expect(Object.keys(syllabusSources).sort()).toEqual(subjects.map((s) => s.id).sort());
+  });
+
+  it("parses every source with the SyllabusSource schema", () => {
+    for (const [subjectId, source] of Object.entries(syllabusSources)) {
+      expect(SyllabusSource.safeParse(source).success, subjectId).toBe(true);
+    }
+  });
+
+  it("takes every syllabus from CBSE's academic site for 2026-27", () => {
+    for (const [subjectId, source] of Object.entries(syllabusSources)) {
+      expect(source.session, subjectId).toBe("2026-27");
+      expect(new URL(source.url).hostname, subjectId).toBe("cbseacademic.nic.in");
+    }
+  });
+
+  it("refuses a source without a document, an https address or a checked date", () => {
+    const good = syllabusSources["10-science"];
+    expect(SyllabusSource.safeParse({ ...good, document: "" }).success).toBe(false);
+    expect(SyllabusSource.safeParse({ ...good, url: "http://cbseacademic.nic.in/x.pdf" }).success).toBe(false);
+    expect(SyllabusSource.safeParse({ ...good, checked: "6 December" }).success).toBe(false);
   });
 });
