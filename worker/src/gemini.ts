@@ -12,6 +12,25 @@ export const MAX_OUTPUT_TOKENS = 32_768;
 // https://ai.google.dev/gemini-api/docs/pricing when changing MODEL.
 export const PRICE_PER_MILLION = { input: 0.3, output: 2.5 };
 
+/** Which model to call and what it costs. The Worker uses PAPER_MODEL; the notes script its own. */
+export interface ModelSettings {
+  model: string;
+  /** US dollars per million tokens; output includes thinking. */
+  price: { input: number; output: number };
+  thinkingLevel: string;
+  maxOutputTokens: number;
+  /** Give up on a call after this long, so a stuck call counts as a failed one. */
+  timeoutMs: number;
+}
+
+export const PAPER_MODEL: ModelSettings = {
+  model: MODEL,
+  price: PRICE_PER_MILLION,
+  thinkingLevel: "low",
+  maxOutputTokens: MAX_OUTPUT_TOKENS,
+  timeoutMs: 100_000,
+};
+
 export interface ModelAnswer {
   /** The JSON the model wrote, as text. Empty when it wrote none. */
   text: string;
@@ -30,13 +49,11 @@ interface GeminiResponse {
   usageMetadata?: { promptTokenCount?: number; candidatesTokenCount?: number; thoughtsTokenCount?: number };
 }
 
-/** Give up on a call after this long, so a stuck call counts as a failed one. */
-const TIMEOUT_MS = 100_000;
 
-export function geminiModel(apiKey: string, fetcher: typeof fetch = fetch): CallModel {
+export function geminiModel(apiKey: string, fetcher: typeof fetch = fetch, settings: ModelSettings = PAPER_MODEL): CallModel {
   return async (prompt, schema) => {
     try {
-      return await call(apiKey, fetcher, prompt, schema);
+      return await call(apiKey, fetcher, settings, prompt, schema);
     } catch (error) {
       // Unreachable, timed out or an unreadable body: a failed call, which the route may retry.
       throw error instanceof ModelError ? error : new ModelError("Gemini could not be reached");
@@ -44,9 +61,15 @@ export function geminiModel(apiKey: string, fetcher: typeof fetch = fetch): Call
   };
 }
 
-async function call(apiKey: string, fetcher: typeof fetch, prompt: string, schema: object): Promise<ModelAnswer> {
+async function call(
+  apiKey: string,
+  fetcher: typeof fetch,
+  settings: ModelSettings,
+  prompt: string,
+  schema: object,
+): Promise<ModelAnswer> {
   {
-    const response = await fetcher(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
+    const response = await fetcher(`https://generativelanguage.googleapis.com/v1beta/models/${settings.model}:generateContent`, {
       method: "POST",
       headers: { "content-type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify({
@@ -54,11 +77,11 @@ async function call(apiKey: string, fetcher: typeof fetch, prompt: string, schem
         generationConfig: {
           responseMimeType: "application/json",
           responseSchema: schema,
-          maxOutputTokens: MAX_OUTPUT_TOKENS,
-          thinkingConfig: { thinkingLevel: "low" },
+          maxOutputTokens: settings.maxOutputTokens,
+          thinkingConfig: { thinkingLevel: settings.thinkingLevel },
         },
       }),
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.timeout(settings.timeoutMs),
     });
     if (!response.ok) {
       // The body may echo the request; keep only the status in the error.
@@ -70,12 +93,12 @@ async function call(apiKey: string, fetcher: typeof fetch, prompt: string, schem
       .filter((part) => !part.thought)
       .map((part) => part.text ?? "")
       .join("");
-    return { text, cost: cost(body.usageMetadata), finishReason: candidate?.finishReason ?? "" };
+    return { text, cost: cost(settings.price, body.usageMetadata), finishReason: candidate?.finishReason ?? "" };
   }
 }
 
-function cost(usage: GeminiResponse["usageMetadata"] = {}): number {
+function cost(price: ModelSettings["price"], usage: GeminiResponse["usageMetadata"] = {}): number {
   const input = usage.promptTokenCount ?? 0;
   const output = (usage.candidatesTokenCount ?? 0) + (usage.thoughtsTokenCount ?? 0);
-  return (input * PRICE_PER_MILLION.input + output * PRICE_PER_MILLION.output) / 1_000_000;
+  return (input * price.input + output * price.output) / 1_000_000;
 }

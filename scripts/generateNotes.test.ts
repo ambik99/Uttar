@@ -1,4 +1,3 @@
-// @vitest-environment jsdom
 // The notes generator (docs/adr/0003) with Gemini replaced by a stand-in:
 // what it writes, what it retries, what it leaves alone and what it cleans.
 
@@ -20,8 +19,6 @@ function modelTopic(overrides: Record<string, unknown> = {}) {
     formulas: ["V = I × R"],
     workedExamples: [{ question: "V = 6 V, R = 3 Ω. Find I.", solution: "I = V / R = 2 A." }],
     markingTips: ["Write the formula before substituting."],
-    diagramSvg: "",
-    diagramCaption: "",
     elaborate: {
       explanation: "Ohm's Law holds at constant temperature.",
       steps: ["Write V = IR.", "Substitute.", "Give the unit."],
@@ -64,7 +61,6 @@ const run = (callModel: CallModel, options: { chapterSlug?: string; force?: bool
     force: options.force ?? false,
     callModel,
     notesDir,
-    parser: new DOMParser(),
     log: () => {},
   });
 
@@ -105,7 +101,7 @@ describe("generateNotes", () => {
     expect(result.written).toHaveLength(12);
     expect(result.written[0]).toBe("Ch 2: Acids, Bases and Salts");
     expect(result.checklist.split("\n")[0]).toBe(
-      "- [ ] Ch 2: Acids, Bases and Salts: formulas checked, examples checked, diagrams checked",
+      "- [ ] Ch 2: Acids, Bases and Salts: formulas checked, examples checked",
     );
   });
 
@@ -125,25 +121,8 @@ describe("generateNotes", () => {
     expect(readNotes("10-science", ELECTRICITY).chapter).toBe("Ch 11: Electricity");
   });
 
-  it("removes unsafe parts of a Diagram, and drops a Diagram with no SVG left", async () => {
-    const unsafe =
-      '<svg viewBox="0 0 10 10" onload="alert(1)"><script>alert(2)</script><a href=" java script:alert(3)"><circle r="4"/></a></svg>';
-    await run(fakeModel(goodAnswer(modelTopic({ diagramSvg: unsafe, diagramCaption: "A circle" }))).call);
-
-    const diagram = readNotes("10-science", ELECTRICITY).topics[0]!.diagram!;
-    expect(diagram.caption).toBe("A circle");
-    expect(diagram.svg).toMatch(/^<svg/);
-    expect(diagram.svg).toContain("<circle");
-    expect(diagram.svg).not.toMatch(/onload|script|alert/i);
-
-    await run(fakeModel(goodAnswer(modelTopic({ diagramSvg: "<p>not a drawing</p>", diagramCaption: "x" }))).call, { force: true });
-    expect(readNotes("10-science", ELECTRICITY).topics[0]!.diagram).toBeUndefined();
-  });
-
-  it("drops a Diagram without a caption and half-written examples and definitions, rather than losing the Chapter", async () => {
+  it("drops half-written examples and definitions, rather than losing the Chapter", async () => {
     const topic = modelTopic({
-      diagramSvg: '<svg viewBox="0 0 10 10"><circle r="4"/></svg>',
-      diagramCaption: " ",
       definitions: [
         { term: "Resistance", meaning: "Opposition to current." },
         { term: "Ohm", meaning: "" },
@@ -154,7 +133,6 @@ describe("generateNotes", () => {
 
     expect(result.written).toEqual(["Ch 11: Electricity"]);
     const written = readNotes("10-science", ELECTRICITY).topics[0]!;
-    expect(written.diagram).toBeUndefined();
     expect(written.definitions).toEqual([{ term: "Resistance", meaning: "Opposition to current." }]);
     expect(written).not.toHaveProperty("workedExamples");
   });
