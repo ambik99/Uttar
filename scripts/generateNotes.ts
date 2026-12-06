@@ -24,6 +24,8 @@ import type { CallModel } from "../worker/src/gemini.ts";
 
 /** Each Chapter gets this many calls to the model: the first and one retry. */
 const MAX_CALLS = 2;
+/** Every Chapter has at least this many Topics, one per main section. */
+const MIN_TOPICS = 3;
 
 export interface GenerateOptions {
   subjectId: string;
@@ -114,11 +116,12 @@ export function buildNotesPrompt(subject: Subject, chapter: string): string {
     `You are a senior CBSE teacher. Write Chapter Notes for Class ${subject.schoolClass} ${subject.name} (CBSE code ${subject.code}), chapter "${chapter}", for a student preparing for the board exam.`,
     "Follow the NCERT textbook and the CBSE syllabus for 2026-27. Be exact: every fact, formula and worked example will be checked by a teacher before students see it.",
     `Write everything ${language}.`,
+    'Write formulas, chemical formulas and equations everywhere with Unicode subscripts, superscripts and arrows (H₂O, x², →), never "H2O", "x^2" or "->".',
     kind,
     "",
     "Answer with one JSON object:",
     '- "summary": two or three sentences on what the chapter covers.',
-    '- "topics": the chapter\'s main topics in textbook order, usually 3 to 6. Each topic has every field; use "" or [] for a field it doesn\'t use:',
+    `- "topics": one topic for each main section of the NCERT chapter, in textbook order: at least ${MIN_TOPICS}, usually 4 to 8. Together they must cover everything in the chapter that the syllabus includes; leave nothing out. Each topic has every field; use "" or [] for a field it doesn't use:`,
     '  - "title", and "explanation": a clear explanation in a short paragraph or two.',
     '  - "definitions": the key terms, each with "term" and "meaning".',
     '  - "formulas": each formula as plain text with Unicode symbols (for example "V = I × R"), or [].',
@@ -151,7 +154,8 @@ export function notesResponseSchema() {
     diagramCaption: text,
     elaborate: object({ explanation: text, steps: texts, workedExamples: examples, commonMistakes: texts, quickRevision: someTexts }),
   });
-  return object({ summary: text, topics: { type: "ARRAY", items: topic, minItems: 1 } });
+  // Asked only in words, the model wrote a whole chapter as one Topic.
+  return object({ summary: text, topics: { type: "ARRAY", items: topic, minItems: MIN_TOPICS } });
 }
 
 export type ReadNotesResult = { ok: true; notes: ChapterNotes } | { ok: false; problem: string };
