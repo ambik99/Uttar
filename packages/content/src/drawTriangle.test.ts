@@ -69,6 +69,13 @@ describe("drawTriangle", () => {
     expect(angled.texts).not.toContain("90°");
   });
 
+  it("marks a right angle only where the Diagram Spec has one, not where its picked shape happens to make one", () => {
+    // From the trial: AB = 5 and CA = 10 with a picked 60° at A make 90° at B, which no one stated.
+    const spec: TriangleSpec = { ...bpt, vertices: ["A", "B", "C"], sides: [none, none, none], angles: [none, none, none], parallel: { d: "D", e: "E", ad: given(2), db: given(3), ae: given(4), ec: { value: 6, show: "?" }, de: none } };
+    expect(drawn(drawTriangle(spec)).parts("right-angle")).toHaveLength(0);
+    expect(describeTriangle(spec)).not.toContain("right angle");
+  });
+
   it("puts a narrow angle's label outside the triangle, beyond its vertex, where it has room", () => {
     const { text } = drawn(drawTriangle({ ...right, sides: [given(12), given(2), given(12)], angles: [given(9.56), none, none] }));
     expect(text("9.56°").y).toBeLessThan(text("A").y);

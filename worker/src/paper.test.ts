@@ -442,6 +442,16 @@ describe("heights Diagrams", () => {
     expect(read(withHeights(sameName))).not.toHaveProperty("diagram");
   });
 
+  it("leaves off the figure of a slanted rope or ladder, or of two buildings, which it can't show", () => {
+    // From the trial: a circus rope drawn as a pole's ground distance, and a building and a tower drawn as one tower.
+    const rope = "A circus artist climbs a 20 m long rope tied from the top of a vertical pole to the ground, making an angle of 30° with the ground. Find the height of the pole.";
+    const pole = { ...modelHeights, object: "pole", height: { value: 10, show: "?" }, points: [{ ...point, distance: { value: 17.32, show: "none" } }] };
+    expect(read(withHeights(pole, rope))).not.toHaveProperty("diagram");
+    const two = "The angle of elevation of the top of a building from the foot of the tower is 30° and of the top of the tower from the foot of the building is 60°. If the tower is 50 m high, find the height of the building.";
+    const tower = { ...modelHeights, height: { value: 50, show: "value" }, points: [{ ...point, angle: { value: 60, show: "value" }, distance: { value: 28.87, show: "none" } }] };
+    expect(read(withHeights(tower, two))).not.toHaveProperty("diagram");
+  });
+
   it("drops the figure of a Question that asks the student to draw, or one the plan didn't offer", () => {
     expect(read(withHeights(modelHeights, `Draw a figure and find the distance. ${ASKS_BC}`))).not.toHaveProperty("diagram");
     expect(read(withHeights(), heightsPlan({ diagramKinds: ["ray"] }))).not.toHaveProperty("diagram");
@@ -533,6 +543,44 @@ describe("triangle and tangents Diagrams", () => {
     const plan = mathsPlan({ chapters: [CIRCLES] });
     expect(read(question(CIRCLES, "tangents", { ...modelTangents, length: m(10) }, LENGTHS), plan)).not.toHaveProperty("diagram");
     expect(read(question(CIRCLES, "tangents", { ...modelTangents, touches: ["Q", "R"] }, LENGTHS), plan)).not.toHaveProperty("diagram");
+  });
+
+  it("leaves off tangents for Questions about a diameter, parallel tangents, a chord or two circles", () => {
+    // From the trial: "tangents at the ends of a diameter are parallel" drawn as two tangents from P.
+    const plan = mathsPlan({ chapters: [CIRCLES] });
+    const proof = "Prove that the tangents drawn at the ends of a diameter of a circle are parallel.";
+    expect(read(question(CIRCLES, "tangents", { ...modelTangents, radius: none, distance: none, length: none }, proof), plan)).not.toHaveProperty("diagram");
+  });
+
+  it("draws from what is labelled when the model's unlabelled values disagree", () => {
+    // From the trial: BPT parts that fit, but made-up angles of 60°, 50° and 70° that don't fit the sides.
+    const text = "In the figure, DE is parallel to BC. If AD = 1.5 cm, DB = 3 cm, and AE = 1 cm, find EC.";
+    const madeUp = {
+      ...modelTriangle,
+      sides: [m(4.5, "none"), m(6, "none"), m(3, "none")],
+      angles: [m(60, "none"), m(50, "none"), m(70, "none")],
+      parallel: { d: "D", e: "E", ad: m(1.5), db: m(3), ae: m(1), ec: m(2, "?"), de: none },
+    };
+    expect(read(question(TRIANGLES, "triangle", madeUp, text)).diagram).toMatchObject({
+      angles: [{ value: null }, { value: null }, { value: null }],
+      parallel: { ad: { value: 1.5, show: "value" }, ec: { value: 2, show: "?" } },
+    });
+    // A right angle the Question has stays: the drawing marks it.
+    const right = { ...madeUp, angles: [m(90, "none"), m(50, "none"), m(70, "none")] };
+    expect(read(question(TRIANGLES, "triangle", right, `${text} The angle at A is a right angle.`)).diagram).toMatchObject({ angles: [{ value: 90 }, { value: null }, { value: null }] });
+  });
+
+  it("marks a right angle only where the Question has one", () => {
+    // From the trial: a BPT Question with no right angle drawn with one at B.
+    const text = "In triangle ABC, DE is parallel to BC, with AD = 2 cm, DB = 3 cm and AE = 4 cm. Find EC.";
+    const made = { ...modelTriangle, angles: [none, m(90, "none"), none], parallel: { d: "D", e: "E", ad: m(2), db: m(3), ae: m(4), ec: m(6, "?"), de: none } };
+    expect(read(question(TRIANGLES, "triangle", made, text)).diagram).toMatchObject({ angles: [{ value: null }, { value: null }, { value: null }] });
+    expect(read(question(TRIANGLES, "triangle", made, `${text} The triangle is right-angled at B.`)).diagram).toMatchObject({ angles: [{}, { value: 90 }, {}] });
+  });
+
+  it("asks for Diagrams of each kind it offers", () => {
+    const prompt = buildPrompt(mathsPlan({ chapters: [TRIANGLES, "Ch 9: Some Applications of Trigonometry", CIRCLES] }));
+    expect(prompt).toContain("2 to 4 Questions with each kind of Diagram offered");
   });
 
   it("fails the paper only for a figure not in the asked-for shape", () => {

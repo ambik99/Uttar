@@ -82,7 +82,8 @@ export function drawTriangle(spec: TriangleSpec): string {
     const toPrevious = towards(vertex, corner[(k + 2) % 3]!);
     const degrees = solved.angles[k]!;
     const shortest = Math.min(distance(vertex, corner[(k + 1) % 3]!), distance(vertex, corner[(k + 2) % 3]!));
-    if (Math.abs(degrees - 90) < 0.5 && angle.show !== "?") {
+    // A right angle the Diagram Spec gives, not one the drawing's picked shape happens to make.
+    if (isRight(angle)) {
       const size = Math.min(RIGHT_ANGLE, shortest / 4);
       const one = plus(vertex, toNext, size);
       const both = plus(one, toPrevious, size);
@@ -119,6 +120,9 @@ export function drawTriangle(spec: TriangleSpec): string {
   ].join("");
 }
 
+/** A right angle the Diagram Spec gives, drawn with its square rather than a label. */
+const isRight = (angle: Measure) => angle.value !== null && Math.abs(angle.value - 90) < 0.5 && angle.show !== "?";
+
 /** A point's coordinates for Labels.add, lowered by `drop` to sit the text's middle on it. */
 function xy(p: Point, drop = 0): [number, number] {
   return [p.x, p.y + drop];
@@ -138,10 +142,9 @@ function list(items: string[]): string {
 
 /** What the drawing shows, in words, for screen readers: only the labels it shows. */
 export function describeTriangle(spec: TriangleSpec): string {
-  const solved = solveTriangle(spec);
   const [A, B, C] = spec.vertices;
   const sideNames = [`${A}${B}`, `${B}${C}`, `${C}${A}`];
-  const right = typeof solved === "string" ? -1 : solved.angles.findIndex((v, k) => Math.abs(v - 90) < 0.5 && spec.angles[k]!.show !== "?");
+  const right = spec.angles.findIndex(isRight);
   const items = [
     ...spec.sides.map((side, i) => said(sideNames[i]!, side, spec.unit)),
     ...spec.angles.map((angle, k) => (k === right ? null : said(`angle ${spec.vertices[k]}`, angle, "°"))),
