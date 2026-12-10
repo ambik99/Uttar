@@ -134,3 +134,77 @@ describe("readModelPaper", () => {
     expect(readModelPaper(modelAnswer([{ ...q, passageType: "Unseen Passage" }]), hindi).ok).toBe(false);
   });
 });
+
+describe("circuit Diagrams", () => {
+  const circuitPlan = (changes = {}) =>
+    planPaper(scienceRequest({ count: 1, formats: ["short"], chapters: ["Ch 11: Electricity"], diagramKinds: ["circuit"], ...changes }));
+
+  /** R₁ in series with R₂ ∥ R₃, in the model's flat shape: -1 and "" for unknown and none. */
+  const modelCircuit = {
+    batteryVolts: 12,
+    resistors: [
+      { name: "R1", ohms: 4 },
+      { name: "R2", ohms: 6 },
+      { name: "R3", ohms: -1 },
+    ],
+    blocks: [{ branches: [{ resistors: ["R1"] }] }, { branches: [{ resistors: ["R2"] }, { resistors: ["R3"] }] }],
+    ammeter: true,
+    voltmeterAcross: "",
+    key: true,
+  };
+  const withCircuit = (circuit: object = modelCircuit) => ({ ...modelQuestion("short"), diagramKind: "circuit", circuit });
+
+  it("offers circuits only when the app can draw them and the paper covers a circuit Chapter", () => {
+    expect(circuitPlan().diagramKinds).toEqual(["circuit"]);
+    expect(circuitPlan({ chapters: [] }).diagramKinds).toEqual(["circuit"]);
+    expect(circuitPlan({ chapters: ["Ch 5: Life Processes"] }).diagramKinds).toEqual([]);
+    expect(circuitPlan({ diagramKinds: undefined }).diagramKinds).toEqual([]);
+    expect(planPaper(scienceRequest({ subjectId: "12-phy", schoolClass: "12", chapters: ["Ch 3: Current Electricity"], diagramKinds: ["circuit"] })).diagramKinds).toEqual(["circuit"]);
+    expect(planPaper(scienceRequest({ subjectId: "10-hindi-a", chapters: [], diagramKinds: ["circuit"] })).diagramKinds).toEqual([]);
+  });
+
+  it("asks for circuits in the prompt and response schema only when the plan offers them", () => {
+    expect(buildPrompt(circuitPlan())).toContain("circuit");
+    expect(responseSchema(circuitPlan()).properties.questions.items.properties).toHaveProperty("circuit");
+    const plain = circuitPlan({ diagramKinds: [] });
+    expect(buildPrompt(plain)).not.toMatch(/diagramKind|Diagram Spec/);
+    expect(responseSchema(plain).properties.questions.items.properties).not.toHaveProperty("circuit");
+  });
+
+  it("gives a Question its circuit, with -1 and \"\" read as unknown and none", () => {
+    const read = readModelPaper(modelAnswer([withCircuit() as ModelQuestion]), circuitPlan());
+    if (!read.ok) throw new Error(read.problem);
+    expect(read.paper.questions[0]!.diagram).toEqual({
+      kind: "circuit",
+      batteryVolts: 12,
+      resistors: [
+        { name: "R1", ohms: 4 },
+        { name: "R2", ohms: 6 },
+        { name: "R3", ohms: null },
+      ],
+      blocks: [{ branches: [["R1"]] }, { branches: [["R2"], ["R3"]] }],
+      ammeter: true,
+      voltmeterAcross: null,
+      key: true,
+    });
+  });
+
+  it("leaves a Question without a Diagram when the model says none", () => {
+    const read = readModelPaper(modelAnswer([{ ...withCircuit(), diagramKind: "none" } as ModelQuestion]), circuitPlan());
+    if (!read.ok) throw new Error(read.problem);
+    expect(read.paper.questions[0]).not.toHaveProperty("diagram");
+  });
+
+  it("refuses a circuit that can't be drawn as asked", () => {
+    const broken = { ...modelCircuit, blocks: [{ branches: [{ resistors: ["R1"] }] }] };
+    const read = readModelPaper(modelAnswer([withCircuit(broken) as ModelQuestion]), circuitPlan());
+    expect(read.ok).toBe(false);
+    if (!read.ok) expect(read.problem).toContain("R2 is not in the circuit.");
+  });
+
+  it("never gives a Diagram to an app that didn't ask for one", () => {
+    const read = readModelPaper(modelAnswer([withCircuit() as ModelQuestion]), circuitPlan({ diagramKinds: [] }));
+    if (!read.ok) throw new Error(read.problem);
+    expect(read.paper.questions[0]).not.toHaveProperty("diagram");
+  });
+});
