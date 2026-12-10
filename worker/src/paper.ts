@@ -8,15 +8,17 @@
 
 import {
   CircuitSpec,
+  type DiagramKind,
   LANGUAGE_WORDS,
   MAX_WIDE,
   PRACTICE_PAPER_VERSION,
   PracticePaper,
+  RayElement,
+  RaySpec,
   chaptersFor,
   diagramKindsFor,
   questionFormat,
   subjects,
-  type DiagramKind,
   type DiagramSpec,
   type PaperRequest,
   type PassageType,
@@ -150,7 +152,7 @@ export function buildPrompt(plan: PaperPlan): string {
     '- "correctIndex": for "mcq", "ar" and "competency", the number (0 to 3) of the correct option; for "ar" in the order just given.',
     '- "explanation": for "mcq", "ar" and "competency", why the correct option is right.',
     '- "modelAnswer" and "valuePoints": for "short" and "long", the answer that earns full marks, and the separate points that each earn part of the marks, as in a CBSE marking scheme.',
-    ...(plan.diagramKinds.includes("circuit") ? CIRCUIT_PROMPT : []),
+    ...diagramPrompt(plan.diagramKinds),
   ].join("\n");
 }
 
@@ -172,11 +174,11 @@ export function responseSchema(plan: PaperPlan) {
     modelAnswer: text,
     valuePoints: { type: "ARRAY", items: text },
     ...(plan.diagramKinds.length > 0 ? { diagramKind: { type: "STRING", enum: ["none", ...plan.diagramKinds] } } : {}),
-    ...(plan.diagramKinds.includes("circuit") ? { circuit: CIRCUIT_SCHEMA } : {}),
+    ...Object.fromEntries(plan.diagramKinds.map((kind) => [kind, DIAGRAMS[kind].schema])),
   };
   const order = Object.keys(fields);
   // Every field is required except a Diagram Spec, which only a Question with a Diagram writes.
-  const required = order.filter((field) => field !== "circuit");
+  const required = order.filter((field) => !(plan.diagramKinds as string[]).includes(field));
   return {
     type: "OBJECT",
     properties: {
@@ -186,7 +188,8 @@ export function responseSchema(plan: PaperPlan) {
   };
 }
 
-const ModelQuestion = z.object({
+// Loose, so each kind of Diagram's spec stays under its own field (DIAGRAMS).
+const ModelQuestion = z.looseObject({
   format: z.string(),
   chapter: z.string(),
   topic: z.string().default(""),
@@ -201,7 +204,6 @@ const ModelQuestion = z.object({
   modelAnswer: z.string().default(""),
   valuePoints: z.array(z.string()).default([]),
   diagramKind: z.string().default("none"),
-  circuit: z.unknown().optional(),
 });
 export type ModelQuestion = z.input<typeof ModelQuestion>;
 
@@ -317,68 +319,133 @@ function buildQuestion(q: z.output<typeof ModelQuestion>, plan: PaperPlan): Ques
   }
 }
 
-// Circuit Diagrams (docs/adr/0005). The model writes a circuit's Diagram Spec
-// in a flat shape, with -1 and "" for unknown and none; Uttar checks it with
-// CircuitSpec and draws it in the app.
+// Diagrams (docs/adr/0005). The model writes a Question's Diagram Spec in a
+// flat shape under a field named after its kind, with placeholders for
+// unknown and none; each kind's reader turns that into a Diagram Spec, which
+// is checked by its schema in @uttar/content and drawn by the app.
 
-const CIRCUIT_PROMPT = [
-  "",
-  "Circuit diagrams: Uttar can draw a circuit for a Question, as in the NCERT textbook. Give one only where a board paper would show a circuit, such as finding a current, a potential difference or an equivalent resistance, and write the question about \"the circuit shown\". Every other Question has \"diagramKind\": \"none\".",
-  "Never give a circuit to a Question that asks the student to draw a circuit: the drawing would give the answer away. The drawing labels only the resistors (R1, R2, ...), the battery, the plug key (K), the ammeter (A) and the voltmeter (V), so the question may name only those; never refer to points such as A and B or terminals the drawing doesn't show, or to parts it can't draw, such as bulbs or rheostats.",
-  '- "diagramKind": "circuit" for a Question with a circuit, otherwise "none".',
-  '- "circuit": only for a Question with a circuit; leave it out otherwise. It must match the question, answer and options exactly.',
-  '  - "batteryVolts": the battery\'s voltage in volts, or -1 if the student must find it.',
-  '  - "resistors": each resistor with "name" (R1, R2, ...) and "ohms", or -1 if the student must find it. At most 8.',
-  `  - "blocks": the network from one end to the other, as blocks in series. Each block has "branches" in parallel, and each branch lists the "resistors" in series on it, by name. Use every resistor exactly once. A single resistor in series is a block with one branch. The network is at most ${MAX_WIDE} resistors from one end to the other.`,
-  '  - "ammeter": true for an ammeter in the main line. "voltmeterAcross": the name of the resistor a voltmeter is across, or "". "key": true for a plug key in the main line.',
-];
+/** What the Worker needs to ask for one kind of Diagram and read it back. */
+interface DiagramAsk {
+  /** What the drawing is called in a problem, such as "the circuit". */
+  name: string;
+  /** Its lines in the prompt. */
+  prompt: readonly string[];
+  /** Its field in the response schema. */
+  schema: object;
+  /** The model's flat shape, turned into a Diagram Spec (not yet checked). */
+  shape: z.ZodType<unknown>;
+  /** The Diagram Spec's checks. */
+  spec: z.ZodType<DiagramSpec>;
+}
 
-const CIRCUIT_SCHEMA = (() => {
-  const object = (properties: Record<string, object>) => {
-    const order = Object.keys(properties);
-    return { type: "OBJECT", properties, required: order, propertyOrdering: order };
-  };
-  const names = { type: "ARRAY", items: { type: "STRING" } };
-  return object({
+/** A Gemini response-schema object with every property required, in order. */
+const object = (properties: Record<string, object>) => {
+  const order = Object.keys(properties);
+  return { type: "OBJECT", properties, required: order, propertyOrdering: order };
+};
+
+/** A value the student must find is -1 (circuits) or 0 (ray diagrams) in the model's answer, and null in a Diagram Spec. */
+const placeholderAsNull = (placeholder: number) => z.number().transform((value) => (value === placeholder ? null : value));
+
+const CIRCUIT: DiagramAsk = {
+  name: "circuit",
+  prompt: [
+    "Circuits: give one where a board paper would show a circuit, such as finding a current, a potential difference or an equivalent resistance, and write the question about \"the circuit shown\". The drawing labels only the resistors (R1, R2, ...), the battery, the plug key (K), the ammeter (A) and the voltmeter (V), so the question may name only those; never refer to points such as A and B or terminals the drawing doesn't show, or to parts it can't draw, such as bulbs or rheostats.",
+    '- "circuit": only for a Question with a circuit; leave it out otherwise. It must match the question, answer and options exactly.',
+    '  - "batteryVolts": the battery\'s voltage in volts, or -1 if the student must find it.',
+    '  - "resistors": each resistor with "name" (R1, R2, ...) and "ohms", or -1 if the student must find it. At most 8.',
+    `  - "blocks": the network from one end to the other, as blocks in series. Each block has "branches" in parallel, and each branch lists the "resistors" in series on it, by name. Use every resistor exactly once. A single resistor in series is a block with one branch. The network is at most ${MAX_WIDE} resistors from one end to the other.`,
+    '  - "ammeter": true for an ammeter in the main line. "voltmeterAcross": the name of the resistor a voltmeter is across, or "". "key": true for a plug key in the main line.',
+  ],
+  schema: object({
     batteryVolts: { type: "NUMBER" },
     resistors: { type: "ARRAY", items: object({ name: { type: "STRING" }, ohms: { type: "NUMBER" } }) },
-    blocks: { type: "ARRAY", items: object({ branches: { type: "ARRAY", items: object({ resistors: names }) } }) },
+    blocks: { type: "ARRAY", items: object({ branches: { type: "ARRAY", items: object({ resistors: { type: "ARRAY", items: { type: "STRING" } } }) } }) },
     ammeter: { type: "BOOLEAN" },
     voltmeterAcross: { type: "STRING" },
     key: { type: "BOOLEAN" },
-  });
-})();
+  }),
+  shape: z
+    .object({
+      batteryVolts: placeholderAsNull(-1),
+      resistors: z.array(z.object({ name: z.string().trim(), ohms: placeholderAsNull(-1) })),
+      blocks: z.array(z.object({ branches: z.array(z.object({ resistors: z.array(z.string().trim()) })) })),
+      ammeter: z.boolean(),
+      voltmeterAcross: z.string().trim(),
+      key: z.boolean(),
+    })
+    .transform((c) => ({
+      kind: "circuit" as const,
+      batteryVolts: c.batteryVolts,
+      resistors: c.resistors,
+      blocks: c.blocks.map((block) => ({ branches: block.branches.map((branch) => branch.resistors) })),
+      ammeter: c.ammeter,
+      voltmeterAcross: c.voltmeterAcross === "" ? null : c.voltmeterAcross,
+      key: c.key,
+    })),
+  spec: CircuitSpec,
+};
 
-/** A value the student must find is -1 in the model's answer and null in a Diagram Spec. */
-const unknownAsNull = z.number().transform((value) => (value === -1 ? null : value));
+const RAY: DiagramAsk = {
+  name: "ray diagram",
+  prompt: [
+    "Ray diagrams: one spherical mirror or one thin lens, with an object standing on its principal axis. Give one where a board paper would show the setup, such as finding the position, nature or size of an image, or a focal length, and write the question about \"the figure\". Never for a glass slab, a prism, the eye, or two lenses or mirrors together.",
+    "The drawing labels only P (the mirror's pole), F and C for a mirror; O (the optical centre), F1, F2, 2F1 and 2F2 for a lens; the object's height; the object's and image's distances from the mirror or lens; and the focal length. Call them \"the object\" and \"the image\": the drawing doesn't letter them, so never write AB, A'B', M or N.",
+    '- "ray": only for a Question with a ray diagram; leave it out otherwise. It must match the question, answer and options exactly. Distances are in cm, with signs in the New Cartesian sign convention: measured from P or O, positive in the direction of the incident light, negative against it. The object is on the left, so its distance is negative. Write 0 for any value the question doesn\'t give. If the question gives a power, give the focal length in cm (f = 100/P).',
+    `  - "element": ${RayElement.options.map((e) => `"${e}"`).join(", ")}.`,
+    '  - "focalLength": negative for a concave mirror or lens (for example -15), positive for a convex mirror or lens (for example 20).',
+    '  - "objectDistance": negative, for example -30. Keep the object between 0.2 and 6 focal lengths away.',
+    '  - "objectHeight": the object\'s height in cm.',
+    '  - "imageDistance": for a mirror, negative in front of it (real) and positive behind it (virtual); for a lens, positive on the far side (real) and negative on the object\'s side (virtual). It must agree with 1/v + 1/u = 1/f for a mirror or 1/v - 1/u = 1/f for a lens. 0 when the object is at F (the image is at infinity).',
+    '  - "showImage": true to draw the image and the rays that form it, only when the question gives the image away (its distance or its position); false when the student must find the image.',
+    "  Give at least two of focalLength, objectDistance and imageDistance.",
+  ],
+  schema: object({
+    element: { type: "STRING", enum: [...RayElement.options] },
+    focalLength: { type: "NUMBER" },
+    objectDistance: { type: "NUMBER" },
+    objectHeight: { type: "NUMBER" },
+    imageDistance: { type: "NUMBER" },
+    showImage: { type: "BOOLEAN" },
+  }),
+  shape: z
+    .object({
+      element: z.string().trim(),
+      focalLength: placeholderAsNull(0),
+      objectDistance: placeholderAsNull(0),
+      objectHeight: placeholderAsNull(0),
+      imageDistance: placeholderAsNull(0),
+      showImage: z.boolean(),
+    })
+    .transform((r) => ({ kind: "ray" as const, ...r })),
+  spec: RaySpec,
+};
 
-const ModelCircuit = z
-  .object({
-    batteryVolts: unknownAsNull,
-    resistors: z.array(z.object({ name: z.string().trim(), ohms: unknownAsNull })),
-    blocks: z.array(z.object({ branches: z.array(z.object({ resistors: z.array(z.string().trim()) })) })),
-    ammeter: z.boolean(),
-    voltmeterAcross: z.string().trim(),
-    key: z.boolean(),
-  })
-  .transform((c) => ({
-    kind: "circuit" as const,
-    batteryVolts: c.batteryVolts,
-    resistors: c.resistors,
-    blocks: c.blocks.map((block) => ({ branches: block.branches.map((branch) => branch.resistors) })),
-    ammeter: c.ammeter,
-    voltmeterAcross: c.voltmeterAcross === "" ? null : c.voltmeterAcross,
-    key: c.key,
-  }));
+/** Every kind of Diagram the Worker can ask for. A new kind is one entry here, with its Diagram Spec in @uttar/content. */
+const DIAGRAMS: Record<DiagramKind, DiagramAsk> = { circuit: CIRCUIT, ray: RAY };
+
+/** The prompt's Diagram section, for the kinds the plan offers; nothing when it offers none. */
+function diagramPrompt(kinds: readonly DiagramKind[]): string[] {
+  if (kinds.length === 0) return [];
+  return [
+    "",
+    "Diagrams: Uttar can draw a Diagram for a Question, as in the NCERT textbook, from the values you give. Give one only where a board paper would show one; most Questions have none.",
+    "Never give a Diagram to a Question that asks the student to draw one: the drawing would give the answer away. The question may name only what the drawing labels, as listed below.",
+    `- "diagramKind": ${kinds.map((kind) => `"${kind}"`).join(" or ")} for a Question with that Diagram, otherwise "none".`,
+    ...kinds.flatMap((kind) => DIAGRAMS[kind].prompt),
+  ];
+}
 
 /**
  * A Question's Diagram Spec, none, or what is wrong with it. A Diagram the
  * plan didn't offer is dropped, so an app that can't draw it never gets one.
  */
 function readDiagram(q: z.output<typeof ModelQuestion>, plan: PaperPlan): DiagramSpec | undefined | string {
-  if (q.diagramKind !== "circuit" || !plan.diagramKinds.includes("circuit")) return undefined;
-  const raw = ModelCircuit.safeParse(q.circuit);
-  if (!raw.success) return `the circuit is not in the asked-for shape: ${z.prettifyError(raw.error)}`;
-  const spec = CircuitSpec.safeParse(raw.data);
-  return spec.success ? spec.data : `the circuit can't be drawn: ${z.prettifyError(spec.error)}`;
+  const kind = plan.diagramKinds.find((offered) => offered === q.diagramKind);
+  if (!kind) return undefined;
+  const ask = DIAGRAMS[kind];
+  const raw = ask.shape.safeParse(q[kind]);
+  if (!raw.success) return `the ${ask.name} is not in the asked-for shape: ${z.prettifyError(raw.error)}`;
+  const spec = ask.spec.safeParse(raw.data);
+  return spec.success ? spec.data : `the ${ask.name} can't be drawn: ${z.prettifyError(spec.error)}`;
 }

@@ -214,3 +214,73 @@ describe("circuit Diagrams", () => {
     expect(read.paper.questions[0]).not.toHaveProperty("diagram");
   });
 });
+
+describe("ray Diagrams", () => {
+  const LIGHT = "Ch 9: Light – Reflection and Refraction";
+  const rayPlan = (changes = {}) =>
+    planPaper(scienceRequest({ count: 1, formats: ["short"], chapters: [LIGHT], diagramKinds: ["circuit", "ray"], ...changes }));
+
+  /** A concave mirror, f = -15 cm, object 4 cm tall at 30 cm, image asked for: 0 is unknown in the model's shape. */
+  const modelRay = { element: "concave-mirror", focalLength: -15, objectDistance: -30, objectHeight: 4, imageDistance: 0, showImage: false };
+  const withRay = (ray: object = modelRay) => ({ ...modelQuestion("short"), chapter: LIGHT, diagramKind: "ray", ray });
+
+  it("offers ray diagrams only for the light Chapters, and only to an app that can draw them", () => {
+    expect(rayPlan().diagramKinds).toEqual(["ray"]);
+    expect(rayPlan({ chapters: [LIGHT, "Ch 11: Electricity"] }).diagramKinds).toEqual(["circuit", "ray"]);
+    expect(rayPlan({ diagramKinds: ["circuit"] }).diagramKinds).toEqual([]);
+    expect(rayPlan({ chapters: ["Ch 10: The Human Eye and the Colourful World"] }).diagramKinds).toEqual([]);
+    expect(planPaper(scienceRequest({ subjectId: "12-phy", schoolClass: "12", chapters: ["Ch 9: Ray Optics and Optical Instruments"], diagramKinds: ["ray"] })).diagramKinds).toEqual(["ray"]);
+  });
+
+  it("asks for ray diagrams in the prompt and an optional field of the response schema", () => {
+    const prompt = buildPrompt(rayPlan());
+    expect(prompt).toContain('"diagramKind": "ray"');
+    expect(prompt).toContain("New Cartesian sign convention");
+    expect(prompt).toContain("asks the student to draw");
+    expect(prompt).not.toMatch(/"circuit"/);
+    const item = responseSchema(rayPlan()).properties.questions.items;
+    expect(item.properties).toHaveProperty("ray");
+    expect(item.properties).not.toHaveProperty("circuit");
+    expect(item.properties.diagramKind).toEqual({ type: "STRING", enum: ["none", "ray"] });
+    expect(item.required).not.toContain("ray");
+    // Both kinds in one paper: each spec optional, both asked for.
+    const both = responseSchema(rayPlan({ chapters: [LIGHT, "Ch 11: Electricity"] })).properties.questions.items;
+    expect(both.required).not.toContain("ray");
+    expect(both.required).not.toContain("circuit");
+    expect(buildPrompt(rayPlan({ chapters: [LIGHT, "Ch 11: Electricity"] }))).toContain('"diagramKind": "circuit"');
+  });
+
+  it("gives a Question its ray diagram, with 0 read as unknown", () => {
+    const read = readModelPaper(modelAnswer([withRay() as ModelQuestion]), rayPlan());
+    if (!read.ok) throw new Error(read.problem);
+    expect(read.paper.questions[0]!.diagram).toEqual({
+      kind: "ray",
+      element: "concave-mirror",
+      focalLength: -15,
+      objectDistance: -30,
+      objectHeight: 4,
+      imageDistance: null,
+      showImage: false,
+    });
+  });
+
+  it("leaves a Question without a ray diagram when the model says none", () => {
+    const read = readModelPaper(modelAnswer([{ ...withRay(), diagramKind: "none" } as ModelQuestion]), rayPlan());
+    if (!read.ok) throw new Error(read.problem);
+    expect(read.paper.questions[0]).not.toHaveProperty("diagram");
+  });
+
+  it("refuses a ray diagram that breaks the mirror formula or the sign convention", () => {
+    const wrong = readModelPaper(modelAnswer([withRay({ ...modelRay, imageDistance: -20, showImage: true }) as ModelQuestion]), rayPlan());
+    expect(wrong.ok).toBe(false);
+    if (!wrong.ok) expect(wrong.problem).toContain("disagrees with the mirror formula");
+    const sign = readModelPaper(modelAnswer([withRay({ ...modelRay, focalLength: 15 }) as ModelQuestion]), rayPlan());
+    expect(sign.ok).toBe(false);
+  });
+
+  it("drops a ray diagram the plan didn't offer", () => {
+    const read = readModelPaper(modelAnswer([withRay() as ModelQuestion]), rayPlan({ diagramKinds: ["circuit"] }));
+    if (!read.ok) throw new Error(read.problem);
+    expect(read.paper.questions[0]).not.toHaveProperty("diagram");
+  });
+});

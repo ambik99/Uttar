@@ -5,6 +5,7 @@ export * from "./chapterNotes.ts";
 export * from "./contact.ts";
 export * from "./diagrams.ts";
 export * from "./drawCircuit.ts";
+export * from "./drawRay.ts";
 export * from "./paperRequest.ts";
 export * from "./practicePaper.ts";
 export * from "./questionBank.ts";
