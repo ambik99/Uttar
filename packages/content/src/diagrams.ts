@@ -119,7 +119,7 @@ export interface RayGeometry {
 }
 
 const tidy = (value: number) => Math.round(value * 1e6) / 1e6;
-const formatCm = (value: number) => String(Math.round(value * 100) / 100);
+const twoPlaces = (value: number) => String(Math.round(value * 100) / 100);
 const near = (a: number, b: number) => Math.abs(a - b) <= 1e-3 * Math.max(Math.abs(a), Math.abs(b));
 
 /**
@@ -168,7 +168,7 @@ export function solveRay(
     const inverse = mirror ? 1 / givenV! + 1 / u : 1 / givenV! - 1 / u;
     if (Math.abs(inverse) < 1e-9) return `No ${name} forms an image there.`;
     f = tidy(1 / inverse);
-    if (!fSignFits(f)) return `These distances would need a focal length of ${formatCm(f)} cm, which a ${name} can't have.`;
+    if (!fSignFits(f)) return `These distances would need a focal length of ${twoPlaces(f)} cm, which a ${name} can't have.`;
   }
 
   // The object at F: the rays leave parallel and the image is at infinity.
@@ -179,7 +179,7 @@ export function solveRay(
   }
   const v = tidy(1 / (mirror ? 1 / f - 1 / u : 1 / f + 1 / u));
   if (givenV !== null && givenF !== null && givenU !== null && Math.abs(givenV - v) > 0.02 * Math.abs(v) + 0.05) {
-    return `The image distance disagrees with the ${mirror ? "mirror" : "lens"} formula: it should be ${formatCm(v)} cm.`;
+    return `The image distance disagrees with the ${mirror ? "mirror" : "lens"} formula: it should be ${twoPlaces(v)} cm.`;
   }
   const m = tidy(mirror ? -v / u : v / u);
   return { f, u, v, m, real: mirror ? v < 0 : v > 0 };

@@ -284,6 +284,12 @@ describe("ray Diagrams", () => {
     const byPower = readModelPaper(modelAnswer([withRay(lens, power) as ModelQuestion]), rayPlan());
     if (!byPower.ok) throw new Error(byPower.problem);
     expect(byPower.paper.questions[0]!.diagram).toMatchObject({ focalLength: -25, objectDistance: -50, imageDistance: null });
+    // So does a mirror's radius of curvature: R = 30 cm is f = 15 cm.
+    const radius = "The concave mirror in the figure has a radius of curvature of 30 cm. An object 4 cm tall stands 20 cm in front. Find the image.";
+    const mirror = { ...modelRay, objectDistance: -20, imageDistance: -60 };
+    const byRadius = readModelPaper(modelAnswer([withRay(mirror, radius) as ModelQuestion]), rayPlan());
+    if (!byRadius.ok) throw new Error(byRadius.problem);
+    expect(byRadius.paper.questions[0]!.diagram).toMatchObject({ focalLength: -15, objectDistance: -20, imageDistance: null });
   });
 
   it("shows only one value for a number the Question states once", () => {
@@ -313,10 +319,14 @@ describe("ray Diagrams", () => {
   });
 
   it("drops the Diagram of a Question that asks the student to draw", () => {
-    const drawIt = withRay(modelRay, "(a) Draw a ray diagram for an object at C. (b) Find the image distance.");
-    const read = readModelPaper(modelAnswer([drawIt as ModelQuestion]), rayPlan());
-    if (!read.ok) throw new Error(read.problem);
-    expect(read.paper.questions[0]).not.toHaveProperty("diagram");
+    for (const question of [
+      "(a) Draw a ray diagram for an object at C. (b) Find the image distance.",
+      "With the help of a ray diagram, find where the image of an object 30 cm from a concave mirror of focal length 15 cm forms.",
+    ]) {
+      const read = readModelPaper(modelAnswer([withRay(modelRay, question) as ModelQuestion]), rayPlan());
+      if (!read.ok) throw new Error(read.problem);
+      expect(read.paper.questions[0]).not.toHaveProperty("diagram");
+    }
   });
 
   it("leaves a Question without a ray diagram when the model says none", () => {

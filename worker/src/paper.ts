@@ -10,12 +10,15 @@ import {
   CircuitSpec,
   type DiagramKind,
   LANGUAGE_WORDS,
+  MAX_OBJECT_FOCAL_LENGTHS,
   MAX_WIDE,
+  MIN_OBJECT_FOCAL_LENGTHS,
   PRACTICE_PAPER_VERSION,
   PracticePaper,
   RayElement,
   RaySpec,
   chaptersFor,
+  isMirror,
   diagramKindsFor,
   questionFormat,
   subjects,
@@ -326,8 +329,6 @@ function buildQuestion(q: z.output<typeof ModelQuestion>, plan: PaperPlan): Ques
 
 /** What the Worker needs to ask for one kind of Diagram and read it back. */
 interface DiagramAsk {
-  /** What the drawing is called in a problem, such as "the circuit". */
-  name: string;
   /** Its lines in the prompt. */
   prompt: readonly string[];
   /** Its field in the response schema. */
@@ -379,7 +380,6 @@ const ModelCircuit = z
   }));
 
 const CIRCUIT: DiagramAsk = {
-  name: "circuit",
   prompt: [
     "Circuits: give one where a board paper would show a circuit, such as finding a current, a potential difference or an equivalent resistance, and write the question about \"the circuit shown\". The drawing labels only the resistors (R1, R2, ...), the battery, the plug key (K), the ammeter (A) and the voltmeter (V), so the question may name only those; never refer to points such as A and B or terminals the drawing doesn't show, or to parts it can't draw, such as bulbs or rheostats.",
     '- "circuit": only for a Question with a circuit; leave it out otherwise. It must match the question, answer and options exactly.',
@@ -418,7 +418,6 @@ const ModelRay = z
   .transform((r) => ({ kind: "ray" as const, ...r }));
 
 const RAY: DiagramAsk = {
-  name: "ray diagram",
   prompt: [
     "Ray diagrams: one spherical mirror or one thin lens, with an object standing on its principal axis. Give a ray diagram to 2 to 4 of the Questions that work out an image's position, nature or size, a magnification or a focal length for one mirror or lens with an object at a given distance, and write the question about \"the mirror (or lens) in the figure\". Never for a glass slab, a prism, the eye, two lenses or mirrors together, or a Question with no object distance or focal length.",
     "The drawing labels only P (the mirror's pole), F and C for a mirror; O (the optical centre), F1, F2, 2F1 and 2F2 for a lens; the object's height; the object's and image's distances from the mirror or lens; and the focal length. Call them \"the object\" and \"the image\": the drawing doesn't letter them, so never write AB, A'B', M or N.",
@@ -426,7 +425,7 @@ const RAY: DiagramAsk = {
     `  - "find": first, the distance the question asks the student to work out, which Uttar shows as "?": ${RAY_FIND.map((f) => `"${f}"`).join(", ")}.`,
     `  - "element": ${RayElement.options.map((e) => `"${e}"`).join(", ")}.`,
     '  - "focalLength": negative for a concave mirror or lens (for example -15), positive for a convex mirror or lens (for example 20).',
-    '  - "objectDistance": negative, for example -30. Keep the object between 0.2 and 6 focal lengths away.',
+    `  - "objectDistance": negative, for example -30. Keep the object between ${MIN_OBJECT_FOCAL_LENGTHS} and ${MAX_OBJECT_FOCAL_LENGTHS} focal lengths away.`,
     '  - "imageDistance": for a mirror, negative in front of it (real) and positive behind it (virtual); for a lens, positive on the far side (real) and negative on the object\'s side (virtual). It must agree with 1/v + 1/u = 1/f for a mirror or 1/v - 1/u = 1/f for a lens. 0 only when the object is at F (the image is at infinity).',
     '  - "objectHeight": the object\'s height in cm if the question states it, otherwise 0.',
     '  - "showImage": true to draw the image and the rays that form it when the question gives the image\'s position away; false when the student must find the image or its nature. An image distance the question gives is always drawn.',
@@ -453,7 +452,7 @@ const RAY: DiagramAsk = {
     // image distance hides the image too.
     // A number stated once vouches for one value only: with the object at C,
     // "30 cm" can't show both the object's distance and the image's.
-    const spec = whole.data as RaySpec; // RaySpec.safeParse gives the union type
+    const spec = whole.data;
     const stated = statedNumbers(question);
     const same = (a: number, b: number) => Math.abs(Math.abs(a) - Math.abs(b)) <= 0.01 * Math.abs(b) + 0.01;
     const f = spec.focalLength;
@@ -468,7 +467,9 @@ const RAY: DiagramAsk = {
       value !== null && stated.filter((n) => same(n, value)).length >= values.filter((other) => same(other, value)).length;
     const shown: RaySpec = {
       ...spec,
-      focalLength: says(candidates.focalLength) || (candidates.focalLength !== null && stated.some((n) => same(n, 100 / f!))) ? f : null,
+      // A focal length may be stated as itself, as a power (100/f D) or as a mirror's radius of curvature (2f),
+      // but only when the Question names a radius: with the object at C, 2f is also the object's distance.
+      focalLength: says(candidates.focalLength) || (candidates.focalLength !== null && stated.some((n) => same(n, 100 / f!) || (isMirror(spec.element) && /radius/i.test(question) && same(n, 2 * f!)))) ? f : null,
       objectDistance: says(candidates.objectDistance) ? spec.objectDistance : null,
       imageDistance: says(candidates.imageDistance) ? spec.imageDistance : null,
       objectHeight: says(candidates.objectHeight) ? spec.objectHeight : null,
@@ -496,7 +497,7 @@ function diagramPrompt(kinds: readonly DiagramKind[]): string[] {
 }
 
 /** A Question that asks for a drawing; its Diagram would give the answer away (the #26 and #28 trials). */
-const ASKS_FOR_A_DRAWING = /\b(draw|sketch)\b/i;
+const ASKS_FOR_A_DRAWING = /\b(draw|sketch)\b|\bhelp of a ray diagram\b/i;
 
 /**
  * A Question's Diagram Spec, none, or what is wrong with it. A Diagram the

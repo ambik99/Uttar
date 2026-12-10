@@ -677,7 +677,7 @@ a {
   background: var(--color-surface);
 }
 
-/* A halo in the figure's own colour keeps labels readable where a ray or wire runs under them. */
+/* A halo in the Diagram's background colour keeps labels readable where a ray or wire runs under them. */
 .question-diagram text {
   paint-order: stroke;
   stroke: var(--color-surface);

@@ -96,18 +96,18 @@ test.describe("a ray diagram, on a phone in the dark theme", () => {
       ...paper.questions[0],
       chapter: "Ch 9: Light – Reflection and Refraction",
       topic: "Mirror formula",
-      question: "An object 4 cm tall is 30 cm in front of the concave mirror in the figure. Where is its image?",
-      options: ["15 cm in front", "30 cm in front", "60 cm in front", "30 cm behind"],
-      correctIndex: 1,
-      explanation: "1/v = 1/f - 1/u = -1/15 + 1/30, so v = -30 cm: at C.",
+      question: "An object 4 cm tall is 20 cm in front of the concave mirror in the figure, and its image 60 cm in front. What is the focal length?",
+      options: ["15 cm", "20 cm", "30 cm", "40 cm"],
+      correctIndex: 0,
+      explanation: "1/f = 1/v + 1/u = -1/60 - 1/20 = -1/15, so f = -15 cm.",
       diagram: {
         kind: "ray",
         element: "concave-mirror",
-        focalLength: -15,
-        objectDistance: -30,
+        focalLength: null,
+        objectDistance: -20,
         objectHeight: 4,
-        imageDistance: null,
-        showImage: false,
+        imageDistance: -60,
+        showImage: true,
       },
     };
     await standInWorker(page, { body: { ok: true, paper } });
@@ -115,10 +115,18 @@ test.describe("a ray diagram, on a phone in the dark theme", () => {
     await page.getByLabel("Question Count").fill("1");
     await page.getByRole("button", { name: "Start AI Practice Paper (1 Question)" }).click();
 
-    const name = "Ray diagram: a concave mirror of focal length 15 cm, with an object 4 cm tall 30 cm in front of it.";
+    const name =
+      "Ray diagram: a concave mirror of unknown focal length, with an object 4 cm tall 20 cm in front of it. The reflected rays meet in a real, inverted image 60 cm in front of the mirror.";
     const diagram = page.getByRole("img", { name });
     await expect(diagram).toBeVisible();
-    await expect(diagram.getByText("Focal length: 15 cm")).toBeVisible();
+    await expect(diagram.getByText("Focal length: ?")).toBeVisible();
+    await expect(diagram.getByText("60 cm")).toBeVisible();
+    // The rays and the image fit a 360 px phone too.
+    for (const part of ["image", "ray-in", "ray-out"]) {
+      const partBox = await diagram.locator(`[data-part="${part}"]`).first().boundingBox();
+      expect(partBox.x).toBeGreaterThanOrEqual(0);
+      expect(partBox.x + partBox.width).toBeLessThanOrEqual(360);
+    }
     const box = await diagram.boundingBox();
     expect(box.x).toBeGreaterThanOrEqual(0);
     expect(box.x + box.width).toBeLessThanOrEqual(360);
@@ -127,7 +135,7 @@ test.describe("a ray diagram, on a phone in the dark theme", () => {
     const text = await page.locator("body").evaluate((body) => getComputedStyle(body).color);
     expect(stroke).toBe(text);
 
-    await page.getByRole("radio", { name: /30 cm in front/ }).check();
+    await page.getByRole("radio", { name: /^15 cm/ }).check();
     await submitAttempt(page);
     await expect(page.getByRole("heading", { name: "Scorecard" })).toBeVisible();
     await expect(page.getByRole("img", { name })).toBeVisible();
