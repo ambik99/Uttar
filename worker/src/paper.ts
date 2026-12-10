@@ -8,6 +8,7 @@
 
 import {
   CircuitSpec,
+  HeightsSpec,
   type DiagramKind,
   LANGUAGE_WORDS,
   MAX_OBJECT_FOCAL_LENGTHS,
@@ -17,6 +18,7 @@ import {
   PracticePaper,
   RayElement,
   RaySpec,
+  Show,
   chaptersFor,
   isMirror,
   diagramKindsFor,
@@ -30,6 +32,7 @@ import {
   type Subject,
 } from "@uttar/content";
 import { z } from "zod";
+import { labelsStated } from "./stated.ts";
 
 /** How a board paper shares its Questions among the formats, roughly (Class 10 Science). */
 const FORMAT_WEIGHTS: Record<QuestionFormatId, number> = { mcq: 16, short: 7, ar: 4, competency: 3, long: 3 };
@@ -399,9 +402,6 @@ const CIRCUIT: DiagramAsk = {
   read: reader("circuit", ModelCircuit, CircuitSpec),
 };
 
-/** The numbers a Question states, without signs: "-4 D" and "4 cm" both state 4. */
-const statedNumbers = (text: string) => [...text.matchAll(/\d+(?:\.\d+)?/g)].map((m) => Number(m[0]));
-
 /** Which distance a ray-diagram Question asks the student to find; the drawing shows it as "?". */
 const RAY_FIND = ["none", "focalLength", "objectDistance", "imageDistance"] as const;
 
@@ -447,32 +447,27 @@ const RAY: DiagramAsk = {
     const whole = RaySpec.safeParse(setup);
     if (!whole.success) return `the ray diagram can't be drawn: ${z.prettifyError(whole.error)}`;
     // Then the drawing shows only what the Question gives: not the distance the
-    // model says is asked for, nor any value whose number the Question doesn't
-    // state (the #28 trial: the model often named the wrong one). Hiding the
-    // image distance hides the image too.
-    // A number stated once vouches for one value only: with the object at C,
-    // "30 cm" can't show both the object's distance and the image's.
+    // model says is asked for, nor any value the Question doesn't state (the
+    // #28 trial: the model often named the wrong one). Hiding the image distance
+    // hides the image too.
     const spec = whole.data;
-    const stated = statedNumbers(question);
-    const same = (a: number, b: number) => Math.abs(Math.abs(a) - Math.abs(b)) <= 0.01 * Math.abs(b) + 0.01;
     const f = spec.focalLength;
-    const candidates = {
-      focalLength: find === "focalLength" ? null : f,
-      objectDistance: find === "objectDistance" ? null : spec.objectDistance,
-      imageDistance: find === "imageDistance" ? null : spec.imageDistance,
-      objectHeight: spec.objectHeight,
-    };
-    const values = Object.values(candidates).filter((value) => value !== null);
-    const says = (value: number | null) =>
-      value !== null && stated.filter((n) => same(n, value)).length >= values.filter((other) => same(other, value)).length;
+    const hiddenIf = (asked: boolean, value: number | null) => ({ value, show: asked || value === null ? "?" : "value" });
+    // A focal length may be stated as a power (100/f D) or, when the Question names one, a mirror's radius (2f):
+    // with the object at C, 2f is also the object's distance.
+    const focal = { ...hiddenIf(find === "focalLength", f), alternatives: f === null ? [] : [100 / f, ...(isMirror(spec.element) && /radius/i.test(question) ? [2 * f] : [])] };
+    const [focalShow, objectShow, imageShow, heightShow] = labelsStated(question, [
+      focal,
+      hiddenIf(find === "objectDistance", spec.objectDistance),
+      hiddenIf(find === "imageDistance", spec.imageDistance),
+      hiddenIf(false, spec.objectHeight),
+    ]);
     const shown: RaySpec = {
       ...spec,
-      // A focal length may be stated as itself, as a power (100/f D) or as a mirror's radius of curvature (2f),
-      // but only when the Question names a radius: with the object at C, 2f is also the object's distance.
-      focalLength: says(candidates.focalLength) || (candidates.focalLength !== null && stated.some((n) => same(n, 100 / f!) || (isMirror(spec.element) && /radius/i.test(question) && same(n, 2 * f!)))) ? f : null,
-      objectDistance: says(candidates.objectDistance) ? spec.objectDistance : null,
-      imageDistance: says(candidates.imageDistance) ? spec.imageDistance : null,
-      objectHeight: says(candidates.objectHeight) ? spec.objectHeight : null,
+      focalLength: focalShow === "value" ? f : null,
+      objectDistance: objectShow === "value" ? spec.objectDistance : null,
+      imageDistance: imageShow === "value" ? spec.imageDistance : null,
+      objectHeight: heightShow === "value" ? spec.objectHeight : null,
     };
     if (shown.imageDistance === null && spec.imageDistance !== null) shown.showImage = false;
     // Too little left to draw from: no Diagram, rather than a failed paper.
@@ -481,8 +476,98 @@ const RAY: DiagramAsk = {
   },
 };
 
+// Geometry Diagrams (Class 10 Mathematics). Each length or angle is a Measure:
+// its true value, for drawing to scale and checking, and its label.
+
+const GEOMETRY_PROMPT = [
+  "Geometry figures: write the question so that every value the student is given is in its own words, never only in the figure, and name points with the figure's capital letters. Never give a figure to a Question that asks the student to draw or construct one.",
+  'Each measure in a figure has "value", its true value, worked out even when the student must find it (0 only if the question doesn\'t fix it), and "show": "value" to label it with its number, "?" for what the student must find, the question\'s own short name for it ("x", "2x", "x + 2", "x - 1", "h" or "θ"; at most one letter), or "none" to leave it unlabelled. Never write units or the number itself in "show".',
+];
+
+const MEASURE_SCHEMA = object({ value: { type: "NUMBER" }, show: { type: "STRING" } });
+
+/** A number or surd written as a label, perhaps with its unit or a degree sign: the model's way of saying "value". */
+const WRITTEN_NUMBER = /^(?:\d+(?:\.\d+)?|\d*\s*(?:√|root|sqrt)\s*\(?\d+\)?)\s*(?:°|º|m|cm|degrees?)?$/i;
+
+/** The model's label for a Measure, in Uttar's words; a label Uttar can't show is left off. */
+function readShow(written: string): Show {
+  const show = written.trim().replace(/\btheta\b/gi, "θ");
+  if (show === "") return "none";
+  if (WRITTEN_NUMBER.test(show)) return "value";
+  const tidy = Show.safeParse(show.replace(/\s*[-−]\s*/, " − ").replace(/\s*\+\s*/, " + "));
+  return tidy.success ? tidy.data : "none";
+}
+
+/** A Measure in the model's answer: 0 is no value. */
+const ModelMeasure = z.object({
+  value: z.number().transform((v) => (v === 0 ? null : v)),
+  show: z.string().transform(readShow),
+});
+type ModelMeasure = z.output<typeof ModelMeasure>;
+
+/** Labels each Measure as the Question allows (stated.ts). */
+function stateMeasures<T extends ModelMeasure>(question: string, measures: { measure: T; angle?: boolean }[]): T[] {
+  const shows = labelsStated(question, measures.map(({ measure, angle }) => ({ ...measure, angle })));
+  return measures.map(({ measure }, i) => ({ ...measure, show: shows[i]! }));
+}
+
+const ModelHeights = z.object({
+  object: z.string().trim(),
+  unit: z.string().trim(),
+  top: z.string().trim(),
+  foot: z.string().trim(),
+  height: ModelMeasure,
+  points: z.array(
+    z.object({ name: z.string().trim(), side: z.string().trim(), angle: ModelMeasure, distance: ModelMeasure, from: z.string().trim() }),
+  ),
+});
+
+const HEIGHTS: DiagramAsk = {
+  prompt: [
+    "Heights and distances: one tower, building, pole or tree on level ground, with its top seen from one or two points on the ground at angles of elevation (from the point) or depression (from the top) of 30°, 45° or 60°. Set \"diagramKind\" to \"heights\" and give the figure for 2 to 4 of the Questions, those that find a height or a distance this way, and write the question about \"the figure\". Never for an observer's own height, two towers or buildings, a flagstaff or tank on a building, a balloon, aeroplane, bird or kite, an observer on a bridge or building looking at something else, or any other angle. The figure labels only the top, the foot and the points by their letters, the height, the distances along the ground and the angles.",
+    ...GEOMETRY_PROMPT,
+    '- "heights": only for a Question with a heights figure; leave it out otherwise.',
+    '  - "object": "tower", "building", "pole" or "tree". "unit": "m" or "cm". "top" and "foot": the capital letters of its top and foot.',
+    '  - "height": a measure, the height of the top above the foot.',
+    '  - "points": one or two, nearest the foot first on each side: "name" (a capital letter), "side" ("left", or "right" only for a point on the other side of the tower from the first), "angle" (a measure: 30, 45 or 60), "distance" (a measure: from the foot for the first point on its side, from the nearer point for the second), and "from": "ground" for an angle of elevation or "top" for an angle of depression.',
+  ],
+  schema: object({
+    object: { type: "STRING", enum: ["tower", "building", "pole", "tree"] },
+    unit: { type: "STRING", enum: ["m", "cm"] },
+    top: { type: "STRING" },
+    foot: { type: "STRING" },
+    height: MEASURE_SCHEMA,
+    points: {
+      type: "ARRAY",
+      items: object({
+        name: { type: "STRING" },
+        side: { type: "STRING", enum: ["left", "right"] },
+        angle: MEASURE_SCHEMA,
+        distance: MEASURE_SCHEMA,
+        from: { type: "STRING", enum: ["ground", "top"] },
+      }),
+    },
+  }),
+  read: (raw, question) => {
+    const read = ModelHeights.safeParse(raw);
+    if (!read.success) return `the heights figure is not in the asked-for shape: ${z.prettifyError(read.error)}`;
+    const h = read.data;
+    const [height, ...rest] = stateMeasures(question, [
+      { measure: h.height },
+      ...h.points.flatMap((p) => [{ measure: p.distance }, { measure: p.angle, angle: true }]),
+    ]);
+    const spec = HeightsSpec.safeParse({
+      ...h,
+      kind: "heights",
+      height,
+      points: h.points.map((p, i) => ({ ...p, distance: rest[2 * i], angle: rest[2 * i + 1] })),
+    });
+    return spec.success ? spec.data : `the heights figure can't be drawn: ${z.prettifyError(spec.error)}`;
+  },
+};
+
 /** Every kind of Diagram the Worker can ask for. A new kind is one entry here, with its Diagram Spec in @uttar/content. */
-const DIAGRAMS: Record<DiagramKind, DiagramAsk> = { circuit: CIRCUIT, ray: RAY };
+const DIAGRAMS: Record<DiagramKind, DiagramAsk> = { circuit: CIRCUIT, ray: RAY, heights: HEIGHTS };
 
 /** The prompt's Diagram section, for the kinds the plan offers; nothing when it offers none. */
 function diagramPrompt(kinds: readonly DiagramKind[]): string[] {
@@ -492,12 +577,13 @@ function diagramPrompt(kinds: readonly DiagramKind[]): string[] {
     "Diagrams: Uttar can draw a Diagram for a Question, as in the NCERT textbook, from the values you give. Give them as the lines for each kind below say; every other Question has none.",
     "Never give a Diagram to a Question that asks the student to draw one: the drawing would give the answer away. The question may name only what the drawing labels, as listed below.",
     `- "diagramKind": ${kinds.map((kind) => `"${kind}"`).join(" or ")} for a Question with that Diagram, otherwise "none".`,
-    ...kinds.flatMap((kind) => DIAGRAMS[kind].prompt),
+    // Lines the geometry kinds share appear once.
+    ...new Set(kinds.flatMap((kind) => DIAGRAMS[kind].prompt)),
   ];
 }
 
 /** A Question that asks for a drawing; its Diagram would give the answer away (the #26 and #28 trials). */
-const ASKS_FOR_A_DRAWING = /\b(draw|sketch)\b|\bhelp of a ray diagram\b/i;
+const ASKS_FOR_A_DRAWING = /\b(draw|sketch|construct)\b|\bhelp of a ray diagram\b/i;
 
 /**
  * A Question's Diagram Spec, none, or what is wrong with it. A Diagram the

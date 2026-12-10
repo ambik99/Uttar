@@ -5,9 +5,10 @@
 // writes is ever put into the page as text or markup.
 
 import { z } from "zod";
+import { HeightsSpec } from "./geometry.ts";
 
 /** The kinds of Diagram Uttar can draw. The app tells the Worker which ones it can show. */
-export const DiagramKind = z.enum(["circuit", "ray"]);
+export const DiagramKind = z.enum(["circuit", "ray", "heights"]);
 export type DiagramKind = z.infer<typeof DiagramKind>;
 
 /** "R1" to "R99", drawn as R₁ … R₉₉. */
@@ -195,6 +196,10 @@ export const DIAGRAM_CHAPTERS: Record<DiagramKind, Record<string, readonly strin
     "10-science": ["Ch 9: Light – Reflection and Refraction"],
     "12-phy": ["Ch 9: Ray Optics and Optical Instruments"],
   },
+  heights: {
+    "10-math-std": ["Ch 9: Some Applications of Trigonometry"],
+    "10-math-basic": ["Ch 9: Some Applications of Trigonometry"],
+  },
 };
 
 /** The kinds of Diagram that fit a paper on these Chapters of a Subject. */
@@ -202,6 +207,6 @@ export function diagramKindsFor(subjectId: string, chapters: readonly string[]):
   return DiagramKind.options.filter((kind) => (DIAGRAM_CHAPTERS[kind][subjectId] ?? []).some((c) => chapters.includes(c)));
 }
 
-/** A Question's Diagram Spec; geometry follows (#25). */
-export const DiagramSpec = z.discriminatedUnion("kind", [CircuitSpec, RaySpec]);
+/** A Question's Diagram Spec. */
+export const DiagramSpec = z.discriminatedUnion("kind", [CircuitSpec, RaySpec, HeightsSpec]);
 export type DiagramSpec = z.infer<typeof DiagramSpec>;

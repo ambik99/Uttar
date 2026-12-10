@@ -11,14 +11,13 @@
 // rays still meet exactly at the image.
 
 import { elementName, isMirror, showsImage, solveRay, type RayGeometry, type RaySpec } from "./diagrams.ts";
+import { FONT, Labels, at, distance, head, round, type Point } from "./svgParts.ts";
 
 // Layout, in SVG units.
 const WIDTH = 420;
 const LEFT = 44; // room for the object's height label
 const RIGHT = 24;
 const TOP = 12;
-const FONT = 13;
-const CHAR = 7.2; // a character's rough width at FONT, for keeping labels apart
 const OBJECT = 40; // the object's height
 const MIN_OBJECT = 20; // the smallest the object gets, to make room for a large image
 const MAX_IMAGE = 100; // the tallest image drawn
@@ -27,14 +26,9 @@ const ELEMENT_ROOM = 14; // the mirror or lens reaches this far past the tallest
 const FAR = 3;
 const SAG = 5; // a mirror's curve
 const LENS_BULGE = 7;
-const HEAD = { length: 8, half: 3.5 }; // an arrowhead
 const DASH = "5 4";
 
-type Point = { x: number; y: number };
-
 const formatCm = (value: number) => `${String(Math.round(Math.abs(value) * 100) / 100)} cm`;
-const round = (value: number) => Math.round(value * 100) / 100;
-const at = (p: Point) => `${round(p.x)} ${round(p.y)}`;
 
 /** The lines a ray takes, in the drawing's units. */
 interface Ray {
@@ -73,7 +67,7 @@ export function drawRay(spec: RaySpec): string {
   const box = { left: LEFT - 16, right: WIDTH - 8, top: axisY - half - 4, bottom: axisY + half + 4 };
 
   const parts: string[] = [];
-  const labels = new Labels();
+  const labels = new Labels(WIDTH);
   const x0 = X(0);
 
   // The principal axis and its points.
@@ -206,21 +200,10 @@ function clip(p: Point, d: Point, box: { left: number; right: number; top: numbe
   return { x: p.x + d.x * s, y: p.y + d.y * s };
 }
 
-const distance = (a: Point, b: Point) => Math.hypot(b.x - a.x, b.y - a.y) || 1;
-
 /** An arrowhead pointing from `a` to `b`, at `fraction` of the way. */
 function headAlong(a: Point, b: Point, fraction: number): string {
   const tip = { x: a.x + (b.x - a.x) * fraction, y: a.y + (b.y - a.y) * fraction };
   return head(tip, { x: b.x - a.x, y: b.y - a.y });
-}
-
-function head(tip: Point, direction: Point): string {
-  const length = Math.hypot(direction.x, direction.y) || 1;
-  const d = { x: direction.x / length, y: direction.y / length };
-  const base = { x: tip.x - d.x * HEAD.length, y: tip.y - d.y * HEAD.length };
-  const left = { x: base.x - d.y * HEAD.half, y: base.y + d.x * HEAD.half };
-  const right = { x: base.x + d.y * HEAD.half, y: base.y - d.x * HEAD.half };
-  return `<path d="M${at(tip)}L${at(left)}L${at(right)}Z" fill="currentColor" stroke="none"/>`;
 }
 
 /** The object or image: an upright line on the axis with an arrowhead at its tip; dashed when virtual. */
@@ -248,37 +231,6 @@ function element(spec: RaySpec, x: number, axisY: number, half: number): string 
   // A concave lens: thin in the middle, wide at the edges.
   const w = LENS_BULGE;
   return `<path data-part="element" d="M${round(x - w)} ${round(top)}H${round(x + w)}Q${round(x - w + 4)} ${round(axisY)} ${round(x + w)} ${round(bottom)}H${round(x - w)}Q${round(x + w - 4)} ${round(axisY)} ${round(x - w)} ${round(top)}Z"/>`;
-}
-
-/** Labels, kept inside the drawing and moved down a line when one would cover another. */
-class Labels {
-  private placed: { left: number; right: number; top: number; bottom: number; x: number; y: number; text: string; anchor: string }[] = [];
-
-  add(x: number, y: number, text: string, anchor: "middle" | "start" | "end" = "middle") {
-    if (text === "") return;
-    const width = text.length * CHAR;
-    const offset = anchor === "middle" ? width / 2 : anchor === "end" ? width : 0;
-    // Inside the drawing, left and right.
-    const left = Math.min(Math.max(x - offset, 2), WIDTH - 2 - width);
-    const shiftedX = left + offset;
-    for (let tries = 0; ; tries++) {
-      const box = { left, right: left + width, top: y - FONT + 1, bottom: y + 4 };
-      const clash = this.placed.some((p) => box.left < p.right && p.left < box.right && box.top < p.bottom && p.top < box.bottom);
-      if (!clash || tries > 6) {
-        this.placed.push({ ...box, x: shiftedX, y, text, anchor });
-        return;
-      }
-      y += FONT + 2;
-    }
-  }
-
-  bottom() {
-    return Math.max(0, ...this.placed.map((p) => p.bottom));
-  }
-
-  markup() {
-    return this.placed.map((p) => `<text x="${round(p.x)}" y="${round(p.y)}" text-anchor="${p.anchor}">${p.text}</text>`).join("");
-  }
 }
 
 /** What the drawing shows, in words, for screen readers: only the values the Question gives. */

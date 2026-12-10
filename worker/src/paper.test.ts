@@ -349,3 +349,81 @@ describe("ray Diagrams", () => {
     expect(read.paper.questions[0]).not.toHaveProperty("diagram");
   });
 });
+
+describe("heights Diagrams", () => {
+  const TRIG = "Ch 9: Some Applications of Trigonometry";
+  const heightsPlan = (changes = {}) =>
+    planPaper(scienceRequest({ subjectId: "10-math-std", count: 1, formats: ["short"], chapters: [TRIG], diagramKinds: ["circuit", "ray", "heights"], ...changes }));
+
+  /** From the #29 trial: a 50 m tower seen at 30° from C, the distance to find. */
+  const ASKS_BC = "A tower AB is 50 m high. Find the distance of point C on the ground from foot B if the angle of elevation of top A from C is 30° as shown in the figure.";
+  const point = { name: "C", side: "left", angle: { value: 30, show: "30°" }, distance: { value: 0, show: "x" }, from: "ground" };
+  const modelHeights = { object: "tower", unit: "m", top: "A", foot: "B", height: { value: 50, show: "50" }, points: [point] };
+  const withHeights = (heights: object = modelHeights, question = ASKS_BC) => ({ ...modelQuestion("short"), chapter: TRIG, question, diagramKind: "heights", heights });
+  const read = (q: object, plan = heightsPlan()) => {
+    const answer = readModelPaper(modelAnswer([q as ModelQuestion]), plan);
+    if (!answer.ok) throw new Error(answer.problem);
+    return answer.paper.questions[0]!;
+  };
+
+  it("offers heights figures for the trigonometry Chapter of either Mathematics, only to an app that can draw them", () => {
+    expect(heightsPlan().diagramKinds).toEqual(["heights"]);
+    expect(heightsPlan({ subjectId: "10-math-basic" }).diagramKinds).toEqual(["heights"]);
+    expect(heightsPlan({ diagramKinds: ["circuit", "ray"] }).diagramKinds).toEqual([]);
+    expect(heightsPlan({ chapters: ["Ch 8: Introduction to Trigonometry"] }).diagramKinds).toEqual([]);
+  });
+
+  it("asks for heights figures in the prompt and an optional field of the response schema", () => {
+    const prompt = buildPrompt(heightsPlan());
+    expect(prompt).toContain('"diagramKind": "heights"');
+    expect(prompt).toContain("angles of elevation");
+    expect(prompt).toContain("never only in the figure");
+    // The shared minus sign is ASCII: the trial's model repeated "−" until it ran out of tokens.
+    expect(prompt).not.toContain("−");
+    const item = responseSchema(heightsPlan()).properties.questions.items;
+    expect(item.properties).toHaveProperty("heights");
+    expect(item.required).not.toContain("heights");
+  });
+
+  it("gives a Question its heights figure, labelling what it states and what the student must find", () => {
+    expect(read(withHeights()).diagram).toEqual({
+      kind: "heights",
+      object: "tower",
+      unit: "m",
+      top: "A",
+      foot: "B",
+      height: { value: 50, show: "value" },
+      points: [{ name: "C", side: "left", angle: { value: 30, show: "value" }, distance: { value: null, show: "x" }, from: "ground" }],
+    });
+  });
+
+  it("reads the model's labels: theta, surds, and a label Uttar can't show is left off", () => {
+    // From the trial: a 6 m pole, a 2√3 m shadow, the sun's elevation to find.
+    const shadow = "A vertical pole 6 m high casts a shadow 2√3 m long on the ground, as in the figure. Find the sun's elevation θ.";
+    const pole = { object: "pole", unit: "m", top: "P", foot: "Q", height: { value: 6, show: "6 m" }, points: [{ ...point, name: "R", angle: { value: 60, show: "theta" }, distance: { value: 3.46, show: "2 root 3" } }] };
+    expect(read(withHeights(pole, shadow)).diagram).toMatchObject({
+      height: { show: "value" },
+      points: [{ angle: { value: 60, show: "θ" }, distance: { value: 3.46, show: "value" } }],
+    });
+    const odd = { ...modelHeights, height: { value: 50, show: "height of tower" } };
+    expect(read(withHeights(odd)).diagram).toMatchObject({ height: { value: 50, show: "none" } });
+  });
+
+  it("hides a value the Question doesn't state", () => {
+    // The model labels the height, but the Question never gives 50 m.
+    const unstated = "Find the distance of point C on the ground from the foot B of the tower AB if the angle of elevation of its top A from C is 30°.";
+    expect(read(withHeights(modelHeights, unstated)).diagram).toMatchObject({ height: { value: 50, show: "?" } });
+  });
+
+  it("refuses a figure whose heights, distances and angles can't all be true", () => {
+    const wrong = { ...modelHeights, points: [{ ...point, distance: { value: 20, show: "value" } }] };
+    const answer = readModelPaper(modelAnswer([withHeights(wrong, `${ASKS_BC} C is 20 m away.`) as ModelQuestion]), heightsPlan());
+    expect(answer.ok).toBe(false);
+    if (!answer.ok) expect(answer.problem).toContain("can't all be true together");
+  });
+
+  it("drops the figure of a Question that asks the student to draw, or one the plan didn't offer", () => {
+    expect(read(withHeights(modelHeights, `Draw a figure and find the distance. ${ASKS_BC}`))).not.toHaveProperty("diagram");
+    expect(read(withHeights(), heightsPlan({ diagramKinds: ["ray"] }))).not.toHaveProperty("diagram");
+  });
+});
