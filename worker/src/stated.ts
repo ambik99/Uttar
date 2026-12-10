@@ -6,8 +6,8 @@
 /** The lengths and angles a Question states, as numbers: "10√3 m" is 17.32, "30°" an angle. */
 export function statedValues(text: string): { lengths: number[]; angles: number[] } {
   // A hint such as "(use √3 = 1.73)" or "taking π = 22/7" states nothing about the Diagram.
-  // "50 root 3", "50 root(3)" and "50 sqrt(3)" are how the model often writes 50√3.
-  let rest = text.replace(/\b(?:root|sqrt)\s*\(?\s*(\d+)\s*\)?/gi, "√$1");
+  // "50 root 3", "50sqrt(3)" and "50\sqrt{3}" are how the model often writes 50√3.
+  let rest = text.replace(/(?<![a-z])\\?(?:root|sqrt)\s*[({]?\s*(\d+)\s*[)}]?/gi, "√$1");
   rest = rest.replace(/√\s*\d+\s*=\s*\d+(?:\.\d+)?/g, " ").replace(/π\s*=\s*[\d./]+/g, " ");
   const angles: number[] = [];
   rest = rest.replace(/(\d+(?:\.\d+)?)\s*(?:°|º|degrees?\b)/gi, (_, n: string) => {

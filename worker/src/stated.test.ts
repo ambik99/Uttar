@@ -67,8 +67,8 @@ describe("labelsStated", () => {
     expect([...pointsNamed("A pole T casts a shadow; P is on the ground.")].sort()).toEqual(["P", "T"]);
     expect([...pointsNamed("A tower 10 m high. I see its top at 30°. Use CBSE values.")]).toEqual([]);
   });
-  it("reads a surd however the model writes it: 50√3, 50 root 3, 50 root(3), 50 sqrt(3)", () => {
-    for (const text of ["A point 50√3 m away.", "A point 50 root 3m away.", "A point 50 root(3) m away.", "A point 50 sqrt(3) m away.", "A point 50 sqrt 3 m away."]) {
+  it("reads a surd however the model writes it: 50√3, 50 root 3, 50 root(3), 50 sqrt(3), 50\\sqrt{3}", () => {
+    for (const text of ["A point 50√3 m away.", "A point 50 root 3m away.", "A point 50 root(3) m away.", "A point 50 sqrt(3) m away.", "A point 50 sqrt 3 m away.", "A point 50sqrt(3) m away.", "A point 50root3 m away.", "A point 50\\sqrt{3} m away."]) {
       expect(statedValues(text).lengths, text).toEqual([expect.closeTo(86.6, 1)]);
     }
     expect(statedValues("Its shadow is root 3 times its height.").lengths).toEqual([expect.closeTo(1.732, 2)]);
