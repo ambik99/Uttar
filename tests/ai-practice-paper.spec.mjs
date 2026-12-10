@@ -142,6 +142,57 @@ test.describe("a ray diagram, on a phone in the dark theme", () => {
   });
 });
 
+test.describe("a geometry Diagram, on a phone in the dark theme", () => {
+  test.use({ viewport: { width: 360, height: 740 }, colorScheme: "dark" });
+
+  test("shows with its Question on the Exam Screen and again on the Scorecard", async ({ page }) => {
+    const paper = { ...aiPaper(1), subjectId: "10-math-std" };
+    const part = (value, show) => ({ value, show });
+    paper.questions[0] = {
+      ...paper.questions[0],
+      chapter: "Ch 6: Triangles",
+      topic: "Basic Proportionality Theorem",
+      question: "In the figure, DE ∥ BC. If AD = x, DB = x − 2, AE = x + 2 and EC = x − 1, find x.",
+      options: ["2", "3", "4", "5"],
+      correctIndex: 2,
+      explanation: "AD/DB = AE/EC, so x(x − 1) = (x − 2)(x + 2), and x = 4.",
+      diagram: {
+        kind: "triangle",
+        unit: "cm",
+        vertices: ["A", "B", "C"],
+        sides: [part(6, "none"), part(7.5, "none"), part(9, "none")],
+        angles: [part(null, "none"), part(null, "none"), part(null, "none")],
+        parallel: { d: "D", e: "E", ad: part(4, "x"), db: part(2, "x − 2"), ae: part(6, "x + 2"), ec: part(3, "x − 1"), de: part(null, "none") },
+      },
+    };
+    await standInWorker(page, { body: { ok: true, paper } });
+    await chooseSubject(page, "Mathematics (Standard)");
+    await page.getByLabel("Question Count").fill("1");
+    await page.getByRole("button", { name: "Start AI Practice Paper (1 Question)" }).click();
+
+    const name = "Triangle ABC. DE is parallel to BC, with D on AB and E on AC: AD = x, DB = x − 2, AE = x + 2 and EC = x − 1.";
+    const diagram = page.getByRole("img", { name });
+    await expect(diagram).toBeVisible();
+    for (const label of ["x − 2", "x + 2", "D", "E"]) await expect(diagram.getByText(label, { exact: true })).toBeVisible();
+    // The parallel line, with its marks on it and on BC, fits a 360 px phone.
+    await expect(diagram.locator('[data-part="parallel-mark"]')).toHaveCount(2);
+    for (const part of ["triangle", "parallel"]) {
+      const partBox = await diagram.locator(`[data-part="${part}"]`).boundingBox();
+      expect(partBox.x).toBeGreaterThanOrEqual(0);
+      expect(partBox.x + partBox.width).toBeLessThanOrEqual(360);
+    }
+    // Drawn in the page's text colour, so it shows on the dark theme.
+    const stroke = await diagram.locator("svg").evaluate((svg) => getComputedStyle(svg).stroke);
+    const text = await page.locator("body").evaluate((body) => getComputedStyle(body).color);
+    expect(stroke).toBe(text);
+
+    await page.getByRole("radio", { name: /^4/ }).check();
+    await submitAttempt(page);
+    await expect(page.getByRole("heading", { name: "Scorecard" })).toBeVisible();
+    await expect(page.getByRole("img", { name })).toBeVisible();
+  });
+});
+
 const ERRORS = {
   "rate-limit": 429,
   "daily-limit": 429,
@@ -183,7 +234,7 @@ test("a Student gets a 20-Question Class 10 Science AI Practice Paper, takes it 
       formats: ["mcq", "ar", "competency", "short", "long"],
       chapters: ["Ch 11: Electricity"],
       passageMode: "both",
-      diagramKinds: ["circuit", "ray"],
+      diagramKinds: ["circuit", "ray", "triangle", "heights", "tangents"],
       turnstileToken: "token-from-turnstile",
     },
   ]);

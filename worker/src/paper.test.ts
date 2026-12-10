@@ -349,3 +349,242 @@ describe("ray Diagrams", () => {
     expect(read.paper.questions[0]).not.toHaveProperty("diagram");
   });
 });
+
+describe("heights Diagrams", () => {
+  const TRIG = "Ch 9: Some Applications of Trigonometry";
+  const heightsPlan = (changes = {}) =>
+    planPaper(scienceRequest({ subjectId: "10-math-std", count: 1, formats: ["short"], chapters: [TRIG], diagramKinds: ["circuit", "ray", "heights"], ...changes }));
+
+  /** From the #29 trial: a 50 m tower seen at 30° from C, the distance to find. */
+  const ASKS_BC = "A tower AB is 50 m high. Find the distance of point C on the ground from foot B if the angle of elevation of top A from C is 30° as shown in the figure.";
+  const point = { name: "C", side: "left", angle: { value: 30, show: "30°" }, distance: { value: 0, show: "x" }, from: "ground" };
+  const modelHeights = { object: "tower", unit: "m", top: "A", foot: "B", height: { value: 50, show: "50" }, points: [point] };
+  const withHeights = (heights: object = modelHeights, question = ASKS_BC) => ({ ...modelQuestion("short"), chapter: TRIG, question, diagramKind: "heights", heights });
+  const read = (q: object, plan = heightsPlan()) => {
+    const answer = readModelPaper(modelAnswer([q as ModelQuestion]), plan);
+    if (!answer.ok) throw new Error(answer.problem);
+    return answer.paper.questions[0]!;
+  };
+
+  it("offers heights figures for the trigonometry Chapter of either Mathematics, only to an app that can draw them", () => {
+    expect(heightsPlan().diagramKinds).toEqual(["heights"]);
+    expect(heightsPlan({ subjectId: "10-math-basic" }).diagramKinds).toEqual(["heights"]);
+    expect(heightsPlan({ diagramKinds: ["circuit", "ray"] }).diagramKinds).toEqual([]);
+    expect(heightsPlan({ chapters: ["Ch 8: Introduction to Trigonometry"] }).diagramKinds).toEqual([]);
+  });
+
+  it("asks for heights figures in the prompt and an optional field of the response schema", () => {
+    const prompt = buildPrompt(heightsPlan());
+    expect(prompt).toContain('"diagramKind": "heights"');
+    expect(prompt).toContain("angles of elevation");
+    expect(prompt).toContain("never only in the figure");
+    const item = responseSchema(heightsPlan()).properties.questions.items;
+    expect(item.properties).toHaveProperty("heights");
+    expect(item.required).not.toContain("heights");
+  });
+
+  it("gives a Question its heights figure, labelling what it states and what the student must find", () => {
+    expect(read(withHeights()).diagram).toEqual({
+      kind: "heights",
+      object: "tower",
+      unit: "m",
+      top: "A",
+      foot: "B",
+      height: { value: 50, show: "value" },
+      // The model called the distance x, but the Question doesn't.
+      points: [{ name: "C", side: "left", angle: { value: 30, show: "value" }, distance: { value: null, show: "?" }, from: "ground" }],
+    });
+    expect(read(withHeights(modelHeights, ASKS_BC.replace("the distance", "the distance x"))).diagram).toMatchObject({ points: [{ distance: { show: "x" } }] });
+  });
+
+  it("reads the model's labels: theta, surds, and a label Uttar can't show is left off", () => {
+    // From the trial: a 6 m pole, a 2√3 m shadow, the sun's elevation to find.
+    const shadow = "A vertical pole 6 m high casts a shadow 2√3 m long on the ground, as in the figure. Find the sun's elevation θ.";
+    const pole = { object: "pole", unit: "m", top: "P", foot: "Q", height: { value: 6, show: "6 m" }, points: [{ ...point, name: "R", angle: { value: 60, show: "theta" }, distance: { value: 3.46, show: "2 root 3" } }] };
+    expect(read(withHeights(pole, shadow)).diagram).toMatchObject({
+      height: { show: "value" },
+      points: [{ angle: { value: 60, show: "θ" }, distance: { value: 3.46, show: "value" } }],
+    });
+    const odd = { ...modelHeights, height: { value: 50, show: "height of tower" } };
+    expect(read(withHeights(odd)).diagram).toMatchObject({ height: { value: 50, show: "none" } });
+  });
+
+  it("hides a value the Question doesn't state", () => {
+    // The model labels the height, but the Question never gives 50 m.
+    const unstated = "Find the distance of point C on the ground from the foot B of the tower AB if the angle of elevation of its top A from C is 30°.";
+    expect(read(withHeights(modelHeights, unstated)).diagram).toMatchObject({ height: { value: 50, show: "?" } });
+  });
+
+  it("leaves off a figure whose numbers disagree, or whose points the Question names differently, and keeps the paper", () => {
+    // From the trial: a 20 m ladder at 30° drawn as a tower with C 20 m from its foot.
+    const wrong = { ...modelHeights, points: [{ ...point, distance: { value: 20, show: "value" } }] };
+    expect(read(withHeights(wrong, `${ASKS_BC} C is 20 m away.`))).not.toHaveProperty("diagram");
+    // From the trial: "a pole T" and "point P" drawn as A, B and C.
+    expect(read(withHeights(modelHeights, "A pole T is 50 m high. Find the distance of point P from its foot, if the angle of elevation of T from P is 30°."))).not.toHaveProperty("diagram");
+  });
+
+  it("works out an angle the student must find, which the model gives as 0", () => {
+    // From the trial: "find the sun's elevation" for a 6 m pole and a 2√3 m shadow.
+    const shadow = "A vertical pole 6 m high casts a shadow 2√3 m long on the ground, as in the figure. Find the sun's elevation.";
+    const pole = { ...modelHeights, height: { value: 6, show: "value" }, points: [{ ...point, angle: { value: 0, show: "?" }, distance: { value: 3.46, show: "value" } }] };
+    expect(read(withHeights(pole, shadow)).diagram).toMatchObject({ points: [{ angle: { value: 60, show: "?" } }] });
+    // With nothing to work it out from, or not 30°, 45° or 60°, there is no figure, but the paper stands.
+    const unfixed = { ...pole, height: { value: 0, show: "h" } };
+    expect(read(withHeights(unfixed, shadow))).not.toHaveProperty("diagram");
+    const steep = { ...pole, points: [{ ...pole.points[0], distance: { value: 2, show: "value" } }] };
+    expect(read(withHeights(steep, shadow.replace("2√3", "2")))).not.toHaveProperty("diagram");
+  });
+
+  it("drops a figure it can't draw, rather than failing the paper", () => {
+    const odd = { ...modelHeights, points: [{ ...point, angle: { value: 50, show: "value" } }] };
+    expect(read(withHeights(odd, ASKS_BC.replace("30°", "50°")))).not.toHaveProperty("diagram");
+    const sameName = { ...modelHeights, points: [{ ...point, name: "A" }] };
+    expect(read(withHeights(sameName))).not.toHaveProperty("diagram");
+  });
+
+  it("leaves off the figure of a slanted rope or ladder, or of two buildings, which it can't show", () => {
+    // From the trial: a circus rope drawn as a pole's ground distance, and a building and a tower drawn as one tower.
+    const rope = "A circus artist climbs a 20 m long rope tied from the top of a vertical pole to the ground, making an angle of 30° with the ground. Find the height of the pole.";
+    const pole = { ...modelHeights, object: "pole", height: { value: 10, show: "?" }, points: [{ ...point, distance: { value: 17.32, show: "none" } }] };
+    expect(read(withHeights(pole, rope))).not.toHaveProperty("diagram");
+    const two = "The angle of elevation of the top of a building from the foot of the tower is 30° and of the top of the tower from the foot of the building is 60°. If the tower is 50 m high, find the height of the building.";
+    const tower = { ...modelHeights, height: { value: 50, show: "value" }, points: [{ ...point, angle: { value: 60, show: "value" }, distance: { value: 28.87, show: "none" } }] };
+    expect(read(withHeights(tower, two))).not.toHaveProperty("diagram");
+  });
+
+  it("drops the figure of a Question that asks the student to draw, or one the plan didn't offer", () => {
+    expect(read(withHeights(modelHeights, `Draw a figure and find the distance. ${ASKS_BC}`))).not.toHaveProperty("diagram");
+    expect(read(withHeights(), heightsPlan({ diagramKinds: ["ray"] }))).not.toHaveProperty("diagram");
+  });
+});
+
+describe("triangle and tangents Diagrams", () => {
+  const TRIANGLES = "Ch 6: Triangles";
+  const CIRCLES = "Ch 10: Circles";
+  const ALL = ["circuit", "ray", "triangle", "heights", "tangents"] as const;
+  const mathsPlan = (changes = {}) =>
+    planPaper(scienceRequest({ subjectId: "10-math-std", count: 1, formats: ["short"], chapters: [TRIANGLES], diagramKinds: [...ALL], ...changes }));
+  const question = (chapter: string, kind: string, spec: object, text: string) => ({ ...modelQuestion("short"), chapter, question: text, diagramKind: kind, [kind]: spec });
+  const read = (q: object, plan = mathsPlan()) => {
+    const answer = readModelPaper(modelAnswer([q as ModelQuestion]), plan);
+    if (!answer.ok) throw new Error(answer.problem);
+    return answer.paper.questions[0]!;
+  };
+  const m = (value: number, show = "value") => ({ value, show });
+  const none = { value: 0, show: "none" };
+
+  /** The NCERT-style BPT Question: DE ∥ BC, AD = x, DB = x − 2, AE = x + 2, EC = x − 1, so x = 4. */
+  const BPT = "In the figure, DE ∥ BC in triangle ABC. If AD = x, DB = x - 2, AE = x + 2 and EC = x - 1, find the value of x.";
+  const modelTriangle = {
+    vertices: ["A", "B", "C"],
+    unit: "cm",
+    sides: [m(6, "none"), m(7.5, "none"), m(9, "none")],
+    angles: [none, none, none],
+    parallel: { d: "D", e: "E", ad: m(4, "x"), db: m(2, "x - 2"), ae: m(6, "x + 2"), ec: m(3, "x-1"), de: none },
+  };
+  /** Tangents from P, 13 cm from O, to a circle of radius 5 cm: the length to find. */
+  const LENGTHS = "From a point P, 13 cm from the centre O of a circle of radius 5 cm, the tangents PA and PB are drawn, as in the figure. Find the length of PA.";
+  const modelTangents = { centre: "O", point: "P", touches: ["A", "B"], unit: "cm", radius: m(5), distance: m(13), length: m(12), angleAtPoint: none, angleAtCentre: none };
+
+  it("offers triangles for Ch 6 and tangents for Ch 10 of either Mathematics, only to apps that can draw them", () => {
+    expect(mathsPlan().diagramKinds).toEqual(["triangle"]);
+    expect(mathsPlan({ chapters: [TRIANGLES, "Ch 9: Some Applications of Trigonometry", CIRCLES] }).diagramKinds).toEqual(["triangle", "heights", "tangents"]);
+    expect(mathsPlan({ subjectId: "10-math-basic", chapters: [CIRCLES] }).diagramKinds).toEqual(["tangents"]);
+    expect(mathsPlan({ diagramKinds: ["heights"] }).diagramKinds).toEqual([]);
+    expect(mathsPlan({ chapters: ["Ch 7: Coordinate Geometry"] }).diagramKinds).toEqual([]);
+  });
+
+  it("asks for each kind once, with the shared geometry lines once, in plain ASCII but for θ and °", () => {
+    const prompt = buildPrompt(mathsPlan({ chapters: [TRIANGLES, "Ch 9: Some Applications of Trigonometry", CIRCLES] }));
+    for (const kind of ["triangle", "heights", "tangents"]) expect(prompt).toContain(`Set "diagramKind" to "${kind}"`);
+    expect(prompt.split("never only in the figure")).toHaveLength(2);
+    // The trial's model repeated "−" until it ran out of tokens.
+    const diagrams = prompt.slice(prompt.indexOf("Diagrams:"));
+    expect(diagrams.replace(/[θ°]/g, "")).toMatch(/^[\x20-\x7e\n]*$/);
+    const item = responseSchema(mathsPlan({ chapters: [TRIANGLES, CIRCLES] })).properties.questions.items;
+    expect(item.properties).toHaveProperty("triangle");
+    expect(item.properties).toHaveProperty("tangents");
+    expect(item.required).not.toContain("triangle");
+    expect(item.required).not.toContain("tangents");
+  });
+
+  it("gives a Question its triangle, labelled with the Question's expressions, and works out the sides from the parallel line", () => {
+    expect(read(question(TRIANGLES, "triangle", modelTriangle, BPT)).diagram).toMatchObject({
+      kind: "triangle",
+      vertices: ["A", "B", "C"],
+      parallel: { d: "D", e: "E", ad: { show: "x" }, db: { show: "x − 2" }, ae: { show: "x + 2" }, ec: { show: "x − 1" }, de: { value: null, show: "none" } },
+    });
+  });
+
+  it("gives a triangle with no parallel line none, and leaves off one whose numbers disagree", () => {
+    const right = { ...modelTriangle, sides: [m(6), m(8), m(10, "?")], angles: [none, m(90, "none"), none], parallel: { ...modelTriangle.parallel, d: "", ad: none, db: none, ae: none, ec: none } };
+    const text = "In the figure, triangle ABC is right-angled at B, with AB = 6 cm and BC = 8 cm. Find AC.";
+    expect(read(question(TRIANGLES, "triangle", right, text)).diagram).toMatchObject({ parallel: null, sides: [{ show: "value" }, { show: "value" }, { show: "?" }] });
+    const wrong = { ...right, sides: [m(6), m(8), m(12, "?")] };
+    expect(read(question(TRIANGLES, "triangle", wrong, text))).not.toHaveProperty("diagram");
+  });
+
+  it("gives a Question its tangents, hiding the length it asks for", () => {
+    expect(read(question(CIRCLES, "tangents", modelTangents, LENGTHS), mathsPlan({ chapters: [CIRCLES] })).diagram).toEqual({
+      kind: "tangents",
+      unit: "cm",
+      centre: "O",
+      point: "P",
+      touches: ["A", "B"],
+      radius: { value: 5, show: "value" },
+      distance: { value: 13, show: "value" },
+      length: { value: 12, show: "?" },
+      angleAtPoint: { value: null, show: "none" },
+      angleAtCentre: { value: null, show: "none" },
+    });
+  });
+
+  it("leaves off tangents that break Pythagoras, or whose points the Question names differently", () => {
+    const plan = mathsPlan({ chapters: [CIRCLES] });
+    expect(read(question(CIRCLES, "tangents", { ...modelTangents, length: m(10) }, LENGTHS), plan)).not.toHaveProperty("diagram");
+    expect(read(question(CIRCLES, "tangents", { ...modelTangents, touches: ["Q", "R"] }, LENGTHS), plan)).not.toHaveProperty("diagram");
+  });
+
+  it("leaves off tangents for Questions about a diameter, parallel tangents, a chord or two circles", () => {
+    // From the trial: "tangents at the ends of a diameter are parallel" drawn as two tangents from P.
+    const plan = mathsPlan({ chapters: [CIRCLES] });
+    const proof = "Prove that the tangents drawn at the ends of a diameter of a circle are parallel.";
+    expect(read(question(CIRCLES, "tangents", { ...modelTangents, radius: none, distance: none, length: none }, proof), plan)).not.toHaveProperty("diagram");
+  });
+
+  it("draws from what is labelled when the model's unlabelled values disagree", () => {
+    // From the trial: BPT parts that fit, but made-up angles of 60°, 50° and 70° that don't fit the sides.
+    const text = "In the figure, DE is parallel to BC. If AD = 1.5 cm, DB = 3 cm, and AE = 1 cm, find EC.";
+    const madeUp = {
+      ...modelTriangle,
+      sides: [m(4.5, "none"), m(6, "none"), m(3, "none")],
+      angles: [m(60, "none"), m(50, "none"), m(70, "none")],
+      parallel: { d: "D", e: "E", ad: m(1.5), db: m(3), ae: m(1), ec: m(2, "?"), de: none },
+    };
+    expect(read(question(TRIANGLES, "triangle", madeUp, text)).diagram).toMatchObject({
+      angles: [{ value: null }, { value: null }, { value: null }],
+      parallel: { ad: { value: 1.5, show: "value" }, ec: { value: 2, show: "?" } },
+    });
+    // A right angle the Question has stays: the drawing marks it.
+    const right = { ...madeUp, angles: [m(90, "none"), m(50, "none"), m(70, "none")] };
+    expect(read(question(TRIANGLES, "triangle", right, `${text} The angle at A is a right angle.`)).diagram).toMatchObject({ angles: [{ value: 90 }, { value: null }, { value: null }] });
+  });
+
+  it("marks a right angle only where the Question has one", () => {
+    // From the trial: a BPT Question with no right angle drawn with one at B.
+    const text = "In triangle ABC, DE is parallel to BC, with AD = 2 cm, DB = 3 cm and AE = 4 cm. Find EC.";
+    const made = { ...modelTriangle, angles: [none, m(90, "none"), none], parallel: { d: "D", e: "E", ad: m(2), db: m(3), ae: m(4), ec: m(6, "?"), de: none } };
+    expect(read(question(TRIANGLES, "triangle", made, text)).diagram).toMatchObject({ angles: [{ value: null }, { value: null }, { value: null }] });
+    expect(read(question(TRIANGLES, "triangle", made, `${text} The triangle is right-angled at B.`)).diagram).toMatchObject({ angles: [{}, { value: 90 }, {}] });
+  });
+
+  it("asks for Diagrams of each kind it offers", () => {
+    const prompt = buildPrompt(mathsPlan({ chapters: [TRIANGLES, "Ch 9: Some Applications of Trigonometry", CIRCLES] }));
+    expect(prompt).toContain("2 to 4 Questions with each kind of Diagram offered");
+  });
+
+  it("fails the paper only for a figure not in the asked-for shape", () => {
+    const answer = readModelPaper(modelAnswer([question(TRIANGLES, "triangle", { ...modelTriangle, sides: [m(6)] }, BPT) as ModelQuestion]), mathsPlan());
+    expect(answer.ok).toBe(false);
+  });
+});

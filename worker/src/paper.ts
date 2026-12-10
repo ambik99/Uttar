@@ -8,6 +8,10 @@
 
 import {
   CircuitSpec,
+  HeightsSpec,
+  SIGHT_ANGLES,
+  TangentsSpec,
+  TriangleSpec,
   type DiagramKind,
   LANGUAGE_WORDS,
   MAX_OBJECT_FOCAL_LENGTHS,
@@ -17,6 +21,7 @@ import {
   PracticePaper,
   RayElement,
   RaySpec,
+  Show,
   chaptersFor,
   isMirror,
   diagramKindsFor,
@@ -30,6 +35,7 @@ import {
   type Subject,
 } from "@uttar/content";
 import { z } from "zod";
+import { labelsStated, pointsNamed } from "./stated.ts";
 
 /** How a board paper shares its Questions among the formats, roughly (Class 10 Science). */
 const FORMAT_WEIGHTS: Record<QuestionFormatId, number> = { mcq: 16, short: 7, ar: 4, competency: 3, long: 3 };
@@ -399,9 +405,6 @@ const CIRCUIT: DiagramAsk = {
   read: reader("circuit", ModelCircuit, CircuitSpec),
 };
 
-/** The numbers a Question states, without signs: "-4 D" and "4 cm" both state 4. */
-const statedNumbers = (text: string) => [...text.matchAll(/\d+(?:\.\d+)?/g)].map((m) => Number(m[0]));
-
 /** Which distance a ray-diagram Question asks the student to find; the drawing shows it as "?". */
 const RAY_FIND = ["none", "focalLength", "objectDistance", "imageDistance"] as const;
 
@@ -447,32 +450,27 @@ const RAY: DiagramAsk = {
     const whole = RaySpec.safeParse(setup);
     if (!whole.success) return `the ray diagram can't be drawn: ${z.prettifyError(whole.error)}`;
     // Then the drawing shows only what the Question gives: not the distance the
-    // model says is asked for, nor any value whose number the Question doesn't
-    // state (the #28 trial: the model often named the wrong one). Hiding the
-    // image distance hides the image too.
-    // A number stated once vouches for one value only: with the object at C,
-    // "30 cm" can't show both the object's distance and the image's.
+    // model says is asked for, nor any value the Question doesn't state (the
+    // #28 trial: the model often named the wrong one). Hiding the image distance
+    // hides the image too.
     const spec = whole.data;
-    const stated = statedNumbers(question);
-    const same = (a: number, b: number) => Math.abs(Math.abs(a) - Math.abs(b)) <= 0.01 * Math.abs(b) + 0.01;
     const f = spec.focalLength;
-    const candidates = {
-      focalLength: find === "focalLength" ? null : f,
-      objectDistance: find === "objectDistance" ? null : spec.objectDistance,
-      imageDistance: find === "imageDistance" ? null : spec.imageDistance,
-      objectHeight: spec.objectHeight,
-    };
-    const values = Object.values(candidates).filter((value) => value !== null);
-    const says = (value: number | null) =>
-      value !== null && stated.filter((n) => same(n, value)).length >= values.filter((other) => same(other, value)).length;
+    const hiddenIf = (asked: boolean, value: number | null) => ({ value, show: asked || value === null ? "?" : "value" });
+    // A focal length may be stated as a power (100/f D) or, when the Question names one, a mirror's radius (2f):
+    // with the object at C, 2f is also the object's distance.
+    const focal = { ...hiddenIf(find === "focalLength", f), alternatives: f === null ? [] : [100 / f, ...(isMirror(spec.element) && /radius/i.test(question) ? [2 * f] : [])] };
+    const [focalShow, objectShow, imageShow, heightShow] = labelsStated(question, [
+      focal,
+      hiddenIf(find === "objectDistance", spec.objectDistance),
+      hiddenIf(find === "imageDistance", spec.imageDistance),
+      hiddenIf(false, spec.objectHeight),
+    ]);
     const shown: RaySpec = {
       ...spec,
-      // A focal length may be stated as itself, as a power (100/f D) or as a mirror's radius of curvature (2f),
-      // but only when the Question names a radius: with the object at C, 2f is also the object's distance.
-      focalLength: says(candidates.focalLength) || (candidates.focalLength !== null && stated.some((n) => same(n, 100 / f!) || (isMirror(spec.element) && /radius/i.test(question) && same(n, 2 * f!)))) ? f : null,
-      objectDistance: says(candidates.objectDistance) ? spec.objectDistance : null,
-      imageDistance: says(candidates.imageDistance) ? spec.imageDistance : null,
-      objectHeight: says(candidates.objectHeight) ? spec.objectHeight : null,
+      focalLength: focalShow === "value" ? f : null,
+      objectDistance: objectShow === "value" ? spec.objectDistance : null,
+      imageDistance: imageShow === "value" ? spec.imageDistance : null,
+      objectHeight: heightShow === "value" ? spec.objectHeight : null,
     };
     if (shown.imageDistance === null && spec.imageDistance !== null) shown.showImage = false;
     // Too little left to draw from: no Diagram, rather than a failed paper.
@@ -481,23 +479,279 @@ const RAY: DiagramAsk = {
   },
 };
 
+// Geometry Diagrams (Class 10 Mathematics). Each length or angle is a Measure:
+// its true value, for drawing to scale and checking, and its label.
+
+const GEOMETRY_PROMPT = [
+  "Geometry figures: write the question so that every value the student is given is in its own words, never only in the figure, and name points with the figure's capital letters. Never give a figure to a Question that asks the student to draw or construct one.",
+  'Each measure in a figure has "value", its true value, worked out even when the student must find it (0 only if the question doesn\'t fix it), and "show": "value" to label it with its number, "?" for what the student must find, the question\'s own short name for it ("x", "2x", "x + 2", "x - 1", "h" or "θ"; at most one letter), or "none" to leave it unlabelled. Never write units or the number itself in "show".',
+];
+
+const MEASURE_SCHEMA = object({ value: { type: "NUMBER" }, show: { type: "STRING" } });
+
+/** A number or surd written as a label, perhaps with its unit or a degree sign: the model's way of saying "value". */
+const WRITTEN_NUMBER = /^(?:\d+(?:\.\d+)?|\d*\s*(?:√|root|sqrt)\s*\(?\d+\)?)\s*(?:°|º|m|cm|degrees?)?$/i;
+
+/** The model's label for a Measure, in Uttar's words; a label Uttar can't show is left off. */
+function readShow(written: string): Show {
+  const show = written.trim().replace(/\btheta\b/gi, "θ");
+  if (show === "") return "none";
+  if (WRITTEN_NUMBER.test(show)) return "value";
+  const tidy = Show.safeParse(show.replace(/\s*[-−]\s*/, " − ").replace(/\s*\+\s*/, " + "));
+  return tidy.success ? tidy.data : "none";
+}
+
+/** A Measure in the model's answer: 0 is no value. */
+const ModelMeasure = z.object({
+  value: z.number().transform((v) => (v === 0 ? null : v)),
+  show: z.string().transform(readShow),
+});
+type ModelMeasure = z.output<typeof ModelMeasure>;
+
+/** Labels each Measure as the Question allows (stated.ts). */
+function stateMeasures<T extends ModelMeasure>(question: string, measures: { measure: T; angle?: boolean }[]): T[] {
+  const shows = labelsStated(question, measures.map(({ measure, angle }) => ({ ...measure, angle })));
+  return measures.map(({ measure }, i) => ({ ...measure, show: shows[i]! }));
+}
+
+/**
+ * A Measure the figure doesn't label, without its value: the model makes up
+ * values it isn't asked for, which may not fit (the #29 trial), and the
+ * drawing only needs them to pick a shape.
+ */
+const unlabelled = <T extends ModelMeasure>(m: T): T => (m.show === "none" ? { ...m, value: null } : m);
+
+/** The figure from the model's values, or failing that, from only the values it labels. */
+function firstFit<T>(build: (forget: <M extends ModelMeasure>(m: M) => M) => z.ZodSafeParseResult<T>): z.ZodSafeParseResult<T> {
+  const whole = build((m) => m);
+  return whole.success ? whole : build(unlabelled);
+}
+
+const ModelHeights = z.object({
+  object: z.string().trim(),
+  unit: z.string().trim(),
+  top: z.string().trim(),
+  foot: z.string().trim(),
+  height: ModelMeasure,
+  points: z.array(
+    z.object({ name: z.string().trim(), side: z.string().trim(), angle: ModelMeasure, distance: ModelMeasure, from: z.string().trim() }),
+  ),
+});
+
+/**
+ * Heights Questions the figure can't show: a slanted rope, ladder or wire
+ * isn't drawn, nor anything in the air (the #29 trial drew a circus rope as a
+ * pole's ground distance), nor two structures at once.
+ */
+const NOT_ONE_TOWER = /\b(ropes?|ladders?|wires?|strings?|kites?|balloons?|aeroplanes?|airplanes?|birds?|clouds?|bridges?|flag ?staffs?|flagpoles?)\b/i;
+const STRUCTURES = /\b(tower|building|pole|tree|lighthouse|chimney)s?\b/gi;
+
+const HEIGHTS: DiagramAsk = {
+  prompt: [
+    "Heights and distances: one tower, building, pole or tree on level ground, with its top seen from one or two points on the ground at angles of elevation (from the point) or depression (from the top) of 30°, 45° or 60°. Set \"diagramKind\" to \"heights\" and give the figure for 2 to 4 of the Questions, those that find a height or a distance this way, and write the question about \"the figure\". Never for an observer's own height, two towers or buildings, a flagstaff or tank on a building, a rope, ladder or wire, a balloon, aeroplane, bird or kite, an observer on a bridge or building looking at something else, or any other angle. The figure labels only the top, the foot and the points by their letters, the height, the distances along the ground and the angles.",
+    ...GEOMETRY_PROMPT,
+    '- "heights": only for a Question with a heights figure; leave it out otherwise.',
+    '  - "object": "tower", "building", "pole" or "tree". "unit": "m" or "cm". "top" and "foot": the capital letters of its top and foot.',
+    '  - "height": a measure, the height of the top above the foot.',
+    '  - "points": one or two, nearest the foot first on each side: "name" (a capital letter), "side" ("left", or "right" only for a point on the other side of the tower from the first), "angle" (a measure: 30, 45 or 60), "distance" (a measure: from the foot for the first point on its side, from the nearer point for the second), and "from": "ground" for an angle of elevation or "top" for an angle of depression.',
+  ],
+  schema: object({
+    object: { type: "STRING", enum: ["tower", "building", "pole", "tree"] },
+    unit: { type: "STRING", enum: ["m", "cm"] },
+    top: { type: "STRING" },
+    foot: { type: "STRING" },
+    height: MEASURE_SCHEMA,
+    points: {
+      type: "ARRAY",
+      items: object({
+        name: { type: "STRING" },
+        side: { type: "STRING", enum: ["left", "right"] },
+        angle: MEASURE_SCHEMA,
+        distance: MEASURE_SCHEMA,
+        from: { type: "STRING", enum: ["ground", "top"] },
+      }),
+    },
+  }),
+  read: (raw, question) => {
+    const read = ModelHeights.safeParse(raw);
+    if (!read.success) return `the heights figure is not in the asked-for shape: ${z.prettifyError(read.error)}`;
+    const h = read.data;
+    if (NOT_ONE_TOWER.test(question) || new Set([...question.matchAll(STRUCTURES)].map((m) => m[1]!.toLowerCase())).size > 1) return undefined;
+    // The model gives an angle the student must find as 0 (the #29 trial), so it is worked out from the height and distance.
+    const points = withSightAngles(h);
+    if (!points) return undefined;
+    // Angles are always 30°, 45° or 60°, so only lengths are forgotten.
+    const spec = firstFit((forget) => {
+      const [height, ...rest] = stateMeasures(question, [
+        { measure: forget(h.height) },
+        ...points.flatMap((p) => [{ measure: forget(p.distance) }, { measure: p.angle, angle: true }]),
+      ]);
+      return HeightsSpec.safeParse({
+        ...h,
+        kind: "heights",
+        height,
+        points: points.map((p, i) => ({ ...p, distance: rest[2 * i], angle: rest[2 * i + 1] })),
+      });
+    });
+    // A figure that can't be drawn, or whose numbers disagree, is left off rather than failing the paper: in the
+    // #29 trial a disagreeing figure was a ladder Question drawn as a tower, with the Question itself right.
+    if (!spec.success || !namesOnly(question, [spec.data.top, spec.data.foot, ...spec.data.points.map((p) => p.name)])) return undefined;
+    return spec.data;
+  },
+};
+
+/** Whether the Question names only points the figure letters (the #29 trial: "pole T" drawn as AB). */
+function namesOnly(question: string, figure: string[]): boolean {
+  return [...pointsNamed(question)].every((name) => figure.includes(name));
+}
+
+/** Each point with its angle, worked out from the height and its distance from the foot if the model left it out; none if that can't be done. */
+function withSightAngles(h: z.output<typeof ModelHeights>): z.output<typeof ModelHeights>["points"] | undefined {
+  const fromFoot: (number | null)[] = [];
+  const points = h.points.map((p, i) => {
+    const before = h.points.slice(0, i).findIndex((other) => other.side === p.side);
+    const nearer = before === -1 ? 0 : fromFoot[before]!;
+    fromFoot.push(p.distance.value === null || nearer === null ? null : nearer + p.distance.value);
+    if (p.angle.value !== null) return p;
+    const distance = fromFoot[i]!;
+    if (h.height.value === null || distance === null) return undefined;
+    const degrees = (Math.atan(h.height.value / distance) * 180) / Math.PI;
+    const angle = SIGHT_ANGLES.find((a) => Math.abs(a - degrees) < 1);
+    return angle === undefined ? undefined : { ...p, angle: { ...p.angle, value: angle } };
+  });
+  return points.every((p) => p !== undefined) ? points : undefined;
+}
+
+const ModelTriangle = z.object({
+  vertices: z.array(z.string().trim()).length(3),
+  unit: z.string().trim(),
+  sides: z.array(ModelMeasure).length(3),
+  angles: z.array(ModelMeasure).length(3),
+  parallel: z.object({ d: z.string().trim(), e: z.string().trim(), ad: ModelMeasure, db: ModelMeasure, ae: ModelMeasure, ec: ModelMeasure, de: ModelMeasure }),
+});
+
+const TRIANGLE: DiagramAsk = {
+  prompt: [
+    "Triangles: one triangle, perhaps with a line DE parallel to one side as in the Basic Proportionality Theorem. Set \"diagramKind\" to \"triangle\" and give the figure for 2 to 4 of the Questions that work with one triangle's sides and angles, or with a line parallel to one side, and write the question about \"the figure\". Never for two separate triangles, a quadrilateral or trapezium, a Question about areas, or a proof with no lengths or angles. The figure labels only the vertices and D and E by their letters, the sides, the angles, and the parts of the sides and DE that the parallel line makes.",
+    ...GEOMETRY_PROMPT,
+    '- "triangle": only for a Question with a triangle figure; leave it out otherwise.',
+    '  - "vertices": the three capital letters in order. The side from the second to the third is the base, drawn along the bottom, and the side a parallel line is parallel to. "unit": "cm" or "m".',
+    '  - "sides": three measures: from the first vertex to the second, from the second to the third, and from the third to the first.',
+    '  - "angles": three measures in degrees, at the first, second and third vertices. A right angle is 90.',
+    '  - "parallel": the line DE parallel to the base: "d", the capital letter of the point on the side from the first vertex to the second, and "e", on the side from the first to the third; and the measures "ad" (from the first vertex to D), "db" (from D to the second vertex), "ae", "ec" and "de". With no parallel line, "d" and "e" are "" and every measure is 0 with "none".',
+  ],
+  schema: object({
+    vertices: { type: "ARRAY", items: { type: "STRING" } },
+    unit: { type: "STRING", enum: ["cm", "m"] },
+    sides: { type: "ARRAY", items: MEASURE_SCHEMA },
+    angles: { type: "ARRAY", items: MEASURE_SCHEMA },
+    parallel: object({ d: { type: "STRING" }, e: { type: "STRING" }, ad: MEASURE_SCHEMA, db: MEASURE_SCHEMA, ae: MEASURE_SCHEMA, ec: MEASURE_SCHEMA, de: MEASURE_SCHEMA }),
+  }),
+  read: (raw, question) => {
+    const read = ModelTriangle.safeParse(raw);
+    if (!read.success) return `the triangle figure is not in the asked-for shape: ${z.prettifyError(read.error)}`;
+    const t = read.data;
+    const p = t.parallel.d === "" ? null : t.parallel;
+    const parallelParts = p ? [p.ad, p.db, p.ae, p.ec, p.de] : [];
+    // A right angle is kept even unlabelled, as the drawing marks it with its square, but only where the
+    // Question has one: the #29 trial's model put one into a BPT triangle.
+    const rightAngled = /\bright[- ]?angled?\b|\bright angle|90\s*(?:°|º|degrees?)|\bperpendicular/i.test(question);
+    const unright = (m: ModelMeasure) => (m.value === 90 && m.show === "none" && !rightAngled ? { ...m, value: null } : m);
+    const angles = t.angles.map(unright);
+    const spec = firstFit((forget) => {
+      const shown = stateMeasures(question, [
+        ...t.sides.map((measure) => ({ measure: forget(measure) })),
+        ...angles.map((measure) => ({ measure: measure.value === 90 ? measure : forget(measure), angle: true })),
+        ...parallelParts.map((measure) => ({ measure: forget(measure) })),
+      ]);
+      const [ad, db, ae, ec, de] = shown.slice(6);
+      return TriangleSpec.safeParse({
+        kind: "triangle",
+        unit: t.unit,
+        vertices: t.vertices,
+        sides: shown.slice(0, 3),
+        angles: shown.slice(3, 6),
+        parallel: p ? { d: p.d, e: p.e, ad, db, ae, ec, de } : null,
+      });
+    });
+    // As with heights, a figure that can't be drawn, disagrees, or names other points is left off.
+    const names = spec.success ? [...spec.data.vertices, ...(spec.data.parallel ? [spec.data.parallel.d, spec.data.parallel.e] : [])] : [];
+    return spec.success && namesOnly(question, names) ? spec.data : undefined;
+  },
+};
+
+const ModelTangents = z.object({
+  centre: z.string().trim(),
+  point: z.string().trim(),
+  touches: z.array(z.string().trim()),
+  unit: z.string().trim(),
+  radius: ModelMeasure,
+  distance: ModelMeasure,
+  length: ModelMeasure,
+  angleAtPoint: ModelMeasure,
+  angleAtCentre: ModelMeasure,
+});
+
+/** Circle Questions the tangents figure doesn't show (the #29 trial drew tangents at a diameter's ends as tangents from P). */
+const NOT_TWO_TANGENTS = /\b(diameter|parallel|chords?|concentric)\b/i;
+
+const TANGENTS: DiagramAsk = {
+  prompt: [
+    "Circles and tangents: one circle with its centre, and one or two tangents to it from a point outside. Set \"diagramKind\" to \"tangents\" and give the figure for 2 to 4 of the Questions that find a tangent's length, the radius, the distance of the point from the centre, or the angle between two tangents this way, and write the question about \"the figure\". Never for a chord, two circles, a quadrilateral or triangle drawn round a circle, a tangent with no point outside the circle named, or a Question about areas. The figure labels only the centre, the point outside and the points where the tangents touch by their letters, the radius, the distance from the centre to the point outside, the tangents' length, and the two angles between the tangents and between the radii.",
+    ...GEOMETRY_PROMPT,
+    '- "tangents": only for a Question with a tangents figure; leave it out otherwise.',
+    '  - "centre" and "point": the capital letters of the centre (usually O) and the point outside (usually P). "touches": the capital letters of the one or two points where the tangents touch the circle. "unit": "cm" or "m".',
+    '  - "radius", "distance" (from the centre to the point outside) and "length" (of each tangent, from the point outside to where it touches): measures. The radius and the tangent meet at a right angle, so distance x distance = radius x radius + length x length.',
+    '  - "angleAtPoint" and "angleAtCentre": with two tangents touching at A and B, the angles APB and AOB in degrees, which add up to 180. With one tangent, both are 0 with "none".',
+  ],
+  schema: object({
+    centre: { type: "STRING" },
+    point: { type: "STRING" },
+    touches: { type: "ARRAY", items: { type: "STRING" } },
+    unit: { type: "STRING", enum: ["cm", "m"] },
+    radius: MEASURE_SCHEMA,
+    distance: MEASURE_SCHEMA,
+    length: MEASURE_SCHEMA,
+    angleAtPoint: MEASURE_SCHEMA,
+    angleAtCentre: MEASURE_SCHEMA,
+  }),
+  read: (raw, question) => {
+    const read = ModelTangents.safeParse(raw);
+    if (!read.success) return `the tangents figure is not in the asked-for shape: ${z.prettifyError(read.error)}`;
+    const t = read.data;
+    if (NOT_TWO_TANGENTS.test(question)) return undefined;
+    const spec = firstFit((forget) => {
+      const [radius, distance, length, angleAtPoint, angleAtCentre] = stateMeasures(question, [
+        { measure: forget(t.radius) },
+        { measure: forget(t.distance) },
+        { measure: forget(t.length) },
+        { measure: forget(t.angleAtPoint), angle: true },
+        { measure: forget(t.angleAtCentre), angle: true },
+      ]);
+      return TangentsSpec.safeParse({ ...t, kind: "tangents", radius, distance, length, angleAtPoint, angleAtCentre });
+    });
+    return spec.success && namesOnly(question, [spec.data.centre, spec.data.point, ...spec.data.touches]) ? spec.data : undefined;
+  },
+};
+
 /** Every kind of Diagram the Worker can ask for. A new kind is one entry here, with its Diagram Spec in @uttar/content. */
-const DIAGRAMS: Record<DiagramKind, DiagramAsk> = { circuit: CIRCUIT, ray: RAY };
+const DIAGRAMS: Record<DiagramKind, DiagramAsk> = { circuit: CIRCUIT, ray: RAY, triangle: TRIANGLE, heights: HEIGHTS, tangents: TANGENTS };
 
 /** The prompt's Diagram section, for the kinds the plan offers; nothing when it offers none. */
 function diagramPrompt(kinds: readonly DiagramKind[]): string[] {
   if (kinds.length === 0) return [];
   return [
     "",
-    "Diagrams: Uttar can draw a Diagram for a Question, as in the NCERT textbook, from the values you give. Give them as the lines for each kind below say; every other Question has none.",
+    "Diagrams: Uttar can draw a Diagram for a Question, as in the NCERT textbook, from the values you give. Write 2 to 4 Questions with each kind of Diagram offered, as the lines for each kind below say; every other Question has none.",
     "Never give a Diagram to a Question that asks the student to draw one: the drawing would give the answer away. The question may name only what the drawing labels, as listed below.",
     `- "diagramKind": ${kinds.map((kind) => `"${kind}"`).join(" or ")} for a Question with that Diagram, otherwise "none".`,
-    ...kinds.flatMap((kind) => DIAGRAMS[kind].prompt),
+    // Lines the geometry kinds share appear once.
+    ...new Set(kinds.flatMap((kind) => DIAGRAMS[kind].prompt)),
   ];
 }
 
 /** A Question that asks for a drawing; its Diagram would give the answer away (the #26 and #28 trials). */
-const ASKS_FOR_A_DRAWING = /\b(draw|sketch)\b|\bhelp of a ray diagram\b/i;
+const ASKS_FOR_A_DRAWING = /\b(draw|sketch|construct)\b|\bhelp of a ray diagram\b/i;
 
 /**
  * A Question's Diagram Spec, none, or what is wrong with it. A Diagram the

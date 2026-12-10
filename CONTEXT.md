@@ -169,7 +169,7 @@ A labelled drawing in Chapter Notes or with a Question. In Chapter Notes it is s
 _Avoid_: Image, sketch, figure, visual
 
 **Diagram Spec**:
-What the AI writes when a Question needs a Diagram: which kind of Diagram (a circuit or a ray diagram) and its values, such as a battery's voltage and the resistors in series and parallel, or a mirror's focal length and where the object stands. Uttar checks it and draws the Diagram itself; the AI never draws.
+What the AI writes when a Question needs a Diagram: which kind of Diagram (a circuit, a ray diagram, or a Class 10 Mathematics figure: a triangle, heights and distances, or a circle with tangents) and its values, such as a battery's voltage and the resistors in series and parallel, a mirror's focal length and where the object stands, or a tower's height and the angle of elevation. Uttar checks it and draws the Diagram itself; the AI never draws.
 _Avoid_: Figure data, image prompt, diagram JSON
 
 **Coming Soon**:
