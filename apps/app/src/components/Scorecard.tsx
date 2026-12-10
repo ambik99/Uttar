@@ -4,6 +4,7 @@ import type { Result } from "../practice/deviceData.ts";
 import { friendCodeFor, subjectOf } from "../practice/friendCode.ts";
 import { OPTION_LETTERS, clock, dateTime, langOf, plural, topicLinks } from "../practice/display.ts";
 import { accuracyText, marksFor, scoreOf } from "../practice/scoring.ts";
+import { QuestionDiagram } from "./QuestionDiagram.tsx";
 
 // The Scorecard (CONTEXT.md) for one Result: score, Accuracy, time, the
 // Friend Code, and every Question with its Marking Scheme. Written Questions
@@ -102,6 +103,7 @@ export function Scorecard({ result, studentName, onSelfMark, onShare, onBack }: 
                   A: <span lang={lang}>{question.assertion}</span> R: <span lang={lang}>{question.reason}</span>
                 </p>
               )}
+              {question.diagram && <QuestionDiagram diagram={question.diagram} />}
               <p lang={lang} className="question-text">
                 {question.question}
               </p>

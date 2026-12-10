@@ -4,6 +4,7 @@
 
 import { z } from "zod";
 import { SubjectId } from "./catalogue.ts";
+import { DiagramSpec } from "./diagrams.ts";
 
 export const PRACTICE_PAPER_VERSION = 1;
 
@@ -56,6 +57,8 @@ const questionBase = {
   question: z.string().min(1),
   passageType: PassageType.optional(),
   passage: z.string().min(1).optional(),
+  /** What Uttar draws with the Question, if it has a Diagram. */
+  diagram: DiagramSpec.optional(),
 };
 
 const objective = {

@@ -2,6 +2,7 @@ import { isObjective, questionFormat, sectionsOf, subjects, type Question } from
 import type { Attempt } from "../practice/deviceData.ts";
 import { OPTION_LETTERS, langOf, plural, wordCount } from "../practice/display.ts";
 import { Dialog } from "./Dialog.tsx";
+import { QuestionDiagram } from "./QuestionDiagram.tsx";
 
 // The Exam Screen (CONTEXT.md): one Question at a time, Mark for Review, and
 // the Question Palette beside it (in a drawer on phones). The Timer, Exit and
@@ -83,6 +84,7 @@ export function ExamScreen({ attempt, onChange, onSubmit, paletteOpen, onPalette
               </div>
             </dl>
           )}
+          {question.diagram && <QuestionDiagram diagram={question.diagram} />}
           <p lang={lang} className="question-text">
             {question.question}
           </p>

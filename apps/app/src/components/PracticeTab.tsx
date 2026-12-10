@@ -12,6 +12,7 @@ import {
 } from "@uttar/content";
 import { botCheckToken, failed, requestPaper, type AiPaperFailure } from "../practice/aiPaper.ts";
 import { duration, langOf, plural } from "../practice/display.ts";
+import { DRAWABLE_DIAGRAMS } from "./QuestionDiagram.tsx";
 
 // The Practice tab: choose a Class and Subject, then the Practice Setup, then
 // start an AI Practice Paper (written by the Worker) or a Practice Paper from
@@ -166,6 +167,7 @@ function PracticeSetup({ subject, onBack, onStart }: { subject: Subject; onBack:
       formats,
       chapters,
       passageMode,
+      diagramKinds: [...DRAWABLE_DIAGRAMS],
       turnstileToken: token,
     });
     if (result.ok) onStart(result.paper);

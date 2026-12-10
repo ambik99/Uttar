@@ -4,6 +4,7 @@
 
 import { z } from "zod";
 import { SchoolClass, SubjectId, chaptersFor, subjects } from "./catalogue.ts";
+import { DiagramKind } from "./diagrams.ts";
 import { PassageMode, QuestionFormatId, type PracticePaper } from "./practicePaper.ts";
 
 export const PaperRequest = z
@@ -16,6 +17,8 @@ export const PaperRequest = z
     /** The Chapter Focus; empty for the whole Subject. */
     chapters: z.array(z.string().min(1)),
     passageMode: PassageMode,
+    /** The kinds of Diagram this copy of the app can draw. Older copies send none and get text-only papers. */
+    diagramKinds: z.array(DiagramKind).max(DiagramKind.options.length).optional(),
     turnstileToken: z.string().min(1).max(2048),
   })
   .superRefine((request, context) => {
