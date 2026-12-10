@@ -73,7 +73,8 @@ export const MAX_OBJECT_FOCAL_LENGTHS = 6;
 /**
  * A ray diagram as in NCERT Class 10 Science Chapter 9: one mirror or lens on
  * the principal axis, an object standing on the axis to its left, and, if the
- * Question gives it away, the image and the rays that form it. Distances are in
+ * Question gives it away (showImage, or a given image distance), the image and
+ * the rays that form it. Distances are in
  * cm with their signs in the New Cartesian sign convention (from the pole or
  * optical centre, positive along the incident light), so the object distance is
  * negative. A value of null is unknown, shown as "?", for the Student to find;
@@ -100,9 +101,11 @@ export const RaySpec = z
         `The object must be between ${MIN_OBJECT_FOCAL_LENGTHS} and ${MAX_OBJECT_FOCAL_LENGTHS} focal lengths from the mirror or lens, so the drawing stays readable.`,
       );
     }
-    if (spec.imageDistance !== null && !spec.showImage) problem("A Question that gives the image distance shows the image.");
   });
 export type RaySpec = z.infer<typeof RaySpec>;
+
+/** Whether the drawing shows the image and its rays: asked for, or given away by the image distance. */
+export const showsImage = (spec: Pick<RaySpec, "showImage" | "imageDistance">) => spec.showImage || spec.imageDistance !== null;
 
 /** Where everything is, in cm with New Cartesian signs; the magnification is the image's height over the object's. */
 export interface RayGeometry {

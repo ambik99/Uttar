@@ -208,3 +208,11 @@ describe("describeRay", () => {
     );
   });
 });
+
+describe("a given image distance", () => {
+  it("draws the image even when showImage is false", () => {
+    const markup = drawRay({ ...beyondC, showImage: false });
+    expect(markup).toContain('data-part="image"');
+    expect(describeRay({ ...beyondC, showImage: false })).toContain("24 cm in front of the mirror");
+  });
+});

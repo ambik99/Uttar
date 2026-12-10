@@ -220,9 +220,10 @@ describe("ray Diagrams", () => {
   const rayPlan = (changes = {}) =>
     planPaper(scienceRequest({ count: 1, formats: ["short"], chapters: [LIGHT], diagramKinds: ["circuit", "ray"], ...changes }));
 
-  /** A concave mirror, f = -15 cm, object 4 cm tall at 30 cm, image asked for: 0 is unknown in the model's shape. */
-  const modelRay = { element: "concave-mirror", focalLength: -15, objectDistance: -30, objectHeight: 4, imageDistance: 0, showImage: false };
-  const withRay = (ray: object = modelRay) => ({ ...modelQuestion("short"), chapter: LIGHT, diagramKind: "ray", ray });
+  /** A concave mirror, f = -15 cm, object 4 cm tall at 30 cm: the model gives the whole setup and says the image distance is asked for. */
+  const modelRay = { element: "concave-mirror", focalLength: -15, objectDistance: -30, imageDistance: -30, objectHeight: 4, find: "imageDistance", showImage: true };
+  const ASKS_V = "An object 4 cm tall stands 30 cm in front of the concave mirror in the figure, of focal length 15 cm. Where is the image?";
+  const withRay = (ray: object = modelRay, question = ASKS_V) => ({ ...modelQuestion("short"), chapter: LIGHT, question, diagramKind: "ray", ray });
 
   it("offers ray diagrams only for the light Chapters, and only to an app that can draw them", () => {
     expect(rayPlan().diagramKinds).toEqual(["ray"]);
@@ -250,7 +251,7 @@ describe("ray Diagrams", () => {
     expect(buildPrompt(rayPlan({ chapters: [LIGHT, "Ch 11: Electricity"] }))).toContain('"diagramKind": "circuit"');
   });
 
-  it("gives a Question its ray diagram, with 0 read as unknown", () => {
+  it("gives a Question its ray diagram, hiding the distance the student must find, and the image with it", () => {
     const read = readModelPaper(modelAnswer([withRay() as ModelQuestion]), rayPlan());
     if (!read.ok) throw new Error(read.problem);
     expect(read.paper.questions[0]!.diagram).toEqual({
@@ -264,6 +265,60 @@ describe("ray Diagrams", () => {
     });
   });
 
+  it("hides a focal length to find, and reads a height of 0 as not given", () => {
+    const asksF = "The concave mirror in the figure forms an image of an object 30 cm in front of it, also 30 cm in front. Find its focal length.";
+    const read = readModelPaper(modelAnswer([withRay({ ...modelRay, find: "focalLength", objectHeight: 0 }, asksF) as ModelQuestion]), rayPlan());
+    if (!read.ok) throw new Error(read.problem);
+    expect(read.paper.questions[0]!.diagram).toMatchObject({ focalLength: null, imageDistance: -30, objectHeight: null, showImage: true });
+  });
+
+  it("hides any value the Question doesn't state, whatever the model says is asked for", () => {
+    // From the trial: "find" said none, but the Question asks for the focal length.
+    const asksF = "An object 30 cm in front of the concave mirror in the figure forms a real image 30 cm in front of it. Find the focal length.";
+    const read = readModelPaper(modelAnswer([withRay({ ...modelRay, find: "none" }, asksF) as ModelQuestion]), rayPlan());
+    if (!read.ok) throw new Error(read.problem);
+    expect(read.paper.questions[0]!.diagram).toMatchObject({ focalLength: null, objectDistance: -30, imageDistance: -30, objectHeight: null });
+    // A power states the focal length: -4 D is 25 cm.
+    const power = "A concave lens of power -4 D, in the figure, has an object 50 cm in front. Find the image.";
+    const lens = { element: "concave-lens", focalLength: -25, objectDistance: -50, imageDistance: -16.67, objectHeight: 0, find: "imageDistance", showImage: false };
+    const byPower = readModelPaper(modelAnswer([withRay(lens, power) as ModelQuestion]), rayPlan());
+    if (!byPower.ok) throw new Error(byPower.problem);
+    expect(byPower.paper.questions[0]!.diagram).toMatchObject({ focalLength: -25, objectDistance: -50, imageDistance: null });
+  });
+
+  it("shows only one value for a number the Question states once", () => {
+    // From the trial: the object at C, "30 cm" stated once, and the image distance asked for.
+    const atC = "The object is 30 cm in front of the concave mirror of focal length 15 cm in the figure. Where is the image?";
+    const read = readModelPaper(modelAnswer([withRay({ ...modelRay, find: "none" }, atC) as ModelQuestion]), rayPlan());
+    if (!read.ok) throw new Error(read.problem);
+    expect(read.paper.questions[0]).not.toHaveProperty("diagram");
+    const twice = "The object is 30 cm in front of the concave mirror of focal length 15 cm in the figure, and its image 30 cm in front. Find the magnification.";
+    const both = readModelPaper(modelAnswer([withRay({ ...modelRay, find: "none" }, twice) as ModelQuestion]), rayPlan());
+    if (!both.ok) throw new Error(both.problem);
+    expect(both.paper.questions[0]!.diagram).toMatchObject({ objectDistance: -30, imageDistance: -30, focalLength: -15 });
+  });
+
+  it("gives no Diagram, rather than failing the paper, when the Question states too little to draw", () => {
+    const vague = "A concave mirror forms a real image of the same size. Where is the object?";
+    const read = readModelPaper(modelAnswer([withRay(modelRay, vague) as ModelQuestion]), rayPlan());
+    if (!read.ok) throw new Error(read.problem);
+    expect(read.paper.questions[0]).not.toHaveProperty("diagram");
+  });
+
+  it("checks the whole setup against the formula before hiding a value", () => {
+    // The image distance is hidden, but a wrong one still fails the paper.
+    const read = readModelPaper(modelAnswer([withRay({ ...modelRay, imageDistance: -20 }) as ModelQuestion]), rayPlan());
+    expect(read.ok).toBe(false);
+    if (!read.ok) expect(read.problem).toContain("disagrees with the mirror formula");
+  });
+
+  it("drops the Diagram of a Question that asks the student to draw", () => {
+    const drawIt = withRay(modelRay, "(a) Draw a ray diagram for an object at C. (b) Find the image distance.");
+    const read = readModelPaper(modelAnswer([drawIt as ModelQuestion]), rayPlan());
+    if (!read.ok) throw new Error(read.problem);
+    expect(read.paper.questions[0]).not.toHaveProperty("diagram");
+  });
+
   it("leaves a Question without a ray diagram when the model says none", () => {
     const read = readModelPaper(modelAnswer([{ ...withRay(), diagramKind: "none" } as ModelQuestion]), rayPlan());
     if (!read.ok) throw new Error(read.problem);
@@ -271,7 +326,7 @@ describe("ray Diagrams", () => {
   });
 
   it("refuses a ray diagram that breaks the mirror formula or the sign convention", () => {
-    const wrong = readModelPaper(modelAnswer([withRay({ ...modelRay, imageDistance: -20, showImage: true }) as ModelQuestion]), rayPlan());
+    const wrong = readModelPaper(modelAnswer([withRay({ ...modelRay, imageDistance: -20, find: "none" }) as ModelQuestion]), rayPlan());
     expect(wrong.ok).toBe(false);
     if (!wrong.ok) expect(wrong.problem).toContain("disagrees with the mirror formula");
     const sign = readModelPaper(modelAnswer([withRay({ ...modelRay, focalLength: 15 }) as ModelQuestion]), rayPlan());

@@ -1,7 +1,7 @@
 // The Diagram Spec schemas (CONTEXT.md: Diagram Spec): what the AI may ask Uttar to draw.
 
 import { describe, expect, it } from "vitest";
-import { CircuitSpec, DIAGRAM_CHAPTERS, Question, RaySpec, chaptersFor, diagramKindsFor, solveRay } from "./index.ts";
+import { CircuitSpec, DIAGRAM_CHAPTERS, Question, RaySpec, chaptersFor, diagramKindsFor, showsImage, solveRay } from "./index.ts";
 
 /** Fig. 11.6 in NCERT Class 10 Science, roughly: R₁ in series with R₂ ∥ R₃. */
 const mixed = {
@@ -141,8 +141,10 @@ describe("RaySpec", () => {
     );
   });
 
-  it("shows the image when the Question gives its distance", () => {
-    expect(rayProblems({ showImage: false })).toContain("A Question that gives the image distance shows the image.");
+  it("shows the image when the Question gives its distance, even if showImage is false", () => {
+    expect(rayProblems({ showImage: false })).toEqual([]);
+    expect(showsImage({ ...atC, showImage: false })).toBe(true);
+    expect(showsImage({ ...atC, showImage: false, imageDistance: null })).toBe(false);
   });
 
   it("keeps the object between a fifth of the focal length and 6 focal lengths away, so the drawing stays readable", () => {

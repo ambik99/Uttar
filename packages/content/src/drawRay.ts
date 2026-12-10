@@ -10,7 +10,7 @@
 // object is drawn a fixed size), which keeps straight lines straight, so the
 // rays still meet exactly at the image.
 
-import { elementName, isMirror, solveRay, type RayGeometry, type RaySpec } from "./diagrams.ts";
+import { elementName, isMirror, showsImage, solveRay, type RayGeometry, type RaySpec } from "./diagrams.ts";
 
 // Layout, in SVG units.
 const WIDTH = 420;
@@ -52,7 +52,7 @@ export function drawRay(spec: RaySpec): string {
   const showF = spec.focalLength !== null;
 
   const imageOnDrawing =
-    spec.showImage && g.v !== null && g.m !== null && Math.abs(g.m) * MIN_OBJECT <= MAX_IMAGE && Math.abs(g.v) <= FAR * Math.max(Math.abs(g.u), 2 * Math.abs(g.f));
+    showsImage(spec) && g.v !== null && g.m !== null && Math.abs(g.m) * MIN_OBJECT <= MAX_IMAGE && Math.abs(g.v) <= FAR * Math.max(Math.abs(g.u), 2 * Math.abs(g.f));
 
   // Along the axis, in cm: the pole or optical centre at 0.
   const marks = axisMarks(spec, g);
@@ -64,7 +64,7 @@ export function drawRay(spec: RaySpec): string {
 
   // Up the axis, in object heights.
   const objectPx = imageOnDrawing ? Math.min(OBJECT, Math.max(MIN_OBJECT, MAX_IMAGE / Math.abs(g.m!))) : OBJECT;
-  const rays = spec.showImage ? standardRays(spec, g) : [];
+  const rays = showsImage(spec) ? standardRays(spec, g) : [];
   const tallest = Math.max(1, imageOnDrawing ? Math.abs(g.m!) : 0, ...rays.map((r) => Math.abs(r.hit.y)));
   const half = tallest * objectPx + ELEMENT_ROOM;
   const axisY = TOP + half;
@@ -137,7 +137,7 @@ export function drawRay(spec: RaySpec): string {
     cursor += FONT + 6;
   };
   note(`Focal length: ${spec.focalLength === null ? "?" : formatCm(spec.focalLength)}`);
-  if (spec.showImage && !imageTip) {
+  if (showsImage(spec) && !imageTip) {
     const from = mirror ? "P" : "O";
     note(g.v === null ? "Image: at infinity" : spec.imageDistance === null ? "Image: off the drawing" : `Image: ${formatCm(spec.imageDistance)} from ${from}, off the drawing`);
   }
@@ -291,7 +291,7 @@ export function describeRay(spec: RaySpec): string {
   const tall = spec.objectHeight === null ? "" : ` ${formatCm(spec.objectHeight)} tall`;
   const where = spec.objectDistance === null ? " in front of it, at an unknown distance" : ` ${formatCm(spec.objectDistance)} in front of it`;
   const setting = `Ray diagram: a ${name} ${focal}, with an object${tall}${where}.`;
-  if (!spec.showImage) return setting;
+  if (!showsImage(spec)) return setting;
 
   const rays = mirror ? "The reflected rays" : "The refracted rays";
   if (g.v === null) return `${setting} ${rays} come out parallel: the image is at infinity.`;
