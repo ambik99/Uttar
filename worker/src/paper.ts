@@ -9,6 +9,7 @@
 import {
   CircuitSpec,
   LANGUAGE_WORDS,
+  MAX_WIDE,
   PRACTICE_PAPER_VERSION,
   PracticePaper,
   chaptersFor,
@@ -174,10 +175,12 @@ export function responseSchema(plan: PaperPlan) {
     ...(plan.diagramKinds.includes("circuit") ? { circuit: CIRCUIT_SCHEMA } : {}),
   };
   const order = Object.keys(fields);
+  // Every field is required except a Diagram Spec, which only a Question with a Diagram writes.
+  const required = order.filter((field) => field !== "circuit");
   return {
     type: "OBJECT",
     properties: {
-      questions: { type: "ARRAY", items: { type: "OBJECT", properties: fields, required: order, propertyOrdering: order } },
+      questions: { type: "ARRAY", items: { type: "OBJECT", properties: fields, required, propertyOrdering: order } },
     },
     required: ["questions"],
   };
@@ -321,11 +324,12 @@ function buildQuestion(q: z.output<typeof ModelQuestion>, plan: PaperPlan): Ques
 const CIRCUIT_PROMPT = [
   "",
   "Circuit diagrams: Uttar can draw a circuit for a Question, as in the NCERT textbook. Give one only where a board paper would show a circuit, such as finding a current, a potential difference or an equivalent resistance, and write the question about \"the circuit shown\". Every other Question has \"diagramKind\": \"none\".",
+  "Never give a circuit to a Question that asks the student to draw a circuit: the drawing would give the answer away. The drawing labels only the resistors (R1, R2, ...), the battery, the plug key (K), the ammeter (A) and the voltmeter (V), so the question may name only those; never refer to points such as A and B or terminals the drawing doesn't show, or to parts it can't draw, such as bulbs or rheostats.",
   '- "diagramKind": "circuit" for a Question with a circuit, otherwise "none".',
-  '- "circuit": the circuit, which must match the question, answer and options exactly. For a Question without one, give an empty circuit: batteryVolts -1, no resistors, no blocks, false, "" and false.',
+  '- "circuit": only for a Question with a circuit; leave it out otherwise. It must match the question, answer and options exactly.',
   '  - "batteryVolts": the battery\'s voltage in volts, or -1 if the student must find it.',
   '  - "resistors": each resistor with "name" (R1, R2, ...) and "ohms", or -1 if the student must find it. At most 8.',
-  '  - "blocks": the network from one end to the other, as blocks in series. Each block has "branches" in parallel, and each branch lists the "resistors" in series on it, by name. Use every resistor exactly once. A single resistor in series is a block with one branch.',
+  `  - "blocks": the network from one end to the other, as blocks in series. Each block has "branches" in parallel, and each branch lists the "resistors" in series on it, by name. Use every resistor exactly once. A single resistor in series is a block with one branch. The network is at most ${MAX_WIDE} resistors from one end to the other.`,
   '  - "ammeter": true for an ammeter in the main line. "voltmeterAcross": the name of the resistor a voltmeter is across, or "". "key": true for a plug key in the main line.',
 ];
 

@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { QuestionDiagram } from "./QuestionDiagram.tsx";
 import { isObjective, questionFormat, type ObjectiveQuestion, type Question, type WrittenQuestion } from "@uttar/content";
 import type { Result } from "../practice/deviceData.ts";
 import { friendCodeFor, subjectOf } from "../practice/friendCode.ts";
 import { OPTION_LETTERS, clock, dateTime, langOf, plural, topicLinks } from "../practice/display.ts";
 import { accuracyText, marksFor, scoreOf } from "../practice/scoring.ts";
+import { QuestionDiagram } from "./QuestionDiagram.tsx";
 
 // The Scorecard (CONTEXT.md) for one Result: score, Accuracy, time, the
 // Friend Code, and every Question with its Marking Scheme. Written Questions

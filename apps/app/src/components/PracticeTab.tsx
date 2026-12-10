@@ -1,5 +1,4 @@
 import { useMemo, useRef, useState } from "react";
-import { DRAWABLE_DIAGRAMS } from "./QuestionDiagram.tsx";
 import {
   QUESTION_FORMATS,
   buildOfflinePaper,
@@ -13,6 +12,7 @@ import {
 } from "@uttar/content";
 import { botCheckToken, failed, requestPaper, type AiPaperFailure } from "../practice/aiPaper.ts";
 import { duration, langOf, plural } from "../practice/display.ts";
+import { DRAWABLE_DIAGRAMS } from "./QuestionDiagram.tsx";
 
 // The Practice tab: choose a Class and Subject, then the Practice Setup, then
 // start an AI Practice Paper (written by the Worker) or a Practice Paper from

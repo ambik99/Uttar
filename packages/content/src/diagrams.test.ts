@@ -1,7 +1,7 @@
 // The Diagram Spec schemas (CONTEXT.md: Diagram Spec): what the AI may ask Uttar to draw.
 
 import { describe, expect, it } from "vitest";
-import { CircuitSpec, Question } from "./index.ts";
+import { CircuitSpec, DIAGRAM_CHAPTERS, Question, chaptersFor } from "./index.ts";
 
 /** Fig. 11.6 in NCERT Class 10 Science, roughly: R₁ in series with R₂ ∥ R₃. */
 const mixed = {
@@ -51,6 +51,23 @@ describe("CircuitSpec", () => {
   it("keeps a circuit small enough to draw on a phone", () => {
     const many = Array.from({ length: 9 }, (_, i) => ({ name: `R${i + 1}`, ohms: 1 }));
     expect(problems({ ...mixed, resistors: many, blocks: many.map((r) => ({ branches: [[r.name]] })) })).not.toEqual([]);
+    // At most 4 resistors from one end of the network to the other, so labels stay readable at 360 px.
+    const five = many.slice(0, 5);
+    expect(problems({ ...mixed, resistors: five, blocks: [{ branches: [["R1", "R2", "R3"]] }, { branches: [["R4", "R5"]] }], voltmeterAcross: null })).toContain(
+      "A circuit can be at most 4 resistors wide.",
+    );
+    const four = many.slice(0, 4);
+    expect(problems({ ...mixed, resistors: four, blocks: [{ branches: [["R1", "R2", "R3"]] }, { branches: [["R4"]] }], voltmeterAcross: null })).toEqual([]);
+  });
+});
+
+describe("DIAGRAM_CHAPTERS", () => {
+  it("names only Chapters that are in their Subject's chapter list", () => {
+    for (const bySubject of Object.values(DIAGRAM_CHAPTERS)) {
+      for (const [subjectId, chapters] of Object.entries(bySubject)) {
+        for (const chapter of chapters) expect(chaptersFor(subjectId), `${subjectId}: ${chapter}`).toContain(chapter);
+      }
+    }
   });
 });
 

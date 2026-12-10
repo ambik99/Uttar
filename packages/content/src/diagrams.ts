@@ -14,6 +14,8 @@ export type DiagramKind = z.infer<typeof DiagramKind>;
 export const ResistorName = z.string().regex(/^R[1-9]\d?$/);
 
 const MAX_RESISTORS = 8;
+/** Resistors from one end of the network to the other, so the drawing stays readable on a 360 px phone. */
+export const MAX_WIDE = 4;
 
 /**
  * A circuit as in NCERT Class 10 Science Chapter 11: a battery, a plug key,
@@ -48,6 +50,8 @@ export const CircuitSpec = z
       else if (used.filter((u) => u === name).length > 1) problem(`${name} is in the circuit more than once.`);
     }
     for (const name of names) if (!used.includes(name)) problem(`${name} is not in the circuit.`);
+    const wide = spec.blocks.reduce((sum, block) => sum + Math.max(...block.branches.map((b) => b.length)), 0);
+    if (wide > MAX_WIDE) problem(`A circuit can be at most ${MAX_WIDE} resistors wide.`);
     if (spec.voltmeterAcross !== null && !names.includes(spec.voltmeterAcross)) {
       problem("The voltmeter must be across one of the resistors.");
     }

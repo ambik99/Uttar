@@ -69,6 +69,50 @@ describe("drawCircuit", () => {
     expect(text("V").y).toBeLessThan(text("R₁").y);
   });
 
+  const threeWays: CircuitSpec = {
+    ...bare,
+    resistors: [
+      { name: "R1", ohms: 5 },
+      { name: "R2", ohms: 10 },
+      { name: "R3", ohms: 30 },
+      { name: "R4", ohms: 2 },
+    ],
+    blocks: [{ branches: [["R1"], ["R2", "R4"], ["R3"]] }],
+    voltmeterAcross: "R2",
+  };
+
+  it("draws resistors in series inside a parallel branch in a row on that branch", () => {
+    const { text } = drawn(threeWays);
+    expect(text("R₂").y).toBe(text("R₄").y);
+    expect(text("R₂").x).toBeLessThan(text("R₄").x);
+    expect(text("R₁").y).toBeLessThan(text("R₂").y);
+    expect(text("R₂").y).toBeLessThan(text("R₃").y);
+  });
+
+  it("puts a voltmeter across a lower branch below it, clear of the next branch", () => {
+    const { text } = drawn(threeWays);
+    expect(text("V").y).toBeGreaterThan(text("2 Ω").y);
+    expect(text("V").y).toBeLessThan(text("R₃").y - 20);
+  });
+
+  it("ends each parallel block's wires at its own last branch", () => {
+    // Three branches, then one resistor, then two branches: the last block's
+    // wires must not reach down to the first block's third branch.
+    const spec: CircuitSpec = {
+      ...bare,
+      resistors: ["R1", "R2", "R3", "R4", "R5", "R6"].map((name) => ({ name, ohms: 1 })),
+      blocks: [{ branches: [["R1"], ["R2"], ["R3"]] }, { branches: [["R4"]] }, { branches: [["R5"], ["R6"]] }],
+    };
+    const { svg, text } = drawn(spec);
+    const path = svg.querySelector("path")!.getAttribute("d")!;
+    const r5 = text("R₅").x; // the last block's left wire is just left of R₅ (its right wire is also the circuit's own right side)
+    const verticals = [...path.matchAll(/M([\d.]+) ([\d.]+)L([\d.]+) ([\d.]+)/g)]
+      .map(([, x1, y1, x2, y2]) => [Number(x1), Number(y1), Number(x2), Number(y2)] as const)
+      .filter(([x1, , x2]) => x1 === x2 && x1 > r5 - 60 && x1 < r5);
+    const lowestR6 = text("R₆").y + 14; // the branch wire is 14 below its label
+    for (const [, y1, , y2] of verticals) expect(Math.max(y1, y2)).toBeLessThanOrEqual(lowestR6);
+  });
+
   it("keeps every label inside the picture", () => {
     for (const spec of [mixed, bare]) {
       const { svg, text, texts } = drawn(spec);

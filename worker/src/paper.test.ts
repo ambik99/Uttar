@@ -164,10 +164,16 @@ describe("circuit Diagrams", () => {
   });
 
   it("asks for circuits in the prompt and response schema only when the plan offers them", () => {
-    expect(buildPrompt(circuitPlan())).toContain("circuit");
-    expect(responseSchema(circuitPlan()).properties.questions.items.properties).toHaveProperty("circuit");
+    const prompt = buildPrompt(circuitPlan());
+    expect(prompt).toContain('"diagramKind": "circuit"');
+    // From the trial (#26): a Question that asks for a drawing gave its own answer away.
+    expect(prompt).toContain("asks the student to draw");
+    const item = responseSchema(circuitPlan()).properties.questions.items;
+    expect(item.properties).toHaveProperty("circuit");
+    // A Question without a circuit leaves it out, rather than paying for an empty one.
+    expect(item.required).not.toContain("circuit");
     const plain = circuitPlan({ diagramKinds: [] });
-    expect(buildPrompt(plain)).not.toMatch(/diagramKind|Diagram Spec/);
+    expect(buildPrompt(plain)).not.toMatch(/diagramKind|circuit/i);
     expect(responseSchema(plain).properties.questions.items.properties).not.toHaveProperty("circuit");
   });
 
