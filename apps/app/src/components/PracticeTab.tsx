@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from "react";
+import { DRAWABLE_DIAGRAMS } from "./QuestionDiagram.tsx";
 import {
   QUESTION_FORMATS,
   buildOfflinePaper,
@@ -166,6 +167,7 @@ function PracticeSetup({ subject, onBack, onStart }: { subject: Subject; onBack:
       formats,
       chapters,
       passageMode,
+      diagramKinds: [...DRAWABLE_DIAGRAMS],
       turnstileToken: token,
     });
     if (result.ok) onStart(result.paper);

@@ -38,6 +38,55 @@ function aiPaper(count) {
   };
 }
 
+test.describe("a circuit Diagram, on a phone in the dark theme", () => {
+  test.use({ viewport: { width: 360, height: 740 }, colorScheme: "dark" });
+
+  test("shows with its Question on the Exam Screen and again on the Scorecard", async ({ page }) => {
+    const paper = aiPaper(1);
+    paper.questions[0] = {
+      ...paper.questions[0],
+      question: "What is the current through the ammeter in the circuit shown?",
+      options: ["1 A", "1.5 A", "2 A", "3 A"],
+      correctIndex: 1,
+      explanation: "R = 4 + 3 = 7 Ω ... ",
+      diagram: {
+        kind: "circuit",
+        batteryVolts: 12,
+        resistors: [
+          { name: "R1", ohms: 4 },
+          { name: "R2", ohms: 6 },
+          { name: "R3", ohms: 6 },
+        ],
+        blocks: [{ branches: [["R1"]] }, { branches: [["R2"], ["R3"]] }],
+        ammeter: true,
+        voltmeterAcross: null,
+        key: true,
+      },
+    };
+    await standInWorker(page, { body: { ok: true, paper } });
+    await chooseSubject(page, "Science");
+    await page.getByLabel("Question Count").fill("1");
+    await page.getByRole("button", { name: "Start AI Practice Paper (1 Question)" }).click();
+
+    const name = /^Circuit diagram: a 12 V battery, a plug key and an ammeter in series with R₁ \(4 Ω\)/;
+    const diagram = page.getByRole("img", { name });
+    await expect(diagram).toBeVisible();
+    await expect(diagram.getByText("R₂")).toBeVisible();
+    const box = await diagram.boundingBox();
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(360);
+    // Drawn in the page's text colour, so it shows on the dark theme.
+    const stroke = await diagram.locator("svg").evaluate((svg) => getComputedStyle(svg).stroke);
+    const text = await page.locator("body").evaluate((body) => getComputedStyle(body).color);
+    expect(stroke).toBe(text);
+
+    await page.getByRole("radio", { name: /1\.5 A/ }).check();
+    await submitAttempt(page);
+    await expect(page.getByRole("heading", { name: "Scorecard" })).toBeVisible();
+    await expect(page.getByRole("img", { name })).toBeVisible();
+  });
+});
+
 const ERRORS = {
   "rate-limit": 429,
   "daily-limit": 429,
@@ -79,6 +128,7 @@ test("a Student gets a 20-Question Class 10 Science AI Practice Paper, takes it 
       formats: ["mcq", "ar", "competency", "short", "long"],
       chapters: ["Ch 11: Electricity"],
       passageMode: "both",
+      diagramKinds: ["circuit"],
       turnstileToken: "token-from-turnstile",
     },
   ]);

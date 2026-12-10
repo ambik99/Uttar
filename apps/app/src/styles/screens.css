@@ -668,3 +668,15 @@ a {
     font-size: var(--text-lg);
   }
 }
+
+/* A Question's Diagram (QuestionDiagram.tsx): drawn in currentColor, so it follows the theme. */
+.question-diagram {
+  margin: 0;
+}
+
+.question-diagram svg {
+  display: block;
+  width: 100%;
+  max-width: 28rem;
+  height: auto;
+}

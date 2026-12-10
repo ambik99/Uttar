@@ -165,8 +165,12 @@ The button on a Topic in Chapter Notes that shows the deeper section for that To
 _Avoid_: Deep dive, re-elaborate, expand, more details
 
 **Diagram**:
-A labelled drawing in Chapter Notes, stored as SVG and made safe before it is shown.
+A labelled drawing in Chapter Notes or with a Question. In Chapter Notes it is stored as SVG and made safe before it is shown; with a Question, Uttar draws it from the Question's Diagram Spec.
 _Avoid_: Image, sketch, figure, visual
+
+**Diagram Spec**:
+What the AI writes when a Question needs a Diagram: which kind of Diagram (today only a circuit) and its values, such as a battery's voltage and the resistors in series and parallel. Uttar checks it and draws the Diagram itself; the AI never draws.
+_Avoid_: Figure data, image prompt, diagram JSON
 
 **Coming Soon**:
 What a Chapter shows when it has no checked Chapter Notes yet: "Notes for this chapter are coming soon."
