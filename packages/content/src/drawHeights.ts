@@ -8,7 +8,7 @@
 // the markup is safe to put into the page; lines and text use currentColor.
 
 import { measureLabel, solveHeights, type HeightsSpec, type Measure } from "./geometry.ts";
-import { FONT, Labels, at, round, type Point } from "./svgParts.ts";
+import { FONT, Labels, arc, at, round } from "./svgParts.ts";
 
 const WIDTH = 420;
 const SIDE = 34; // room beyond the farthest point
@@ -19,16 +19,6 @@ const MIN_WIDTH = 120; // the narrowest the ground is drawn, so labels fit
 const ARC = 26; // an angle's arc
 const RIGHT_ANGLE = 9;
 const DASH = "5 4";
-
-const rad = (degrees: number) => (degrees * Math.PI) / 180;
-
-/** An arc of radius `radius` round `centre`, from angle `from` to `to` (radians, y up), and a point beyond it for the label. */
-function arc(centre: Point, from: number, to: number, radius = ARC): { path: string; label: Point } {
-  const p = (a: number, r = radius) => ({ x: centre.x + r * Math.cos(a), y: centre.y - r * Math.sin(a) });
-  const sweep = to > from ? 0 : 1;
-  const middle = (from + to) / 2;
-  return { path: `<path d="M${at(p(from))}A${radius} ${radius} 0 0 ${sweep} ${at(p(to))}" stroke-width="1.5"/>`, label: p(middle, radius + 16) };
-}
 
 /** The SVG markup for a heights-and-distances Diagram. */
 export function drawHeights(spec: HeightsSpec): string {
@@ -85,7 +75,7 @@ export function drawHeights(spec: HeightsSpec): string {
       // At the point, between the ground towards the tower and the line of sight.
       const base = point.side === "left" ? 0 : Math.PI;
       const up = point.side === "left" ? slope : Math.PI - slope;
-      const { path, label } = arc(ground, base, up);
+      const { path, label } = arc(ground, base, up, ARC);
       parts.push(path);
       labels.add(label.x, label.y + 4, angleLabel);
     } else {

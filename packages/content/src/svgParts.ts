@@ -26,6 +26,31 @@ export function head(tip: Point, direction: Point): string {
   return `<path d="M${at(tip)}L${at(left)}L${at(right)}Z" fill="currentColor" stroke="none"/>`;
 }
 
+/** An arc of `radius` round `centre`, from angle `from` to `to` (radians, y up), and a point beyond it for a label. */
+export function arc(centre: Point, from: number, to: number, radius: number): { path: string; label: Point } {
+  const p = (a: number, r = radius) => ({ x: centre.x + r * Math.cos(a), y: centre.y - r * Math.sin(a) });
+  const sweep = to > from ? 0 : 1;
+  return { path: `<path d="M${at(p(from))}A${radius} ${radius} 0 0 ${sweep} ${at(p(to))}" stroke-width="1.5"/>`, label: p((from + to) / 2, radius + 16) };
+}
+
+/** A unit vector from `a` towards `b`. */
+export const towards = (a: Point, b: Point): Point => ({ x: (b.x - a.x) / distance(a, b), y: (b.y - a.y) / distance(a, b) });
+
+export const plus = (a: Point, b: Point, times = 1): Point => ({ x: a.x + b.x * times, y: a.y + b.y * times });
+export const between = (a: Point, b: Point, t = 0.5): Point => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+
+/** Where a label goes beside the line from `a` to `b`, on the side away from `inside`, `gap` clear of it. */
+export function beside(a: Point, b: Point, inside: Point, text: string, gap = 8): Point {
+  const along = towards(a, b);
+  let normal = { x: -along.y, y: along.x };
+  const middle = between(a, b);
+  if ((inside.x - middle.x) * normal.x + (inside.y - middle.y) * normal.y > 0) normal = { x: -normal.x, y: -normal.y };
+  // Far enough that the label's box clears the line, whichever way the line runs.
+  const reach = gap + Math.abs(normal.x) * ((text.length * CHAR) / 2) + Math.abs(normal.y) * (FONT / 2);
+  const spot = plus(middle, normal, reach);
+  return { x: spot.x, y: spot.y + FONT / 3 };
+}
+
 export type Anchor = "middle" | "start" | "end";
 
 /** Labels, kept inside the drawing's width and moved down a line when one would cover another. */

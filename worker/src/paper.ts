@@ -10,6 +10,8 @@ import {
   CircuitSpec,
   HeightsSpec,
   SIGHT_ANGLES,
+  TangentsSpec,
+  TriangleSpec,
   type DiagramKind,
   LANGUAGE_WORDS,
   MAX_OBJECT_FOCAL_LENGTHS,
@@ -595,8 +597,107 @@ function withSightAngles(h: z.output<typeof ModelHeights>): z.output<typeof Mode
   return points.every((p) => p !== undefined) ? points : undefined;
 }
 
+const ModelTriangle = z.object({
+  vertices: z.array(z.string().trim()).length(3),
+  unit: z.string().trim(),
+  sides: z.array(ModelMeasure).length(3),
+  angles: z.array(ModelMeasure).length(3),
+  parallel: z.object({ d: z.string().trim(), e: z.string().trim(), ad: ModelMeasure, db: ModelMeasure, ae: ModelMeasure, ec: ModelMeasure, de: ModelMeasure }),
+});
+
+const TRIANGLE: DiagramAsk = {
+  prompt: [
+    "Triangles: one triangle, perhaps with a line DE parallel to one side as in the Basic Proportionality Theorem. Set \"diagramKind\" to \"triangle\" and give the figure for 2 to 4 of the Questions that work with one triangle's sides and angles, or with a line parallel to one side, and write the question about \"the figure\". Never for two separate triangles, a quadrilateral or trapezium, a Question about areas, or a proof with no lengths or angles. The figure labels only the vertices and D and E by their letters, the sides, the angles, and the parts of the sides and DE that the parallel line makes.",
+    ...GEOMETRY_PROMPT,
+    '- "triangle": only for a Question with a triangle figure; leave it out otherwise.',
+    '  - "vertices": the three capital letters in order. The side from the second to the third is the base, drawn along the bottom, and the side a parallel line is parallel to. "unit": "cm" or "m".',
+    '  - "sides": three measures: from the first vertex to the second, from the second to the third, and from the third to the first.',
+    '  - "angles": three measures in degrees, at the first, second and third vertices. A right angle is 90.',
+    '  - "parallel": the line DE parallel to the base: "d", the capital letter of the point on the side from the first vertex to the second, and "e", on the side from the first to the third; and the measures "ad" (from the first vertex to D), "db" (from D to the second vertex), "ae", "ec" and "de". With no parallel line, "d" and "e" are "" and every measure is 0 with "none".',
+  ],
+  schema: object({
+    vertices: { type: "ARRAY", items: { type: "STRING" } },
+    unit: { type: "STRING", enum: ["cm", "m"] },
+    sides: { type: "ARRAY", items: MEASURE_SCHEMA },
+    angles: { type: "ARRAY", items: MEASURE_SCHEMA },
+    parallel: object({ d: { type: "STRING" }, e: { type: "STRING" }, ad: MEASURE_SCHEMA, db: MEASURE_SCHEMA, ae: MEASURE_SCHEMA, ec: MEASURE_SCHEMA, de: MEASURE_SCHEMA }),
+  }),
+  read: (raw, question) => {
+    const read = ModelTriangle.safeParse(raw);
+    if (!read.success) return `the triangle figure is not in the asked-for shape: ${z.prettifyError(read.error)}`;
+    const t = read.data;
+    const p = t.parallel.d === "" ? null : t.parallel;
+    const parallelParts = p ? [p.ad, p.db, p.ae, p.ec, p.de] : [];
+    const shown = stateMeasures(question, [
+      ...t.sides.map((measure) => ({ measure })),
+      ...t.angles.map((measure) => ({ measure, angle: true })),
+      ...parallelParts.map((measure) => ({ measure })),
+    ]);
+    const [ad, db, ae, ec, de] = shown.slice(6);
+    const spec = TriangleSpec.safeParse({
+      kind: "triangle",
+      unit: t.unit,
+      vertices: t.vertices,
+      sides: shown.slice(0, 3),
+      angles: shown.slice(3, 6),
+      parallel: p ? { d: p.d, e: p.e, ad, db, ae, ec, de } : null,
+    });
+    // As with heights, a figure that can't be drawn, disagrees, or names other points is left off.
+    const names = spec.success ? [...spec.data.vertices, ...(spec.data.parallel ? [spec.data.parallel.d, spec.data.parallel.e] : [])] : [];
+    return spec.success && namesOnly(question, names) ? spec.data : undefined;
+  },
+};
+
+const ModelTangents = z.object({
+  centre: z.string().trim(),
+  point: z.string().trim(),
+  touches: z.array(z.string().trim()),
+  unit: z.string().trim(),
+  radius: ModelMeasure,
+  distance: ModelMeasure,
+  length: ModelMeasure,
+  angleAtPoint: ModelMeasure,
+  angleAtCentre: ModelMeasure,
+});
+
+const TANGENTS: DiagramAsk = {
+  prompt: [
+    "Circles and tangents: one circle with its centre, and one or two tangents to it from a point outside. Set \"diagramKind\" to \"tangents\" and give the figure for 2 to 4 of the Questions that find a tangent's length, the radius, the distance of the point from the centre, or the angle between two tangents this way, and write the question about \"the figure\". Never for a chord, two circles, a quadrilateral or triangle drawn round a circle, a tangent with no point outside the circle named, or a Question about areas. The figure labels only the centre, the point outside and the points where the tangents touch by their letters, the radius, the distance from the centre to the point outside, the tangents' length, and the two angles between the tangents and between the radii.",
+    ...GEOMETRY_PROMPT,
+    '- "tangents": only for a Question with a tangents figure; leave it out otherwise.',
+    '  - "centre" and "point": the capital letters of the centre (usually O) and the point outside (usually P). "touches": the capital letters of the one or two points where the tangents touch the circle. "unit": "cm" or "m".',
+    '  - "radius", "distance" (from the centre to the point outside) and "length" (of each tangent, from the point outside to where it touches): measures. The radius and the tangent meet at a right angle, so distance x distance = radius x radius + length x length.',
+    '  - "angleAtPoint" and "angleAtCentre": with two tangents touching at A and B, the angles APB and AOB in degrees, which add up to 180. With one tangent, both are 0 with "none".',
+  ],
+  schema: object({
+    centre: { type: "STRING" },
+    point: { type: "STRING" },
+    touches: { type: "ARRAY", items: { type: "STRING" } },
+    unit: { type: "STRING", enum: ["cm", "m"] },
+    radius: MEASURE_SCHEMA,
+    distance: MEASURE_SCHEMA,
+    length: MEASURE_SCHEMA,
+    angleAtPoint: MEASURE_SCHEMA,
+    angleAtCentre: MEASURE_SCHEMA,
+  }),
+  read: (raw, question) => {
+    const read = ModelTangents.safeParse(raw);
+    if (!read.success) return `the tangents figure is not in the asked-for shape: ${z.prettifyError(read.error)}`;
+    const t = read.data;
+    const [radius, distance, length, angleAtPoint, angleAtCentre] = stateMeasures(question, [
+      { measure: t.radius },
+      { measure: t.distance },
+      { measure: t.length },
+      { measure: t.angleAtPoint, angle: true },
+      { measure: t.angleAtCentre, angle: true },
+    ]);
+    const spec = TangentsSpec.safeParse({ ...t, kind: "tangents", radius, distance, length, angleAtPoint, angleAtCentre });
+    return spec.success && namesOnly(question, [spec.data.centre, spec.data.point, ...spec.data.touches]) ? spec.data : undefined;
+  },
+};
+
 /** Every kind of Diagram the Worker can ask for. A new kind is one entry here, with its Diagram Spec in @uttar/content. */
-const DIAGRAMS: Record<DiagramKind, DiagramAsk> = { circuit: CIRCUIT, ray: RAY, heights: HEIGHTS };
+const DIAGRAMS: Record<DiagramKind, DiagramAsk> = { circuit: CIRCUIT, ray: RAY, triangle: TRIANGLE, heights: HEIGHTS, tangents: TANGENTS };
 
 /** The prompt's Diagram section, for the kinds the plan offers; nothing when it offers none. */
 function diagramPrompt(kinds: readonly DiagramKind[]): string[] {

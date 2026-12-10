@@ -378,8 +378,6 @@ describe("heights Diagrams", () => {
     expect(prompt).toContain('"diagramKind": "heights"');
     expect(prompt).toContain("angles of elevation");
     expect(prompt).toContain("never only in the figure");
-    // The shared minus sign is ASCII: the trial's model repeated "−" until it ran out of tokens.
-    expect(prompt).not.toContain("−");
     const item = responseSchema(heightsPlan()).properties.questions.items;
     expect(item.properties).toHaveProperty("heights");
     expect(item.required).not.toContain("heights");
@@ -447,5 +445,98 @@ describe("heights Diagrams", () => {
   it("drops the figure of a Question that asks the student to draw, or one the plan didn't offer", () => {
     expect(read(withHeights(modelHeights, `Draw a figure and find the distance. ${ASKS_BC}`))).not.toHaveProperty("diagram");
     expect(read(withHeights(), heightsPlan({ diagramKinds: ["ray"] }))).not.toHaveProperty("diagram");
+  });
+});
+
+describe("triangle and tangents Diagrams", () => {
+  const TRIANGLES = "Ch 6: Triangles";
+  const CIRCLES = "Ch 10: Circles";
+  const ALL = ["circuit", "ray", "triangle", "heights", "tangents"] as const;
+  const mathsPlan = (changes = {}) =>
+    planPaper(scienceRequest({ subjectId: "10-math-std", count: 1, formats: ["short"], chapters: [TRIANGLES], diagramKinds: [...ALL], ...changes }));
+  const question = (chapter: string, kind: string, spec: object, text: string) => ({ ...modelQuestion("short"), chapter, question: text, diagramKind: kind, [kind]: spec });
+  const read = (q: object, plan = mathsPlan()) => {
+    const answer = readModelPaper(modelAnswer([q as ModelQuestion]), plan);
+    if (!answer.ok) throw new Error(answer.problem);
+    return answer.paper.questions[0]!;
+  };
+  const m = (value: number, show = "value") => ({ value, show });
+  const none = { value: 0, show: "none" };
+
+  /** The NCERT-style BPT Question: DE ∥ BC, AD = x, DB = x − 2, AE = x + 2, EC = x − 1, so x = 4. */
+  const BPT = "In the figure, DE ∥ BC in triangle ABC. If AD = x, DB = x - 2, AE = x + 2 and EC = x - 1, find the value of x.";
+  const modelTriangle = {
+    vertices: ["A", "B", "C"],
+    unit: "cm",
+    sides: [m(6, "none"), m(7.5, "none"), m(9, "none")],
+    angles: [none, none, none],
+    parallel: { d: "D", e: "E", ad: m(4, "x"), db: m(2, "x - 2"), ae: m(6, "x + 2"), ec: m(3, "x-1"), de: none },
+  };
+  /** Tangents from P, 13 cm from O, to a circle of radius 5 cm: the length to find. */
+  const LENGTHS = "From a point P, 13 cm from the centre O of a circle of radius 5 cm, the tangents PA and PB are drawn, as in the figure. Find the length of PA.";
+  const modelTangents = { centre: "O", point: "P", touches: ["A", "B"], unit: "cm", radius: m(5), distance: m(13), length: m(12), angleAtPoint: none, angleAtCentre: none };
+
+  it("offers triangles for Ch 6 and tangents for Ch 10 of either Mathematics, only to apps that can draw them", () => {
+    expect(mathsPlan().diagramKinds).toEqual(["triangle"]);
+    expect(mathsPlan({ chapters: [TRIANGLES, "Ch 9: Some Applications of Trigonometry", CIRCLES] }).diagramKinds).toEqual(["triangle", "heights", "tangents"]);
+    expect(mathsPlan({ subjectId: "10-math-basic", chapters: [CIRCLES] }).diagramKinds).toEqual(["tangents"]);
+    expect(mathsPlan({ diagramKinds: ["heights"] }).diagramKinds).toEqual([]);
+    expect(mathsPlan({ chapters: ["Ch 7: Coordinate Geometry"] }).diagramKinds).toEqual([]);
+  });
+
+  it("asks for each kind once, with the shared geometry lines once, in plain ASCII but for θ and °", () => {
+    const prompt = buildPrompt(mathsPlan({ chapters: [TRIANGLES, "Ch 9: Some Applications of Trigonometry", CIRCLES] }));
+    for (const kind of ["triangle", "heights", "tangents"]) expect(prompt).toContain(`Set "diagramKind" to "${kind}"`);
+    expect(prompt.split("never only in the figure")).toHaveLength(2);
+    // The trial's model repeated "−" until it ran out of tokens.
+    const diagrams = prompt.slice(prompt.indexOf("Diagrams:"));
+    expect(diagrams.replace(/[θ°]/g, "")).toMatch(/^[\x20-\x7e\n]*$/);
+    const item = responseSchema(mathsPlan({ chapters: [TRIANGLES, CIRCLES] })).properties.questions.items;
+    expect(item.properties).toHaveProperty("triangle");
+    expect(item.properties).toHaveProperty("tangents");
+    expect(item.required).not.toContain("triangle");
+    expect(item.required).not.toContain("tangents");
+  });
+
+  it("gives a Question its triangle, labelled with the Question's expressions, and works out the sides from the parallel line", () => {
+    expect(read(question(TRIANGLES, "triangle", modelTriangle, BPT)).diagram).toMatchObject({
+      kind: "triangle",
+      vertices: ["A", "B", "C"],
+      parallel: { d: "D", e: "E", ad: { show: "x" }, db: { show: "x − 2" }, ae: { show: "x + 2" }, ec: { show: "x − 1" }, de: { value: null, show: "none" } },
+    });
+  });
+
+  it("gives a triangle with no parallel line none, and leaves off one whose numbers disagree", () => {
+    const right = { ...modelTriangle, sides: [m(6), m(8), m(10, "?")], angles: [none, m(90, "none"), none], parallel: { ...modelTriangle.parallel, d: "", ad: none, db: none, ae: none, ec: none } };
+    const text = "In the figure, triangle ABC is right-angled at B, with AB = 6 cm and BC = 8 cm. Find AC.";
+    expect(read(question(TRIANGLES, "triangle", right, text)).diagram).toMatchObject({ parallel: null, sides: [{ show: "value" }, { show: "value" }, { show: "?" }] });
+    const wrong = { ...right, sides: [m(6), m(8), m(12, "?")] };
+    expect(read(question(TRIANGLES, "triangle", wrong, text))).not.toHaveProperty("diagram");
+  });
+
+  it("gives a Question its tangents, hiding the length it asks for", () => {
+    expect(read(question(CIRCLES, "tangents", modelTangents, LENGTHS), mathsPlan({ chapters: [CIRCLES] })).diagram).toEqual({
+      kind: "tangents",
+      unit: "cm",
+      centre: "O",
+      point: "P",
+      touches: ["A", "B"],
+      radius: { value: 5, show: "value" },
+      distance: { value: 13, show: "value" },
+      length: { value: 12, show: "?" },
+      angleAtPoint: { value: null, show: "none" },
+      angleAtCentre: { value: null, show: "none" },
+    });
+  });
+
+  it("leaves off tangents that break Pythagoras, or whose points the Question names differently", () => {
+    const plan = mathsPlan({ chapters: [CIRCLES] });
+    expect(read(question(CIRCLES, "tangents", { ...modelTangents, length: m(10) }, LENGTHS), plan)).not.toHaveProperty("diagram");
+    expect(read(question(CIRCLES, "tangents", { ...modelTangents, touches: ["Q", "R"] }, LENGTHS), plan)).not.toHaveProperty("diagram");
+  });
+
+  it("fails the paper only for a figure not in the asked-for shape", () => {
+    const answer = readModelPaper(modelAnswer([question(TRIANGLES, "triangle", { ...modelTriangle, sides: [m(6)] }, BPT) as ModelQuestion]), mathsPlan());
+    expect(answer.ok).toBe(false);
   });
 });

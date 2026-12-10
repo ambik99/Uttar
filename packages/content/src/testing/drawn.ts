@@ -12,7 +12,7 @@ export function drawn(markup: string) {
     if (!found) throw new Error(`No text "${content}" in the drawing: ${textNodes.map((t) => t.textContent).join(", ")}`);
     return { x: Number(found.getAttribute("x")), y: Number(found.getAttribute("y")) };
   };
-  const [, , width, height] = svg.getAttribute("viewBox")!.split(" ").map(Number);
+  const [left, top, width, height] = svg.getAttribute("viewBox")!.split(" ").map(Number);
   /** Each label's rough box, from its anchor, length and the font size. */
   const boxes = textNodes.map((t) => {
     const x = Number(t.getAttribute("x"));
@@ -23,18 +23,18 @@ export function drawn(markup: string) {
     return { label: t.textContent!, left, right: left + w, top: bottom - FONT, bottom };
   });
   const parts = (name: string) => [...svg.querySelectorAll(`[data-part="${name}"]`)];
-  return { markup, svg, texts: textNodes.map((t) => t.textContent), text, parts, width: width!, height: height!, boxes };
+  return { markup, svg, texts: textNodes.map((t) => t.textContent), text, parts, left: left!, top: top!, width: width!, height: height!, boxes };
 }
 
 /** Every label inside the viewBox and clear of every other, and no undefined numbers. */
 export function expectTidyLabels(markup: string) {
-  const { boxes, width, height } = drawn(markup);
+  const { boxes, left, top, width, height } = drawn(markup);
   expect(markup).not.toMatch(/NaN|Infinity/);
   for (const box of boxes) {
-    expect(box.left, box.label).toBeGreaterThanOrEqual(0);
-    expect(box.right, box.label).toBeLessThanOrEqual(width);
-    expect(box.top, box.label).toBeGreaterThanOrEqual(0);
-    expect(box.bottom, box.label).toBeLessThanOrEqual(height);
+    expect(box.left, box.label).toBeGreaterThanOrEqual(left);
+    expect(box.right, box.label).toBeLessThanOrEqual(left + width);
+    expect(box.top, box.label).toBeGreaterThanOrEqual(top);
+    expect(box.bottom, box.label).toBeLessThanOrEqual(top + height);
   }
   for (const [i, a] of boxes.entries()) {
     for (const b of boxes.slice(i + 1)) {

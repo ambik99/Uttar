@@ -3,7 +3,20 @@
 // @uttar/content from checked numbers and names only, so it is safe to put
 // into the page.
 
-import { describeCircuit, describeHeights, describeRay, drawCircuit, drawHeights, drawRay, type DiagramKind, type DiagramSpec } from "@uttar/content";
+import {
+  describeCircuit,
+  describeHeights,
+  describeRay,
+  describeTangents,
+  describeTriangle,
+  drawCircuit,
+  drawHeights,
+  drawRay,
+  drawTangents,
+  drawTriangle,
+  type DiagramKind,
+  type DiagramSpec,
+} from "@uttar/content";
 import { useMemo } from "react";
 
 type Drawing = { svg: string; description: string };
@@ -12,7 +25,9 @@ type Drawing = { svg: string; description: string };
 const DRAWINGS: { [K in DiagramKind]: (spec: Extract<DiagramSpec, { kind: K }>) => Drawing } = {
   circuit: (spec) => ({ svg: drawCircuit(spec), description: describeCircuit(spec) }),
   ray: (spec) => ({ svg: drawRay(spec), description: describeRay(spec) }),
+  triangle: (spec) => ({ svg: drawTriangle(spec), description: describeTriangle(spec) }),
   heights: (spec) => ({ svg: drawHeights(spec), description: describeHeights(spec) }),
+  tangents: (spec) => ({ svg: drawTangents(spec), description: describeTangents(spec) }),
 };
 
 /**
