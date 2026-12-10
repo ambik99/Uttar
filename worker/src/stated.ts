@@ -29,11 +29,19 @@ export interface Labelled {
   alternatives?: number[];
 }
 
+/** Text with "theta" written θ, every minus sign "-", and no spaces around + and -, so "x − 2" finds "x-2". */
+const tidy = (text: string) =>
+  text
+    .replace(/\btheta\b/gi, "θ")
+    .replace(/[−–]/g, "-")
+    .replace(/\s*([+-])\s*/g, "$1");
+
 const same = (a: number, b: number) => Math.abs(Math.abs(a) - Math.abs(b)) <= 0.01 * Math.abs(b) + 0.01;
 
 /**
  * Each value's label once checked against the Question: a number the Question
- * doesn't state becomes "?" (a right angle, "none", as its square shows it).
+ * doesn't state becomes "?" (a right angle, "none", as its square shows it),
+ * and so does a name for an unknown ("x", "x + 2") the Question doesn't use.
  * A number stated once vouches for one value only, so with the height and the
  * distance equal at 45°, "10 m" stated once labels neither.
  */
@@ -47,8 +55,34 @@ export function labelsStated(question: string, values: Labelled[]): string[] {
     const sharing = shown.filter((other) => Boolean(other.angle) === Boolean(v.angle) && [other.value!, ...(other.alternatives ?? [])].some(matches));
     return pool.filter(matches).length >= sharing.length;
   };
+  const words = tidy(question);
+  const names = (show: string) => {
+    const at = words.indexOf(tidy(show));
+    // "x" isn't named by "2x" or "exactly": the letters and digits on either side must end there.
+    for (let from = at; from !== -1; from = words.indexOf(tidy(show), from + 1)) {
+      const before = words[from - 1] ?? " ";
+      const after = words[from + tidy(show).length] ?? " ";
+      if (!/[\p{L}\d]/u.test(before) && !/[\p{L}\d]/u.test(after)) return true;
+    }
+    return false;
+  };
   return values.map((v) => {
-    if (v.show !== "value" || v.value === null || says(v)) return v.show;
+    if (v.show === "?" || v.show === "none") return v.show;
+    if (v.show !== "value") return names(v.show) ? v.show : "?";
+    if (v.value === null || says(v)) return v.show;
     return v.angle && same(v.value, 90) ? "none" : "?";
   });
+}
+
+/**
+ * The points a Question names: single capital letters and segments such as
+ * "AB". A lone "A" or "I" is skipped, as it is mostly a word.
+ */
+export function pointsNamed(text: string): Set<string> {
+  const names = new Set<string>();
+  for (const [token] of text.matchAll(/\b[A-Z]{1,3}\b/g)) {
+    if (token === "A" || token === "I") continue;
+    for (const letter of token) names.add(letter);
+  }
+  return names;
 }

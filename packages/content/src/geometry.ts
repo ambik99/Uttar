@@ -53,8 +53,16 @@ export function measureLabel(measure: Measure, unit: string): string {
 
 // Heights and distances (Ch 9: Some Applications of Trigonometry).
 
+/** The angles of elevation and depression the Chapter uses. */
+export const SIGHT_ANGLES = [30, 45, 60] as const;
+
+/** Why a heights figure is refused: its numbers disagree. */
+const HEIGHTS_DISAGREE = "These heights, distances and angles can't all be true together.";
+
+const tan = (degrees: number) => Math.tan((degrees * Math.PI) / 180);
+
 /** An angle of elevation or depression: the Chapter uses only 30°, 45° and 60°. */
-const SightAngle = z.strictObject({ value: z.union([z.literal(30), z.literal(45), z.literal(60)]), show: Show });
+const SightAngle = z.strictObject({ value: z.union(SIGHT_ANGLES.map((a) => z.literal(a))), show: Show });
 
 /**
  * A tower, building or pole on level ground, with one or two points on the
@@ -98,7 +106,6 @@ export const HeightsSpec = z
   });
 export type HeightsSpec = z.infer<typeof HeightsSpec>;
 
-const tan = (degrees: number) => Math.tan((degrees * Math.PI) / 180);
 
 /**
  * The tower's height and each point's distance from the foot, from whichever
@@ -120,6 +127,6 @@ export function solveHeights(spec: Pick<HeightsSpec, "height" | "points">): { he
     }
   });
   const height = candidates[0] ?? 10;
-  if (candidates.some((c) => !close(c, height))) return "These heights, distances and angles can't all be true together.";
+  if (candidates.some((c) => !close(c, height))) return HEIGHTS_DISAGREE;
   return { height, fromFoot: spec.points.map((p) => height / tan(p.angle.value)) };
 }

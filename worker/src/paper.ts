@@ -9,6 +9,7 @@
 import {
   CircuitSpec,
   HeightsSpec,
+  SIGHT_ANGLES,
   type DiagramKind,
   LANGUAGE_WORDS,
   MAX_OBJECT_FOCAL_LENGTHS,
@@ -32,7 +33,7 @@ import {
   type Subject,
 } from "@uttar/content";
 import { z } from "zod";
-import { labelsStated } from "./stated.ts";
+import { labelsStated, pointsNamed } from "./stated.ts";
 
 /** How a board paper shares its Questions among the formats, roughly (Class 10 Science). */
 const FORMAT_WEIGHTS: Record<QuestionFormatId, number> = { mcq: 16, short: 7, ar: 4, competency: 3, long: 3 };
@@ -552,19 +553,47 @@ const HEIGHTS: DiagramAsk = {
     const read = ModelHeights.safeParse(raw);
     if (!read.success) return `the heights figure is not in the asked-for shape: ${z.prettifyError(read.error)}`;
     const h = read.data;
+    // The model gives an angle the student must find as 0 (the #29 trial), so it is worked out from the height and distance.
+    const points = withSightAngles(h);
+    if (!points) return undefined;
     const [height, ...rest] = stateMeasures(question, [
       { measure: h.height },
-      ...h.points.flatMap((p) => [{ measure: p.distance }, { measure: p.angle, angle: true }]),
+      ...points.flatMap((p) => [{ measure: p.distance }, { measure: p.angle, angle: true }]),
     ]);
     const spec = HeightsSpec.safeParse({
       ...h,
       kind: "heights",
       height,
-      points: h.points.map((p, i) => ({ ...p, distance: rest[2 * i], angle: rest[2 * i + 1] })),
+      points: points.map((p, i) => ({ ...p, distance: rest[2 * i], angle: rest[2 * i + 1] })),
     });
-    return spec.success ? spec.data : `the heights figure can't be drawn: ${z.prettifyError(spec.error)}`;
+    // A figure that can't be drawn, or whose numbers disagree, is left off rather than failing the paper: in the
+    // #29 trial a disagreeing figure was a ladder Question drawn as a tower, with the Question itself right.
+    if (!spec.success || !namesOnly(question, [spec.data.top, spec.data.foot, ...spec.data.points.map((p) => p.name)])) return undefined;
+    return spec.data;
   },
 };
+
+/** Whether the Question names only points the figure letters (the #29 trial: "pole T" drawn as AB). */
+function namesOnly(question: string, figure: string[]): boolean {
+  return [...pointsNamed(question)].every((name) => figure.includes(name));
+}
+
+/** Each point with its angle, worked out from the height and its distance from the foot if the model left it out; none if that can't be done. */
+function withSightAngles(h: z.output<typeof ModelHeights>): z.output<typeof ModelHeights>["points"] | undefined {
+  const fromFoot: (number | null)[] = [];
+  const points = h.points.map((p, i) => {
+    const before = h.points.slice(0, i).findIndex((other) => other.side === p.side);
+    const nearer = before === -1 ? 0 : fromFoot[before]!;
+    fromFoot.push(p.distance.value === null || nearer === null ? null : nearer + p.distance.value);
+    if (p.angle.value !== null) return p;
+    const distance = fromFoot[i]!;
+    if (h.height.value === null || distance === null) return undefined;
+    const degrees = (Math.atan(h.height.value / distance) * 180) / Math.PI;
+    const angle = SIGHT_ANGLES.find((a) => Math.abs(a - degrees) < 1);
+    return angle === undefined ? undefined : { ...p, angle: { ...p.angle, value: angle } };
+  });
+  return points.every((p) => p !== undefined) ? points : undefined;
+}
 
 /** Every kind of Diagram the Worker can ask for. A new kind is one entry here, with its Diagram Spec in @uttar/content. */
 const DIAGRAMS: Record<DiagramKind, DiagramAsk> = { circuit: CIRCUIT, ray: RAY, heights: HEIGHTS };

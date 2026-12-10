@@ -393,8 +393,10 @@ describe("heights Diagrams", () => {
       top: "A",
       foot: "B",
       height: { value: 50, show: "value" },
-      points: [{ name: "C", side: "left", angle: { value: 30, show: "value" }, distance: { value: null, show: "x" }, from: "ground" }],
+      // The model called the distance x, but the Question doesn't.
+      points: [{ name: "C", side: "left", angle: { value: 30, show: "value" }, distance: { value: null, show: "?" }, from: "ground" }],
     });
+    expect(read(withHeights(modelHeights, ASKS_BC.replace("the distance", "the distance x"))).diagram).toMatchObject({ points: [{ distance: { show: "x" } }] });
   });
 
   it("reads the model's labels: theta, surds, and a label Uttar can't show is left off", () => {
@@ -415,11 +417,31 @@ describe("heights Diagrams", () => {
     expect(read(withHeights(modelHeights, unstated)).diagram).toMatchObject({ height: { value: 50, show: "?" } });
   });
 
-  it("refuses a figure whose heights, distances and angles can't all be true", () => {
+  it("leaves off a figure whose numbers disagree, or whose points the Question names differently, and keeps the paper", () => {
+    // From the trial: a 20 m ladder at 30° drawn as a tower with C 20 m from its foot.
     const wrong = { ...modelHeights, points: [{ ...point, distance: { value: 20, show: "value" } }] };
-    const answer = readModelPaper(modelAnswer([withHeights(wrong, `${ASKS_BC} C is 20 m away.`) as ModelQuestion]), heightsPlan());
-    expect(answer.ok).toBe(false);
-    if (!answer.ok) expect(answer.problem).toContain("can't all be true together");
+    expect(read(withHeights(wrong, `${ASKS_BC} C is 20 m away.`))).not.toHaveProperty("diagram");
+    // From the trial: "a pole T" and "point P" drawn as A, B and C.
+    expect(read(withHeights(modelHeights, "A pole T is 50 m high. Find the distance of point P from its foot, if the angle of elevation of T from P is 30°."))).not.toHaveProperty("diagram");
+  });
+
+  it("works out an angle the student must find, which the model gives as 0", () => {
+    // From the trial: "find the sun's elevation" for a 6 m pole and a 2√3 m shadow.
+    const shadow = "A vertical pole 6 m high casts a shadow 2√3 m long on the ground, as in the figure. Find the sun's elevation.";
+    const pole = { ...modelHeights, height: { value: 6, show: "value" }, points: [{ ...point, angle: { value: 0, show: "?" }, distance: { value: 3.46, show: "value" } }] };
+    expect(read(withHeights(pole, shadow)).diagram).toMatchObject({ points: [{ angle: { value: 60, show: "?" } }] });
+    // With nothing to work it out from, or not 30°, 45° or 60°, there is no figure, but the paper stands.
+    const unfixed = { ...pole, height: { value: 0, show: "h" } };
+    expect(read(withHeights(unfixed, shadow))).not.toHaveProperty("diagram");
+    const steep = { ...pole, points: [{ ...pole.points[0], distance: { value: 2, show: "value" } }] };
+    expect(read(withHeights(steep, shadow.replace("2√3", "2")))).not.toHaveProperty("diagram");
+  });
+
+  it("drops a figure it can't draw, rather than failing the paper", () => {
+    const odd = { ...modelHeights, points: [{ ...point, angle: { value: 50, show: "value" } }] };
+    expect(read(withHeights(odd, ASKS_BC.replace("30°", "50°")))).not.toHaveProperty("diagram");
+    const sameName = { ...modelHeights, points: [{ ...point, name: "A" }] };
+    expect(read(withHeights(sameName))).not.toHaveProperty("diagram");
   });
 
   it("drops the figure of a Question that asks the student to draw, or one the plan didn't offer", () => {

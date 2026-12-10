@@ -1,7 +1,7 @@
 // What a Question states, and the labels a Diagram may show (docs/adr/0005).
 
 import { describe, expect, it } from "vitest";
-import { labelsStated, statedValues } from "./stated.ts";
+import { labelsStated, pointsNamed, statedValues } from "./stated.ts";
 
 describe("statedValues", () => {
   it("finds lengths and angles apart, with surds worked out", () => {
@@ -49,5 +49,22 @@ describe("labelsStated", () => {
 
   it("marks an unstated right angle with no number, since the drawing shows it with a square", () => {
     expect(labelsStated("A triangle right-angled at B.", [angle(90)])).toEqual(["none"]);
+  });
+  it("keeps the Question's own names for unknowns, and nothing it doesn't use", () => {
+    const named = (show: string) => ({ value: null, show });
+    // From the trial: the figure called the distance x, but the Question never does.
+    expect(labelsStated("Find the distance of C from the foot B.", [named("x"), named("h")])).toEqual(["?", "?"]);
+    expect(labelsStated("If AD = x, DB = x-2, AE = x + 2 and EC = x − 1, find x.", [named("x"), named("x − 2"), named("x + 2"), named("x − 1")])).toEqual([
+      "x", "x − 2", "x + 2", "x − 1",
+    ]);
+    // x is a word's letter only on its own: "exactly" doesn't name x, nor "2x" x.
+    expect(labelsStated("Find exactly how far, if AD = 2x.", [named("x"), named("2x")])).toEqual(["?", "2x"]);
+    expect(labelsStated("The sun's elevation is θ (theta).", [named("θ")])).toEqual(["θ"]);
+    expect(labelsStated("Find the angle theta.", [named("θ")])).toEqual(["θ"]);
+  });
+  it("finds the points a Question names, as letters and segments, but not the article A", () => {
+    expect([...pointsNamed("A tower AB stands at B. From C, 20 m from the foot, and point D on BC, find AD.")].sort()).toEqual(["A", "B", "C", "D"]);
+    expect([...pointsNamed("A pole T casts a shadow; P is on the ground.")].sort()).toEqual(["P", "T"]);
+    expect([...pointsNamed("A tower 10 m high. I see its top at 30°. Use CBSE values.")]).toEqual([]);
   });
 });
