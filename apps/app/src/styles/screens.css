@@ -672,6 +672,17 @@ a {
 /* A Question's Diagram (QuestionDiagram.tsx): drawn in currentColor, so it follows the theme. */
 .question-diagram {
   margin: 0;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+/* A halo in the Diagram's background colour keeps labels readable where a ray or wire runs under them. */
+.question-diagram text {
+  paint-order: stroke;
+  stroke: var(--color-surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
 }
 
 .question-diagram svg {
