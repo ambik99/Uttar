@@ -1,0 +1,193 @@
+{
+  "version": 1,
+  "subjectId": "10-math-basic",
+  "chapter": "Ch 13: Statistics",
+  "language": "english",
+  "summary": "Chapter 13 Statistics covers the methods of summarizing and analyzing grouped numerical data using the three primary measures of central tendency: Mean, Mode, and Median. Students learn to calculate the Mean using the Direct and Assumed Mean methods, determine the Mode through modal class identification, compute the Median using cumulative frequency distributions, and apply the empirical relationship connecting all three measures.",
+  "topics": [
+    {
+      "title": "Mean of Grouped Data",
+      "explanation": "The mean represents the arithmetic average of a grouped data set. Because continuous grouped data presents observations within class intervals rather than as distinct individual values, each interval is represented by its midpoint, called the class mark. For Class 10 Basic Mathematics, the mean is primarily evaluated using the Direct Method for smaller numbers, or the Assumed Mean Method when numbers are large to simplify multiplication.",
+      "definitions": [
+        {
+          "term": "Class Mark (xᵢ)",
+          "meaning": "The midpoint of a class interval, calculated as (Upper class limit + Lower class limit) / 2."
+        },
+        {
+          "term": "Frequency (fᵢ)",
+          "meaning": "The number of observations or data points falling within a specific class interval."
+        },
+        {
+          "term": "Assumed Mean (a)",
+          "meaning": "A central value chosen from the class marks (xᵢ) that serves as a temporary origin to simplify calculations by computing deviations dᵢ = xᵢ - a."
+        }
+      ],
+      "formulas": [
+        "Class Mark: xᵢ = (Upper class limit + Lower class limit) / 2",
+        "Direct Method: x̄ = (∑fᵢxᵢ) / (∑fᵢ)",
+        "Deviation: dᵢ = xᵢ - a",
+        "Assumed Mean Method: x̄ = a + (∑fᵢdᵢ) / (∑fᵢ)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the mean of the following distribution using the Direct Method: Class interval: 0-10, 10-20, 20-30, 30-40, 40-50; Frequency: 3, 5, 9, 5, 3.",
+          "solution": "Step 1: Compute the class marks (xᵢ) for each interval: for 0-10, x₁ = 5; for 10-20, x₂ = 15; for 20-30, x₃ = 25; for 30-40, x₄ = 35; for 40-50, x₅ = 45. Step 2: Multiply each frequency by its corresponding class mark (fᵢxᵢ): 3 × 5 = 15; 5 × 15 = 75; 9 × 25 = 225; 5 × 35 = 175; 3 × 45 = 135. Step 3: Find the total frequency: ∑fᵢ = 3 + 5 + 9 + 5 + 3 = 25. Step 4: Find the sum of products: ∑fᵢxᵢ = 15 + 75 + 225 + 175 + 135 = 625. Step 5: Substitute into the direct mean formula: x̄ = (∑fᵢxᵢ) / (∑fᵢ) = 625 / 25 = 25. The mean of the distribution is 25."
+        }
+      ],
+      "markingTips": [
+        "Always draw a clean table showing separate columns for Class Interval, Frequency (fᵢ), Class Mark (xᵢ), and fᵢxᵢ or fᵢdᵢ. CBSE marking schemes allot specific marks for correct column calculations.",
+        "Never divide by the number of class intervals. A very frequent error is dividing ∑fᵢxᵢ by the count of rows instead of the sum of frequencies ∑fᵢ, which leads to loss of the final calculation mark."
+      ],
+      "elaborate": {
+        "explanation": "Grouped continuous data groups individual data points into intervals. When computing the mean, we make the fundamental assumption that the frequency of each interval is centered at its class mark. When class marks and frequencies are large, the Direct Method requires tedious calculations prone to arithmetic errors. The Assumed Mean Method resolves this by subtracting a selected central value 'a' from every class mark, creating smaller integer deviations dᵢ = xᵢ - a. The weighted average of these deviations (∑fᵢdᵢ / ∑fᵢ) is then added back to 'a' to yield the true mean.",
+        "steps": [
+          "Step 1: Write down class intervals and given frequencies (fᵢ) in tabular columns.",
+          "Step 2: Calculate the class mark xᵢ for each row using xᵢ = (Lower limit + Upper limit) / 2.",
+          "Step 3: If values are small, compute fᵢxᵢ in a new column, find ∑fᵢ and ∑fᵢxᵢ, and calculate x̄ = ∑fᵢxᵢ / ∑fᵢ.",
+          "Step 4: If values are large, choose a middle class mark as assumed mean 'a', create a deviation column dᵢ = xᵢ - a, compute fᵢdᵢ, and find ∑fᵢdᵢ.",
+          "Step 5: Calculate the final mean using x̄ = a + (∑fᵢdᵢ) / (∑fᵢ)."
+        ],
+        "workedExamples": [
+          {
+            "question": "The mean of the following distribution is 18. Find the missing frequency f: Daily allowance (in ₹): 11-13, 13-15, 15-17, 17-19, 19-21, 21-23, 23-25; Number of children: 7, 6, 9, 13, f, 5, 4.",
+            "solution": "Step 1: Compute class marks (xᵢ): 12, 14, 16, 18, 20, 22, 24. Step 2: Choose assumed mean a = 18. Step 3: Compute deviations dᵢ = xᵢ - 18: -6, -4, -2, 0, 2, 4, 6. Step 4: Multiply fᵢ by dᵢ: 7 × (-6) = -42; 6 × (-4) = -24; 9 × (-2) = -18; 13 × 0 = 0; f × 2 = 2f; 5 × 4 = 20; 4 × 6 = 24. Step 5: Compute ∑fᵢ = 7 + 6 + 9 + 13 + f + 5 + 4 = 44 + f. Step 6: Compute ∑fᵢdᵢ = (-42 - 24 - 18) + (0 + 2f + 20 + 24) = -84 + 2f + 44 = 2f - 40. Step 7: Apply assumed mean formula: x̄ = a + (∑fᵢdᵢ) / (∑fᵢ) ⇒ 18 = 18 + (2f - 40) / (44 + f). Step 8: (2f - 40) / (44 + f) = 0 ⇒ 2f - 40 = 0 ⇒ 2f = 40 ⇒ f = 20. The missing frequency f is 20."
+          }
+        ],
+        "commonMistakes": [
+          "Writing the sum of frequencies as 44f instead of 44 + f when dealing with an unknown frequency variable.",
+          "Picking the assumed mean 'a' from the frequency column fᵢ instead of the class mark column xᵢ.",
+          "Making sign errors while adding negative and positive products in the ∑fᵢdᵢ column."
+        ],
+        "quickRevision": [
+          "Class mark xᵢ = (Upper class limit + Lower class limit) / 2.",
+          "Direct Method: x̄ = ∑fᵢxᵢ / ∑fᵢ.",
+          "Assumed Mean Method: x̄ = a + (∑fᵢdᵢ / ∑fᵢ), where dᵢ = xᵢ - a."
+        ]
+      }
+    },
+    {
+      "title": "Mode of Grouped Data",
+      "explanation": "Mode is the value that appears most frequently in a dataset. In grouped data, individual observation frequencies are aggregated, so the single highest individual value cannot be found by inspection. Instead, we first locate the modal class, which is the class interval having the highest frequency. Then, the mode is determined using an interpolation formula that takes into account the frequencies of the modal class, the preceding class, and the succeeding class.",
+      "definitions": [
+        {
+          "term": "Modal Class",
+          "meaning": "The class interval that corresponds to the highest frequency in a grouped frequency distribution."
+        },
+        {
+          "term": "Mode",
+          "meaning": "The measure of central tendency representing the value that occurs with greatest frequency in the dataset."
+        }
+      ],
+      "formulas": [
+        "Mode = l + [ (f₁ - f₀) / (2f₁ - f₀ - f₂) ] × h",
+        "where l = lower limit of the modal class",
+        "h = size of the class interval (assuming equal class sizes)",
+        "f₁ = frequency of the modal class",
+        "f₀ = frequency of the class preceding the modal class",
+        "f₂ = frequency of the class succeeding the modal class"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the mode of the following data: Class: 1-3, 3-5, 5-7, 7-9, 9-11; Frequency: 7, 8, 2, 2, 1.",
+          "solution": "Step 1: Identify the modal class. The highest frequency is 8, which corresponds to the class interval 3-5. Therefore, modal class = 3-5. Step 2: Note the required parameters: lower limit l = 3, class size h = 5 - 3 = 2, modal frequency f₁ = 8, preceding frequency f₀ = 7, succeeding frequency f₂ = 2. Step 3: Substitute the parameters into the mode formula: Mode = l + [ (f₁ - f₀) / (2f₁ - f₀ - f₂) ] × h. Step 4: Calculate: Mode = 3 + [ (8 - 7) / (2(8) - 7 - 2) ] × 2 = 3 + [ 1 / (16 - 9) ] × 2 = 3 + (2 / 7) ≈ 3 + 0.29 = 3.29. The mode of the data is 3.29."
+        }
+      ],
+      "markingTips": [
+        "Always state the modal class explicitly at the start of your answer. Stating the modal class correctly along with identifying l, h, f₁, f₀, and f₂ carries 1 to 1.5 marks.",
+        "Check that your final mode value falls strictly inside the modal class interval. If the modal class is 3-5 and your answer is 5.4, your arithmetic is incorrect."
+      ],
+      "elaborate": {
+        "explanation": "The mode represents the peak of data concentration. For continuous grouped distributions, identifying the modal class tells us which interval contains the peak. The interpolation formula places the mode precisely within that interval by balancing the frequency pull from the class before it (f₀) and the class after it (f₂). If f₀ is larger than f₂, the peak shifts left toward the lower limit l. If f₂ is larger, the peak shifts right. Before using this formula, ensure that class intervals are continuous; if given in inclusive form (for example 1-5, 6-10), convert them to exclusive form (0.5-5.5, 5.5-10.5).",
+        "steps": [
+          "Step 1: Verify that class intervals are continuous and have equal width. Convert them if necessary.",
+          "Step 2: Locate the maximum frequency in the frequency column to identify the Modal Class.",
+          "Step 3: Extract l (lower limit of modal class), h (class width = upper limit - lower limit), f₁ (frequency of modal class), f₀ (frequency of preceding class), and f₂ (frequency of succeeding class).",
+          "Step 4: Substitute all values into Mode = l + [ (f₁ - f₀) / (2f₁ - f₀ - f₂) ] × h.",
+          "Step 5: Solve the fraction first, multiply by h, and finally add l following BODMAS rules."
+        ],
+        "workedExamples": [
+          {
+            "question": "The marks of 30 students in a test are: 10-25 (2), 25-40 (3), 40-55 (7), 55-70 (6), 70-85 (6), 85-100 (6). Find the mode of the marks.",
+            "solution": "Step 1: Identify the modal class: The maximum frequency is 7, corresponding to class 40-55. Modal class = 40-55. Step 2: Identify values: l = 40, h = 15, f₁ = 7, f₀ = 3, f₂ = 6. Step 3: Apply mode formula: Mode = l + [ (f₁ - f₀) / (2f₁ - f₀ - f₂) ] × h. Step 4: Substitute values: Mode = 40 + [ (7 - 3) / (2 × 7 - 3 - 6) ] × 15 = 40 + [ 4 / (14 - 9) ] × 15 = 40 + (4 / 5) × 15. Step 5: Simplify: Mode = 40 + 4 × 3 = 40 + 12 = 52. The mode marks obtained by the students is 52."
+          }
+        ],
+        "commonMistakes": [
+          "Interchanging f₀ and f₂, which reverses the direction of the mode adjustment.",
+          "Evaluating 2f₁ - f₀ - f₂ incorrectly due to sign confusion (for instance, calculating 14 - 3 - 6 as 14 - 9 = 5 correctly, but mistakenly doing 14 + 3 - 6).",
+          "Adding l to the numerator before completing the division and multiplication by h."
+        ],
+        "quickRevision": [
+          "Modal class is the interval with the maximum frequency.",
+          "Formula: Mode = l + [ (f₁ - f₀) / (2f₁ - f₀ - f₂) ] × h.",
+          "f₀ is preceding frequency, f₁ is modal frequency, f₂ is succeeding frequency.",
+          "Mode value must always lie within the modal class limits."
+        ]
+      }
+    },
+    {
+      "title": "Median of Grouped Data and Empirical Relationship",
+      "explanation": "Median is the measure of central tendency that represents the middlemost value of an ordered dataset, splitting it into two equal halves. For grouped data, cumulative frequencies (cf) are calculated to locate the median class containing the (n/2)th observation. The median is then determined using the median interpolation formula. Additionally, the three measures of central tendency are connected by a widely tested empirical relationship: 3 Median = Mode + 2 Mean.",
+      "definitions": [
+        {
+          "term": "Cumulative Frequency (cf)",
+          "meaning": "The running total of frequencies accumulated from the first class up to the upper limit of the current class interval."
+        },
+        {
+          "term": "Median Class",
+          "meaning": "The class interval whose cumulative frequency is greater than or equal to n/2, where n = ∑fᵢ is the total frequency."
+        },
+        {
+          "term": "Empirical Relationship",
+          "meaning": "An approximate relationship among central tendencies in moderately skewed distributions: 3 Median = Mode + 2 Mean."
+        }
+      ],
+      "formulas": [
+        "Median = l + [ (n/2 - cf) / f ] × h",
+        "where l = lower limit of the median class",
+        "n = total number of observations (∑fᵢ)",
+        "cf = cumulative frequency of the class preceding the median class",
+        "f = frequency of the median class",
+        "h = class size (upper limit - lower limit)",
+        "Empirical Relationship: 3 Median = Mode + 2 Mean (or Mode = 3 Median - 2 Mean)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Calculate the median for the following distribution: Class: 0-10, 10-20, 20-30, 30-40, 40-50; Frequency: 5, 8, 20, 15, 2.",
+          "solution": "Step 1: Construct the cumulative frequency (cf) column: for 0-10, cf = 5; for 10-20, cf = 5 + 8 = 13; for 20-30, cf = 13 + 20 = 33; for 30-40, cf = 33 + 15 = 48; for 40-50, cf = 48 + 2 = 50. Total frequency n = 50. Step 2: Compute n/2 = 50 / 2 = 25. Step 3: Find the median class: the cf just greater than or equal to 25 is 33, which corresponds to the class 20-30. Hence, median class = 20-30. Step 4: Identify values: l = 20, n/2 = 25, cf = 13 (cumulative frequency of preceding class), f = 20 (frequency of median class), h = 10. Step 5: Apply formula: Median = l + [ (n/2 - cf) / f ] × h = 20 + [ (25 - 13) / 20 ] × 10 = 20 + [ 12 / 20 ] × 10 = 20 + 6 = 26. The median of the distribution is 26."
+        }
+      ],
+      "markingTips": [
+        "In the median formula, cf represents the cumulative frequency of the PRECEDING class, not the median class itself. Using cf of the median class is the most common error in board exams and results in substantial mark deductions.",
+        "For 1-mark objective questions on empirical relationship, carefully rearrange 3 Median = Mode + 2 Mean before substituting values to avoid algebraic missteps."
+      ],
+      "elaborate": {
+        "explanation": "The median represents the central observation unaffected by extreme values or outliers. For grouped data, individual values are spread continuously across intervals. By calculating n/2, we identify which interval holds the central data point. The interpolation formula assumes that data points within the median class are distributed uniformly. The formula starts at the lower limit l and adds the fraction of the class interval h needed to cover the remaining distance from the preceding cumulative frequency up to n/2. The empirical relation (3 Median = Mode + 2 Mean) allows rapid calculation of any one measure when the other two are known.",
+        "steps": [
+          "Step 1: Set up a frequency table with three columns: Class Interval, Frequency (f), and Cumulative Frequency (cf).",
+          "Step 2: Calculate n = ∑fᵢ and determine n/2.",
+          "Step 3: Locate the Median Class by finding the first class interval where cf ≥ n/2.",
+          "Step 4: Identify l (lower limit of median class), cf (cumulative frequency of class preceding median class), f (frequency of median class), and h (class size).",
+          "Step 5: Substitute parameters into Median = l + [ (n/2 - cf) / f ] × h and simplify.",
+          "Step 6: To find an unknown measure using the empirical formula, rearrange 3 Median = Mode + 2 Mean and substitute the known measures."
+        ],
+        "workedExamples": [
+          {
+            "question": "The median of the following distribution is 525 and total frequency is 100. Find the values of x and y: Class: 0-100 (2), 100-200 (5), 200-300 (x), 300-400 (12), 400-500 (17), 500-600 (20), 600-700 (y), 700-800 (9), 800-900 (7), 900-1000 (4).",
+            "solution": "Step 1: Compute cumulative frequencies (cf): 2, 7, 7+x, 19+x, 36+x, 56+x, 56+x+y, 65+x+y, 72+x+y, 76+x+y. Step 2: Total frequency n = 100, so 76 + x + y = 100 ⇒ x + y = 24 (Equation 1). Step 3: Given median is 525, which lies in class interval 500-600. Thus, median class = 500-600. Step 4: Parameters: l = 500, f = 20, h = 100, n/2 = 50, cf = 36 + x. Step 5: Substitute into median formula: Median = l + [ (n/2 - cf) / f ] × h ⇒ 525 = 500 + [ (50 - (36 + x)) / 20 ] × 100. Step 6: 25 = (14 - x) × 5 ⇒ 5 = 14 - x ⇒ x = 9. Step 7: Substitute x = 9 into Equation 1: 9 + y = 24 ⇒ y = 15. The missing frequencies are x = 9 and y = 15."
+          }
+        ],
+        "commonMistakes": [
+          "Using the cumulative frequency of the median class instead of the class preceding it.",
+          "Confusing f (simple frequency of the median class) with cf in the denominator of the formula.",
+          "Forgetting to formulate the total frequency linear equation (x + y = n - sum of known frequencies) when solving two missing frequencies."
+        ],
+        "quickRevision": [
+          "Median class is the class where cf ≥ n/2.",
+          "Formula: Median = l + [ (n/2 - cf) / f ] × h.",
+          "cf in formula is ALWAYS from the class preceding the median class.",
+          "Empirical Formula: 3 Median = Mode + 2 Mean (or Mode = 3 Median - 2 Mean)."
+        ]
+      }
+    }
+  ]
+}

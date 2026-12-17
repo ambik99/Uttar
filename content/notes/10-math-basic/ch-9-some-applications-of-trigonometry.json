@@ -1,0 +1,206 @@
+{
+  "version": 1,
+  "subjectId": "10-math-basic",
+  "chapter": "Ch 9: Some Applications of Trigonometry",
+  "language": "english",
+  "summary": "This chapter covers the practical applications of trigonometry to measure heights of inaccessible objects and distances between points using right-angled triangles. It defines the line of sight, angle of elevation, and angle of depression, applying basic trigonometric ratios for standard angles of 30°, 45°, and 60°. Students learn to model real-world scenarios into geometric diagrams involving one or two right-angled triangles to calculate unknown heights and distances.",
+  "topics": [
+    {
+      "title": "9.1 Basic Terminology: Line of Sight, Angle of Elevation, and Angle of Depression",
+      "explanation": "When an observer looks at an object, the straight line extending from the observer's eye to the object is called the line of sight. If the object lies above the horizontal eye level, the observer must raise their head, and the angle formed between the line of sight and the horizontal line is called the angle of elevation. Conversely, if the object is below the horizontal eye level, the observer looks downwards, and the angle formed between the line of sight and the horizontal line is known as the angle of depression. Because horizontal lines drawn at different heights are parallel, the angle of depression of an object viewed from a high point is always equal to the angle of elevation of the observation point as seen from the object.",
+      "definitions": [
+        {
+          "term": "Line of Sight",
+          "meaning": "The straight imaginary line drawn from the eye of an observer to the point in the object viewed."
+        },
+        {
+          "term": "Horizontal Level",
+          "meaning": "The horizontal line drawn parallel to the ground surface starting from the observer's eye."
+        },
+        {
+          "term": "Angle of Elevation",
+          "meaning": "The angle formed by the line of sight with the horizontal level when the viewed object is above the horizontal level."
+        },
+        {
+          "term": "Angle of Depression",
+          "meaning": "The angle formed by the line of sight with the horizontal level when the viewed object is below the horizontal level."
+        }
+      ],
+      "formulas": [
+        "Angle of Depression = Angle of Elevation (alternate interior angles between parallel horizontals)",
+        "sin θ = Perpendicular / Hypotenuse = Opposite / Hypotenuse",
+        "cos θ = Base / Hypotenuse = Adjacent / Hypotenuse",
+        "tan θ = Perpendicular / Base = Opposite / Adjacent"
+      ],
+      "workedExamples": [
+        {
+          "question": "A circus artist is climbing a 20 m long rope, which is tightly stretched and tied from the top of a vertical pole to the ground. Find the height of the pole, if the angle made by the rope with the ground level is 30°.",
+          "solution": "Let AB represent the vertical pole of height h metres standing on the ground, and AC be the rope of length 20 m tied at point C on the ground. Triangle ABC is right-angled at B, where ∠ABC = 90° and ∠ACB = 30°. In right triangle ABC, sin 30° = AB / AC. Since sin 30° = 1/2 and AC = 20 m, we have 1/2 = h / 20. Multiplying both sides by 20 gives h = 20 / 2 = 10 m. Therefore, the height of the vertical pole is 10 m."
+        }
+      ],
+      "markingTips": [
+        "Always draw a clean, labelled geometric diagram showing the right angle and the given angle; CBSE marking schemes allocate 1 full mark specifically for a correct diagram.",
+        "Never draw the angle of depression with respect to the vertical wall; it must always be measured from the horizontal line of sight."
+      ],
+      "elaborate": {
+        "explanation": "In practical board exam problems, identifying the observer's eye level is vital. When the problem states that an observer has a particular height (such as a 1.5 m tall girl), the horizontal reference line is drawn at that height above the ground. This forms a rectangle at the base and a right-angled triangle above it. The calculated vertical side of the right triangle gives only the height above the observer's eye; the observer's height must then be added to obtain the total height of the object. If the observer's height is not mentioned, the observer is treated as a geometric point on the ground level.",
+        "steps": [
+          "Step 1: Read the problem carefully and identify the vertical object, the horizontal ground, and the position of the observer.",
+          "Step 2: Draw a neat sketch of the situation, representing vertical objects (towers, poles, trees) as vertical lines perpendicular (90°) to the ground.",
+          "Step 3: Draw the horizontal line of sight from the observer's eye.",
+          "Step 4: Mark the angle of elevation above the horizontal or the angle of depression below the horizontal.",
+          "Step 5: For an angle of depression, use the alternate interior angle property to transfer the angle inside the right triangle at ground level.",
+          "Step 6: Choose the appropriate trigonometric ratio (sin θ, cos θ, or tan θ) that connects the known side to the required unknown side."
+        ],
+        "workedExamples": [
+          {
+            "question": "A 1.5 m tall observer is 28.5 m away from a tower 30 m high. Determine the angle of elevation of the top of the tower from his eye.",
+            "solution": "Let CD be the observer of height 1.5 m and AB be the tower of height 30 m standing on the ground BD. The distance between the observer and the tower is BD = 28.5 m. Draw a horizontal line CE perpendicular to AB, meeting AB at E. In the rectangle CDBE, BE = CD = 1.5 m and CE = BD = 28.5 m. The upper segment of the tower is AE = AB - BE = 30 m - 1.5 m = 28.5 m. In right-angled triangle AEC, let θ be the angle of elevation ∠ACE. Then, tan θ = AE / CE = 28.5 / 28.5 = 1. Since tan 45° = 1, we find θ = 45°. Therefore, the angle of elevation of the top of the tower from the observer's eye is 45°."
+          }
+        ],
+        "commonMistakes": [
+          "Marking the angle of depression between the vertical tower and the line of sight instead of between the horizontal line and the line of sight.",
+          "Forgetting to add the observer's height to the calculated perpendicular segment to find the total object height.",
+          "Confusing standard values such as swapping tan 30° = 1/√3 with tan 60° = √3."
+        ],
+        "quickRevision": [
+          "Line of sight connects observer's eye to the object.",
+          "Angle of elevation is measured looking upwards from the horizontal.",
+          "Angle of depression is measured looking downwards from the horizontal.",
+          "Angle of depression from top to bottom equals angle of elevation from bottom to top.",
+          "If observer height is omitted, assume the observer is at ground level."
+        ]
+      }
+    },
+    {
+      "title": "9.2 Heights and Distances Involving a Single Right-Angled Triangle",
+      "explanation": "A major category of problems in Class 10 Mathematics involves a single right-angled triangle. In these problems, a vertical structure such as a tree, tower, transmission pole, or chimney stands vertically on horizontal ground, forming a 90° angle. Given one acute angle (30°, 45°, or 60°) and one side length (such as the distance from the foot or the length of a ladder/rope), the remaining sides can be found using basic trigonometric ratios. The tangent ratio is the most commonly used because it directly links the vertical height (perpendicular) to the horizontal distance along the ground (base).",
+      "definitions": [
+        {
+          "term": "Foot of a Perpendicular",
+          "meaning": "The point of intersection where a vertical object meets the horizontal ground level at 90°."
+        },
+        {
+          "term": "Hypotenuse in Heights and Distances",
+          "meaning": "The length of a ladder leaning against a wall, a stretched rope, or the direct line of sight from an observer to the summit of an object."
+        },
+        {
+          "term": "Surd Form",
+          "meaning": "A mathematical expression containing an unevaluated root such as √3 or √2, preferred in CBSE answers unless decimal values are specified."
+        }
+      ],
+      "formulas": [
+        "tan 30° = 1/√3, tan 45° = 1, tan 60° = √3",
+        "sin 30° = 1/2, sin 45° = 1/√2, sin 60° = √3/2",
+        "cos 30° = √3/2, cos 45° = 1/√2, cos 60° = 1/2",
+        "Height = Base × tan θ",
+        "Base = Height / tan θ"
+      ],
+      "workedExamples": [
+        {
+          "question": "A tower stands vertically on the ground. From a point on the ground, which is 15 m away from the foot of the tower, the angle of elevation of the top of the tower is found to be 60°. Find the height of the tower.",
+          "solution": "Let AB be the vertical tower of height h metres, where B is its foot on the ground. Let C be the point on the ground such that BC = 15 m. The angle of elevation ∠ACB = 60°, and ∠ABC = 90°. In right triangle ABC, tan 60° = AB / BC. Substituting the known values: √3 = h / 15. Multiplying both sides by 15 gives h = 15√3 m. If √3 is approximated as 1.732, h = 15 × 1.732 = 25.98 m. Therefore, the height of the tower is 15√3 m (or 25.98 m)."
+        }
+      ],
+      "markingTips": [
+        "Always state units (m, cm, km) explicitly in the final answer; omitting units leads to a deduction of 1/2 mark.",
+        "Leave answers in terms of √3 unless the question specifies a value (such as 'Use √3 = 1.732')."
+      ],
+      "elaborate": {
+        "explanation": "A frequently tested single-triangle question is the broken tree problem. In this scenario, a tree of original total height AC breaks at an intermediate point B during a storm. The broken top part BC bends over without detaching and touches the ground at point C'. The distance from the foot of the tree A to the point C' is given along with the angle of elevation ∠BC'A. To find the initial total height of the tree before it broke, one must compute both the standing vertical part AB using tan θ and the fallen hypotenuse part BC' using cos θ or the Pythagorean theorem, and then sum them together: Total Height = AB + BC'.",
+        "steps": [
+          "Step 1: Set up the right-angled triangle representing the standing vertical segment as perpendicular and the ground distance as base.",
+          "Step 2: Identify the given angle of elevation (30°, 45°, or 60°).",
+          "Step 3: Use tan θ = Perpendicular / Base to calculate the length of the standing segment.",
+          "Step 4: Use cos θ = Base / Hypotenuse or sin θ = Perpendicular / Hypotenuse to find the length of the fallen broken segment.",
+          "Step 5: Add the perpendicular and hypotenuse lengths to determine the original unbroken height.",
+          "Step 6: Rationalise the denominator if any fraction contains a radical in the denominator."
+        ],
+        "workedExamples": [
+          {
+            "question": "A tree breaks due to a storm and the broken part bends so that the top of the tree touches the ground making an angle 30° with it. The distance between the foot of the tree to the point where the top touches the ground is 8 m. Find the height of the tree.",
+            "solution": "Let the unbroken vertical tree be AC. Suppose it breaks at point B, and the upper part BC bends down to touch the ground at C'. Therefore, BC = BC'. In right triangle BAC', ∠A = 90°, ∠BC'A = 30°, and AC' = 8 m. To find the standing part AB: tan 30° = AB / AC' ⇒ 1/√3 = AB / 8 ⇒ AB = 8/√3 m. To find the broken part BC': cos 30° = AC' / BC' ⇒ √3/2 = 8 / BC' ⇒ BC' = 16/√3 m. The total original height of the tree is AB + BC = AB + BC' = 8/√3 + 16/√3 = 24/√3 m. Rationalising the denominator: Height = (24 × √3) / (√3 × √3) = 24√3 / 3 = 8√3 m. If √3 = 1.732, Height = 8 × 1.732 = 13.856 m. Hence, the original height of the tree is 8√3 m."
+          }
+        ],
+        "commonMistakes": [
+          "Calculating only the standing broken part (AB) and forgetting to add the fallen hypotenuse (BC') to report the total height of the tree.",
+          "Writing an answer with an irrational denominator like 24/√3 without rationalising to 8√3.",
+          "Using the wrong ratio, such as applying sin θ when base and perpendicular are involved."
+        ],
+        "quickRevision": [
+          "In right-angled triangle: Perpendicular is opposite to θ, Base is adjacent to θ, Hypotenuse is opposite to 90°.",
+          "When base is known and perpendicular is needed, use tan θ.",
+          "When hypotenuse is known and perpendicular is needed, use sin θ.",
+          "When base is known and hypotenuse is needed, use cos θ.",
+          "Total height in broken tree problems = Perpendicular + Hypotenuse."
+        ]
+      }
+    },
+    {
+      "title": "9.3 Heights and Distances Involving Two Right-Angled Triangles",
+      "explanation": "More complex problems involve two right-angled triangles that share a common element, typically either a common vertical height or a common horizontal base distance. Examples include observing two ships at sea from the top of a cliff, viewing the top and bottom of a statue situated on a pedestal, or observing the top of a monument from two different points on the ground. In such problems, each triangle yields a trigonometric relation. By equating the shared variable or substituting one equation into the other, the required unknown height or distance between observation points can be determined.",
+      "definitions": [
+        {
+          "term": "Pedestal",
+          "meaning": "An architectural base or support on which a statue, pillar, or structure is mounted."
+        },
+        {
+          "term": "Common Side",
+          "meaning": "A shared side between two adjacent right triangles used as a connecting link to eliminate variables between two algebraic equations."
+        },
+        {
+          "term": "Angle Variation with Distance",
+          "meaning": "The geometric property where moving closer to a vertical object increases the angle of elevation, while moving farther away decreases it."
+        }
+      ],
+      "formulas": [
+        "tan θ₁ = h / x and tan θ₂ = h / (x + d) (for points on the same side)",
+        "Distance between two points on the same side = d = h(cot θ₁ - cot θ₂)",
+        "Distance between two points on opposite sides = d = h(cot θ₁ + cot θ₂)",
+        "Rationalisation identity: 1 / (√3 - 1) = (√3 + 1) / 2",
+        "Rationalisation identity: 1 / (√3 + 1) = (√3 - 1) / 2"
+      ],
+      "workedExamples": [
+        {
+          "question": "From a point on the ground, the angles of elevation of the bottom and the top of a transmission tower fixed at the top of a 20 m high building are 45° and 60° respectively. Find the height of the tower.",
+          "solution": "Let AB be the building of height 20 m, and BC be the transmission tower of height h metres mounted on the building. Let P be the point on the ground at distance x metres from the base of the building A. The angles of elevation are ∠APB = 45° and ∠APC = 60°. In right-angled triangle PAB: tan 45° = AB / AP ⇒ 1 = 20 / x ⇒ x = 20 m. In right-angled triangle PAC: the total height AC = AB + BC = (20 + h) m. Then, tan 60° = AC / AP ⇒ √3 = (20 + h) / x. Substitute x = 20 into the equation: √3 = (20 + h) / 20 ⇒ 20√3 = 20 + h ⇒ h = 20√3 - 20 = 20(√3 - 1) m. Using √3 ≈ 1.732: h = 20(1.732 - 1) = 20 × 0.732 = 14.64 m. Therefore, the height of the transmission tower is 20(√3 - 1) m (or 14.64 m)."
+        }
+      ],
+      "markingTips": [
+        "Clearly declare all variables at the beginning of your solution (e.g., 'Let the height of tower be h and distance be x').",
+        "Separately write down which right triangle you are applying trigonometry to (e.g., 'In right ΔPAB...') before stating the ratio; this earns method marks."
+      ],
+      "elaborate": {
+        "explanation": "When an observer positioned atop a high structure (like a lighthouse or building) views two targets on the ground along the same line, two angles of depression are formed. The target closer to the base always has a larger angle of depression, while the farther target has a smaller angle of depression. By applying alternate interior angles, these become angles of elevation in two right triangles having the same vertical height. Subtracting the horizontal distances gives the distance between the two targets. If the targets are on opposite sides of the structure, their horizontal distances are added instead.",
+        "steps": [
+          "Step 1: Draw the vertical structure (tower/lighthouse/cliff) perpendicular to the horizontal ground.",
+          "Step 2: Draw the horizontal line from the top observation point to properly depict the angles of depression.",
+          "Step 3: Draw lines of sight to both target points and assign the larger angle to the closer point and the smaller angle to the farther point.",
+          "Step 4: Use alternate interior angles to transfer both angles to the ground level inside their respective right triangles.",
+          "Step 5: Apply tan θ in the first right triangle to express the base distance in terms of the vertical height.",
+          "Step 6: Apply tan θ in the second right triangle to express the larger base distance in terms of the vertical height.",
+          "Step 7: Subtract (if points are on the same side) or add (if points are on opposite sides) the two horizontal lengths to find the distance between the points.",
+          "Step 8: Simplify the algebraic expression and rationalise any radical denominator."
+        ],
+        "workedExamples": [
+          {
+            "question": "As observed from the top of a 75 m high lighthouse from the sea-level, the angles of depression of two ships are 30° and 45°. If one ship is exactly behind the other on the same side of the lighthouse, find the distance between the two ships.",
+            "solution": "Let AB be the lighthouse of height 75 m, with A being the top and B being the foot at sea-level. Let C and D be the positions of the two ships on the same side, such that C is closer to B than D. The angles of depression from A are 45° and 30°. By alternate interior angles, ∠ACB = 45° and ∠ADB = 30°. In right triangle ABC: tan 45° = AB / BC ⇒ 1 = 75 / BC ⇒ BC = 75 m. In right triangle ABD: tan 30° = AB / BD ⇒ 1/√3 = 75 / BD ⇒ BD = 75√3 m. The distance between the two ships is CD = BD - BC = 75√3 - 75 = 75(√3 - 1) m. Substituting √3 ≈ 1.732: CD = 75(1.732 - 1) = 75 × 0.732 = 54.9 m. Hence, the distance between the two ships is 75(√3 - 1) m (or 54.9 m)."
+          }
+        ],
+        "commonMistakes": [
+          "Assigning the smaller angle to the closer point; remember that as you approach an object, the angle of elevation increases.",
+          "Subtracting the angles directly (such as attempting to calculate tan(45° - 30°)), which is mathematically invalid.",
+          "Failing to distinguish whether the two observed objects are on the same side of the vertical structure or on opposite sides."
+        ],
+        "quickRevision": [
+          "Closer observation point corresponds to the larger angle of elevation or depression.",
+          "Always formulate two distinct equations from the two right triangles; never combine angles inside one tangent function.",
+          "When objects are on the same side: Distance between objects = Base₂ - Base₁.",
+          "When objects are on opposite sides: Distance between objects = Base₁ + Base₂.",
+          "Express final answers with rationalised denominators and correct units of measurement."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "subjectId": "10-math-basic",
+  "chapter": "Ch 12: Surface Areas and Volumes",
+  "language": "english",
+  "summary": "Chapter 12 covers the calculation of surface areas and volumes of composite solids formed by combining two basic three-dimensional geometric figures such as cubes, cuboids, cylinders, cones, spheres, and hemispheres. It guides students on identifying exposed outer boundaries for surface area versus adding or subtracting capacities for total volume. Mastery of these concepts enables students to solve board exam problems related to everyday objects like toys, capsules, storage containers, and architectural structures.",
+  "topics": [
+    {
+      "title": "Surface Area of a Combination of Solids",
+      "explanation": "In everyday life, many objects are formed by joining two or more standard geometric solids, such as an ice-cream cone topped with a hemisphere or a circus tent formed by a cone atop a cylinder. To find the total surface area of such a combined solid, we do not simply add the total surface areas of the individual shapes. Instead, we add only the surface areas of the faces that remain exposed to the outside, excluding any flat faces that are glued together and hidden inside the joint.",
+      "definitions": [
+        {
+          "term": "Combination of Solids",
+          "meaning": "A three-dimensional object constructed by joining two or more basic geometric shapes such as cubes, cuboids, cylinders, cones, or hemispheres."
+        },
+        {
+          "term": "Curved Surface Area (CSA)",
+          "meaning": "The area of the curved surfaces of a 3D solid, excluding the areas of its flat circular top and base."
+        },
+        {
+          "term": "Total Surface Area (TSA) of a Combined Solid",
+          "meaning": "The sum of all external exposed surface areas of the joined solid that can be seen or touched from the outside."
+        }
+      ],
+      "formulas": [
+        "CSA of Cylinder = 2πrh",
+        "CSA of Cone = πrl, where l = √(r² + h²)",
+        "CSA of Hemisphere = 2πr²",
+        "TSA of Cube = 6a²",
+        "TSA of Toy (Cone mounted on Hemisphere) = CSA of cone + CSA of hemisphere = πrl + 2πr²"
+      ],
+      "workedExamples": [
+        {
+          "question": "Two cubes, each of volume 64 cm³, are joined end to end. Find the surface area of the resulting cuboid.",
+          "solution": "Let the side of each cube be 'a'. Given volume of cube = a³ = 64 cm³, so a = ∛64 = 4 cm. When two identical cubes are joined end to end, the dimensions of the resulting cuboid become: length l = 4 cm + 4 cm = 8 cm, breadth b = 4 cm, and height h = 4 cm. Surface area of the cuboid = 2(lb + bh + hl) = 2(8 × 4 + 4 × 4 + 4 × 8) = 2(32 + 16 + 32) = 2(80) = 160 cm²."
+        },
+        {
+          "question": "A toy is in the form of a cone of radius 3.5 cm mounted on a hemisphere of the same radius. The total height of the toy is 15.5 cm. Find the total surface area of the toy. (Take π = 22/7)",
+          "solution": "Radius of hemisphere and cone (r) = 3.5 cm = 7/2 cm. Height of hemisphere = radius = 3.5 cm. Height of conical part (h) = Total height - height of hemisphere = 15.5 - 3.5 = 12 cm. Slant height of cone (l) = √(r² + h²) = √((3.5)² + 12²) = √(12.25 + 144) = √156.25 = 12.5 cm. Total surface area of toy = CSA of cone + CSA of hemisphere = πrl + 2πr² = πr(l + 2r) = (22/7) × (7/2) × (12.5 + 2 × 3.5) = 11 × (12.5 + 7) = 11 × 19.5 = 214.5 cm²."
+        }
+      ],
+      "markingTips": [
+        "Always state the slant height relation l = √(r² + h²) explicitly before substitution to secure method marks.",
+        "Do not add the circular base area at the junction where solids meet, as it lies on the inside and is not part of the external surface area.",
+        "Always mention the final unit (such as cm² or m²) clearly; omitting the unit results in a deduction of 1/2 mark."
+      ],
+      "elaborate": {
+        "explanation": "When two solids are joined along a common face, the contacting faces are buried within the new body and cease to be part of the outer surface. Therefore, the total surface area equals the sum of the exposed external areas only. For example, for a medicine capsule consisting of a cylinder with hemispherical ends, the surface area is purely the curved surface area of the central cylinder plus twice the curved surface area of a hemisphere (which equals the surface area of a full sphere of the same radius, 4πr²). Visualizing which faces are externally accessible is the primary step before selecting formulas.",
+        "steps": [
+          "Step 1: Identify the constituent solids (such as cone, cylinder, or hemisphere) and list given dimensions (radius r, height h, or edge a).",
+          "Step 2: Calculate auxiliary parameters like the slant height l of a cone using l = √(r² + h²).",
+          "Step 3: Sketch the composite solid and identify exclusively the outer exposed faces.",
+          "Step 4: Formulate the total surface area algebraic equation by summing the exposed curved or flat faces.",
+          "Step 5: Factor out common terms (such as πr) to simplify arithmetic, substitute numerical values, and calculate the answer with proper square units."
+        ],
+        "workedExamples": [
+          {
+            "question": "A medicine capsule is in the shape of a cylinder with two hemispheres stuck to each of its ends. The length of the entire capsule is 14 mm and the diameter of the capsule is 5 mm. Find its surface area. (Take π = 22/7)",
+            "solution": "Diameter of capsule = 5 mm, so radius r = 5/2 mm = 2.5 mm. Height of each hemispherical cap = r = 2.5 mm. Length of cylindrical portion (h) = Total length - 2 × radius = 14 - 2(2.5) = 14 - 5 = 9 mm. Surface area of capsule = CSA of cylinder + 2 × (CSA of hemisphere) = 2πrh + 2 × (2πr²) = 2πr(h + 2r). Substituting the values: Surface area = 2 × (22/7) × (5/2) × [9 + 2(2.5)] = (110/7) × (9 + 5) = (110/7) × 14 = 110 × 2 = 220 mm²."
+          }
+        ],
+        "commonMistakes": [
+          "Adding the circular contact base area πr² into the total surface area formula even though it is sealed inside the joint.",
+          "Using the total height of the combined solid as the height of the cone instead of subtracting the radius of the hemispherical base.",
+          "Confusing the cone's vertical height (h) with its slant height (l) when evaluating the curved surface area πrl."
+        ],
+        "quickRevision": [
+          "Combined Surface Area = Sum of outer exposed faces only.",
+          "Slant height formula: l = √(r² + h²).",
+          "Surface Area of Capsule = CSA of cylinder + 2 × CSA of hemisphere = 2πrh + 4πr²."
+        ]
+      }
+    },
+    {
+      "title": "Surface Area of Solids with Depressions and Cavities",
+      "explanation": "When a cavity or depression is scooped out from a solid (such as carving a hemispherical bowl out of a wooden cube or drilling a conical hole into a cylinder), the volume of the block decreases, but its surface area increases. This occurs because the scooping process exposes a new curved interior boundary. To find the total surface area of such an object, we take the remaining surface of the original solid and add the curved surface area of the hollowed-out depression.",
+      "definitions": [
+        {
+          "term": "Depression or Cavity",
+          "meaning": "A recessed space or hollow formed by cutting away or scooping material out of a solid block."
+        },
+        {
+          "term": "Surmounted Solid",
+          "meaning": "A solid placed squarely on top of another solid such that they share a common contact base."
+        }
+      ],
+      "formulas": [
+        "TSA of Cube with Hemispherical Depression = 6a² - πr² + 2πr² = 6a² + πr²",
+        "TSA of Cube surmounted by a Hemisphere = 6a² - πr² + 2πr² = 6a² + πr²",
+        "TSA of Cylinder scooped out with Hemispheres at both ends = 2πrh + 2(2πr²) = 2πrh + 4πr²"
+      ],
+      "workedExamples": [
+        {
+          "question": "A wooden article was made by scooping out a hemisphere from each end of a solid cylinder. If the height of the cylinder is 10 cm and its base is of radius 3.5 cm, find the total surface area of the article. (Take π = 22/7)",
+          "solution": "Radius r = 3.5 cm = 7/2 cm, height of cylinder h = 10 cm. When hemispheres are scooped out from both ends, the exposed surface consists of the outer curved surface of the cylinder and the inner curved surface of the two hemispherical depressions. Total surface area = CSA of cylinder + 2 × (CSA of hemisphere) = 2πrh + 2 × (2πr²) = 2πr(h + 2r). Substituting values: TSA = 2 × (22/7) × (7/2) × [10 + 2(3.5)] = 22 × [10 + 7] = 22 × 17 = 374 cm²."
+        },
+        {
+          "question": "A hemispherical depression is cut out from one face of a cubical wooden block such that the diameter 'l' of the hemisphere is equal to the edge of the cube. Determine the surface area of the remaining solid.",
+          "solution": "Edge of the cube = l. Radius of the hemisphere r = l/2. Total surface area of the 6 flat faces of the cube = 6l². Scooping the depression removes the flat circular opening of area πr² and exposes an inner curved surface of area 2πr². Total surface area of remaining solid = TSA of cube - Base area of hemisphere + CSA of hemisphere = 6l² - πr² + 2πr² = 6l² + πr². Substituting r = l/2: Surface Area = 6l² + π(l/2)² = 6l² + πl²/4 = (l²/4)(24 + π) square units."
+        }
+      ],
+      "markingTips": [
+        "Remember that cutting or scooping a cavity increases total surface area; never subtract the curved surface area of the cavity.",
+        "Write the expression showing the loss of the flat circular base and the gain of the curved bowl: (6a² - πr² + 2πr² = 6a² + πr²) to get full formula marks."
+      ],
+      "elaborate": {
+        "explanation": "A common point of confusion is why carving a hole creates more surface area. Surface area measures the total surface that can be touched or painted. When a carpenter hollows out a hemisphere from a cube face, paint is now required for five untouched cube faces, the remaining flat border of the top face, and the newly created inner bowl-shaped face. Mathematically, the top face area is (a² - πr²), and the inner curved surface added is 2πr². Summing all faces gives 5a² + (a² - πr²) + 2πr² = 6a² + πr². Exactly the same formula applies when a hemisphere is placed on top of a cube face.",
+        "steps": [
+          "Step 1: Write down the total surface area of the intact original solid shape.",
+          "Step 2: Identify the circular face where the cutting takes place (area = πr²) and subtract it from the flat surface area.",
+          "Step 3: Identify the curved surface area of the hollow cavity created (e.g., 2πr² for a hemisphere or πrl for a cone) and add it to the expression.",
+          "Step 4: Simplify the algebraic expression before inserting numeric values.",
+          "Step 5: Substitute the given parameters, compute the final value, and append the appropriate unit (cm²)."
+        ],
+        "workedExamples": [
+          {
+            "question": "A decorative block is made of two solids: a cube and a hemisphere. The base of the block is a cube with edge 5 cm, and the hemisphere fixed on the top has a diameter of 4.2 cm. Find the total surface area of the block. (Take π = 22/7)",
+            "solution": "Edge of cube a = 5 cm. Total surface area of cube = 6a² = 6 × 5² = 6 × 25 = 150 cm². Diameter of hemisphere = 4.2 cm, so radius r = 2.1 cm. The base of the hemisphere covers a circular region of the top face. Total surface area of decorative block = TSA of cube - Area of circular base + CSA of hemisphere = 6a² - πr² + 2πr² = 6a² + πr² = 150 + (22/7) × (2.1)² = 150 + (22/7) × 4.41 = 150 + 22 × 0.63 = 150 + 13.86 = 163.86 cm²."
+          }
+        ],
+        "commonMistakes": [
+          "Subtracting the curved surface area of the scooped hollow because of the word 'removed' or 'cut out'.",
+          "Omitting to subtract the flat circular top area (πr²) that no longer exists after the hole is made.",
+          "Taking the cube's edge as the radius rather than dividing by 2 when the hemisphere fits across the face."
+        ],
+        "quickRevision": [
+          "Surface area of Cube with hemispherical cavity = 6a² + πr².",
+          "Hollowing out decreases volume but always increases total surface area.",
+          "Cylinder hollowed with two hemispheres: TSA = 2πrh + 4πr²."
+        ]
+      }
+    },
+    {
+      "title": "Volume of a Combination of Solids",
+      "explanation": "The volume of a solid represents the amount of three-dimensional space it encloses or its internal carrying capacity. Unlike surface area calculations where boundary interfaces require special attention, volume is strictly additive and subtractive. When two or more solids are combined into a composite object, the total volume is simply the sum of the volumes of each component. Conversely, when a cavity is hollowed out, the remaining volume is found by subtracting the volume of the scooped-out shape from the original volume.",
+      "definitions": [
+        {
+          "term": "Volume",
+          "meaning": "The measure of 3D space occupied by a closed solid object, expressed in cubic units (cm³, m³)."
+        },
+        {
+          "term": "Capacity",
+          "meaning": "The maximum volume of a liquid or fluid substance that a vessel can hold (1 litre = 1000 cm³, 1 m³ = 1000 litres)."
+        }
+      ],
+      "formulas": [
+        "Volume of Cuboid = l × b × h",
+        "Volume of Cube = a³",
+        "Volume of Cylinder = πr²h",
+        "Volume of Cone = (1/3)πr²h",
+        "Volume of Sphere = (4/3)πr³",
+        "Volume of Hemisphere = (2/3)πr³",
+        "Total Combined Volume = Volume of Solid 1 + Volume of Solid 2",
+        "Remaining Volume = Volume of Original Solid - Volume of Scooped Solid"
+      ],
+      "workedExamples": [
+        {
+          "question": "A solid toy is in the form of a hemisphere surmounted by a right circular cone. The height of the cone is 2 cm, and the diameter of the base is 4 cm. Determine the volume of the toy. (Take π = 3.14)",
+          "solution": "Diameter = 4 cm, so radius r = 2 cm. Height of the cone h = 2 cm. Total volume of the toy = Volume of hemisphere + Volume of cone = (2/3)πr³ + (1/3)πr²h = (1/3)πr²(2r + h). Substituting the given values: Volume = (1/3) × 3.14 × 2² × [2(2) + 2] = (1/3) × 3.14 × 4 × [4 + 2] = (1/3) × 3.14 × 4 × 6 = 3.14 × 4 × 2 = 25.12 cm³."
+        },
+        {
+          "question": "A solid iron pole consists of a cylinder of height 220 cm and base diameter 24 cm, which is surmounted by another cylinder of height 60 cm and radius 8 cm. Find the mass of the pole, given that 1 cm³ of iron has approximately 8 g mass. (Take π = 3.14)",
+          "solution": "For lower cylinder: Radius R = 24/2 = 12 cm, Height H = 220 cm. Volume of lower cylinder = πR²H = π × 12² × 220 = π × 144 × 220 = 31680π cm³. For upper cylinder: Radius r = 8 cm, Height h = 60 cm. Volume of upper cylinder = πr²h = π × 8² × 60 = π × 64 × 60 = 3840π cm³. Total volume of pole = 31680π + 3840π = 35520π cm³. Using π = 3.14: Total volume = 35520 × 3.14 = 111532.8 cm³. Mass of pole = Volume × density = 111532.8 × 8 g = 892262.4 g = 892.26 kg."
+        }
+      ],
+      "markingTips": [
+        "Write the separate volume formula for each constituent shape before substituting numerical values.",
+        "When a specific value of π (like 3.14) is prescribed in the problem, using 22/7 will cause slight numerical variance and may lose marks.",
+        "When converting the final mass from grams to kilograms, divide by 1000 and explicitly write the unit 'kg'."
+      ],
+      "elaborate": {
+        "explanation": "Volume calculations are simpler conceptually than surface area calculations because the joining surface between solids does not affect total capacity. Whether a cone sits on top of a cylinder or a hemisphere is attached to a cylinder, the combined volume is always the algebraic sum of the separate volumes. If a cavity is cut out, the missing volume is directly subtracted. In practical problems involving capacity and mass, students must ensure consistent units across dimensions and accurately apply metric conversions such as 1 m³ = 1000 litres and 1 litre = 1000 cm³.",
+        "steps": [
+          "Step 1: Break down the given composite solid into its basic geometric parts (e.g., cone, cylinder, hemisphere).",
+          "Step 2: List the radius and vertical height for each part separately, taking care not to mix up radii if they differ.",
+          "Step 3: Decide whether the operation requires addition (joined solids) or subtraction (cavities removed).",
+          "Step 4: Pull common factors such as π or r² out of the sum to make calculation straightforward.",
+          "Step 5: Substitute the numerical values and the given value of π (22/7 or 3.14).",
+          "Step 6: Convert the calculated cubic volume into mass or litres if the question requests it."
+        ],
+        "workedExamples": [
+          {
+            "question": "A gulab jamun contains sugar syrup up to about 30% of its volume. Find approximately how much syrup would be found in 45 gulab jamuns, each shaped like a cylinder with two hemispherical ends with length 5 cm and diameter 2.8 cm. (Take π = 22/7)",
+            "solution": "Diameter = 2.8 cm, so radius r = 1.4 cm. Total length of gulab jamun = 5 cm. Length of cylindrical part h = 5 - 2(1.4) = 5 - 2.8 = 2.2 cm. Volume of 1 gulab jamun = Volume of cylinder + 2 × (Volume of hemisphere) = πr²h + 2 × ((2/3)πr³) = πr²(h + 4r/3) = (22/7) × (1.4)² × [2.2 + (4 × 1.4)/3] = (22/7) × 1.96 × [2.2 + 5.6/3] = 22 × 0.28 × [(6.6 + 5.6)/3] = 6.16 × [12.2/3] = 75.152 / 3 = 25.05 cm³. Volume of 45 gulab jamuns = 45 × 25.05 = 1127.25 cm³. Volume of sugar syrup = 30% of total volume = (30/100) × 1127.25 ≈ 338.18 cm³ ≈ 338 cm³."
+          }
+        ],
+        "commonMistakes": [
+          "Using the slant height l instead of vertical height h in the cone volume formula (1/3)πr²h.",
+          "Forgetting to multiply the single item's volume by the total count (e.g., missing the factor of 45 in the gulab jamun problem).",
+          "Confusing capacity units: assuming 1 m³ = 100 litres instead of the correct 1000 litres."
+        ],
+        "quickRevision": [
+          "Volume is strictly additive: Total Volume = V₁ + V₂.",
+          "Scooped solid volume: Remaining Volume = V_original - V_scooped.",
+          "Cone volume is exactly one-third of cylinder volume with matching radius and height: V = (1/3)πr²h.",
+          "Conversion factor: 1 litre = 1000 cm³ and 1 m³ = 1000 litres."
+        ]
+      }
+    }
+  ]
+}

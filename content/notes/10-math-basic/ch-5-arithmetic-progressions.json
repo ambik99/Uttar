@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "subjectId": "10-math-basic",
+  "chapter": "Ch 5: Arithmetic Progressions",
+  "language": "english",
+  "summary": "Chapter 5 introduces Arithmetic Progressions (AP), which are sequences of numbers where consecutive terms differ by a constant value called the common difference. Students learn how to identify an AP, determine its general or nth term, and compute the sum of its first n terms. These concepts provide practical algebraic tools to solve real-world problems involving uniform increments or patterns.",
+  "topics": [
+    {
+      "title": "Introduction to Arithmetic Progressions",
+      "explanation": "An arithmetic progression is a sequence of numbers in which each term is obtained by adding a fixed number to the preceding term, except the first term. This constant value is known as the common difference and can be positive, negative, or zero. An AP can be finite, ending at a definite term, or infinite, continuing without an end.",
+      "definitions": [
+        {
+          "term": "Arithmetic Progression (AP)",
+          "meaning": "A list of numbers in which each term is obtained by adding a fixed number to the preceding term, except the first term."
+        },
+        {
+          "term": "First Term (a)",
+          "meaning": "The initial number with which an arithmetic progression begins, denoted by 'a' or 'a₁'."
+        },
+        {
+          "term": "Common Difference (d)",
+          "meaning": "The fixed number added to each term to get the succeeding term, calculated as d = aₖ₊₁ - aₖ."
+        },
+        {
+          "term": "Finite AP",
+          "meaning": "An arithmetic progression that contains a limited number of terms and possesses a definite last term."
+        },
+        {
+          "term": "Infinite AP",
+          "meaning": "An arithmetic progression that contains endlessly many terms and does not have a last term."
+        }
+      ],
+      "formulas": [
+        "General form of an AP: a, a + d, a + 2d, a + 3d, ...",
+        "Common difference: d = aₖ₊₁ - aₖ = a₂ - a₁ = a₃ - a₂"
+      ],
+      "workedExamples": [
+        {
+          "question": "Write the first four terms of an AP when the first term a = 10 and the common difference d = 10.",
+          "solution": "Given: a = 10 and d = 10. The terms are obtained by adding d successively: First term (a₁) = 10. Second term (a₂) = a₁ + d = 10 + 10 = 20. Third term (a₃) = a₂ + d = 20 + 10 = 30. Fourth term (a₄) = a₃ + d = 30 + 10 = 40. Therefore, the first four terms are 10, 20, 30, and 40."
+        },
+        {
+          "question": "Check whether the list of numbers 2, 4, 8, 16 forms an AP. If it forms an AP, find the common difference.",
+          "solution": "Let the terms be a₁ = 2, a₂ = 4, a₃ = 8, a₄ = 16. Calculate consecutive differences: a₂ - a₁ = 4 - 2 = 2. a₃ - a₂ = 8 - 4 = 4. Since a₂ - a₁ ≠ a₃ - a₂, the difference between consecutive terms is not constant. Therefore, the given list does not form an AP."
+        }
+      ],
+      "markingTips": [
+        "Always calculate at least two consecutive differences (a₂ - a₁ and a₃ - a₂) before declaring that a sequence is an AP.",
+        "Remember that the common difference 'd' can be negative, zero, or positive; do not drop the negative sign when subtracting negative terms."
+      ],
+      "elaborate": {
+        "explanation": "To determine whether any given sequence represents an arithmetic progression, one must verify that the difference between every pair of consecutive terms remains identical throughout the sequence. The general representation a, a + d, a + 2d, a + 3d, ... provides an algebraic way to set up equations when consecutive terms are unknown. Recognizing patterns and identifying both 'a' and 'd' form the essential foundation for solving all problems in this chapter.",
+        "steps": [
+          "Identify the given sequence of terms: a₁, a₂, a₃, a₄, ...",
+          "Compute the difference between the second and first term: d₁ = a₂ - a₁.",
+          "Compute the difference between the third and second term: d₂ = a₃ - a₂.",
+          "Compare the differences: if d₁ = d₂ = d, conclude that the sequence forms an AP with common difference d. Otherwise, it is not an AP.",
+          "If writing terms from given 'a' and 'd', obtain terms successively by adding 'd' to the previous term."
+        ],
+        "workedExamples": [
+          {
+            "question": "For the AP: 3/2, 1/2, -1/2, -3/2, ..., write the first term 'a' and the common difference 'd'.",
+            "solution": "The first term is the initial number of the list: a = 3/2. The common difference is given by d = a₂ - a₁ = 1/2 - 3/2 = (1 - 3)/2 = -2/2 = -1. Therefore, first term a = 3/2 and common difference d = -1."
+          },
+          {
+            "question": "Find the values of k for which 2k + 1, 3k + 3, and 5k - 1 are three consecutive terms of an AP.",
+            "solution": "If three terms x, y, z are in AP, then y - x = z - y, or 2y = x + z. Here, x = 2k + 1, y = 3k + 3, and z = 5k - 1. So, 2(3k + 3) = (2k + 1) + (5k - 1). Expanding both sides gives 6k + 6 = 7k + 0. Rearranging terms: 7k - 6k = 6, which gives k = 6. Thus, the value of k is 6."
+          }
+        ],
+        "commonMistakes": [
+          "Calculating common difference as a₁ - a₂ instead of a₂ - a₁, which reverses the sign of d.",
+          "Assuming a sequence is an AP after checking only one difference a₂ - a₁ without verifying a₃ - a₂."
+        ],
+        "quickRevision": [
+          "An AP is defined by first term 'a' and common difference 'd'.",
+          "The common difference d = aₙ - aₙ₋₁ can be positive, negative, or zero.",
+          "If the difference between consecutive terms is not constant, the sequence is not an AP.",
+          "Three numbers x, y, z are in AP if and only if 2y = x + z."
+        ]
+      }
+    },
+    {
+      "title": "nth Term of an Arithmetic Progression",
+      "explanation": "The nth term, denoted by aₙ, represents the term at position n in an AP. It is also referred to as the general term of the progression. Using the formula aₙ = a + (n - 1)d, any term can be found directly without listing all preceding terms, provided the first term, common difference, and position n are known.",
+      "definitions": [
+        {
+          "term": "General Term (aₙ)",
+          "meaning": "The formulaic representation of the term at position n in an AP, given by aₙ = a + (n - 1)d."
+        },
+        {
+          "term": "Term Number (n)",
+          "meaning": "A natural number (positive integer: 1, 2, 3, ...) indicating the rank or position of a term in the sequence."
+        },
+        {
+          "term": "Last Term (l)",
+          "meaning": "The final term of a finite AP containing n terms, such that l = aₙ = a + (n - 1)d."
+        }
+      ],
+      "formulas": [
+        "nth term from the beginning: aₙ = a + (n - 1)d",
+        "Last term of an AP: l = a + (n - 1)d",
+        "nth term from the end: aₙ' = l - (n - 1)d"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the 10th term of the AP: 2, 7, 12, ...",
+          "solution": "Here, the first term a = 2. Common difference d = 7 - 2 = 5. We need to find the 10th term, so n = 10. Using the formula: aₙ = a + (n - 1)d, substitute the values: a₁₀ = 2 + (10 - 1) × 5 = 2 + 9 × 5 = 2 + 45 = 47. Hence, the 10th term is 47."
+        },
+        {
+          "question": "Which term of the AP: 21, 18, 15, ... is -81?",
+          "solution": "Given AP: 21, 18, 15, ... First term a = 21, common difference d = 18 - 21 = -3. Let the nth term be -81, so aₙ = -81. Using aₙ = a + (n - 1)d: -81 = 21 + (n - 1)(-3). Subtract 21 from both sides: -81 - 21 = -3(n - 1) → -102 = -3(n - 1). Divide by -3: n - 1 = -102 / -3 = 34. Therefore, n = 34 + 1 = 35. Since n is a positive integer, the 35th term is -81."
+        }
+      ],
+      "markingTips": [
+        "Always state the formula aₙ = a + (n - 1)d clearly before substituting numerical values to gain method marks.",
+        "When determining whether a number is a term of an AP, explicitly conclude by checking if n is a natural number (positive integer)."
+      ],
+      "elaborate": {
+        "explanation": "The formula aₙ = a + (n - 1)d contains four variables: aₙ, a, n, and d. If any three of these variables are given, the fourth can be determined algebraically. Many board examination problems involve two unknown quantities (typically a and d), requiring the student to set up a pair of linear equations from two given conditions and solve them simultaneously using elimination or substitution.",
+        "steps": [
+          "Identify the given values among a, d, n, and aₙ from the problem statement.",
+          "If two terms are specified (e.g., 3rd term and 7th term), set up two linear equations using aₙ = a + (n - 1)d.",
+          "Solve the two simultaneous equations to determine the unknown values of a and d.",
+          "Substitute the values into the required expression (such as finding another term or testing if a given value belongs to the sequence).",
+          "Verify that any calculated value of n is a positive integer, because term positions cannot be negative or fractional."
+        ],
+        "workedExamples": [
+          {
+            "question": "Determine the AP whose 3rd term is 5 and the 7th term is 9.",
+            "solution": "Let the first term be 'a' and the common difference be 'd'. Using aₙ = a + (n - 1)d: For the 3rd term (n = 3): a₃ = a + (3 - 1)d = a + 2d = 5 ... (Equation 1). For the 7th term (n = 7): a₇ = a + (7 - 1)d = a + 6d = 9 ... (Equation 2). Subtract Equation 1 from Equation 2: (a + 6d) - (a + 2d) = 9 - 5 → 4d = 4 → d = 1. Substitute d = 1 into Equation 1: a + 2(1) = 5 → a + 2 = 5 → a = 3. Thus, the AP is a, a + d, a + 2d, ... which gives 3, 4, 5, 6, 7, ..."
+          },
+          {
+            "question": "Check whether 301 is a term of the list of numbers: 5, 11, 17, 23, ...",
+            "solution": "Here, a = 5 and d = 11 - 5 = 6. Suppose 301 is the nth term of this AP. Then aₙ = 301. Using aₙ = a + (n - 1)d: 301 = 5 + (n - 1) × 6. 301 - 5 = 6(n - 1) → 296 = 6(n - 1). n - 1 = 296 / 6 = 148 / 3. n = 148/3 + 1 = 151/3 = 50 1/3. But n must be a positive integer, and 151/3 is a fraction. Therefore, 301 is not a term of the given sequence."
+          }
+        ],
+        "commonMistakes": [
+          "Writing (n + 1) instead of (n - 1) in the formula.",
+          "Missing brackets when multiplying by a negative common difference, writing a + n - 1 × -3 instead of a + (n - 1)(-3).",
+          "Accepting a fractional or negative answer for n when checking if a number belongs to an AP."
+        ],
+        "quickRevision": [
+          "The nth term formula is aₙ = a + (n - 1)d.",
+          "The position index 'n' must always be a natural number (n ∈ {1, 2, 3, ...}).",
+          "The last term l is equal to aₙ when the AP has n terms.",
+          "The nth term from the end of a finite AP is l - (n - 1)d."
+        ]
+      }
+    },
+    {
+      "title": "Sum of First n Terms of an Arithmetic Progression",
+      "explanation": "The sum of the first n terms of an arithmetic progression is denoted by Sₙ. It represents the total obtained by adding all terms from the first term up to the nth term. This sum can be evaluated using the first term, common difference, and the number of terms, or more compactly using the first and last terms of the sequence.",
+      "definitions": [
+        {
+          "term": "Sum of First n Terms (Sₙ)",
+          "meaning": "The algebraic sum of the initial n terms of an arithmetic progression: Sₙ = a₁ + a₂ + a₃ + ... + aₙ."
+        },
+        {
+          "term": "Relationship between aₙ and Sₙ",
+          "meaning": "The nth term of an AP is the difference between the sum of the first n terms and the sum of the first (n - 1) terms: aₙ = Sₙ - Sₙ₋₁ for n > 1."
+        }
+      ],
+      "formulas": [
+        "Sₙ = (n / 2) × [2a + (n - 1)d]",
+        "Sₙ = (n / 2) × [a + l], where l is the last term aₙ",
+        "aₙ = Sₙ - Sₙ₋₁",
+        "Sum of first n positive integers: Sₙ = [n(n + 1)] / 2"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the sum of the first 22 terms of the AP: 8, 3, -2, ...",
+          "solution": "Here, first term a = 8, common difference d = 3 - 8 = -5, and number of terms n = 22. Using the formula Sₙ = (n / 2)[2a + (n - 1)d]: S₂₂ = (22 / 2)[2(8) + (22 - 1)(-5)] = 11[16 + 21(-5)] = 11[16 - 105] = 11[-89] = -979. Therefore, the sum of the first 22 terms is -979."
+        },
+        {
+          "question": "Find the sum: 34 + 32 + 30 + ... + 10.",
+          "solution": "Here, the terms form an AP with a = 34, d = 32 - 34 = -2, and last term l = aₙ = 10. First find n using aₙ = a + (n - 1)d: 10 = 34 + (n - 1)(-2) → 10 - 34 = -2(n - 1) → -24 = -2(n - 1) → n - 1 = 12 → n = 13. Now, find the sum using Sₙ = (n / 2)(a + l): S₁₃ = (13 / 2)(34 + 10) = (13 / 2)(44) = 13 × 22 = 286. Therefore, the sum is 286."
+        }
+      ],
+      "markingTips": [
+        "When the last term is known, use Sₙ = (n / 2)(a + l) directly to save calculation time and minimize computational slips.",
+        "Ensure that 'n' is calculated first using aₙ before calculating Sₙ if the total number of terms is not explicitly mentioned."
+      ],
+      "elaborate": {
+        "explanation": "Finding the sum of an arithmetic series is a central theme in Class 10 board examinations. Questions often provide the sum formula in terms of n (such as Sₙ = 3n² + 5n) and ask for the nth term, first term, or common difference. Using the fundamental relation aₙ = Sₙ - Sₙ₋₁, students can find the general term directly, or find S₁ to obtain a₁ and S₂ to obtain a₁ + a₂, from which common difference d = a₂ - a₁ is determined.",
+        "steps": [
+          "Read the problem to identify which values are given: a, d, n, l, or Sₙ.",
+          "If the last term is given but n is unknown, first apply aₙ = a + (n - 1)d to solve for n.",
+          "Select the suitable sum formula: use Sₙ = (n / 2)[a + l] if the last term is known, or Sₙ = (n / 2)[2a + (n - 1)d] if d is known.",
+          "Substitute the values into the formula and evaluate carefully, maintaining proper sign conventions.",
+          "If Sₙ is given as an algebraic expression in n, evaluate S₁ to find a = a₁, and calculate a₂ = S₂ - S₁ to find d = a₂ - a₁."
+        ],
+        "workedExamples": [
+          {
+            "question": "If the sum of the first 14 terms of an AP is 1050 and its first term is 10, find the 20th term.",
+            "solution": "Given: n = 14, S₁₄ = 1050, and a = 10. Using Sₙ = (n / 2)[2a + (n - 1)d]: 1050 = (14 / 2)[2(10) + (14 - 1)d] → 1050 = 7[20 + 13d]. Divide both sides by 7: 1050 / 7 = 20 + 13d → 150 = 20 + 13d. 13d = 150 - 20 = 130 → d = 130 / 13 = 10. Now, find the 20th term using aₙ = a + (n - 1)d: a₂₀ = a + (20 - 1)d = 10 + 19(10) = 10 + 190 = 200. Hence, the 20th term is 200."
+          },
+          {
+            "question": "In an AP, if Sₙ = 3n² + 5n, find the nth term and the 15th term.",
+            "solution": "Given Sₙ = 3n² + 5n. Put n = 1: S₁ = 3(1)² + 5(1) = 3 + 5 = 8. So the first term a₁ = S₁ = 8. Put n = 2: S₂ = 3(2)² + 5(2) = 3(4) + 10 = 12 + 10 = 22. Since S₂ = a₁ + a₂, we have a₂ = S₂ - S₁ = 22 - 8 = 14. The common difference d = a₂ - a₁ = 14 - 8 = 6. The nth term is: aₙ = a + (n - 1)d = 8 + (n - 1)6 = 8 + 6n - 6 = 6n + 2. To find the 15th term, substitute n = 15: a₁₅ = 6(15) + 2 = 90 + 2 = 92. Hence, the nth term is 6n + 2 and the 15th term is 92."
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting the factor 2 in front of 'a' in the bracket, incorrectly writing (n / 2)[a + (n - 1)d].",
+          "Assuming S₁ is the common difference instead of the first term a₁.",
+          "Dividing n by 2 too early when n is an odd number, which introduces avoidable fractions."
+        ],
+        "quickRevision": [
+          "Sum formula with 'd': Sₙ = (n / 2)[2a + (n - 1)d].",
+          "Sum formula with 'l': Sₙ = (n / 2)[a + l].",
+          "Key identity connecting term and sum: aₙ = Sₙ - Sₙ₋₁ for n > 1, with a₁ = S₁.",
+          "Sum of the first n positive integers is given by Sₙ = n(n + 1)/2."
+        ]
+      }
+    }
+  ]
+}

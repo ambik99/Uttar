@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "subjectId": "10-math-basic",
+  "chapter": "Ch 10: Circles",
+  "language": "english",
+  "summary": "This chapter covers the geometric properties of tangents to a circle in accordance with the Class 10 CBSE syllabus. It introduces the tangent at a point of contact and proves that the radius is perpendicular to the tangent at this point (Theorem 10.1). It further establishes that the lengths of tangents drawn from an external point to a circle are equal (Theorem 10.2) and applies these principles to solve geometric proofs and numerical problems involving circumscribing polygons.",
+  "topics": [
+    {
+      "title": "Tangent to a Circle and Point of Contact",
+      "explanation": "A tangent to a circle is a straight line that touches the circle at exactly one point. Unlike a secant, which cuts through a circle at two distinct points, a tangent meets the circle's boundary without entering its interior. The single common point between the tangent and the circle is called the point of contact. Theorem 10.1 states that the tangent at any point of a circle is perpendicular to the radius through the point of contact. Because the perpendicular line segment represents the shortest distance from the centre of the circle to the tangent line, this theorem creates a right-angled triangle between the centre, the point of contact, and any external point on the tangent.",
+      "definitions": [
+        {
+          "term": "Secant",
+          "meaning": "A straight line that intersects a circle at two distinct points."
+        },
+        {
+          "term": "Tangent to a Circle",
+          "meaning": "A straight line that touches the circle at exactly one unique point."
+        },
+        {
+          "term": "Point of Contact",
+          "meaning": "The specific point where a tangent touches the boundary of the circle."
+        }
+      ],
+      "formulas": [
+        "OP ⊥ PT at the point of contact P",
+        "OT² = OP² + PT² (in right-angled △OPT, where OP is radius r, PT is tangent length, and OT is the distance from centre O to external point T)"
+      ],
+      "workedExamples": [
+        {
+          "question": "A tangent PQ at a point P of a circle of radius 5 cm meets a line through the centre O at a point Q such that OQ = 12 cm. Find the length of PQ.",
+          "solution": "Step 1: By Theorem 10.1, the radius OP is perpendicular to the tangent PQ at the point of contact P. Hence, ∠OPQ = 90°. Step 2: Apply Pythagoras theorem in right △OPQ: OQ² = OP² + PQ². Step 3: Substitute the known values: 12² = 5² + PQ² ⇒ 144 = 25 + PQ². Step 4: Solve for PQ: PQ² = 144 - 25 = 119 ⇒ PQ = √119 cm."
+        }
+      ],
+      "markingTips": [
+        "Always state the justification 'radius is perpendicular to the tangent at the point of contact' to earn the method mark before applying Pythagoras theorem.",
+        "Ensure OT is identified as the hypotenuse; never treat the tangent segment PT as the hypotenuse."
+      ],
+      "elaborate": {
+        "explanation": "The proof of Theorem 10.1 is conceptual. Take any point Q on the tangent line other than the point of contact P. Since the tangent touches the circle at only one point, Q must lie outside the circle. Thus, the segment joining the centre O to Q is longer than the radius OP (OQ > OP). Because this holds true for every point on the tangent line except P, OP is the shortest distance from the centre O to the line. In geometry, the shortest distance from a given point to a line is the perpendicular distance. Therefore, OP is perpendicular to the tangent line at P.",
+        "steps": [
+          "Step 1: Identify the point of contact P and draw the radius OP to that point.",
+          "Step 2: Mark ∠OPT = 90° using Theorem 10.1.",
+          "Step 3: Identify the right-angled triangle △OPT and determine which side is the hypotenuse (the line joining the centre to the exterior point).",
+          "Step 4: Formulate the Pythagoras equation: OT² = OP² + PT².",
+          "Step 5: Substitute the given numerical values and solve for the unknown length."
+        ],
+        "workedExamples": [
+          {
+            "question": "Two concentric circles are of radii 5 cm and 3 cm. Find the length of the chord of the larger circle which touches the smaller circle.",
+            "solution": "Step 1: Let O be the common centre of the concentric circles. Let AB be a chord of the larger circle that touches the smaller circle at point P. Step 2: Since AB is a tangent to the inner circle at P, the inner radius OP is perpendicular to AB (OP ⊥ AB). Here, OP = 3 cm and OA = 5 cm. Step 3: A perpendicular drawn from the centre of a circle to a chord bisects the chord. Therefore, AP = PB. Step 4: Apply Pythagoras theorem in right-angled △OPA: OA² = OP² + AP² ⇒ 5² = 3² + AP² ⇒ 25 = 9 + AP² ⇒ AP² = 16 ⇒ AP = 4 cm. Step 5: Calculate the full chord length: AB = 2 × AP = 2 × 4 = 8 cm. Thus, the length of the chord is 8 cm."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing the chord of the larger circle with its diameter.",
+          "Forgetting to double the segment AP to find the total chord length AB, leaving the answer incomplete as 4 cm instead of 8 cm."
+        ],
+        "quickRevision": [
+          "A circle can have infinitely many tangents, but only one tangent passes through a single specific point on the circle.",
+          "Tangent ⊥ Radius at the point of contact (∠OPT = 90°).",
+          "There is no tangent to a circle passing through a point lying inside the circle."
+        ]
+      }
+    },
+    {
+      "title": "Number of Tangents from a Point and Lengths of Tangents",
+      "explanation": "The number of tangents that can be drawn to a circle depends entirely on the location of the point with respect to the circle. If the point lies inside the circle, zero tangents can be drawn. If the point lies on the circumference, exactly one tangent can be drawn. If the point lies outside the circle, exactly two tangents can be drawn. Theorem 10.2 establishes that the lengths of tangents drawn from an external point to a circle are equal. Furthermore, the line segment joining the external point to the centre of the circle acts as an axis of symmetry: it bisects the angle between the two tangents and also bisects the angle subtended by the radii at the centre.",
+      "definitions": [
+        {
+          "term": "Length of a Tangent",
+          "meaning": "The length of the line segment between the external point and the point of contact on the circle."
+        },
+        {
+          "term": "External Point",
+          "meaning": "A point situated outside the circle whose distance from the centre is strictly greater than the circle's radius."
+        }
+      ],
+      "formulas": [
+        "PA = PB (lengths of tangents from external point P to points of contact A and B)",
+        "∠APB + ∠AOB = 180° (the angle between two tangents and the angle subtended by radii at the centre are supplementary)",
+        "∠APO = ∠BPO = ½ ∠APB",
+        "∠AOP = ∠BOP = ½ ∠AOB"
+      ],
+      "workedExamples": [
+        {
+          "question": "If tangents PA and PB from a point P to a circle with centre O are inclined to each other at an angle of 80°, find ∠POA.",
+          "solution": "Step 1: Since radius is perpendicular to the tangent at the point of contact, OA ⊥ PA and OB ⊥ PB. Therefore, ∠OAP = 90° and ∠OBP = 90°. Step 2: In quadrilateral OAPB, the sum of interior angles is 360°: ∠APB + ∠AOB + ∠OAP + ∠OBP = 360° ⇒ 80° + ∠AOB + 90° + 90° = 360° ⇒ ∠AOB = 100°. Step 3: △OAP is congruent to △OBP by RHS congruence, so OP bisects ∠AOB (∠POA = ∠POB). Step 4: ∠POA = ½ × ∠AOB = ½ × 100° = 50°."
+        }
+      ],
+      "markingTips": [
+        "State Theorem 10.2 explicitly: 'The lengths of tangents drawn from an external point to a circle are equal' whenever using PA = PB in a step.",
+        "In angle-chasing questions, show the step demonstrating that ∠OAP = 90° and ∠OBP = 90° before applying the angle sum of a quadrilateral."
+      ],
+      "elaborate": {
+        "explanation": "Theorem 10.2 is proved using the RHS congruence criterion. Let P be an external point to a circle with centre O, and let PA and PB be the two tangents touching the circle at A and B. Join OA, OB, and OP. In △OAP and △OBP: OA = OB (radii of the same circle), OP = OP (common hypotenuse), and ∠OAP = ∠OBP = 90° (Theorem 10.1). By RHS congruence, △OAP ≅ △OBP. By Corresponding Parts of Congruent Triangles (CPCTC), PA = PB. As a direct consequence, ∠OPA = ∠OPB and ∠AOP = ∠BOP, proving that OP bisects both ∠APB and ∠AOB.",
+        "steps": [
+          "Step 1: Identify the external point P and the two points of contact A and B.",
+          "Step 2: Draw the radii OA and OB, and the line segment OP.",
+          "Step 3: Apply Theorem 10.1 to establish ∠OAP = 90° and ∠OBP = 90°.",
+          "Step 4: Use PA = PB (Theorem 10.2) or RHS congruence to relate lengths and angles.",
+          "Step 5: Apply quadrilateral angle sum or right-triangle trigonometry as required by the problem."
+        ],
+        "workedExamples": [
+          {
+            "question": "Prove that the angle between the two tangents drawn from an external point to a circle is supplementary to the angle subtended by the line-segment joining the points of contact at the centre.",
+            "solution": "Step 1: Let P be an external point and let PA and PB be tangents touching the circle with centre O at points A and B respectively. Step 2: Since tangent is perpendicular to the radius at the point of contact, OA ⊥ PA and OB ⊥ PB, which gives ∠OAP = 90° and ∠OBP = 90°. Step 3: In quadrilateral OAPB, the sum of all four interior angles is 360°: ∠APB + ∠AOB + ∠OAP + ∠OBP = 360°. Step 4: Substitute the right angles: ∠APB + ∠AOB + 90° + 90° = 360° ⇒ ∠APB + ∠AOB + 180° = 360° ⇒ ∠APB + ∠AOB = 180°. Hence, ∠APB and ∠AOB are supplementary."
+          }
+        ],
+        "commonMistakes": [
+          "Assuming tangents drawn from two different points are equal without verification.",
+          "Confusing the angle between the tangents (∠APB) with the angle subtended at the centre (∠AOB) or stating they are equal instead of supplementary."
+        ],
+        "quickRevision": [
+          "From an internal point: 0 tangents; from a point on the circle: 1 tangent; from an external point: 2 tangents.",
+          "Lengths of tangents from an external point are equal: PA = PB.",
+          "In quadrilateral OAPB: ∠APB + ∠AOB = 180°."
+        ]
+      }
+    },
+    {
+      "title": "Properties of Circumscribing Quadrilaterals and Polygons",
+      "explanation": "When a polygon is drawn such that all its sides touch a circle, the polygon is said to circumscribe the circle, and the circle is inscribed within the polygon. In a quadrilateral ABCD circumscribing a circle, each vertex acts as an external point from which two equal tangent segments extend to the points of contact. By writing the equality of tangent segments from each vertex and adding them together, a fundamental relation is established: the sum of one pair of opposite sides equals the sum of the other pair of opposite sides (AB + CD = AD + BC). This property provides an efficient method to compute missing side lengths and to prove that any parallelogram circumscribing a circle must be a rhombus.",
+      "definitions": [
+        {
+          "term": "Circumscribed Polygon",
+          "meaning": "A polygon whose sides are all tangent to an inner inscribed circle."
+        },
+        {
+          "term": "Inscribed Circle",
+          "meaning": "A circle that lies completely inside a polygon and touches each of its sides at exactly one point."
+        }
+      ],
+      "formulas": [
+        "AB + CD = AD + BC (for any quadrilateral ABCD circumscribing a circle)",
+        "Perimeter of circumscribing quadrilateral ABCD = 2 × (AB + CD) = 2 × (AD + BC)",
+        "∠AOB + ∠COD = 180° and ∠BOC + ∠AOD = 180° (opposite sides of a circumscribed quadrilateral subtend supplementary angles at the centre)"
+      ],
+      "workedExamples": [
+        {
+          "question": "A quadrilateral ABCD is drawn to circumscribe a circle. If AB = 6 cm, BC = 7 cm, and CD = 4 cm, find the length of AD.",
+          "solution": "Step 1: When a quadrilateral circumscribes a circle, the sum of opposite sides is equal: AB + CD = AD + BC. Step 2: Substitute the given values: 6 + 4 = AD + 7. Step 3: Simplify the equation: 10 = AD + 7 ⇒ AD = 10 - 7 = 3 cm. Therefore, the length of AD is 3 cm."
+        }
+      ],
+      "markingTips": [
+        "When proving AB + CD = AD + BC in a descriptive question, clearly state the four separate equations of tangents from vertices A, B, C, and D, and mention the theorem: 'tangents from an external point are equal'.",
+        "Make sure to group the tangent segments correctly on each side of the equation (for instance, AP + BP = AB) to avoid algebraic errors."
+      ],
+      "elaborate": {
+        "explanation": "The circumscribing quadrilateral theorem is one of the most frequently tested concepts in CBSE Class 10. Let ABCD circumscribe a circle touching the sides AB, BC, CD, and DA at points P, Q, R, and S respectively. By Theorem 10.2, AP = AS, BP = BQ, CR = CQ, and DR = DS. Summing both sides gives (AP + BP) + (CR + DR) = (AS + DS) + (BQ + CQ), which directly yields AB + CD = AD + BC. A crucial application of this result involves a circumscribing parallelogram. In a parallelogram, opposite sides are equal (AB = CD and AD = BC). Substituting these equalities into AB + CD = AD + BC gives 2AB = 2AD, which means AB = AD. A parallelogram with equal adjacent sides is, by definition, a rhombus.",
+        "steps": [
+          "Step 1: Label the four points of contact on sides AB, BC, CD, and DA as P, Q, R, and S respectively.",
+          "Step 2: Write down the four pairs of equal tangents from vertices A, B, C, and D using Theorem 10.2: AP = AS, BP = BQ, CR = CQ, DR = DS.",
+          "Step 3: Align the equations so that segments belonging to the same side are on the same side of the equal sign.",
+          "Step 4: Add the four equations together and combine adjacent segments (e.g., AP + BP = AB).",
+          "Step 5: Use any given polygon properties (such as parallelogram identities) to conclude the required proof."
+        ],
+        "workedExamples": [
+          {
+            "question": "Prove that a parallelogram circumscribing a circle is a rhombus.",
+            "solution": "Step 1: Let ABCD be a parallelogram circumscribing a circle with centre O. Let sides AB, BC, CD, DA touch the circle at P, Q, R, S respectively. Step 2: Using the property that lengths of tangents from an external point are equal: AP = AS ... (1), BP = BQ ... (2), CR = CQ ... (3), DR = DS ... (4). Step 3: Add equations (1), (2), (3), and (4): (AP + BP) + (CR + DR) = (AS + DS) + (BQ + CQ) ⇒ AB + CD = AD + BC ... (5). Step 4: Since ABCD is a parallelogram, opposite sides are equal: AB = CD and BC = AD. Step 5: Substitute these relations into equation (5): AB + AB = AD + AD ⇒ 2AB = 2AD ⇒ AB = AD. Step 6: Since adjacent sides are equal, AB = BC = CD = DA. Therefore, parallelogram ABCD is a rhombus."
+          }
+        ],
+        "commonMistakes": [
+          "Writing tangent equalities inconsistently (e.g., writing BQ = BP instead of BP = BQ), leading to an inability to group AP + BP together cleanly.",
+          "Claiming a figure is a rhombus solely because AB = AD without first stating that it is already a parallelogram."
+        ],
+        "quickRevision": [
+          "For any quadrilateral circumscribing a circle: AB + CD = AD + BC.",
+          "A parallelogram circumscribed about a circle is always a rhombus.",
+          "Opposite sides of a circumscribed quadrilateral subtend supplementary angles at the centre of the circle."
+        ]
+      }
+    }
+  ]
+}

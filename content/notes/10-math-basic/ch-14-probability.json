@@ -1,0 +1,255 @@
+{
+  "version": 1,
+  "subjectId": "10-math-basic",
+  "chapter": "Ch 14: Probability",
+  "language": "english",
+  "summary": "Chapter 14 covers the theoretical or classical approach to probability based on equally likely outcomes. It defines elementary, sure, impossible, and complementary events, and establishes that the probability of any event satisfies 0 ≤ P(E) ≤ 1. The chapter trains students to solve standard board-level probability problems involving coins, dice, playing cards, and random selections from boxes.",
+  "topics": [
+    {
+      "title": "Theoretical Probability and Elementary Events",
+      "explanation": "Classical or theoretical probability calculates the likelihood of an event occurring based on the assumption that all possible outcomes of the random experiment are equally likely. It does not require performing actual trials. The collection of one or more outcomes that satisfy a given condition forms an event, and an event having only a single outcome is known as an elementary event.",
+      "definitions": [
+        {
+          "term": "Random Experiment",
+          "meaning": "An experiment in which all possible outcomes are known beforehand, but the specific outcome of any individual trial cannot be predicted with certainty."
+        },
+        {
+          "term": "Equally Likely Outcomes",
+          "meaning": "Outcomes of an experiment that all have the exact same chance of occurring."
+        },
+        {
+          "term": "Elementary Event",
+          "meaning": "An event of an experiment that consists of exactly one single outcome."
+        },
+        {
+          "term": "Theoretical Probability",
+          "meaning": "The ratio of the number of outcomes favourable to an event to the total number of all possible outcomes of the experiment."
+        }
+      ],
+      "formulas": [
+        "P(E) = (Number of outcomes favourable to E) / (Total number of possible outcomes)",
+        "Sum of probabilities of all elementary events of an experiment = 1"
+      ],
+      "workedExamples": [
+        {
+          "question": "A bag contains 3 red balls and 5 black balls. A ball is drawn at random from the bag. What is the probability that the ball drawn is: (i) red? (ii) not red?",
+          "solution": "Step 1: Find total outcomes. Total balls = 3 + 5 = 8. Step 2: For event (i) ball is red, favourable outcomes = 3. Therefore, P(Red) = 3/8. Step 3: For event (ii) ball is not red, favourable outcomes = number of black balls = 5. Therefore, P(Not Red) = 5/8."
+        }
+      ],
+      "markingTips": [
+        "Always state the general theoretical probability formula P(E) = (Favourable outcomes) / (Total outcomes) before substituting numbers to secure the formula mark.",
+        "Express final answers as proper fractions in lowest terms or as decimals; avoid leaving unsimplified fractions such as 4/8 instead of 1/2."
+      ],
+      "elaborate": {
+        "explanation": "In Class 9, probability was experimental or empirical, calculated from the results of actual repeated physical trials. In Class 10, theoretical probability determines what should happen under ideal conditions where every outcome is equally likely. A key foundational property is that if you find the theoretical probabilities of each individual elementary outcome and add them together, their sum is always strictly equal to 1.",
+        "steps": [
+          "Step 1: Identify the random experiment and write down the total number of equally likely outcomes (n).",
+          "Step 2: Identify the condition defining the event E and count the number of outcomes that satisfy this condition (m).",
+          "Step 3: Write down the standard formula: P(E) = m / n.",
+          "Step 4: Substitute the counted values and simplify the fraction to its lowest terms."
+        ],
+        "workedExamples": [
+          {
+            "question": "A carton contains 100 shirts of which 88 are good, 8 have minor defects, and 4 have major defects. Jimmy, a trader, only accepts shirts that are good. Sujatha, another trader, only rejects shirts that have major defects. One shirt is drawn at random. What is the probability that: (i) it is acceptable to Jimmy? (ii) it is acceptable to Sujatha?",
+            "solution": "Total number of shirts = 100. (i) Favourable outcomes for Jimmy = 88 good shirts. P(acceptable to Jimmy) = 88/100 = 22/25 = 0.88. (ii) Favourable outcomes for Sujatha = shirts without major defects = 88 + 8 = 96. P(acceptable to Sujatha) = 96/100 = 24/25 = 0.96."
+          }
+        ],
+        "commonMistakes": [
+          "Assuming outcomes are equally likely in real-life situations where they are not, such as guessing that winning or losing a match always has probability 1/2.",
+          "Forgetting to reduce fractions to simplest form or making basic arithmetic errors during division."
+        ],
+        "quickRevision": [
+          "Theoretical probability relies on equally likely outcomes.",
+          "Formula: P(E) = (Favourable outcomes) / (Total outcomes).",
+          "The sum of the probabilities of all elementary events of an experiment is 1."
+        ]
+      }
+    },
+    {
+      "title": "Impossible, Sure, and Complementary Events",
+      "explanation": "Probability values are strictly bounded numbers. An event that cannot possibly happen has a probability of 0 and is called an impossible event. An event that is guaranteed to happen has a probability of 1 and is called a sure or certain event. Consequently, the probability of any event E satisfies 0 ≤ P(E) ≤ 1. Every event E has a counterpart called its complementary event 'not E', denoted by E̅, such that their probabilities always add up to 1.",
+      "definitions": [
+        {
+          "term": "Impossible Event",
+          "meaning": "An event that contains no favourable outcomes from the sample space and has a probability of 0."
+        },
+        {
+          "term": "Sure (Certain) Event",
+          "meaning": "An event that contains all possible outcomes of the experiment and has a probability of 1."
+        },
+        {
+          "term": "Complementary Event",
+          "meaning": "The event representing the non-occurrence of event E, denoted by E̅ or 'not E'."
+        }
+      ],
+      "formulas": [
+        "0 ≤ P(E) ≤ 1",
+        "P(Impossible Event) = 0",
+        "P(Sure Event) = 1",
+        "P(E) + P(E̅) = 1",
+        "P(not E) = 1 - P(E)"
+      ],
+      "workedExamples": [
+        {
+          "question": "If the probability of an event E occurring is P(E) = 0.05, what is the probability of 'not E'?",
+          "solution": "Step 1: Use the complementary event formula P(E) + P(not E) = 1. Step 2: Rearrange to solve for P(not E): P(not E) = 1 - P(E). Step 3: Substitute 0.05: P(not E) = 1 - 0.05 = 0.95."
+        }
+      ],
+      "markingTips": [
+        "Perform decimal subtractions like 1 - 0.05 carefully; writing 0.95 is correct, whereas a common error of writing 0.5 or 0.9 causes loss of the entire answer mark.",
+        "If a multiple-choice question asks which value cannot be the probability of an event, immediately eliminate negative values (e.g., -1.5) and values greater than 1 (e.g., 5/4 or 1.25)."
+      ],
+      "elaborate": {
+        "explanation": "Every event E partitions the entire set of possible outcomes into two disjoint groups: outcomes where E occurs, and outcomes where E does not occur. Since there is no third possibility and no overlap between these two groups, their combined probabilities encompass all elementary events, leading to the identity P(E) + P(E̅) = 1. This identity provides an efficient shortcut when counting outcomes where E does not occur is tedious.",
+        "steps": [
+          "Step 1: Check whether the given question can be more easily solved by finding the probability of the event not happening.",
+          "Step 2: Calculate P(E) using favourable outcomes over total outcomes.",
+          "Step 3: Apply P(not E) = 1 - P(E).",
+          "Step 4: Verify that the result satisfies 0 ≤ P(not E) ≤ 1."
+        ],
+        "workedExamples": [
+          {
+            "question": "A fish tank contains 5 male fish and 8 female fish. A fish is taken out at random. Find the probability that the fish taken out is: (i) a male fish, (ii) not a male fish.",
+            "solution": "Total number of fish in the tank = 5 + 8 = 13. (i) Favourable outcomes for male fish = 5. P(Male) = 5/13. (ii) Using complementary events, P(Not male) = 1 - P(Male) = 1 - 5/13 = (13 - 5)/13 = 8/13."
+          }
+        ],
+        "commonMistakes": [
+          "Writing probability values that are negative or greater than 1, which violates the fundamental law 0 ≤ P(E) ≤ 1.",
+          "Stating that the probability of an impossible event is 'empty' or 'null' instead of the required numerical value 0."
+        ],
+        "quickRevision": [
+          "Probability of any event is always between 0 and 1: 0 ≤ P(E) ≤ 1.",
+          "P(sure event) = 1 and P(impossible event) = 0.",
+          "P(E) + P(not E) = 1, meaning P(not E) = 1 - P(E)."
+        ]
+      }
+    },
+    {
+      "title": "Probability Problems on Coins and Dice",
+      "explanation": "Coin and dice experiments are central to Class 10 board examinations. Tossing an unbiased coin yields 2 equally likely outcomes (Head or Tail). Tossing 2 coins produces 4 outcomes, and 3 coins produce 8 outcomes. Rolling a standard single die produces 6 outcomes {1, 2, 3, 4, 5, 6}. Throwing two dice simultaneously produces 6 × 6 = 36 paired outcomes. Board questions frequently test conditions such as 'at least', 'at most', prime numbers, and doublets.",
+      "definitions": [
+        {
+          "term": "Sample Space",
+          "meaning": "The set of all possible outcomes of a random experiment."
+        },
+        {
+          "term": "Doublet",
+          "meaning": "An outcome when throwing a pair of dice where both dice show the identical face value: (1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6)."
+        },
+        {
+          "term": "Prime Numbers on a Die",
+          "meaning": "Numbers on a standard six-sided die that have exactly two distinct positive divisors: {2, 3, 5}."
+        }
+      ],
+      "formulas": [
+        "Total outcomes for n coins tossed = 2ⁿ",
+        "Total outcomes for n dice thrown = 6ⁿ",
+        "Total outcomes for 2 coins = 2² = 4",
+        "Total outcomes for 3 coins = 2³ = 8",
+        "Total outcomes for 2 dice = 6² = 36"
+      ],
+      "workedExamples": [
+        {
+          "question": "Two dice are thrown at the same time. Write down the total number of possible outcomes and find the probability of getting: (i) a doublet, (ii) a sum of 8.",
+          "solution": "Total possible outcomes = 6 × 6 = 36. (i) Doublets are (1, 1), (2, 2), (3, 3), (4, 4), (5, 5), and (6, 6). Number of favourable outcomes = 6. P(doublet) = 6/36 = 1/6. (ii) Outcomes with sum 8 are (2, 6), (3, 5), (4, 4), (5, 3), and (6, 2). Number of favourable outcomes = 5. P(sum of 8) = 5/36."
+        }
+      ],
+      "markingTips": [
+        "When answering questions on two dice, write out the favourable ordered pairs explicitly inside braces to ensure full method marks.",
+        "Remember that the number 1 is neither prime nor composite. The prime numbers on a die are strictly 2, 3, and 5 (total 3), while composite numbers are 4 and 6 (total 2)."
+      ],
+      "elaborate": {
+        "explanation": "Understanding terms like 'at least' and 'at most' is essential for scoring full marks. 'At least 2 heads' means 2 or more heads (i.e., 2 or 3 heads when tossing 3 coins). 'At most 2 heads' means 2 or fewer heads (i.e., 0, 1, or 2 heads). For two dice, pairs such as (1, 2) and (2, 1) are treated as two distinct outcomes because one represents die 1 showing 1 and die 2 showing 2, while the other represents die 1 showing 2 and die 2 showing 1.",
+        "steps": [
+          "Step 1: Write the total number of outcomes using 2ⁿ for coins and 6ⁿ for dice.",
+          "Step 2: List the sample space clearly if feasible (e.g., all 8 outcomes for 3 coins, or 36 outcomes for 2 dice).",
+          "Step 3: Interpret conditional phrases: 'at least k' means ≥ k; 'at most k' means ≤ k.",
+          "Step 4: Count the favourable outcomes and compute P(E) = favourable / total, simplifying the fraction."
+        ],
+        "workedExamples": [
+          {
+            "question": "Three unbiased coins are tossed together. Find the probability of getting: (i) exactly 2 heads, (ii) at least 2 heads, (iii) at most 2 heads.",
+            "solution": "Total outcomes = 2³ = 8. Sample space S = {HHH, HHT, HTH, THH, HTT, THT, TTH, TTT}. (i) Exactly 2 heads: {HHT, HTH, THH} → 3 outcomes. P(exactly 2 heads) = 3/8. (ii) At least 2 heads (2 or 3 heads): {HHT, HTH, THH, HHH} → 4 outcomes. P(at least 2 heads) = 4/8 = 1/2. (iii) At most 2 heads (0, 1, or 2 heads): All outcomes except HHH → 7 outcomes. P(at most 2 heads) = 7/8."
+          }
+        ],
+        "commonMistakes": [
+          "Treating (2, 3) and (3, 2) as a single outcome when two dice are rolled instead of two separate outcomes.",
+          "Counting 1 as a prime number when solving single-die problems.",
+          "Confusing 'at least' with 'at most'."
+        ],
+        "quickRevision": [
+          "1 coin = 2 outcomes; 2 coins = 4 outcomes; 3 coins = 8 outcomes.",
+          "1 die = 6 outcomes; 2 dice = 36 outcomes.",
+          "Prime numbers on a die = {2, 3, 5} (probability = 3/6 = 1/2).",
+          "Number of doublets on 2 dice = 6 (probability = 6/36 = 1/6).",
+          "'At least 1' is the complement of 'none', so P(at least 1) = 1 - P(none)."
+        ]
+      }
+    },
+    {
+      "title": "Playing Cards and Selection from Bags or Boxes",
+      "explanation": "A standard deck contains 52 playing cards categorized into 4 suits: Spades, Clubs, Hearts, and Diamonds, each containing 13 cards. Spades and Clubs are black (26 black cards); Hearts and Diamonds are red (26 red cards). Kings, Queens, and Jacks are called face cards (3 per suit, making 12 face cards total). Selection problems also involve drawing numbered cards or discs from a box or choosing items like defective pens or coloured marbles from a container.",
+      "definitions": [
+        {
+          "term": "Deck of Cards",
+          "meaning": "A standard pack of 52 playing cards divided into 4 suits of 13 cards each."
+        },
+        {
+          "term": "Face Cards",
+          "meaning": "The 12 cards in a standard deck that have faces printed on them: 4 Kings, 4 Queens, and 4 Jacks."
+        },
+        {
+          "term": "Suits",
+          "meaning": "The four categories in a card deck: Spades (♠) and Clubs (♣) which are black; Hearts (♥) and Diamonds (♦) which are red."
+        },
+        {
+          "term": "Inclusive Number Counting",
+          "meaning": "The rule that the total number of consecutive integers from a to b inclusive is equal to b - a + 1."
+        }
+      ],
+      "formulas": [
+        "Total cards = 52",
+        "Total red cards = 26, Total black cards = 26",
+        "Total face cards = 12 (6 red face cards, 6 black face cards)",
+        "Total aces = 4, Total kings = 4, Total queens = 4, Total jacks = 4",
+        "Number of integers from a to b inclusive = b - a + 1"
+      ],
+      "workedExamples": [
+        {
+          "question": "One card is drawn from a well-shuffled deck of 52 cards. Find the probability of getting: (i) a king of red colour, (ii) a face card, (iii) a spade.",
+          "solution": "Total number of cards = 52. (i) Red kings are King of Hearts and King of Diamonds = 2 cards. P(red king) = 2/52 = 1/26. (ii) Total face cards = 4 Kings + 4 Queens + 4 Jacks = 12 cards. P(face card) = 12/52 = 3/13. (iii) Total spades = 13 cards. P(spade) = 13/52 = 1/4."
+        }
+      ],
+      "markingTips": [
+        "Never count Aces as face cards. An Ace is an honour card, not a face card. Counting 16 face cards instead of 12 is an immediate mark deduction.",
+        "When cards are removed from the deck before an experiment begins, ensure you subtract the removed cards from the total denominator (52) before computing subsequent probabilities."
+      ],
+      "elaborate": {
+        "explanation": "Card and numbered disc problems require methodical counting. In disc problems, students often make errors when counting integers in a given interval (for example, two-digit numbers from 1 to 90). Using the formula (last number - first number + 1) prevents off-by-one errors. For problems where defective items or specific cards are removed before drawing, both the numerator and the denominator must be updated accurately.",
+        "steps": [
+          "Step 1: Determine the total number of items available for drawing. Check if any items have been removed beforehand.",
+          "Step 2: Clearly identify the required property (e.g., red face card, two-digit number, multiple of 5).",
+          "Step 3: Count the favourable items systematically using lists or counting formulas like b - a + 1.",
+          "Step 4: Apply P(E) = (Favourable outcomes) / (Total outcomes) and reduce to lowest terms."
+        ],
+        "workedExamples": [
+          {
+            "question": "A box contains 90 discs which are numbered from 1 to 90. If one disc is drawn at random from the box, find the probability that it bears: (i) a two-digit number, (ii) a perfect square number, (iii) a number divisible by 5.",
+            "solution": "Total number of discs = 90. (i) Two-digit numbers run from 10 to 90. Number of two-digit numbers = 90 - 10 + 1 = 81. P(two-digit number) = 81/90 = 9/10. (ii) Perfect square numbers from 1 to 90 are 1, 4, 9, 16, 25, 36, 49, 64, and 81 (total 9 numbers). P(perfect square) = 9/90 = 1/10. (iii) Numbers divisible by 5 from 1 to 90 are 5, 10, 15, ..., 90. Total numbers = 90 / 5 = 18. P(divisible by 5) = 18/90 = 1/5."
+          }
+        ],
+        "commonMistakes": [
+          "Counting the number of two-digit numbers from 10 to 90 as 90 - 10 = 80 instead of 81 (forgetting to add 1 for inclusive counting).",
+          "Treating an Ace as a face card and using 16 as the number of face cards.",
+          "Forgetting to count 1 as a perfect square (1² = 1)."
+        ],
+        "quickRevision": [
+          "52 cards = 26 Red (13 Hearts + 13 Diamonds) + 26 Black (13 Spades + 13 Clubs).",
+          "There are 12 face cards in total (6 red and 6 black); Aces are NOT face cards.",
+          "For cards numbered from a to b, total cards = b - a + 1.",
+          "If items are removed from a container, both the favourable count and the total denominator must be updated."
+        ]
+      }
+    }
+  ]
+}

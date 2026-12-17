@@ -1,0 +1,206 @@
+{
+  "version": 1,
+  "subjectId": "10-math-basic",
+  "chapter": "Ch 11: Areas Related to Circles",
+  "language": "english",
+  "summary": "Chapter 11 covers the perimeter and area of a circle as a foundational review, followed by detailed calculations of the lengths of arcs and areas of sectors. It also explains how to find the areas of minor and major segments of circles for central angles of 60°, 90°, and 120°. The chapter equips students with practical geometric skills to solve real-world problems involving circular shapes.",
+  "topics": [
+    {
+      "title": "Perimeter and Area of a Circle: A Review",
+      "explanation": "The perimeter of a circle is known as its circumference, representing the total distance around the circular boundary. For every circle, the ratio of its circumference to its diameter is always a constant value denoted by the Greek letter π (pi). The area of a circle measures the two-dimensional region enclosed by its circumference.",
+      "definitions": [
+        {
+          "term": "Circumference",
+          "meaning": "The total boundary length or perimeter of a circle."
+        },
+        {
+          "term": "Radius",
+          "meaning": "The fixed distance from the centre of a circle to any point lying on its boundary."
+        },
+        {
+          "term": "Diameter",
+          "meaning": "A straight line segment passing through the centre of a circle, connecting two points on its boundary, equal to twice the radius."
+        }
+      ],
+      "formulas": [
+        "Circumference of a circle = 2πr = πd",
+        "Area of a circle = πr²",
+        "Diameter of a circle (d) = 2r",
+        "Number of revolutions = Total distance travelled / Circumference of wheel"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the circumference and area of a circular disc whose radius is 7 cm. (Take π = 22/7)",
+          "solution": "Step 1: Given radius r = 7 cm. Step 2: Circumference = 2πr = 2 × (22/7) × 7 = 44 cm. Step 3: Area = πr² = (22/7) × 7 × 7 = 154 cm². Therefore, the circumference is 44 cm and the area is 154 cm²."
+        }
+      ],
+      "markingTips": [
+        "Always state the formula before substituting values to secure full method marks.",
+        "Remember to append correct units: cm or m for circumference and cm² or m² for area.",
+        "Use π = 22/7 unless the question specifically directs you to use π = 3.14."
+      ],
+      "elaborate": {
+        "explanation": "The circumference and area formulas form the baseline for all advanced circular mensuration problems. In practical applications, circular wheels travel a distance equal to their circumference in exactly one complete rotation. Understanding the direct relationship between radius, diameter, distance covered, and revolutions is essential for scoring well in standard board problems.",
+        "steps": [
+          "Step 1: Read the question carefully to identify whether radius or diameter is provided.",
+          "Step 2: If diameter is given, divide it by 2 to find radius r.",
+          "Step 3: Ensure all length units (such as metres and centimetres) are converted into the same unit before calculating.",
+          "Step 4: Substitute the values into C = 2πr or A = πr² and simplify fractions carefully."
+        ],
+        "workedExamples": [
+          {
+            "question": "The wheels of a car are of diameter 70 cm each. How many complete revolutions does each wheel make in travelling a distance of 1.1 km? (Take π = 22/7)",
+            "solution": "Step 1: Diameter d = 70 cm, so radius r = 35 cm. Step 2: Distance covered in one revolution = Circumference = 2πr = 2 × (22/7) × 35 = 220 cm. Step 3: Total distance = 1.1 km = 1.1 × 1000 × 100 cm = 110000 cm. Step 4: Number of complete revolutions = Total distance / Circumference = 110000 / 220 = 500 revolutions."
+          }
+        ],
+        "commonMistakes": [
+          "Using the diameter directly in place of the radius in the formula πr².",
+          "Mixing units by not converting kilometres or metres into centimetres before dividing.",
+          "Omitting the exponent in πr² and multiplying π with 2r instead of r²."
+        ],
+        "quickRevision": [
+          "Circumference = 2πr; Area = πr².",
+          "Diameter = 2 × radius.",
+          "Distance in one revolution = 2πr.",
+          "Standard approximation for π is 22/7 unless specified as 3.14."
+        ]
+      }
+    },
+    {
+      "title": "Areas of Sector and Length of an Arc of a Circle",
+      "explanation": "A sector is a portion of a circular region enclosed by two radii and their corresponding arc. The sector bounded by the minor arc is called the minor sector, and the sector bounded by the major arc is called the major sector. The length of an arc and the area of a sector are directly proportional to the central angle θ subtended at the centre.",
+      "definitions": [
+        {
+          "term": "Sector",
+          "meaning": "The region of a circle enclosed by two radii and their intercepted arc."
+        },
+        {
+          "term": "Minor Sector",
+          "meaning": "The sector formed by the minor arc and two radii, having a central angle θ < 180°."
+        },
+        {
+          "term": "Major Sector",
+          "meaning": "The remaining region of the circle other than the minor sector, having an angle of (360° - θ)."
+        },
+        {
+          "term": "Arc Length",
+          "meaning": "The length of the curved boundary of a sector."
+        }
+      ],
+      "formulas": [
+        "Length of an arc of a sector of angle θ = (θ / 360°) × 2πr",
+        "Area of a sector of angle θ = (θ / 360°) × πr²",
+        "Area of major sector = πr² - Area of minor sector = ((360° - θ) / 360°) × πr²",
+        "Area of a sector in terms of arc length l = (1/2) × l × r"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the area of a sector of a circle with radius 6 cm if angle of the sector is 60°. (Take π = 22/7)",
+          "solution": "Step 1: Given radius r = 6 cm and central angle θ = 60°. Step 2: Area of sector = (θ / 360°) × πr². Step 3: Substitute values: Area = (60° / 360°) × (22/7) × 6 × 6. Step 4: Simplify: (1/6) × (22/7) × 36 = 6 × (22/7) = 132/7 cm² (or approximately 18.86 cm²)."
+        }
+      ],
+      "markingTips": [
+        "Clearly specify the central angle θ and radius r in your opening steps.",
+        "Show the fractional reduction of θ / 360° explicitly to get intermediate step marks.",
+        "When asked for major sector, either subtract the minor sector from the whole circle or calculate directly using (360° - θ)."
+      ],
+      "elaborate": {
+        "explanation": "The concept of circular sectors connects angular rotation with linear and planar measurements. A complete circle sweeps 360° at the centre. In problems involving clocks, the minute hand moves through 360° in 60 minutes, meaning it sweeps an angle of 6° every minute. Recognizing these implicit angles is a common CBSE testing pattern.",
+        "steps": [
+          "Step 1: Identify the central angle θ and radius r from the problem statement.",
+          "Step 2: If the problem involves a clock, compute θ using the rate of 6° per minute for the minute hand or 0.5° per minute for the hour hand.",
+          "Step 3: Select the appropriate formula: arc length = (θ/360°) × 2πr, or sector area = (θ/360°) × πr².",
+          "Step 4: Cancel common factors between θ and 360° first before carrying out multiplications.",
+          "Step 5: Write the final answer along with appropriate units (cm, m, cm², or m²)."
+        ],
+        "workedExamples": [
+          {
+            "question": "The length of the minute hand of a clock is 14 cm. Find the area swept by the minute hand in 5 minutes. (Take π = 22/7)",
+            "solution": "Step 1: Radius of the sector swept r = 14 cm. Step 2: Angle swept by the minute hand in 60 minutes = 360°. Step 3: Angle swept in 1 minute = 360° / 60 = 6°. Angle swept in 5 minutes θ = 5 × 6° = 30°. Step 4: Area swept = (θ / 360°) × πr² = (30° / 360°) × (22/7) × 14 × 14. Step 5: Simplify: (1/12) × (22/7) × 196 = (1/12) × 22 × 28 = (1/12) × 616 = 154/3 cm² (or approximately 51.33 cm²)."
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting that 1 minute on a clock face equals 6° of rotation for the minute hand.",
+          "Confusing the formula for arc length (which uses 2πr) with sector area (which uses πr²).",
+          "Neglecting to divide θ by 360°."
+        ],
+        "quickRevision": [
+          "Arc length = (θ / 360°) × 2πr.",
+          "Sector Area = (θ / 360°) × πr².",
+          "Angle swept by minute hand in 1 minute = 6°.",
+          "Area of major sector = Area of circle - Area of minor sector."
+        ]
+      }
+    },
+    {
+      "title": "Area of Segment of a Circle",
+      "explanation": "A segment of a circle is the region bounded by a chord and its corresponding arc. The smaller area bounded by the chord and the minor arc is called the minor segment, while the larger area bounded by the chord and the major arc is called the major segment. The area of a minor segment is found by subtracting the area of the triangle formed by the chord and radii from the area of the corresponding sector.",
+      "definitions": [
+        {
+          "term": "Segment",
+          "meaning": "The region enclosed between a chord of a circle and its intercepted arc."
+        },
+        {
+          "term": "Minor Segment",
+          "meaning": "The region enclosed by a chord and the minor arc intercepted by it."
+        },
+        {
+          "term": "Major Segment",
+          "meaning": "The region enclosed by a chord and the major arc intercepted by it."
+        },
+        {
+          "term": "Chord",
+          "meaning": "A straight line segment joining any two points on the circumference of a circle."
+        }
+      ],
+      "formulas": [
+        "Area of minor segment = Area of sector - Area of corresponding triangle = ((θ / 360°) × πr²) - Area of ΔOAB",
+        "Area of ΔOAB when θ = 60° (Equilateral triangle) = (√3 / 4) × r²",
+        "Area of ΔOAB when θ = 90° (Right-angled triangle) = (1/2) × r²",
+        "Area of ΔOAB when θ = 120° = (1/2) × r² × sin(120°) = (√3 / 4) × r²",
+        "Area of major segment = Area of circle - Area of minor segment = πr² - Area of minor segment"
+      ],
+      "workedExamples": [
+        {
+          "question": "A chord of a circle of radius 10 cm subtends a right angle at the centre. Find the area of the corresponding minor segment. (Use π = 3.14)",
+          "solution": "Step 1: Radius r = 10 cm, angle θ = 90°. Step 2: Area of sector OAPB = (θ / 360°) × πr² = (90° / 360°) × 3.14 × 10² = (1/4) × 314 = 78.5 cm². Step 3: Central triangle ΔOAB is a right-angled triangle with base = r and height = r. Area of ΔOAB = (1/2) × base × height = (1/2) × 10 × 10 = 50 cm². Step 4: Area of minor segment = Area of sector - Area of ΔOAB = 78.5 - 50 = 28.5 cm²."
+        }
+      ],
+      "markingTips": [
+        "Always draw a neat, labelled diagram showing the sector, chord, and segment.",
+        "Clearly calculate and display the area of the sector and the area of the triangle in distinct steps before subtracting.",
+        "Check whether the question asks for the minor segment or the major segment; finding only the minor segment when the major is asked results in losing half the marks."
+      ],
+      "elaborate": {
+        "explanation": "Finding the area of a segment requires combining trigonometry or geometry with circular mensuration. CBSE Basic Mathematics restricts central angles to 60°, 90°, and 120°. For θ = 60°, the triangle is equilateral because the two radii are equal, making all angles 60°. For θ = 90°, the triangle is a right-angled isosceles triangle where area = (1/2) × r². For θ = 120°, drawing a perpendicular from the centre to the chord bisects the angle into two 60° angles, giving area = (1/2) × base × altitude = (√3/4) × r².",
+        "steps": [
+          "Step 1: Note the given radius r, central angle θ, and values of π and √3.",
+          "Step 2: Calculate Area of sector = (θ / 360°) × πr².",
+          "Step 3: Determine the area of ΔOAB: If θ = 90°, use (1/2)r²; if θ = 60°, use (√3/4)r²; if θ = 120°, use (√3/4)r².",
+          "Step 4: Subtract the area of ΔOAB from the sector area to obtain the minor segment area.",
+          "Step 5: If major segment is required, compute total circle area πr² and subtract the minor segment area.",
+          "Step 6: State the final calculated value with units (cm² or m²)."
+        ],
+        "workedExamples": [
+          {
+            "question": "A chord of a circle of radius 12 cm subtends an angle of 120° at the centre. Find the area of the corresponding segment of the circle. (Use π = 3.14 and √3 = 1.73)",
+            "solution": "Step 1: Given r = 12 cm and central angle θ = 120°. Step 2: Area of sector = (θ / 360°) × πr² = (120° / 360°) × 3.14 × 12 × 12 = (1/3) × 3.14 × 144 = 48 × 3.14 = 150.72 cm². Step 3: To find area of ΔOAB with OA = OB = 12 cm and ∠AOB = 120°, draw OM ⊥ AB. In right ΔOMA, ∠AOM = 60°, OM = 12 × cos(60°) = 12 × (1/2) = 6 cm, and AM = 12 × sin(60°) = 12 × (√3/2) = 6√3 cm. Therefore, AB = 2 × AM = 12√3 cm. Step 4: Area of ΔOAB = (1/2) × AB × OM = (1/2) × 12√3 × 6 = 36√3 = 36 × 1.73 = 62.28 cm². Step 5: Area of segment = Area of sector - Area of ΔOAB = 150.72 - 62.28 = 88.44 cm²."
+          }
+        ],
+        "commonMistakes": [
+          "Adding the triangle area to the sector area instead of subtracting it.",
+          "Incorrectly computing the area of the triangle for θ = 120°. Remember the effective formula is (√3/4)r².",
+          "Using an incorrect value for √3 when it is specified in the question (for example, using 1.732 instead of 1.73 when 1.73 is explicitly given).",
+          "Confusing minor segment with minor sector."
+        ],
+        "quickRevision": [
+          "Area of minor segment = Area of sector - Area of triangle.",
+          "Area of triangle (θ = 60°) = (√3 / 4) × r².",
+          "Area of triangle (θ = 90°) = (1/2) × r².",
+          "Area of triangle (θ = 120°) = (√3 / 4) × r².",
+          "Area of major segment = πr² - Area of minor segment."
+        ]
+      }
+    }
+  ]
+}
