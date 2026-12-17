@@ -1,0 +1,338 @@
+{
+  "version": 1,
+  "subjectId": "12-chem",
+  "chapter": "Ch 2: Electrochemistry",
+  "language": "english",
+  "summary": "Electrochemistry deals with the generation of electricity from spontaneous chemical reactions and the use of electrical energy to drive non-spontaneous chemical transformations. The chapter encompasses galvanic cells, the Nernst equation, electrolytic conductance, Faraday's laws of electrolysis, commercial batteries, fuel cells, and the electrochemical mechanism of corrosion. Mastery of these concepts provides quantitative insight into thermodynamics, equilibrium, and industrial chemical synthesis.",
+  "topics": [
+    {
+      "title": "Electrochemical Cells and Galvanic Cells",
+      "explanation": "An electrochemical cell is a device capable of either generating electrical energy from chemical reactions or facilitating chemical reactions through the introduction of electrical energy. Galvanic or voltaic cells, such as the Daniell cell, convert the Gibbs energy of a spontaneous redox reaction into electrical work. The cell consists of two half-cells: an oxidation half-cell (anode, assigned negative polarity) and a reduction half-cell (cathode, assigned positive polarity) connected externally by a metallic wire and internally by a salt bridge. Standard electrode potentials are determined relative to the Standard Hydrogen Electrode (SHE), which is assigned an arbitrary potential of 0.00 V.",
+      "definitions": [
+        {
+          "term": "Galvanic Cell",
+          "meaning": "An electrochemical cell that converts the chemical energy of a spontaneous redox reaction into electrical energy."
+        },
+        {
+          "term": "Electrode Potential",
+          "meaning": "The potential difference developed between the electrode and the electrolyte surrounding it."
+        },
+        {
+          "term": "Standard Hydrogen Electrode (SHE)",
+          "meaning": "A reference electrode with a standard potential defined as 0.00 V at 298 K, 1 bar H₂ gas pressure, and 1 M H⁺ ion concentration."
+        },
+        {
+          "term": "Salt Bridge",
+          "meaning": "A U-tube containing an inert electrolyte (like KCl, KNO₃ in agar-agar gel) that completes the internal circuit and maintains electrical neutrality between half-cells without allowing bulk mixing."
+        }
+      ],
+      "formulas": [
+        "E°_cell = E°_cathode - E°_anode",
+        "E°_cell = E°_right - E°_left"
+      ],
+      "workedExamples": [
+        {
+          "question": "A galvanic cell is constructed using zinc and copper half-cells under standard conditions: Zn(s) | Zn²⁺(aq, 1 M) || Cu²⁺(aq, 1 M) | Cu(s). Given E°(Zn²⁺/Zn) = -0.76 V and E°(Cu²⁺/Cu) = +0.34 V, identify the cathode and anode, write the cell reaction, and calculate the standard cell potential (E°_cell).",
+          "solution": "Step 1: Identify cathode and anode by comparing standard reduction potentials. Higher E° reduces (Cathode: Cu²⁺/Cu, +0.34 V); lower E° oxidizes (Anode: Zn²⁺/Zn, -0.76 V). Step 2: Write half-reactions and overall reaction: Anode (Oxidation): Zn(s) → Zn²⁺(aq) + 2e⁻; Cathode (Reduction): Cu²⁺(aq) + 2e⁻ → Cu(s); Overall cell reaction: Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s). Step 3: Calculate E°_cell using E°_cell = E°_cathode - E°_anode = +0.34 V - (-0.76 V) = +1.10 V."
+        }
+      ],
+      "markingTips": [
+        "Always express standard potentials as standard reduction potentials according to IUPAC convention.",
+        "In cell notation, always write the oxidation half-cell (anode) on the left and the reduction half-cell (cathode) on the right: Anode | Anode electrolyte || Cathode electrolyte | Cathode.",
+        "Mentioning the dual role of the salt bridge (maintaining electrical neutrality and completing the internal circuit) earns full marks."
+      ],
+      "elaborate": {
+        "explanation": "In a galvanic cell, oxidation takes place at the anode, releasing electrons that travel through the external circuit to the cathode, where reduction occurs. If an external counter potential (E_ext) is applied to the Daniell cell: (i) when E_ext < 1.10 V, electrons flow from Zn to Cu and current flows from Cu to Zn; (ii) when E_ext = 1.10 V, no current flows and no chemical reaction occurs; (iii) when E_ext > 1.10 V, the direction of current is reversed, electrons flow from Cu to Zn, and the cell acts as an electrolytic cell. The salt bridge prevents liquid junction potential and avoids accumulation of charges in the anodic and cathodic compartments.",
+        "steps": [
+          "Step 1: Write down both given standard reduction potentials.",
+          "Step 2: Assign the electrode with higher (more positive) reduction potential as the cathode and the one with lower reduction potential as the anode.",
+          "Step 3: Write oxidation at anode and reduction at cathode; equalize electrons to formulate the balanced cell reaction.",
+          "Step 4: Substitute into E°_cell = E°_cathode - E°_anode. Ensure that negative signs in potentials are preserved inside brackets to avoid calculation errors."
+        ],
+        "workedExamples": [
+          {
+            "question": "Can a solution of 1 M NiSO₄ be safely stored in a vessel made of zinc? Given: E°(Ni²⁺/Ni) = -0.25 V and E°(Zn²⁺/Zn) = -0.76 V. Justify electrochemically.",
+            "solution": "Step 1: Assess whether a spontaneous reaction can occur between Zn vessel and Ni²⁺ ions: Zn(s) + Ni²⁺(aq) → Zn²⁺(aq) + Ni(s). Step 2: Determine E°_cell for this hypothetical reaction: Cathode = Ni²⁺/Ni (-0.25 V), Anode = Zn²⁺/Zn (-0.76 V). Step 3: Compute standard cell potential: E°_cell = E°_cathode - E°_anode = -0.25 V - (-0.76 V) = +0.51 V. Step 4: Because E°_cell is positive (> 0), the reaction is spontaneous (ΔrG° < 0). Hence, zinc will displace nickel from NiSO₄ and the vessel will be corroded. Therefore, NiSO₄ cannot be stored in a zinc vessel."
+          }
+        ],
+        "commonMistakes": [
+          "Inverting the signs when calculating E°_cell: do not change the sign of the anode potential before plugging it into E°_cell = E°_cathode - E°_anode.",
+          "Confusing current flow with electron flow: electrons travel from anode to cathode via the external wire, whereas conventional current travels from cathode to anode.",
+          "Neglecting physical states (s, aq, g) in cell notation and balanced redox half-equations."
+        ],
+        "quickRevision": [
+          "Anode: Oxidation, negative polarity (LOAN: Left, Oxidation, Anode, Negative).",
+          "Cathode: Reduction, positive polarity.",
+          "E°_cell = E°_cathode - E°_anode.",
+          "When E_ext > E°_cell, the cell reverses function and becomes an electrolytic cell."
+        ]
+      }
+    },
+    {
+      "title": "Nernst Equation and Gibbs Energy of Cell Reaction",
+      "explanation": "Electrode potentials and cell electromotive force (EMF) depend directly on the concentrations of ionic species in solution, partial pressures of gases, and temperature. The Nernst equation provides a mathematical formulation for calculating cell potential under non-standard conditions. At thermodynamic equilibrium, the cell potential drops to zero, allowing the Nernst equation to directly relate the standard cell potential (E°_cell) to the chemical equilibrium constant (K_c). Furthermore, the electrical work done by an electrochemical cell in one second equals the decrease in Gibbs free energy (ΔrG), forming an indispensable bridge between electrochemistry and chemical thermodynamics.",
+      "definitions": [
+        {
+          "term": "Nernst Equation",
+          "meaning": "An equation that relates the reduction potential of an electrochemical reaction to the standard electrode potential, temperature, and activities (or concentrations) of the reacting chemical species."
+        },
+        {
+          "term": "Electromotive Force (EMF)",
+          "meaning": "The maximum potential difference between two electrodes of a galvanic cell when no current is drawn through the external circuit."
+        },
+        {
+          "term": "Standard Gibbs Free Energy Change (ΔrG°)",
+          "meaning": "The maximum amount of non-expansion reversible electrical work obtainable from a chemical reaction under standard state conditions, defined as ΔrG° = -nFE°_cell."
+        }
+      ],
+      "formulas": [
+        "E_cell = E°_cell - (2.303 RT / nF) log₁₀ Q",
+        "E_cell = E°_cell - (0.0591 / n) log₁₀ Q  (at 298 K)",
+        "log₁₀ K_c = (n × E°_cell) / 0.0591  (at 298 K)",
+        "ΔrG° = -n F E°_cell",
+        "ΔrG = -n F E_cell"
+      ],
+      "workedExamples": [
+        {
+          "question": "Calculate the EMF of the following cell at 298 K: Mg(s) | Mg²⁺(0.130 M) || Ag⁺(1.00 × 10⁻⁴ M) | Ag(s). Given: E°(Mg²⁺/Mg) = -2.37 V, E°(Ag⁺/Ag) = +0.80 V, and 1 F = 96500 C mol⁻¹.",
+          "solution": "Step 1: Identify cathode, anode, and write the cell reaction: Anode: Mg(s) → Mg²⁺(aq) + 2e⁻; Cathode: 2Ag⁺(aq) + 2e⁻ → 2Ag(s); Net cell reaction: Mg(s) + 2Ag⁺(aq) → Mg²⁺(aq) + 2Ag(s). Number of transferred electrons, n = 2. Step 2: Compute E°_cell: E°_cell = E°(Ag⁺/Ag) - E°(Mg²⁺/Mg) = +0.80 V - (-2.37 V) = +3.17 V. Step 3: Write the reaction quotient expression: Q = [Mg²⁺] / [Ag⁺]² = 0.130 / (1.00 × 10⁻⁴)² = 0.130 / 1.00 × 10⁻⁸ = 1.30 × 10⁷. Step 4: Apply Nernst equation at 298 K: E_cell = E°_cell - (0.0591 / n) log₁₀ Q = 3.17 - (0.0591 / 2) log₁₀ (1.30 × 10⁷). Since log₁₀(1.30 × 10⁷) = log₁₀(1.30) + 7 = 0.1139 + 7 = 7.1139: E_cell = 3.17 - 0.02955 × 7.1139 = 3.17 - 0.210 = +2.96 V."
+        }
+      ],
+      "markingTips": [
+        "Ensure the reaction quotient Q raises ionic concentrations to their respective stoichiometric coefficients (e.g., [Ag⁺]²).",
+        "State the units of ΔrG° explicitly as J mol⁻¹ or kJ mol⁻¹; forgetting the unit causes loss of marks.",
+        "Remember that pure solids and liquids have an activity equal to unity and must be omitted from Q."
+      ],
+      "elaborate": {
+        "explanation": "The Nernst equation originates from the thermodynamic relation ΔrG = ΔrG° + RT ln Q. Substituting ΔrG = -nFE_cell and ΔrG° = -nFE°_cell yields the expression E_cell = E°_cell - (RT / nF) ln Q. When a cell discharges completely, it reaches dynamic equilibrium where E_cell = 0 and Q = K_c. From this, we obtain E°_cell = (2.303 RT / nF) log₁₀ K_c. This equation demonstrates that standard cell potential is an intensive property (independent of stoichiometric scaling), whereas Gibbs free energy change ΔrG° is an extensive property (doubling the stoichiometric coefficients doubles n and doubles ΔrG°).",
+        "steps": [
+          "Step 1: Write the balanced redox equation for the cell reaction and determine n (total moles of electrons transferred).",
+          "Step 2: Calculate E°_cell = E°_cathode - E°_anode.",
+          "Step 3: Construct the reaction quotient expression: Q = [Products]ᵖ / [Reactants]ʳ, excluding pure solids and liquids.",
+          "Step 4: Substitute numeric concentrations, evaluate log₁₀ Q, and solve for E_cell.",
+          "Step 5: To determine ΔrG°, use ΔrG° = -nFE°_cell. Convert J mol⁻¹ to kJ mol⁻¹ if demanded."
+        ],
+        "workedExamples": [
+          {
+            "question": "For the cell reaction 2Fe³⁺(aq) + 2I⁻(aq) → 2Fe²⁺(aq) + I₂(s), the standard cell potential is E°_cell = 0.236 V at 298 K. Calculate the standard Gibbs energy change (ΔrG°) and the equilibrium constant (K_c) for the reaction. (Take F = 96500 C mol⁻¹).",
+            "solution": "Step 1: Determine the number of moles of electrons transferred: 2Fe³⁺ + 2e⁻ → 2Fe²⁺ and 2I⁻ → I₂ + 2e⁻, so n = 2. Step 2: Compute ΔrG° using ΔrG° = -n F E°_cell: ΔrG° = -2 × 96500 C mol⁻¹ × 0.236 V = -45548 J mol⁻¹ = -45.55 kJ mol⁻¹. Step 3: Compute the equilibrium constant using log₁₀ K_c = (n × E°_cell) / 0.0591: log₁₀ K_c = (2 × 0.236) / 0.0591 = 0.472 / 0.0591 ≈ 7.986. Step 4: Take the antilogarithm: K_c = 10⁷·⁹⁸⁶ = antilog(0.986) × 10⁷ = 9.68 × 10⁷."
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting to square or cube concentrations in Q according to stoichiometric coefficients in the balanced equation.",
+          "Using the wrong value of n (for instance, taking n = 1 for a reaction involving 2Ag⁺ + Mg → 2Ag + Mg²⁺).",
+          "Neglecting the negative sign in ΔrG° = -nFE°_cell, leading to an incorrect sign in the final thermodynamic result."
+        ],
+        "quickRevision": [
+          "E_cell = E°_cell - (0.0591 / n) log₁₀ Q at 298 K.",
+          "At equilibrium, E_cell = 0 and Q = K_c, yielding log₁₀ K_c = (n × E°_cell) / 0.0591.",
+          "ΔrG° = -n F E°_cell; spontaneous process requires E°_cell > 0 and ΔrG° < 0.",
+          "E°_cell is intensive; ΔrG° is extensive."
+        ]
+      }
+    },
+    {
+      "title": "Conductance and Molar Conductivity in Electrolytic Solutions",
+      "explanation": "Electrolytic solutions conduct electricity through the migration of solvated ions. While resistance (R) and resistivity (ρ) characterize opposition to current flow, conductance (G) and conductivity (κ) measure the ability of a solution to carry charge. Conductivity represents the conductance of a unit cube of solution. Molar conductivity (Λₘ) is defined as the conducting power of all the ions produced by dissolving one mole of an electrolyte in solution. With dilution, conductivity (κ) always decreases because the number of current-carrying ions per unit volume decreases. In contrast, molar conductivity (Λₘ) increases upon dilution due to the increase in total volume and higher ionic mobility.",
+      "definitions": [
+        {
+          "term": "Conductivity (κ)",
+          "meaning": "The conductance of an electrolytic solution placed between two electrodes of 1 m² cross-sectional area separated by a distance of 1 m; expressed in S m⁻¹ or S cm⁻¹."
+        },
+        {
+          "term": "Cell Constant (G*)",
+          "meaning": "The ratio of distance (l) between the electrodes to their cross-sectional area (A); G* = l / A, typically expressed in cm⁻¹ or m⁻¹."
+        },
+        {
+          "term": "Molar Conductivity (Λₘ)",
+          "meaning": "The conducting power of all the ions produced by dissolving one mole of an electrolyte placed between two sufficiently large electrodes separated by unit distance; Λₘ = κ / C."
+        },
+        {
+          "term": "Kohlrausch's Law of Independent Migration of Ions",
+          "meaning": "The limiting molar conductivity of an electrolyte can be represented as the sum of the individual contributions of the anion and cation of the electrolyte at infinite dilution."
+        }
+      ],
+      "formulas": [
+        "R = ρ × (l / A)",
+        "G = 1 / R",
+        "κ = G × G* = (1 / R) × (l / A)",
+        "Λₘ = (κ × 1000) / C  (where κ is in S cm⁻¹ and C is in mol L⁻¹, Λₘ in S cm² mol⁻¹)",
+        "Λₘ = κ / (1000 × C)  (where κ is in S m⁻¹ and C is in mol m⁻³, Λₘ in S m² mol⁻¹)",
+        "Λₘ = Λ°ₘ - A × C½  (Debye-Hückel-Onsager equation for strong electrolytes)",
+        "Λ°ₘ(AₓBᵧ) = x λ°₊ + y λ°₋",
+        "α = Λₘ / Λ°ₘ",
+        "Kₐ = (C × α²) / (1 - α) = [C × (Λₘ)²] / [Λ°ₘ × (Λ°ₘ - Λₘ)]"
+      ],
+      "workedExamples": [
+        {
+          "question": "The electrical resistance of a column of 0.05 mol L⁻¹ NaOH solution of diameter 1 cm and length 50 cm is 5.55 × 10³ ohm. Calculate its resistivity, conductivity, and molar conductivity.",
+          "solution": "Step 1: Calculate the area of cross-section (A): Radius r = 0.5 cm; A = π r² = 3.1416 × (0.5 cm)² = 0.7854 cm². Step 2: Calculate resistivity (ρ): ρ = R × (A / l) = (5.55 × 10³ Ω × 0.7854 cm²) / 50 cm = 87.18 Ω cm. Step 3: Calculate conductivity (κ): κ = 1 / ρ = 1 / 87.18 Ω cm = 0.01147 S cm⁻¹ (or 1.147 × 10⁻² S cm⁻¹). Step 4: Calculate molar conductivity (Λₘ): Λₘ = (κ × 1000) / C = (0.01147 S cm⁻¹ × 1000 cm³ L⁻¹) / 0.05 mol L⁻¹ = 229.4 S cm² mol⁻¹."
+        }
+      ],
+      "markingTips": [
+        "Take extreme care with units: when using Λₘ = (κ × 1000) / C, κ must strictly be in S cm⁻¹ and C in mol L⁻¹; the resultant unit is S cm² mol⁻¹.",
+        "Clearly explain why κ decreases on dilution: 'number of ions per unit volume decreases' is the precise mandatory keyphrase.",
+        "State Kohlrausch's law accurately with mathematical notation including stoichiometric coefficients ν₊ and ν₋."
+      ],
+      "elaborate": {
+        "explanation": "For strong electrolytes, molar conductivity increases slowly with dilution because interionic attractions weaken as ions move farther apart. The variation follows the Debye-Hückel-Onsager relation: Λₘ = Λ°ₘ - A√C. Limiting molar conductivity (Λ°ₘ) can be obtained by extrapolating the Λₘ versus √C plot to zero concentration. For weak electrolytes (e.g., CH₃COOH), the degree of dissociation (α) is small at moderate concentrations. Upon dilution, α increases sharply according to Ostwald's dilution law, causing a steep, asymptotic rise in Λₘ as C approaches zero. Consequently, Λ°ₘ for weak electrolytes cannot be obtained by graphic extrapolation; it must be determined indirectly using Kohlrausch's law of independent migration of ions.",
+        "steps": [
+          "Step 1: Calculate cell constant G* = R × κ if given calibration data for a standard solution (e.g., KCl).",
+          "Step 2: Compute κ of the test solution using κ = G* / R.",
+          "Step 3: Calculate Λₘ using Λₘ = (κ × 1000) / C.",
+          "Step 4: Use Kohlrausch's law to determine limiting molar conductivity Λ°ₘ by linearly combining Λ°ₘ values of relevant strong electrolytes.",
+          "Step 5: Determine degree of dissociation α = Λₘ / Λ°ₘ and substitution into Kₐ = (C α²) / (1 - α)."
+        ],
+        "workedExamples": [
+          {
+            "question": "The conductivity of 0.001028 mol L⁻¹ acetic acid is 4.95 × 10⁻⁵ S cm⁻¹. Calculate its dissociation constant (Kₐ) if limiting molar conductivity values are: λ°(H⁺) = 349.6 S cm² mol⁻¹ and λ°(CH₃COO⁻) = 40.9 S cm² mol⁻¹.",
+            "solution": "Step 1: Calculate limiting molar conductivity for CH₃COOH using Kohlrausch's law: Λ°ₘ(CH₃COOH) = λ°(H⁺) + λ°(CH₃COO⁻) = 349.6 + 40.9 = 390.5 S cm² mol⁻¹. Step 2: Calculate molar conductivity (Λₘ) at the given concentration: Λₘ = (κ × 1000) / C = (4.95 × 10⁻⁵ S cm⁻¹ × 1000) / 0.001028 mol L⁻¹ = 49.5 / 0.001028 = 48.15 S cm² mol⁻¹. Step 3: Calculate the degree of dissociation (α): α = Λₘ / Λ°ₘ = 48.15 / 390.5 = 0.1233. Step 4: Calculate dissociation constant Kₐ: Kₐ = [C × α²] / [1 - α] = [0.001028 × (0.1233)²] / [1 - 0.1233] = [0.001028 × 0.01520] / 0.8767 = 1.563 × 10⁻⁵ / 0.8767 = 1.78 × 10⁻⁵ mol L⁻¹."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing the dilution behavior of κ and Λₘ: κ always decreases upon dilution, while Λₘ always increases upon dilution.",
+          "Using (1 - α) ≈ 1 in the denominator of Kₐ when α > 0.05; always evaluate (1 - α) explicitly unless α is negligibly small (< 5%).",
+          "Mixing SI units (m, S m⁻¹) with CGS units (cm, S cm⁻¹) without appropriate conversion factors."
+        ],
+        "quickRevision": [
+          "Conductivity κ decreases upon dilution because ions per unit volume decrease.",
+          "Molar conductivity Λₘ increases upon dilution for both strong and weak electrolytes.",
+          "Kohlrausch's law: Λ°ₘ = ν₊λ°₊ + ν₋λ°₋.",
+          "Degree of dissociation: α = Λₘ / Λ°ₘ.",
+          "Dissociation constant: Kₐ = Cα² / (1 - α)."
+        ]
+      }
+    },
+    {
+      "title": "Electrolytic Cells and Faraday's Laws of Electrolysis",
+      "explanation": "In an electrolytic cell, electrical energy supplied from an external source drives non-spontaneous chemical reactions. Michael Faraday formulated the quantitative relationships governing the mass of substances liberated or consumed at electrodes during electrolysis. Faraday's First Law states that the amount of chemical reaction occurring at any electrode under the influence of electrical energy is proportional to the quantity of electricity passed through the electrolyte. Faraday's Second Law establishes that when the same quantity of electricity is passed through different electrolytes, the amounts of different substances liberated are proportional to their chemical equivalent weights. Electrolysis products depend on the nature of the electrolyte, electrode material (inert vs reactive), and standard electrode potentials, sometimes influenced by overpotential.",
+      "definitions": [
+        {
+          "term": "Electrolysis",
+          "meaning": "The process of chemical decomposition of an electrolyte caused by the passage of an electric current through its molten state or aqueous solution."
+        },
+        {
+          "term": "Faraday's Constant (F)",
+          "meaning": "The absolute magnitude of electrical charge carried by one mole of electrons, equal to approximately 96487 C mol⁻¹, conventionally rounded to 96500 C mol⁻¹."
+        },
+        {
+          "term": "Electrochemical Equivalent (Z)",
+          "meaning": "The mass of a substance deposited or liberated at an electrode by the passage of one coulomb of electric charge; Z = M / (n × F)."
+        },
+        {
+          "term": "Overpotential (Overvoltage)",
+          "meaning": "The extra potential difference above the theoretical equilibrium potential required to drive an electrode reaction at a measurable rate, significant in gas evolution reactions such as O₂."
+        }
+      ],
+      "formulas": [
+        "Q = I × t",
+        "m = Z × Q = Z × I × t",
+        "Z = M / (n × F)",
+        "m = (M × I × t) / (n × F)",
+        "m₁ / E₁ = m₂ / E₂  (Faraday's Second Law)"
+      ],
+      "workedExamples": [
+        {
+          "question": "A solution of CuSO₄ is electrolysed for 10 minutes with a constant current of 1.5 amperes. What is the mass of copper deposited at the cathode? (Molar mass of Cu = 63.5 g mol⁻¹, 1 F = 96500 C mol⁻¹).",
+          "solution": "Step 1: Calculate total electric charge passed (Q): Time t = 10 min = 10 × 60 s = 600 s; Current I = 1.5 A; Q = I × t = 1.5 A × 600 s = 900 C. Step 2: Write the cathodic half-reaction: Cu²⁺(aq) + 2e⁻ → Cu(s). The number of electrons required per Cu atom is n = 2. Deposition of 1 mole (63.5 g) of Cu requires 2 moles of electrons = 2 × 96500 C = 193000 C. Step 3: Compute the deposited mass (m): m = (M × Q) / (n × F) = (63.5 g mol⁻¹ × 900 C) / (2 × 96500 C mol⁻¹) = 57150 / 193000 = 0.296 g of Cu."
+        }
+      ],
+      "markingTips": [
+        "Always convert time (t) into seconds before applying Q = I × t.",
+        "Specify balanced half-reactions at each electrode to clearly justify the value of n.",
+        "When explaining products of electrolysis of aqueous NaCl, mention that oxidation of Cl⁻ to Cl₂ is kinetically favored over oxidation of H₂O to O₂ due to the overpotential of oxygen."
+      ],
+      "elaborate": {
+        "explanation": "During the electrolysis of molten NaCl with inert electrodes, Na⁺ is reduced to Na(l) at the cathode, and Cl⁻ is oxidized to Cl₂(g) at the anode. However, in the electrolysis of aqueous NaCl, competing reactions occur. At the cathode: 2H₂O(l) + 2e⁻ → H₂(g) + 2OH⁻(aq) [E° = -0.83 V] competes with Na⁺(aq) + e⁻ → Na(s) [E° = -2.71 V]. The reduction with higher potential occurs preferentially, liberating H₂(g). At the anode: 2Cl⁻(aq) → Cl₂(g) + 2e⁻ [E° = +1.36 V] competes with 2H₂O(l) → O₂(g) + 4H⁺(aq) + 4e⁻ [E° = +1.23 V]. Although thermodynamic standard potential favors water oxidation, oxygen evolution involves high activation energy, making it kinetically sluggish. Due to this high overpotential of oxygen, oxidation of chloride ions to Cl₂(g) takes place preferentially.",
+        "steps": [
+          "Step 1: List all chemical species present in the solution along with the nature of electrodes (inert like Pt/graphite or active like Cu/Ag).",
+          "Step 2: Compare possible reduction half-reactions at the cathode; the reaction with the higher (more positive) reduction potential takes precedence.",
+          "Step 3: Compare possible oxidation half-reactions at the anode; the reaction with lower standard reduction potential is thermodynamically preferred, but verify whether overpotential alters kinetic precedence (e.g., Cl⁻ vs H₂O).",
+          "Step 4: Use m = (M × I × t) / (n × F) for quantitative mass calculations, ensuring time is converted to seconds."
+        ],
+        "workedExamples": [
+          {
+            "question": "How many coulombs of electricity are required for: (i) Oxidation of 1 mole of H₂O to O₂? (ii) Reduction of 1 mole of Cr₂O₇²⁻ to Cr³⁺ in acidic medium?",
+            "solution": "Part (i): Write oxidation half-reaction of water: 2H₂O(l) → O₂(g) + 4H⁺(aq) + 4e⁻. Production of 1 mol of O₂ requires 4 moles of electrons, which means 2 moles of H₂O produce 4 moles of electrons. Therefore, 1 mole of H₂O yields 2 moles of electrons: H₂O → ½O₂ + 2H⁺ + 2e⁻. Charge required Q = n × F = 2 × 96500 C = 193000 C (or 1.93 × 10⁵ C). Part (ii): Write balanced reduction half-reaction: Cr₂O₇²⁻(aq) + 14H⁺(aq) + 6e⁻ → 2Cr³⁺(aq) + 7H₂O(l). Reduction of 1 mole of Cr₂O₇²⁻ requires 6 moles of electrons (n = 6). Charge required Q = n × F = 6 × 96500 C = 579000 C (or 5.79 × 10⁵ C)."
+          }
+        ],
+        "commonMistakes": [
+          "Failing to convert time from minutes or hours into seconds when calculating charge Q = I × t.",
+          "Using the wrong number of electrons (n) in Faraday calculations by failing to balance the electrode half-reaction.",
+          "Claiming O₂ is evolved at the anode in aqueous concentrated NaCl; Cl₂ is evolved due to oxygen's overpotential."
+        ],
+        "quickRevision": [
+          "Q = I × t (t in seconds).",
+          "1 Faraday = charge of 1 mol of electrons ≈ 96500 C.",
+          "Electrolysis of aqueous NaCl: H₂(g) at cathode, Cl₂(g) at anode, and NaOH left in solution.",
+          "Overpotential makes Cl⁻ oxidation faster than H₂O oxidation at the anode."
+        ]
+      }
+    },
+    {
+      "title": "Batteries, Fuel Cells, and Corrosion",
+      "explanation": "Batteries are galvanic cells arranged in series to serve as portable, commercial sources of DC electrical energy. They are categorized into primary batteries (irreversible, single-use cells such as the Leclanché dry cell and mercury cell) and secondary batteries (rechargeable cells that can be restored by passing current in the reverse direction, such as the lead storage battery and nickel-cadmium battery). Fuel cells are continuous galvanic devices converting the chemical energy of combustion fuels (like H₂, CO, or CH₄) directly into electricity with high thermodynamic efficiency. Corrosion is an electrochemical phenomenon in which a refined metal is oxidized to its thermodynamically stable oxide, sulfide, or carbonate by environmental oxidants.",
+      "definitions": [
+        {
+          "term": "Primary Battery",
+          "meaning": "A battery in which the redox reaction occurs only once; after use over a period of time, the battery becomes dead and cannot be reused or recharged."
+        },
+        {
+          "term": "Secondary Battery",
+          "meaning": "A battery that can be recharged after being discharged by passing an electric current through it in the direction opposite to that of discharge."
+        },
+        {
+          "term": "Fuel Cell",
+          "meaning": "A galvanic cell designed to convert the energy of combustion of fuels directly into electrical energy via continuous supply of reactants."
+        },
+        {
+          "term": "Corrosion",
+          "meaning": "The electrochemical deterioration of a metal as a result of its reaction with environmental moisture, carbon dioxide, and oxygen."
+        }
+      ],
+      "formulas": [
+        "2Fe(s) + O₂(g) + 4H⁺(aq) → 2Fe²⁺(aq) + 2H₂O(l)  (Electrochemical step of Rusting)",
+        "Fe₂O₃·xH₂O  (Chemical formula of Rust)",
+        "2H₂(g) + O₂(g) → 2H₂O(l)  (Overall Fuel Cell Reaction)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Write the chemical reactions taking place at the anode and the cathode of a lead storage battery during discharging. What change occurs in the density of the sulfuric acid electrolyte?",
+          "solution": "Step 1: Write reaction at Anode (Oxidation): Spongy lead is oxidized to lead sulfate: Pb(s) + SO₄²⁻(aq) → PbSO₄(s) + 2e⁻. Step 2: Write reaction at Cathode (Reduction): Lead dioxide is reduced to lead sulfate: PbO₂(s) + SO₄²⁻(aq) + 4H⁺(aq) + 2e⁻ → PbSO₄(s) + 2H₂O(l). Step 3: Write Overall discharge reaction: Pb(s) + PbO₂(s) + 2H₂SO₄(aq) → 2PbSO₄(s) + 2H₂O(l). Step 4: Describe electrolyte density change: Sulfuric acid is consumed and water is produced during discharge; hence, the density and concentration of H₂SO₄ decrease (drops below 1.20 g cm⁻³ when discharged)."
+        }
+      ],
+      "markingTips": [
+        "For the dry cell, write the complex ion formation accurately: Zn²⁺ + 4NH₃ → [Zn(NH₃)₄]²⁺ prevents internal pressure buildup from gaseous ammonia.",
+        "State the overall reaction of the H₂-O₂ fuel cell and explicitly mention its efficiency (~70%) and eco-friendly byproduct (water).",
+        "Clearly identify anodic and cathodic sites in corrosion: anode is pure iron (oxidation), cathode is an impurity site where O₂ is reduced in the presence of H⁺."
+      ],
+      "elaborate": {
+        "explanation": "In the Leclanché dry cell, zinc container serves as the anode: Zn(s) → Zn²⁺ + 2e⁻. The cathode is a carbon rod surrounded by powdered MnO₂ and carbon black: MnO₂ + NH₄⁺ + e⁻ → MnO(OH) + NH₃. Ammonia gas reacts with Zn²⁺ to form [Zn(NH₃)₄]²⁺. In the mercury cell, zinc-mercury amalgam is the anode, and a paste of HgO and carbon is the cathode; the cell maintains a constant potential of ~1.35 V throughout its life because the overall reaction does not involve any ions in solution whose concentration can change. In the hydrogen-oxygen fuel cell, H₂ and O₂ are bubbled through porous carbon electrodes impregnated with catalysts into concentrated aqueous NaOH. The lead-acid storage battery consists of a Pb anode and a PbO₂ grid cathode with 38% H₂SO₄; during recharging, the discharge reactions are reversed: 2PbSO₄(s) + 2H₂O(l) → Pb(s) + PbO₂(s) + 2H₂SO₄(aq). Corrosion of iron occurs when an electrochemical cell is established on the metal surface: Anode: 2Fe(s) → 2Fe²⁺ + 4e⁻; Cathode: O₂(g) + 4H⁺ + 4e⁻ → 2H₂O; Fe²⁺ is oxidized to Fe³⁺, forming hydrated iron(III) oxide (Fe₂O₃·xH₂O). Prevention includes barrier protection, galvanization with zinc (sacrificial protection), and cathodic protection.",
+        "steps": [
+          "Step 1: Classify the system as primary, secondary, fuel cell, or corrosion cell.",
+          "Step 2: Identify anode material, cathode material, and composition of the electrolyte.",
+          "Step 3: Formulate the oxidation half-reaction at the anode and reduction half-reaction at the cathode.",
+          "Step 4: Combine half-reactions into the overall cell reaction, verifying that charge and atoms balance.",
+          "Step 5: For secondary batteries, reverse all species and swap anode/cathode to write the recharge cycle reactions."
+        ],
+        "workedExamples": [
+          {
+            "question": "Explain the operation of the hydrogen-oxygen fuel cell. Write the half-reactions at both electrodes and the net cell reaction. State two advantages of fuel cells over conventional thermal power plants.",
+            "solution": "Step 1: Identify components: Porous carbon electrodes containing Pt/Pd catalysts; Electrolyte = concentrated aqueous NaOH or KOH. Step 2: Write half-cell reactions: Anode (Oxidation): 2H₂(g) + 4OH⁻(aq) → 4H₂O(l) + 4e⁻; Cathode (Reduction): O₂(g) + 2H₂O(l) + 4e⁻ → 4OH⁻(aq). Step 3: Combine for Overall cell reaction: 2H₂(g) + O₂(g) → 2H₂O(l). Step 4: Advantages: (i) High thermodynamic efficiency: Fuel cells convert chemical energy directly into electrical energy with an efficiency of about 70%, compared to ~40% for conventional thermal plants governed by Carnot cycle limitations. (ii) Environmental friendliness: They are non-polluting because the only chemical byproduct is pure water, which can be condensed and utilized."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing the recharge reaction of the lead storage battery: PbSO₄ is converted back to Pb at the negative electrode and PbO₂ at the positive electrode.",
+          "Forgetting why mercury cells provide constant voltage: no ions in solution appear in the overall cell reaction.",
+          "Calling galvanization sacrificial protection without explaining that zinc oxidizes preferentially because its reduction potential (-0.76 V) is more negative than that of iron (-0.44 V)."
+        ],
+        "quickRevision": [
+          "Mercury cell delivers a constant potential of ~1.35 V because its overall reaction has no ionic concentration variables.",
+          "Lead storage battery: Pb anode, PbO₂ cathode, 38% H₂SO₄ electrolyte; produces PbSO₄ on both electrodes during discharge.",
+          "Fuel cell converts combustion energy of H₂/O₂ directly into electricity with ~70% efficiency and zero harmful emissions.",
+          "Rusting requires both oxygen and water; rust formula is Fe₂O₃·xH₂O."
+        ]
+      }
+    }
+  ]
+}

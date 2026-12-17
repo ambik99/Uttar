@@ -1,0 +1,439 @@
+{
+  "version": 1,
+  "subjectId": "12-chem",
+  "chapter": "Ch 6: Haloalkanes and Haloarenes",
+  "language": "english",
+  "summary": "This chapter covers the classification, nomenclature, preparation, physical characteristics, and chemical reactions of haloalkanes and haloarenes. It provides an in-depth analysis of nucleophilic substitution mechanisms (Sɴ1 and Sɴ2), their stereochemical ramifications, and elimination pathways. It also explores the comparative inertness of haloarenes, electrophilic aromatic substitution patterns, and the environmental impact of key polyhalogen compounds.",
+  "topics": [
+    {
+      "title": "Classification and Nomenclature of Haloalkanes and Haloarenes",
+      "explanation": "Haloalkanes and haloarenes are organic compounds wherein one or more hydrogen atoms of aliphatic or aromatic hydrocarbons are replaced by halogen atoms (F, Cl, Br, I). Haloalkanes contain halogen atoms bonded to sp³ hybridised carbon atoms of an alkyl chain, whereas haloarenes contain halogen atoms bonded directly to sp² hybridised carbon atoms of an aromatic ring. Based on the number of halogen atoms present, they are classified as mono-, di-, or polyhalogen compounds. Furthermore, compounds containing an sp³ C–X bond are subdivided into alkyl halides, allylic halides, and benzylic halides, whereas compounds possessing an sp² C–X bond are classified as vinylic halides or aryl halides. In systematic IUPAC nomenclature, haloalkanes are designated as halo-substituted hydrocarbons using the lowest locant rule for substituents and unsaturations.",
+      "definitions": [
+        {
+          "term": "Allylic Halides",
+          "meaning": "Compounds in which the halogen atom is bonded to an sp³ hybridised carbon atom positioned adjacent to a carbon-carbon double bond (–C=C–C(sp³)–X)."
+        },
+        {
+          "term": "Benzylic Halides",
+          "meaning": "Compounds in which the halogen atom is bonded to an sp³ hybridised carbon atom directly attached to an aromatic ring (Ar–C(sp³)–X)."
+        },
+        {
+          "term": "Vinylic Halides",
+          "meaning": "Compounds in which the halogen atom is bonded directly to an sp² hybridised carbon atom of a carbon-carbon double bond (–C=C(sp²)–X)."
+        },
+        {
+          "term": "Aryl Halides",
+          "meaning": "Compounds in which the halogen atom is bonded directly to an sp² hybridised carbon atom of an aromatic ring (Ar(sp²)–X)."
+        },
+        {
+          "term": "Geminal and Vicinal Dihalides",
+          "meaning": "Dihaloalkanes where two halogen atoms are attached to the same carbon atom are called geminal dihalides (alkylidene halides), whereas those with halogens on adjacent carbon atoms are called vicinal dihalides (alkylene dihalides)."
+        }
+      ],
+      "formulas": [
+        "General formula of monohaloalkanes: CₙH₂ₙ₊₁X",
+        "Geminal dihalide structure: R–CHX₂",
+        "Vicinal dihalide structure: R–CHX–CH₂X"
+      ],
+      "workedExamples": [
+        {
+          "question": "Write the systematic IUPAC name for the compound: (CH₃)₂CH–CH(Cl)–CH₃.",
+          "solution": "Step 1: Identify the longest continuous carbon chain containing the halogen substituent. The chain consists of 4 carbon atoms, meaning the parent alkane is butane. Step 2: Number the carbon chain from the end that assigns the lowest locants to the substituents. Numbering from right to left yields substituents at C2 (chlorine) and C3 (methyl): C¹H₃–C²H(Cl)–C³H(CH₃)–C⁴H₃. Numbering from left to right would yield C2 (methyl) and C3 (chloro). By alphabetical preference, chlorine is assigned the lower number. Step 3: Combine substituents alphabetically. The IUPAC name is 2-chloro-3-methylbutane."
+        },
+        {
+          "question": "Classify 3-bromocyclohex-1-ene as an alkyl, allylic, vinylic, or benzylic halide.",
+          "solution": "Step 1: Locate the carbon atom bonded to the bromine atom. In 3-bromocyclohex-1-ene, the bromine atom is attached to carbon C3. Step 2: Determine the carbon's hybridisation and its neighbouring environment. Carbon C3 is sp³ hybridised and is directly adjacent to the C1=C2 double bond. Step 3: By definition, a halogen bonded to an sp³ carbon next to a carbon-carbon double bond is an allylic halide. Hence, 3-bromocyclohex-1-ene is an allylic halide."
+        }
+      ],
+      "markingTips": [
+        "In IUPAC nomenclature, always list prefixes alphabetically (for example, 'bromo' before 'chloro') regardless of multiplying prefixes like 'di-' or 'tri-'.",
+        "Ensure clear distinction between benzylic halides (where halogen is on a side-chain sp³ carbon) and aryl halides (where halogen is directly on the aromatic sp² ring carbon)."
+      ],
+      "elaborate": {
+        "explanation": "The hybridisation state of the carbon bonded to the halogen dictates molecular geometry, polarity, and reactivity. In haloalkanes, the sp³ hybridised carbon exhibits tetrahedral geometry with bond angles near 109.5°, permitting standard backside or carbocation substitution pathways. In vinylic and aryl halides, the halogen is bonded to an sp² hybridised carbon with 33.3% s-character, making the carbon more electronegative and the C–X bond shorter and stronger. Furthermore, lone pairs on the halogen atom enter into resonance with adjacent π-electrons, imparting partial double-bond character. When naming unsaturated haloalkanes, IUPAC rules state that double and triple bonds take numbering precedence over halogen substituents.",
+        "steps": [
+          "Step 1: Determine the longest carbon chain containing the principal unsaturation (double or triple bond) and the halogen atom.",
+          "Step 2: Number the chain from the end closer to the double/triple bond. Halogen atoms and alkyl groups are treated simply as prefixes.",
+          "Step 3: If numbering is equivalent from both directions, assign lowest locants according to alphabetical order of substituents.",
+          "Step 4: Assemble the name by writing prefixes in alphabetical order followed by the parent alkene/alkyne root."
+        ],
+        "workedExamples": [
+          {
+            "question": "Give the IUPAC name of CH₃–C(p-ClC₆H₄)₂–CH(Br)–CH₃.",
+            "solution": "Step 1: Identify the longest continuous aliphatic carbon chain bearing the halogen. The straight chain contains 4 carbon atoms (butane). Step 2: Number the chain: numbering from right gives locants 2 for bromo and 3,3 for the two 4-chlorophenyl groups. Numbering from left gives 2,2 for the aryl groups and 3 for bromo. Alphabetical priority gives the lower number to bromo at C2. Step 3: Assemble the substituents alphabetically: 'bromo' comes before 'chlorophenyl'. Since there are two complex 4-chlorophenyl groups, use the multiplying prefix 'bis'. The IUPAC name is 2-bromo-3,3-bis(4-chlorophenyl)butane."
+          }
+        ],
+        "commonMistakes": [
+          "Assigning numbering priority to the halogen substituent over a carbon-carbon double bond; double bonds always take numbering precedence.",
+          "Using the prefix 'di' instead of 'bis' for complex substituents containing internal numbers, such as bis(4-chlorophenyl)."
+        ],
+        "quickRevision": [
+          "Alkyl: –C(sp³)–X; Allylic: –C=C–C(sp³)–X; Benzylic: Ar–C(sp³)–X.",
+          "Vinylic: –C=C(sp²)–X; Aryl: Ar(sp²)–X.",
+          "Numbering precedence: C=C / C≡C > Halogen substituents."
+        ]
+      }
+    },
+    {
+      "title": "Nature of the C–X Bond and Methods of Preparation",
+      "explanation": "Because halogens are significantly more electronegative than carbon, the carbon-halogen bond is polarised, bearing partial charges: C^δ⁺–X^δ⁻. The dipole moment of halomethanes follows the order CH₃Cl > CH₃F > CH₃Br > CH₃I; although fluorine is the most electronegative, the C–F bond length is exceptionally short, making the product of charge and distance smaller than that of CH₃Cl. Haloalkanes are synthesized from alcohols using halogen acids (with anhydrous ZnCl₂ for primary and secondary alcohols as Lucas reagent), phosphorus halides (PCl₃, PCl₅), or thionyl chloride (SOCl₂). Preparation using SOCl₂ is preferred because the by-products (SO₂ and HCl) are escape-prone gases. Haloalkanes are also prepared by free radical halogenation of alkanes, addition of HX or X₂ to alkenes (Markovnikov addition or anti-Markovnikov peroxide effect for HBr), and halogen exchange reactions (Finkelstein reaction for iodides and Swarts reaction for fluorides). Haloarenes are prepared by electrophilic aromatic substitution or from primary aromatic amines via diazonium salts using the Sandmeyer reaction.",
+      "definitions": [
+        {
+          "term": "Lucas Reagent",
+          "meaning": "An equimolar mixture of concentrated hydrochloric acid (HCl) and anhydrous zinc chloride (ZnCl₂), used to differentiate primary, secondary, and tertiary alcohols."
+        },
+        {
+          "term": "Darzens Process",
+          "meaning": "The conversion of alcohols to alkyl chlorides using thionyl chloride (SOCl₂) in the presence of pyridine, yielding purely gaseous by-products (SO₂ and HCl)."
+        },
+        {
+          "term": "Markovnikov's Rule",
+          "meaning": "In the electrophilic addition of an unsymmetrical reagent to an unsymmetrical alkene, the negative part of the addendum attaches to the double-bonded carbon carrying the smaller number of hydrogen atoms."
+        },
+        {
+          "term": "Finkelstein Reaction",
+          "meaning": "Halogen exchange synthesis of alkyl iodides by reacting alkyl chlorides or bromides with sodium iodide (NaI) in dry acetone, driven by the precipitation of NaCl or NaBr."
+        },
+        {
+          "term": "Swarts Reaction",
+          "meaning": "Synthesis of alkyl fluorides by heating alkyl chlorides or bromides in the presence of heavy metallic fluorides like AgF, Hg₂F₂, CoF₃, or SbF₃."
+        },
+        {
+          "term": "Sandmeyer Reaction",
+          "meaning": "The replacement of the diazonium group in benzenediazonium salts with –Cl, –Br, or –CN using cuprous salts (Cu₂Cl₂, Cu₂Br₂, or Cu₂CN₂) dissolved in the corresponding halogen acid."
+        }
+      ],
+      "formulas": [
+        "Dipole moment: μ = q × d",
+        "R–OH + SOCl₂ → R–Cl + SO₂↑ + HCl↑",
+        "3R–OH + PCl₃ → 3R–Cl + H₃PO₃",
+        "R–OH + PCl₅ → R–Cl + POCl₃ + HCl↑",
+        "R–X + NaI (in dry acetone) → R–I + NaX↓ (where X = Cl, Br)",
+        "R–Br + AgF → R–F + AgBr↓",
+        "C₆H₅NH₂ + NaNO₂ + 2HCl (273–278 K) → C₆H₅N₂⁺Cl⁻ + NaCl + 2H₂O",
+        "C₆H₅N₂⁺Cl⁻ + Cu₂Cl₂/HCl → C₆H₅Cl + N₂↑"
+      ],
+      "workedExamples": [
+        {
+          "question": "Why is thionyl chloride (SOCl₂) preferred over PCl₅ and HCl for preparing alkyl chlorides from alcohols?",
+          "solution": "Step 1: Write the chemical equation for the reaction: R–OH + SOCl₂ → R–Cl + SO₂↑ + HCl↑. Step 2: Identify the physical state of the products. Alkyl chloride is obtained along with sulphur dioxide (SO₂) and hydrogen chloride (HCl). Step 3: State the practical advantage: Because both by-products (SO₂ and HCl) are volatile gases, they escape into the surroundings automatically, leaving behind the alkyl chloride in a practically pure form without demanding fractional distillation."
+        },
+        {
+          "question": "Predict the major organic product when propene reacts with: (i) HBr in the absence of peroxide, (ii) HBr in the presence of benzoyl peroxide.",
+          "solution": "Step 1: In the absence of peroxide, electrophilic addition follows Markovnikov's rule. The proton adds to C1 to yield the more stable secondary carbocation (CH₃–C⁺H–CH₃), followed by bromide attack: CH₃–CH=CH₂ + HBr → CH₃–CH(Br)–CH₃ (2-bromopropane). Step 2: In the presence of benzoyl peroxide, addition proceeds by a free radical mechanism (peroxide or Kharasch effect). The bromine free radical attacks the terminal carbon to form the more stable secondary alkyl radical (CH₃–C•H–CH₂Br): CH₃–CH=CH₂ + HBr (peroxide) → CH₃–CH₂–CH₂Br (1-bromopropane)."
+        }
+      ],
+      "markingTips": [
+        "Always state that the peroxide effect (anti-Markovnikov addition) occurs ONLY with HBr; it fails with HCl and HI due to unfavourable thermodynamic bond dissociation enthalpies.",
+        "In the Finkelstein reaction, always write 'dry acetone' over the reaction arrow; dry acetone dissolves NaI while precipitating NaCl and NaBr to drive the equilibrium forward."
+      ],
+      "elaborate": {
+        "explanation": "Bond strength in carbon-halogen linkages decreases as halogen size increases: C–F (452 kJ mol⁻¹) > C–Cl (351 kJ mol⁻¹) > C–Br (293 kJ mol⁻¹) > C–I (234 kJ mol⁻¹), which directly parallels the increase in bond length from 139 pm (C–F) to 214 pm (C–I). The anomalous dipole moment order (CH₃Cl > CH₃F > CH₃Br > CH₃I) arises because the C–Cl bond length is 28% longer than C–F, outweighing the minor difference in fractional charge. In alcohol reactions, tertiary alcohols react instantaneously with concentrated HCl at room temperature via stable carbocations without requiring ZnCl₂, whereas primary alcohols require ZnCl₂ and prolonged heating. Direct iodination of benzene is reversible due to the generation of HI (a powerful reducing agent); therefore, it requires concurrent oxidation with HNO₃ or HIO₃. Direct fluorination is violently explosive, making the Balz-Schiemann diazonium route (using HBF₄) the preferred method for fluorobenzene.",
+        "steps": [
+          "Step 1: Identify the substrate (alcohol, alkane, alkene, or aromatic amine).",
+          "Step 2: If starting with an alcohol, select SOCl₂ for pure chloroalkanes, or P/I₂ for iodoalkanes.",
+          "Step 3: If an alkene is used, check for the presence of organic peroxides and ensure the reagent is specifically HBr before applying anti-Markovnikov addition.",
+          "Step 4: If synthesizing aryl halides, prepare benzenediazonium chloride at 273–278 K, then treat with Cu₂Cl₂/Cu₂Br₂ (Sandmeyer) or warm with KI for iodobenzene."
+        ],
+        "workedExamples": [
+          {
+            "question": "How can 1-iodobutane be prepared from: (i) 1-butanol, (ii) 1-chlorobutane? Write balanced equations.",
+            "solution": "Part (i): Reflux 1-butanol with phosphorus and iodine (or PI₃ generated in situ): 3CH₃CH₂CH₂CH₂OH + P + I₂ → 3CH₃CH₂CH₂CH₂I + H₃PO₃. Part (ii): Treat 1-chlorobutane with sodium iodide in refluxing dry acetone (Finkelstein reaction): CH₃CH₂CH₂CH₂Cl + NaI (dry acetone) → CH₃CH₂CH₂CH₂I + NaCl↓."
+          }
+        ],
+        "commonMistakes": [
+          "Applying anti-Markovnikov addition to HCl or HI in the presence of peroxides; neither undergoes the peroxide effect.",
+          "Omitting the temperature condition (273–278 K) for diazotisation of aniline; above 278 K, diazonium salts decompose into phenol."
+        ],
+        "quickRevision": [
+          "Dipole moments: CH₃Cl (1.860 D) > CH₃F (1.847 D) > CH₃Br (1.830 D) > CH₃I (1.636 D).",
+          "SOCl₂ yields pure R–Cl because SO₂ and HCl escape as gases.",
+          "Finkelstein: R–Cl/R–Br + NaI (dry acetone) → R–I + NaCl↓/NaBr↓.",
+          "Swarts: R–Br + AgF → R–F + AgBr↓.",
+          "Sandmeyer: Ar–N₂⁺Cl⁻ + Cu₂X₂/HX → Ar–X + N₂."
+        ]
+      }
+    },
+    {
+      "title": "Physical Properties of Haloalkanes and Haloarenes",
+      "explanation": "Haloalkanes are colourless liquids or solids in the pure state; however, bromides and iodides turn yellowish or brown when exposed to light due to photolytic decomposition. Because halogens are heavier and more polarisable than carbon and hydrogen, alkyl halides exhibit significantly higher boiling points than their parent hydrocarbons due to stronger dipole-dipole interactions and London dispersion forces. For a given alkyl group, boiling points decrease in the sequence: R–I > R–Br > R–Cl > R–F. Among isomeric haloalkanes, boiling points decrease with increased branching because branched molecules adopt a more spherical shape, reducing surface area and weakening van der Waals forces. Haloarenes exhibit similar boiling point patterns, but isomeric dihalobenzenes display distinct melting points: the para-isomer has a considerably higher melting point than the ortho- and meta-isomers due to molecular symmetry that allows closer crystal lattice packing. Haloalkanes are practically insoluble in water because they cannot form hydrogen bonds with water molecules, nor can their dipole interactions overcome existing water-water hydrogen bonds.",
+      "definitions": [
+        {
+          "term": "Lattice Energy Effect on Melting Point",
+          "meaning": "The stabilization of symmetric molecules (such as p-dichlorobenzene) that fit closely and uniformly into a crystalline lattice, requiring high thermal energy to disrupt."
+        },
+        {
+          "term": "Water Immiscibility of Haloalkanes",
+          "meaning": "The inability of haloalkanes to dissolve in water because the new solute-solvent dipole-dipole attractions are insufficiently strong to compensate for the disruption of water-water hydrogen bonds."
+        }
+      ],
+      "formulas": [
+        "Boiling point trend: R–I > R–Br > R–Cl > R–F",
+        "Boiling point trend of isomers: Primary (1°) > Secondary (2°) > Tertiary (3°)",
+        "Melting point trend: para-dihalobenzene >> ortho-dihalobenzene > meta-dihalobenzene"
+      ],
+      "workedExamples": [
+        {
+          "question": "Why does p-dichlorobenzene have a significantly higher melting point and lower solubility than its ortho- and meta-isomers?",
+          "solution": "Step 1: Examine the structural symmetry. p-Dichlorobenzene is a centrosymmetric molecule compared to the unsymmetrical ortho- and meta-isomers. Step 2: Correlate symmetry with crystal packing. Due to its symmetrical shape, p-dichlorobenzene packs more tightly and fits better into the crystal lattice. Step 3: Conclude: Stronger intermolecular lattice forces require substantially more thermal energy to break apart during melting (yielding a melting point of 323 K for para versus 256 K for ortho and 249 K for meta) and make it less soluble in organic solvents."
+        },
+        {
+          "question": "Arrange the following compounds in order of increasing boiling point: 1-chloropropane, 2-chloropropane, 1-chlorobutane.",
+          "solution": "Step 1: Compare molecular masses. 1-chlorobutane (4 carbons) has a larger molecular mass and larger surface area than 1-chloropropane and 2-chloropropane (3 carbons), giving it the highest boiling point. Step 2: Compare isomers. 1-chloropropane is a straight-chain primary alkyl halide, while 2-chloropropane is a branched secondary alkyl halide. Branching makes the molecule more spherical, decreasing the contact surface area and weakening van der Waals attractions. Step 3: Arrange in ascending order: 2-chloropropane < 1-chloropropane < 1-chlorobutane."
+        }
+      ],
+      "markingTips": [
+        "When explaining melting point differences among dihalobenzenes, the keywords 'symmetry' and 'better packing in crystal lattice' must be stated explicitly.",
+        "Do not write that haloalkanes are non-polar to explain water insolubility; clarify that they are polar, but cannot form hydrogen bonds with water molecules."
+      ],
+      "elaborate": {
+        "explanation": "The physical properties of halogenated compounds reflect the interplay between molecular mass, polarity, and geometry. Densities of haloalkanes are greater than those of parent hydrocarbons and increase with the atomic weight of the halogen and the number of halogen atoms: bromoalkanes, iodoalkanes, and polychloroalkanes are denser than water. Dipole moments of dihalobenzenes depend heavily on spatial arrangement: in p-dichlorobenzene, the two identical C–Cl bond dipoles point in directly opposite directions (180°), canceling each other completely (μ = 0 D). In contrast, o-dichlorobenzene (bond angle 60°) has a substantial resultant dipole moment (μ = 2.54 D), while m-dichlorobenzene (120°) has an intermediate dipole moment (μ = 1.72 D). Although polar, haloalkanes dissolve readily in non-polar organic solvents like benzene, ether, and chloroform because the newly formed intermolecular interactions between haloalkane and solvent molecules have comparable magnitude to the broken solute-solute and solvent-solvent attractions.",
+        "steps": [
+          "Step 1: To compare boiling points across different halogens, rank by molecular mass (I > Br > Cl > F).",
+          "Step 2: To compare boiling points among structural isomers, identify the extent of branching; each additional branch reduces surface area and lowers the boiling point.",
+          "Step 3: To compare melting points of disubstituted benzenes, identify the para-isomer as having the highest value due to symmetry.",
+          "Step 4: For dipole moment calculations of benzene derivatives, calculate net vector sum: μ_net = √(μ₁² + μ₂² + 2μ₁μ₂ cos θ)."
+        ],
+        "workedExamples": [
+          {
+            "question": "Although alkyl halides are polar molecules with polar C–X bonds, they are completely immiscible with water. Explain why.",
+            "solution": "Step 1: Identify existing interactions. Pure water molecules are held together by strong intermolecular hydrogen bonds (H-bonds), whereas alkyl halides are held by dipole-dipole attractions. Step 2: Analyze the energetic cost of mixing. Dissolution requires breaking both water-water hydrogen bonds and haloalkane-haloalkane attractions, both of which require substantial input of energy. Step 3: Analyze the energy released on mixing. The new attractive forces established between alkyl halide molecules and water molecules are weak dipole-dipole interactions. Step 4: Conclude: The energy released by forming new weak solute-solvent interactions is insufficient to compensate for the energy required to break the strong hydrogen bonds of water; hence, alkyl halides remain immiscible."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing boiling point trends with melting point trends; while p-dichlorobenzene has a much higher melting point, the boiling points of ortho, meta, and para isomers are nearly identical.",
+          "Assuming branching increases boiling point; branching increases volatility and decreases boiling point."
+        ],
+        "quickRevision": [
+          "Boiling points: R–I > R–Br > R–Cl > R–F (due to polarisability and molecular mass).",
+          "Branching lowers boiling point: 1° > 2° > 3°.",
+          "p-Dichlorobenzene: μ = 0 D, highest melting point (lattice symmetry).",
+          "Immiscible in water (inability to break water H-bonds); soluble in non-polar solvents."
+        ]
+      }
+    },
+    {
+      "title": "Chemical Reactions of Haloalkanes and Stereochemical Principles",
+      "explanation": "Haloalkanes undergo three principal classes of reactions: nucleophilic substitution, elimination, and reaction with metals. Nucleophilic substitutions operate primarily via two distinct pathways: Substitution Nucleophilic Bimolecular (Sɴ2) and Substitution Nucleophilic Unimolecular (Sɴ1). The Sɴ2 pathway follows second-order kinetics, occurring in a single concerted step via a pentacoordinate transition state; the nucleophile attacks from the side opposite to the leaving group, resulting in complete inversion of configuration (Walden inversion). The Sɴ1 pathway follows first-order kinetics and proceeds in two steps via a planar carbocation intermediate; nucleophilic attack from either face leads to racemisation. Elimination reactions (dehydrohalogenation) involve removal of a halogen and a β-hydrogen by a strong base (like alcoholic KOH) to produce alkenes following Zaitsev's rule, which favours the more substituted, stable alkene. Haloalkanes react with magnesium in dry ether to yield organometallic Grignard reagents (RMgX), and with sodium in dry ether to form symmetric higher alkanes (Wurtz reaction).",
+      "definitions": [
+        {
+          "term": "Sɴ2 Mechanism",
+          "meaning": "A bimolecular nucleophilic substitution reaction occurring in a single concerted step through a pentacoordinated transition state, resulting in inversion of optical configuration."
+        },
+        {
+          "term": "Sɴ1 Mechanism",
+          "meaning": "A unimolecular nucleophilic substitution reaction proceeding through two steps: a slow rate-determining carbocation formation, followed by rapid nucleophilic attack, yielding racemisation."
+        },
+        {
+          "term": "Ambident Nucleophile",
+          "meaning": "A nucleophile that possesses two nucleophilic centres through which it can attack a substrate, such as cyanide (–CN vs –NC) and nitrite (–NO₂ vs –ONO)."
+        },
+        {
+          "term": "Chirality and Enantiomers",
+          "meaning": "Chirality is the property of an asymmetric molecule being non-superimposable on its mirror image; enantiomers are pairs of stereoisomers that are non-superimposable mirror images of each other."
+        },
+        {
+          "term": "Racemic Mixture",
+          "meaning": "An equimolar mixture of two enantiomers displaying zero net optical rotation due to external compensation."
+        },
+        {
+          "term": "Zaitsev's (Saytzeff's) Rule",
+          "meaning": "In dehydrohalogenation reactions of haloalkanes, the major alkene product is the one that has the greater number of alkyl substituents attached to the double-bonded carbon atoms."
+        }
+      ],
+      "formulas": [
+        "Sɴ2 Rate equation: Rate = k[R–X][Nu⁻]",
+        "Sɴ1 Rate equation: Rate = k[R–X]",
+        "Sɴ2 Reactivity order: CH₃X > Primary (1°) > Secondary (2°) > Tertiary (3°)",
+        "Sɴ1 Reactivity order: Tertiary (3°) > Secondary (2°) > Primary (1°) > CH₃X",
+        "R–X + Mg (dry ether) → R–MgX",
+        "2R–X + 2Na (dry ether) → R–R + 2NaX",
+        "R–X + KCN → R–CN + KX",
+        "R–X + AgCN → R–NC + AgX",
+        "R–X + KNO₂ → R–O–N=O + KX",
+        "R–X + AgNO₂ → R–NO₂ + AgX"
+      ],
+      "workedExamples": [
+        {
+          "question": "Explain why alkyl halides react with KCN to give alkyl cyanides as major products, whereas with AgCN they yield alkyl isocyanides.",
+          "solution": "Step 1: Characterize the bonding in KCN. KCN is predominantly ionic and dissociates in solution to provide free cyanide ions ([:C≡N:]⁻). The cyanide ion is an ambident nucleophile with lone pairs on both C and N. Because the C–C bond is thermodynamically more stable and stronger than the C–N bond, attack occurs predominantly through carbon, yielding alkyl cyanides (R–CN). Step 2: Characterize the bonding in AgCN. AgCN is predominantly covalent; the carbon atom is covalently linked to silver (Ag–C≡N), leaving only the nitrogen lone pair freely available to initiate nucleophilic attack. Step 3: Conclude: Nucleophilic attack through nitrogen forms alkyl isocyanides (R–NC) as the major product."
+        },
+        {
+          "question": "Which compound in each pair reacts faster via the Sɴ2 mechanism with aqueous OH⁻? (i) CH₃Br or CH₃I, (ii) (CH₃)₃CCl or CH₃Cl.",
+          "solution": "Part (i): CH₃I reacts faster than CH₃Br. Both substrates are methyl halides with minimal steric hindrance, but iodide (I⁻) is a larger, more polarisable ion and a better leaving group than bromide (Br⁻) due to its weaker C–I bond. Part (ii): CH₃Cl reacts faster than (CH₃)₃CCl. Sɴ2 reactions require backside attack by the nucleophile. In (CH₃)₃CCl, three bulky methyl groups sterically hinder the approaching OH⁻ nucleophile, whereas CH₃Cl has minimal steric hindrance, allowing rapid backside attack."
+        }
+      ],
+      "markingTips": [
+        "In Sɴ2 reaction mechanisms, always draw the pentacoordinate transition state enclosed in square brackets with a negative superscript and dotted partial bonds showing bond breaking and making.",
+        "Always explain that Grignard reagents must be synthesized in strictly anhydrous conditions because they react instantly with water: R–MgX + H₂O → R–H + Mg(OH)X."
+      ],
+      "elaborate": {
+        "explanation": "The competition between Sɴ1 and Sɴ2 mechanisms is dictated by four factors: substrate structure, nucleophile strength/concentration, leaving group ability, and solvent polarity. Tertiary alkyl halides favour Sɴ1 because tertiary carbocations are stabilized by hyperconjugation and inductive effects (+I), while severe steric hindrance precludes backside Sɴ2 attack. Allylic and benzylic halides show exceptional reactivity in both Sɴ1 (due to resonance stabilization of the resulting carbocations) and Sɴ2 (owing to low steric congestion and favourable orbital overlap with the adjacent π-system). Polar protic solvents (such as water or alcohols) solvate both carbocations and leaving groups, accelerating Sɴ1. Polar aprotic solvents (such as acetone, DMSO, or DMF) do not solvate anions strongly, leaving nucleophiles unencumbered to favour Sɴ2. In elimination reactions, alcoholic KOH contains ethoxide ions (C₂H₅O⁻), a strong bulky base that promotes proton abstraction and β-elimination, whereas aqueous KOH is heavily hydrated and acts as a nucleophile, favouring substitution.",
+        "steps": [
+          "Step 1: Determine the degree of the halogen-bearing carbon (1°, 2°, 3°, allylic, or benzylic).",
+          "Step 2: Assign primary halides to Sɴ2 and tertiary halides to Sɴ1. For secondary halides, check reaction conditions: strong nucleophiles/aprotic solvents favour Sɴ2, whereas weak nucleophiles/protic solvents favour Sɴ1.",
+          "Step 3: If strong base and heat are applied (alcoholic KOH), predict β-elimination; identify all β-hydrogens and apply Zaitsev's rule to pick the most substituted alkene.",
+          "Step 4: For stereochemical questions, assign inversion of configuration for Sɴ2, and racemisation (with slight excess inversion due to ion pairing) for Sɴ1."
+        ],
+        "workedExamples": [
+          {
+            "question": "An optically active alkyl halide of formula C₆H₁₃Br reacts with aqueous KOH to yield an optically inactive product of formula C₆H₁₄O. Identify the alkyl halide and explain the loss of optical activity.",
+            "solution": "Step 1: Identify the substrate. The formation of an optically inactive alcohol from an optically active alkyl halide indicates an Sɴ1 pathway involving carbocation formation that leads to racemisation. Step 2: Formulate the chiral haloalkane: 3-bromohexane, CH₃–CH₂–C*H(Br)–CH₂–CH₂–CH₃, has an asymmetric carbon C3 bonded to –H, –Br, –CH₂CH₃, and –CH₂CH₂CH₃. Step 3: Mechanism: The slow, rate-determining ionisation of (+)-3-bromohexane yields a planar carbocation intermediate: [CH₃CH₂–C⁺H–CH₂CH₂CH₃]. Step 4: Attack of nucleophile: The planar sp² carbocation can be attacked by the nucleophile (OH⁻) with equal probability from either the top face or bottom face. Step 5: Stereochemical outcome: Equal amounts of (+)-hexan-3-ol and (–)-hexan-3-ol are formed, resulting in a racemic mixture that is optically inactive due to external compensation."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing the roles of aqueous and alcoholic KOH: aqueous KOH produces alcohols (substitution), whereas alcoholic KOH produces alkenes (elimination).",
+          "Assuming allylic and benzylic halides only react via Sɴ1; they are highly reactive in both Sɴ1 and Sɴ2 mechanisms."
+        ],
+        "quickRevision": [
+          "Sɴ2: One step, bimolecular, inversion (Walden), CH₃X > 1° > 2° > 3°, favoured by polar aprotic solvents.",
+          "Sɴ1: Two steps, unimolecular, carbocation intermediate, racemisation, 3° > 2° > 1°, favoured by polar protic solvents.",
+          "Ambident nucleophiles: KCN yields cyanides (R–CN); AgCN yields isocyanides (R–NC). KNO₂ yields nitrites (R–ONO); AgNO₂ yields nitroalkanes (R–NO₂).",
+          "Zaitsev's rule: Dehydrohalogenation yields the most substituted alkene as major product.",
+          "Grignard reagents (RMgX) must be kept anhydrous to prevent alkane formation."
+        ]
+      }
+    },
+    {
+      "title": "Chemical Reactions of Haloarenes",
+      "explanation": "Haloarenes are remarkably unreactive toward nucleophilic substitution reactions compared to haloalkanes. This low reactivity is attributed to four distinct factors: (i) Resonance effect: Delocalisation of halogen lone pairs into the aromatic π-system imparts partial double-bond character to the C–X bond, making it stronger and harder to cleave; (ii) Difference in hybridisation: The C–X bond involves an sp² hybridised aromatic carbon with greater s-character (33.3%), holding the halogen electrons tighter than the sp³ carbon (25% s-character) of haloalkanes; (iii) Instability of the phenyl cation: Self-ionisation to form a phenyl cation does not occur because the resulting cation cannot be stabilized by resonance; (iv) Repulsion: The electron-rich incoming nucleophile experiences electrostatic repulsion from the delocalised aromatic π-electron cloud. Nucleophilic substitution occurs only under drastic conditions (such as Dow's process: chlorobenzene + NaOH at 623 K and 300 atm). However, introducing electron-withdrawing groups (–NO₂) at ortho and para positions stabilizes the carbanionic Meisenheimer σ-complex intermediate, greatly increasing reactivity. In electrophilic aromatic substitutions, halogens are deactivating overall due to strong electron withdrawal via inductive effect (–I), but direct the incoming electrophile to ortho and para positions due to lone pair resonance donation (+R).",
+      "definitions": [
+        {
+          "term": "Dow's Process",
+          "meaning": "The industrial conversion of chlorobenzene to phenol by heating with aqueous sodium hydroxide at 623 K under 300 atm pressure, followed by acidification."
+        },
+        {
+          "term": "Meisenheimer Complex (σ-Complex)",
+          "meaning": "The resonance-stabilised carbanionic intermediate formed when a nucleophile attacks a haloarene bearing electron-withdrawing groups during SɴAr substitution."
+        },
+        {
+          "term": "Wurtz-Fittig Reaction",
+          "meaning": "The reaction of an equimolar mixture of an aryl halide and an alkyl halide with metallic sodium in dry ether to form an alkylarene."
+        },
+        {
+          "term": "Fittig Reaction",
+          "meaning": "The coupling of two molecules of aryl halides with metallic sodium in dry ether to synthesize diaryl compounds such as biphenyl."
+        },
+        {
+          "term": "Ortho-Para Directing Deactivator",
+          "meaning": "A substituent like a halogen that deactivates the aromatic ring toward electrophilic attack through a dominant inductive (–I) effect, yet directs attack to ortho and para positions through resonance (+R) donation."
+        }
+      ],
+      "formulas": [
+        "Dow's Process: C₆H₅Cl + 2NaOH (623 K, 300 atm) → C₆H₅ONa + NaCl + H₂O; C₆H₅ONa + H⁺ → C₆H₅OH",
+        "Wurtz-Fittig Reaction: Ar–X + 2Na + R–X (dry ether) → Ar–R + 2NaX",
+        "Fittig Reaction: 2Ar–X + 2Na (dry ether) → Ar–Ar + 2NaX",
+        "Nitration of Chlorobenzene: C₆H₅Cl + conc. HNO₃/H₂SO₄ → 1-chloro-4-nitrobenzene (major) + 1-chloro-2-nitrobenzene (minor)",
+        "Friedel-Crafts Alkylation: C₆H₅Cl + CH₃Cl (anhydrous AlCl₃) → 1-chloro-4-methylbenzene (major) + 1-chloro-2-methylbenzene (minor)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Why does the presence of a nitro group (–NO₂) at the ortho or para position increase the reactivity of haloarenes toward nucleophilic substitution, whereas a nitro group at the meta position has virtually no effect?",
+          "solution": "Step 1: Describe the SɴAr mechanism. The nucleophile (such as OH⁻) attacks the halogen-bearing carbon to form a resonance-stabilised carbanion intermediate (Meisenheimer σ-complex). Step 2: Evaluate ortho and para substitution. When the –NO₂ group is at the ortho or para position, one of the canonical resonance forms places the negative charge directly on the ring carbon attached to the –NO₂ group. The strongly electron-withdrawing –NO₂ group stabilizes this carbanionic charge via its –I and –M effects. Step 3: Evaluate meta substitution. When –NO₂ is at the meta position, the negative charge in the resonance hybrid never resides on the carbon attached to the nitro group. Hence, the nitro group cannot stabilize the carbanion via resonance, showing no significant activating influence."
+        },
+        {
+          "question": "Complete and name the products: (i) Chlorobenzene + CH₃Cl in the presence of anhydrous AlCl₃, (ii) Bromobenzene treated with sodium in dry ether.",
+          "solution": "Part (i): This is a Friedel-Crafts alkylation. Chlorine is ortho/para directing. Electrophilic substitution yields 1-chloro-4-methylbenzene (4-chlorotoluene, major product due to less steric hindrance) and 1-chloro-2-methylbenzene (2-chlorotoluene, minor product): C₆H₅Cl + CH₃Cl (anhydrous AlCl₃) → 1-chloro-4-methylbenzene + 1-chloro-2-methylbenzene + HCl. Part (ii): This is the Fittig reaction. Two phenyl radicals couple together to form biphenyl (diphenyl): 2C₆H₅Br + 2Na (dry ether) → C₆H₅–C₆H₅ (biphenyl) + 2NaBr."
+        }
+      ],
+      "markingTips": [
+        "In electrophilic aromatic substitutions of haloarenes, always identify the para-isomer as the major product because steric hindrance at the ortho position reduces its stability.",
+        "When explaining why halogens are ortho/para directing despite being deactivating, you must explicitly mention both opposing effects: inductive (–I) causes deactivation, while resonance (+R) directs electrophiles to ortho and para positions."
+      ],
+      "elaborate": {
+        "explanation": "The resonance structures of chlorobenzene show lone pair delocalisation from chlorine into the aromatic π-system, generating canonical forms with a partial C=Cl double bond (shortened to 169 pm compared to 178 pm in chloroethane). This partial double bond prevents easy heterolytic cleavage. During electrophilic aromatic substitution, halogens present an unusual combination of electronic effects: the strong inductive effect (–I) withdraws electron density, deactivating the ring relative to benzene and slowing the overall reaction rate. However, when an electrophile attacks at ortho or para positions, resonance donation (+R) from the halogen's lone pairs produces an exceptionally stable fourth canonical structure where every atom (including the halogen) possesses an octet. This octet stabilization is absent during meta attack. As more –NO₂ groups are added to ortho and para positions, nucleophilic substitution occurs under increasingly mild conditions: 4-nitrochlorobenzene hydrolyses at 443 K, 2,4-dinitrochlorobenzene at 368 K, and 2,4,6-trinitrochlorobenzene (picryl chloride) hydrolyses simply upon warming with water at 323 K to form picric acid.",
+        "steps": [
+          "Step 1: Determine whether the reaction is nucleophilic aromatic substitution (SɴAr) or electrophilic aromatic substitution (EAS).",
+          "Step 2: For SɴAr, evaluate the number of –NO₂ groups: more ortho/para –NO₂ groups allow milder conditions (lower temperatures).",
+          "Step 3: For EAS, treat the halogen as an ortho/para director with overall ring deactivation (reactions are slower than benzene).",
+          "Step 4: Draw both ortho and para products, designating the para-isomer as the major product owing to steric considerations."
+        ],
+        "workedExamples": [
+          {
+            "question": "Arrange the following compounds in increasing order of reactivity toward nucleophilic substitution with aqueous NaOH: Chlorobenzene, 2,4,6-Trinitrochlorobenzene, 4-Nitrochlorobenzene, 2,4-Dinitrochlorobenzene.",
+            "solution": "Step 1: Identify the activating group. The nitro group (–NO₂) strongly activates the ring toward nucleophilic attack by withdrawing electrons (–I and –M effects) and stabilizing the carbanionic intermediate. Step 2: Compare the number of –NO₂ groups at ortho and para positions. Chlorobenzene has 0 nitro groups (least reactive, requires 623 K). 4-Nitrochlorobenzene has 1 nitro group (reacts at 443 K). 2,4-Dinitrochlorobenzene has 2 nitro groups (reacts at 368 K). 2,4,6-Trinitrochlorobenzene has 3 nitro groups (most reactive, hydrolyses with warm water at 323 K). Step 3: Write the increasing order: Chlorobenzene < 4-Nitrochlorobenzene < 2,4-Dinitrochlorobenzene < 2,4,6-Trinitrochlorobenzene."
+          }
+        ],
+        "commonMistakes": [
+          "Calling halogens activating groups because they are ortho/para directing; halogens are actually deactivating due to their dominant –I effect.",
+          "Placing the carbanionic negative charge on the meta ring carbon when drawing resonance structures of the Meisenheimer intermediate."
+        ],
+        "quickRevision": [
+          "Haloarenes are unreactive toward Sɴ due to resonance (partial double bond), sp² carbon, unstable phenyl cation, and π-electron repulsion.",
+          "–NO₂ groups at ortho and para positions activate haloarenes toward SɴAr.",
+          "Halogens are deactivating (–I > +R) but ortho/para directing (+R stabilizes carbocation at o/p).",
+          "Wurtz-Fittig: Ar–X + R–X + 2Na → Ar–R; Fittig: 2Ar–X + 2Na → Ar–Ar."
+        ]
+      }
+    },
+    {
+      "title": "Polyhalogen Compounds and Their Environmental Effects",
+      "explanation": "Carbon compounds containing more than one halogen atom are classified as polyhalogen compounds. Many polyhalogen compounds have historically found extensive industrial, agricultural, and medical utility; however, their chemical persistence frequently causes environmental contamination and health hazards. Dichloromethane (methylene chloride, CH₂Cl₂) is widely used as an industrial paint stripper, pharmaceutical solvent, and aerosol propellant; exposure impairs the human central nervous system. Trichloromethane (chloroform, CHCl₃) was once used as an inhalation anaesthetic; upon oxidation by air in the presence of light, it converts to phosgene (COCl₂), an extremely lethal gas. Triiodomethane (iodoform, CHI₃) is an antiseptic whose action is due to the liberation of elemental iodine. Tetrachloromethane (carbon tetrachloride, CCl₄) was used as a solvent and fire extinguisher (Pyrene), but it severely damages the liver and depletes stratospheric ozone. Freons (chlorofluorocarbons like Freon-12, CCl₂F₂) are stable, non-toxic refrigerants that catalyze the destruction of the ozone layer. p,p'-Dichlorodiphenyltrichloroethane (DDT) is a persistent organochlorine insecticide that bioaccumulates through food chains.",
+      "definitions": [
+        {
+          "term": "Phosgene",
+          "meaning": "Carbonyl chloride (COCl₂), an intensely poisonous gas produced by the photolytic oxidation of chloroform in the presence of atmospheric oxygen and sunlight."
+        },
+        {
+          "term": "Freons",
+          "meaning": "Chlorofluorocarbon (CFC) derivatives of methane and ethane, notably Freon-12 (CCl₂F₂), widely manufactured as non-flammable, chemically inert refrigerants and aerosol propellants."
+        },
+        {
+          "term": "DDT (p,p'-Dichlorodiphenyltrichloroethane)",
+          "meaning": "A chlorinated synthetic insecticide [1,1,1-trichloro-2,2-bis(4-chlorophenyl)ethane] that is non-biodegradable, lipid-soluble, and accumulates in fatty tissues across ecosystems."
+        },
+        {
+          "term": "Iodoform Antiseptic Action",
+          "meaning": "The topical therapeutic antiseptic property of triiodomethane, which arises exclusively from the gradual liberation of free elemental iodine rather than the intact CHI₃ molecule."
+        }
+      ],
+      "formulas": [
+        "Oxidation of chloroform: 2CHCl₃ + O₂ (sunlight) → 2COCl₂ (phosgene) + 2HCl",
+        "Quenching phosgene with ethanol: COCl₂ + 2C₂H₅OH → (C₂H₅O)₂CO (diethyl carbonate) + 2HCl",
+        "Preparation of Freon-12 (Swarts): 3CCl₄ + 2SbF₃ (SbCl₅ catalyst) → 3CCl₂F₂ + 2SbCl₃",
+        "Structure of DDT: (p-Cl–C₆H₄)₂CH–CCl₃ [1,1,1-trichloro-2,2-bis(4-chlorophenyl)ethane]"
+      ],
+      "workedExamples": [
+        {
+          "question": "Why is chloroform stored in dark, amber-coloured bottles filled completely to the brim with 1% ethanol added?",
+          "solution": "Step 1: Identify the chemical degradation reaction. In the presence of sunlight and atmospheric oxygen, chloroform (CHCl₃) oxidises slowly to carbonyl chloride (phosgene, COCl₂), an intensely toxic gas: 2CHCl₃ + O₂ (sunlight) → 2COCl₂ + 2HCl. Step 2: Explain the physical packaging precautions. Dark amber bottles block light transmission, preventing photochemical radical initiation. Filling the bottle completely to the neck expels air, eliminating oxygen. Step 3: Explain the role of 1% ethanol. Ethanol acts as a chemical quencher; it reacts with any trace phosgene formed to convert it into non-toxic diethyl carbonate: COCl₂ + 2C₂H₅OH → (C₂H₅O)₂CO + 2HCl."
+        },
+        {
+          "question": "Give the IUPAC name and structure of DDT. Why was its use banned in many countries?",
+          "solution": "Step 1: State the systematic IUPAC name: 1,1,1-trichloro-2,2-bis(4-chlorophenyl)ethane. Step 2: Describe its chemical structure: A central –CH– carbon bonded to one –CCl₃ group and two 4-chlorophenyl rings: (p-Cl–C₆H₄)₂CH–CCl₃. Step 3: Explain why it is banned: DDT is chemically stable, highly lipid-soluble, and completely non-biodegradable. When absorbed by organisms, it is not rapidly metabolised or excreted; instead, it bioaccumulates in fatty tissues. Through biomagnification across trophic levels, it reaches high concentrations in top predators (such as birds of prey), where it disrupts calcium metabolism, thinning eggshells and collapsing populations."
+        }
+      ],
+      "markingTips": [
+        "When explaining the antiseptic action of iodoform, write explicitly that 'its antiseptic properties are due to the liberation of free iodine' – stating that iodoform itself kills bacteria will lose marks.",
+        "Always write the balanced equation for the atmospheric oxidation of chloroform to phosgene (COCl₂) and the subsequent quenching reaction with ethanol."
+      ],
+      "elaborate": {
+        "explanation": "Polyhalogenated hydrocarbons have high chemical stability, which makes them useful industrially but hazardous environmentally. Freon-12 (CCl₂F₂) is synthesized industrially from carbon tetrachloride via the Swarts reaction. Upon escaping into the atmosphere, Freons diffuse unaffected into the stratosphere because of their chemical inertness. In the stratosphere, high-energy solar UV radiation initiates homolytic cleavage of the C–Cl bond, generating chlorine free radicals: CCl₂F₂ + hν → •CClF₂ + Cl•. The released chlorine radical acts as a catalyst that dismantles ozone molecules: Cl• + O₃ → ClO• + O₂, followed by ClO• + O → Cl• + O₂. A single chlorine radical can catalytically destroy over 100,000 ozone molecules before terminating. Carbon tetrachloride (CCl₄) was widely used under the trade name Pyrene as a fire extinguisher because its dense, non-flammable vapour smothers flames; however, exposure causes severe liver damage and stratospheric ozone depletion, resulting in widespread global bans under environmental treaties.",
+        "steps": [
+          "Step 1: Identify the specific polyhalogen compound (CH₂Cl₂, CHCl₃, CHI₃, CCl₄, Freon-12, or DDT).",
+          "Step 2: Relate its structural properties to its specific physiological toxicity or environmental persistence.",
+          "Step 3: For ozone-depletion mechanisms, write out the photolytic initiation step generating Cl• radicals, followed by the catalytic propagation cycle.",
+          "Step 4: For bioaccumulation questions, link lipid solubility and resistance to metabolic degradation with biomagnification across trophic levels."
+        ],
+        "workedExamples": [
+          {
+            "question": "What are Freons? Explain the mechanism by which Freon-12 leads to the depletion of the stratospheric ozone layer.",
+            "solution": "Step 1: Define Freons. Freons are chlorofluorocarbon (CFC) derivatives of methane and ethane, such as dichlorodifluoromethane (Freon-12, CCl₂F₂). Step 2: Initiation step in the stratosphere. High-energy UV radiation photolytically cleaves the C–Cl bond of Freon-12, producing reactive chlorine free radicals: CCl₂F₂ + hν → •CClF₂ + Cl•. Step 3: Propagation cycle. The chlorine radical attacks ozone, producing a chlorine monoxide radical and oxygen: Cl• + O₃ → ClO• + O₂. The chlorine monoxide radical then reacts with atomic oxygen to regenerate the chlorine radical: ClO• + O → Cl• + O₂. Step 4: Conclude: The regenerated Cl• radical continues the catalytic chain, destroying thousands of ozone molecules and thinning the stratospheric ozone shield."
+          }
+        ],
+        "commonMistakes": [
+          "Attributing the antiseptic action of iodoform to the CHI₃ molecule itself rather than the liberated free elemental iodine.",
+          "Forgetting to mention the role of ethanol when describing the safe storage of chloroform in amber bottles."
+        ],
+        "quickRevision": [
+          "CH₂Cl₂: Paint remover; damages human central nervous system.",
+          "CHCl₃: Oxidises to deadly phosgene (COCl₂); store in dark bottles with 1% ethanol.",
+          "CHI₃: Antiseptic action due to slow liberation of free iodine.",
+          "CCl₄: Pyrene fire extinguisher; causes liver damage and ozone depletion.",
+          "Freon-12 (CCl₂F₂): Refrigerant; depletes ozone via chlorine free radicals (Cl•).",
+          "DDT: 1,1,1-trichloro-2,2-bis(4-chlorophenyl)ethane; non-biodegradable insecticide that biomagnifies."
+        ]
+      }
+    }
+  ]
+}

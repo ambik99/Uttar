@@ -1,0 +1,312 @@
+{
+  "version": 1,
+  "subjectId": "12-chem",
+  "chapter": "Ch 8: Aldehydes, Ketones and Carboxylic Acids",
+  "language": "english",
+  "summary": "This chapter covers carbonyl compounds possessing the carbon-oxygen double bond (>C=O), specifically aldehydes and ketones, along with carboxylic acids containing the carboxyl group (-COOH). It details their IUPAC nomenclature, electronic structure, methods of synthesis, characteristic nucleophilic addition and oxidation-reduction reactions, and comparative acidic strengths.",
+  "topics": [
+    {
+      "title": "Nomenclature and Structure of Carbonyl and Carboxyl Groups",
+      "explanation": "Carbonyl compounds contain the carbon-oxygen double bond (>C=O). Aldehydes have the carbonyl carbon bonded to at least one hydrogen atom (R-CHO), while ketones have it bonded to two carbon groups (R-CO-R′). Carboxylic acids contain the carboxyl group (-COOH), which combines a carbonyl and a hydroxyl group. The carbonyl carbon is sp²-hybridised with a trigonal planar geometry, exhibiting a substantial dipole moment due to the higher electronegativity of oxygen relative to carbon.",
+      "definitions": [
+        {
+          "term": "Carbonyl Group",
+          "meaning": "A divalent functional group consisting of a carbon atom double-bonded to an oxygen atom (>C=O)."
+        },
+        {
+          "term": "Carboxyl Group",
+          "meaning": "A univalent functional group consisting of a carbonyl group directly linked to a hydroxyl group (-COOH)."
+        },
+        {
+          "term": "Acyl Group",
+          "meaning": "A group derived by removing one or more hydroxyl groups from an oxoacid, generally represented as R-C(=O)-."
+        }
+      ],
+      "formulas": [
+        ">C=O ⟷ >C⁺-O⁻ (Resonance structures of carbonyl group)",
+        "Bond angle in carbonyl group ≈ 120°"
+      ],
+      "workedExamples": [
+        {
+          "question": "Write the IUPAC names of the following compounds: (i) CH₃-CH(CH₃)-CH₂-CHO, (ii) Ph-CH=CH-CHO.",
+          "solution": "(i) The longest continuous carbon chain containing the -CHO group has 4 carbons. Numbering begins at the carbonyl carbon as C-1: 3-Methylbutanal.\n(ii) The parent chain contains 3 carbons with a double bond at C-2 and a phenyl substituent at C-3: 3-Phenylprop-2-enal (commonly known as cinnamaldehyde)."
+        }
+      ],
+      "markingTips": [
+        "Always assign carbon-1 to the carbon of the -CHO or -COOH group when it forms the principal functional group within the parent chain.",
+        "In ketones, clearly indicate the numerical locant for the carbonyl carbon whenever ambiguity is possible (for example, pentan-2-one versus pentan-3-one)."
+      ],
+      "elaborate": {
+        "explanation": "The carbonyl carbon forms three σ-bonds using sp² hybrid orbitals arranged in a trigonal planar geometry at angles of roughly 120°. The fourth valence electron occupies an unhybridised 2p orbital that overlaps sideways with a 2p orbital of the oxygen atom to form a π-bond. Because oxygen has an electronegativity of 3.5 compared to 2.5 for carbon, the π-electron cloud is heavily shifted toward oxygen. This creates an electrophilic (electron-deficient) carbon centre and a nucleophilic (electron-rich) oxygen centre.",
+        "steps": [
+          "Identify the principal functional group using standard priority: -COOH > -CHO > >C=O.",
+          "Determine the longest continuous carbon chain containing the principal functional carbon.",
+          "Number the chain giving the lowest possible number to the principal group (-COOH and -CHO are assigned C-1).",
+          "Identify and number all substituents, then assemble the name alphabetically with prefixes and suffixes (-al, -one, -oic acid)."
+        ],
+        "workedExamples": [
+          {
+            "question": "Draw the structural formula and state the IUPAC name for 4-oxopentanal. Identify its principal functional class.",
+            "solution": "Structural formula: CH₃-CO-CH₂-CH₂-CHO.\nThe aldehyde (-CHO) takes priority over the ketone (>C=O), so the parent chain is a 5-carbon aldehyde numbered from -CHO as C-1. The ketonic oxygen is designated by the prefix 'oxo' at position 4. The IUPAC name is 4-oxopentanal, and the compound belongs to the aldehyde class."
+          }
+        ],
+        "commonMistakes": [
+          "Excluding the -CHO or -COOH carbon from the main chain length calculation, resulting in an incorrect shorter parent alkane name.",
+          "Confusing the prefixes 'oxo' and 'formyl': 'oxo' is used when the carbonyl carbon is included in the parent carbon count, whereas 'formyl' is used when the -CHO carbon is excluded from the chain numbering."
+        ],
+        "quickRevision": [
+          "Carbonyl carbon: sp² hybridised, trigonal planar, bond angles ~120°.",
+          "C=O bond is strongly polarised: carbon is electrophilic (δ⁺), oxygen is nucleophilic (δ⁻).",
+          "IUPAC priority order: -COOH > -CHO > >C=O."
+        ]
+      }
+    },
+    {
+      "title": "Preparation of Aldehydes and Ketones",
+      "explanation": "Aldehydes and ketones are synthesised by the oxidation or catalytic dehydrogenation of alcohols, and by reductive ozonolysis of alkenes. Aldehydes are specifically prepared via Rosenmund reduction of acyl chlorides, Stephen reaction or DIBAL-H reduction of nitriles and esters, and Etard reaction or Gattermann-Koch reaction of aromatic hydrocarbons. Ketones are prepared from acyl chlorides using dialkylcadmium, from nitriles using Grignard reagents, and from aromatic substrates via Friedel-Crafts acylation.",
+      "definitions": [
+        {
+          "term": "Rosenmund Reduction",
+          "meaning": "Catalytic hydrogenation of an acyl chloride to an aldehyde using hydrogen gas over palladium supported on barium sulphate, partially poisoned with sulfur or quinoline."
+        },
+        {
+          "term": "Stephen Reaction",
+          "meaning": "Reduction of nitriles with stannous chloride (SnCl₂) and hydrochloric acid to an aldimine hydrochloride, followed by acid hydrolysis to produce an aldehyde."
+        },
+        {
+          "term": "Etard Reaction",
+          "meaning": "Controlled oxidation of methylbenzene (toluene) using chromyl chloride (CrO₂Cl₂) in CS₂ or CCl₄ to form a chromium complex, which gives benzaldehyde upon aqueous hydrolysis."
+        }
+      ],
+      "formulas": [
+        "R-COCl + H₂ —(Pd-BaSO₄)→ R-CHO + HCl",
+        "R-CN + SnCl₂ + HCl → R-CH=NH·HCl —(H₃O⁺)→ R-CHO + NH₄Cl",
+        "C₆H₅-CH₃ + 2CrO₂Cl₂ —(CS₂)→ C₆H₅-CH(OCrOHCl₂)₂ —(H₃O⁺)→ C₆H₅-CHO",
+        "2R-COCl + R'₂Cd → 2R-CO-R' + CdCl₂"
+      ],
+      "workedExamples": [
+        {
+          "question": "How will you convert benzoyl chloride to benzaldehyde? State the name of the reaction and write the complete chemical equation.",
+          "solution": "Benzoyl chloride is reduced to benzaldehyde by catalytic hydrogenation over palladium supported on BaSO₄ poisoned with sulfur or quinoline (Rosenmund reduction):\nC₆H₅COCl + H₂ —(Pd-BaSO₄)→ C₆H₅CHO + HCl."
+        }
+      ],
+      "markingTips": [
+        "In Rosenmund reduction, mentioning the catalyst 'Pd-BaSO₄' (Lindlar-type poisoned catalyst) is essential; omitting BaSO₄ results in loss of marks because unpoisoned Pd further reduces the aldehyde to an alcohol.",
+        "When preparing ketones from acid chlorides, specify dialkylcadmium (R₂Cd) rather than Grignard reagents (RMgX), as Grignard reagents react further with the ketone to yield tertiary alcohols."
+      ],
+      "elaborate": {
+        "explanation": "Controlled oxidation is crucial to stop reactions at the carbonyl stage without over-oxidising to carboxylic acids. Mild reagents like pyridinium chlorochromate (PCC) in CH₂Cl₂ selectively convert 1° alcohols to aldehydes. Dehydrogenation over heated copper at 573 K converts 1° alcohols to aldehydes and 2° alcohols to ketones (while 3° alcohols undergo dehydration to alkenes). Diisobutylaluminium hydride, [i-Bu₂AlH] (DIBAL-H), selectively reduces nitriles and esters to aldehydes at 195 K without affecting carbon-carbon double bonds.",
+        "steps": [
+          "Evaluate the carbon skeleton and oxidation state of the starting compound.",
+          "Select a mild or poisoned reducing agent (e.g., DIBAL-H, SnCl₂/HCl, Pd-BaSO₄) when starting from acid derivatives or nitriles to stop at the aldehyde.",
+          "To prepare aromatic aldehydes, choose between Etard reaction (CrO₂Cl₂) or Gattermann-Koch reaction (CO + HCl / anhyd. AlCl₃).",
+          "To prepare ketones, select Friedel-Crafts acylation for aromatic ketones or R₂Cd / organolithium for aliphatic ketones."
+        ],
+        "workedExamples": [
+          {
+            "question": "Write the structural formula and IUPAC name of the product obtained when pent-3-enenitrile is treated with DIBAL-H followed by hydrolysis.",
+            "solution": "Reaction: CH₃-CH=CH-CH₂-CN —(1. DIBAL-H, 195 K; 2. H₂O)→ CH₃-CH=CH-CH₂-CHO.\nDIBAL-H selectively reduces the -CN group to -CHO without reducing the alkene double bond. The IUPAC name of the product is pent-3-enal."
+          }
+        ],
+        "commonMistakes": [
+          "Using acidified KMnO₄ or K₂Cr₂O₇ to prepare aldehydes from primary alcohols instead of PCC; strong oxidants oxidise aldehydes directly to carboxylic acids.",
+          "Omitting the brown chromium complex intermediate [C₆H₅CH(OCrOHCl₂)₂] when asked to write the detailed stages of the Etard reaction."
+        ],
+        "quickRevision": [
+          "1° alcohol —(PCC)→ Aldehyde; 2° alcohol —(PCC or CrO₃)→ Ketone.",
+          "Alcohols over Cu at 573 K: 1° gives aldehyde, 2° gives ketone, 3° gives alkene.",
+          "Rosenmund: R-COCl + H₂ —(Pd-BaSO₄)→ R-CHO.",
+          "Etard: Toluene + CrO₂Cl₂/CS₂ followed by H₃O⁺ → Benzaldehyde.",
+          "Gattermann-Koch: Benzene + CO + HCl —(anhyd. AlCl₃/CuCl)→ Benzaldehyde."
+        ]
+      }
+    },
+    {
+      "title": "Chemical Reactions and Distinguishing Tests of Aldehydes and Ketones",
+      "explanation": "Aldehydes and ketones undergo nucleophilic addition reactions at the electrophilic carbonyl carbon. Aldehydes are generally more reactive than ketones due to lesser steric hindrance and smaller +I inductive stabilization. Key reactions include additions of HCN, NaHSO₃, alcohols, and ammonia derivatives (H₂N-Z). Carbonyl compounds also undergo reduction (Clemmensen and Wolff-Kishner to hydrocarbons), oxidation (Tollens' and Fehling's tests for aldehydes), the haloform reaction for methyl carbonyls, and α-hydrogen-mediated reactions such as Aldol condensation and Cannizzaro reaction.",
+      "definitions": [
+        {
+          "term": "Aldol Condensation",
+          "meaning": "The self-condensation of aldehydes or ketones having at least one α-hydrogen in the presence of dilute alkali to yield β-hydroxy aldehydes or ketones (aldols/ketols), which eliminate water upon heating to give α,β-unsaturated carbonyl compounds."
+        },
+        {
+          "term": "Cannizzaro Reaction",
+          "meaning": "The redox disproportionation of aldehydes lacking α-hydrogen atoms when heated with concentrated alkali (50% NaOH/KOH), producing one molecule of alcohol and one molecule of a carboxylic acid salt."
+        },
+        {
+          "term": "Clemmensen Reduction",
+          "meaning": "The reduction of a carbonyl group (>C=O) directly to a methylene group (>CH₂) by treatment with zinc amalgam (Zn-Hg) and concentrated hydrochloric acid."
+        },
+        {
+          "term": "Tollens' Test",
+          "meaning": "An oxidation test in which an aldehyde reduces ammoniacal silver nitrate solution [Ag(NH₃)₂]⁺ to metallic silver, forming a characteristic silver mirror."
+        }
+      ],
+      "formulas": [
+        ">C=O + 4[H] —(Zn-Hg / conc. HCl)→ >CH₂ + H₂O (Clemmensen reduction)",
+        ">C=O + NH₂NH₂ → >C=N-NH₂ —(KOH / ethylene glycol, Δ)→ >CH₂ + N₂ (Wolff-Kishner reduction)",
+        "R-CHO + 2[Ag(NH₃)₂]⁺ + 3OH⁻ → R-COO⁻ + 2Ag↓ + 4NH₃ + 2H₂O (Tollens' reaction)",
+        "R-CO-CH₃ + 3I₂ + 4NaOH → R-COONa + CHI₃↓ + 3NaI + 3H₂O (Iodoform reaction)"
+      ],
+      "workedExamples": [
+        {
+          "question": "How will you distinguish between ethanal and propanal by a simple chemical test? Give the chemical equation.",
+          "solution": "Ethanal and propanal can be distinguished using the Iodoform test.\nEthanal (CH₃CHO) contains a terminal methyl carbonyl group and reacts with I₂ and NaOH to give a yellow precipitate of iodoform (CHI₃):\nCH₃CHO + 3I₂ + 4NaOH → HCOONa + CHI₃↓ (yellow ppt) + 3NaI + 3H₂O.\nPropanal (CH₃CH₂CHO) lacks a methyl group attached directly to the carbonyl carbon and does not produce a yellow precipitate under these conditions."
+        }
+      ],
+      "markingTips": [
+        "In chemical distinction questions, always state: (i) name of the reagent, (ii) observable result with both compounds (e.g., 'gives yellow precipitate' vs 'no precipitate'), and (iii) the balanced chemical equation for the positive test.",
+        "Remember that aromatic aldehydes like benzaldehyde give a positive Tollens' test (silver mirror) but do NOT reduce Fehling's solution."
+      ],
+      "elaborate": {
+        "explanation": "Nucleophilic addition involves the attack of a nucleophile Nu⁻ on the sp² carbonyl carbon, transforming it into a tetrahedral sp³ alkoxide intermediate. The relative reactivity order is: HCHO > R-CHO > Ar-CHO > R-CO-R > Ar-CO-Ar. Steric bulk around the carbonyl carbon impedes the approaching nucleophile, while electron-donating alkyl groups attenuate the electrophilic positive charge on the carbonyl carbon. Ammonia derivatives (H₂N-Z, where Z = -OH, -NH₂, -NHPh, -NHCONH₂, etc.) add under weakly acidic conditions (optimum pH 3.5 to 4.5) followed by dehydration to yield crystalline imine derivatives used to characterise carbonyls.",
+        "steps": [
+          "Look for α-hydrogens: If present and reagent is dilute base, carry out Aldol condensation. If absent and reagent is concentrated base, carry out Cannizzaro disproportionation.",
+          "Look for a CH₃-C=O or CH₃-CH(OH)- group: If present, treat with I₂/NaOH to yield yellow CHI₃ (Iodoform test).",
+          "Distinguish aldehyde vs ketone: Tollens' reagent and Fehling's solution oxidise aliphatic aldehydes; Tollens' oxidises aromatic aldehydes; ketones do not react with either.",
+          "Choose between Clemmensen and Wolff-Kishner reduction: Use Clemmensen (acidic) for base-sensitive reactants; use Wolff-Kishner (basic) for acid-sensitive reactants."
+        ],
+        "workedExamples": [
+          {
+            "question": "An organic compound (A) with molecular formula C₅H₁₀O forms an addition compound with sodium hydrogen sulphite, gives a positive 2,4-DNP test, but does not reduce Tollens' reagent. It gives a yellow precipitate on treatment with I₂ and NaOH. On Clemmensen reduction, it yields n-pentane. Identify compound (A) and write the reactions involved.",
+            "solution": "1. Addition with NaHSO₃ and positive 2,4-DNP test confirm that (A) contains a carbonyl group (>C=O).\n2. Negative Tollens' test indicates that (A) is a ketone, not an aldehyde.\n3. Positive iodoform test indicates the presence of a methyl ketone (-CO-CH₃) group.\n4. Molecular formula is C₅H₁₀O and reduction yields n-pentane, meaning it is an unbranched 5-carbon methyl ketone: Pentan-2-one (CH₃-CO-CH₂-CH₂-CH₃).\n5. Reactions:\n(i) Iodoform reaction: CH₃COCH₂CH₂CH₃ + 3I₂ + 4NaOH → CH₃CH₂CH₂COONa + CHI₃↓ + 3NaI + 3H₂O.\n(ii) Clemmensen reduction: CH₃COCH₂CH₂CH₃ + 4[H] —(Zn-Hg / conc. HCl)→ CH₃CH₂CH₂CH₂CH₃ + H₂O."
+          }
+        ],
+        "commonMistakes": [
+          "Stating that benzaldehyde gives a positive Fehling's test; aromatic aldehydes fail to reduce Fehling's solution.",
+          "Using Clemmensen reduction on compounds containing acid-sensitive groups (like acetals or tertiary alcohols) instead of Wolff-Kishner reduction.",
+          "Writing the self-aldol condensation product without showing the subsequent dehydration step when heat (Δ) is specified."
+        ],
+        "quickRevision": [
+          "Nucleophilic addition reactivity: HCHO > RCHO > ArCHO > R₂CO.",
+          "Tollens' reagent: Oxidises all aldehydes (aliphatic and aromatic); silver mirror forms.",
+          "Fehling's solution: Oxidises aliphatic aldehydes only (Cu₂O red precipitate forms).",
+          "Iodoform test: Positive for CH₃-CO- and CH₃-CH(OH)- groups.",
+          "Aldol: Requires α-H + dilute NaOH. Cannizzaro: Requires no α-H + conc. NaOH.",
+          "Clemmensen: Zn-Hg / conc. HCl; Wolff-Kishner: NH₂NH₂ / KOH / ethylene glycol."
+        ]
+      }
+    },
+    {
+      "title": "Preparation of Carboxylic Acids",
+      "explanation": "Carboxylic acids (-COOH) are synthesised by the vigorous oxidation of primary alcohols and aldehydes, and by the oxidation of alkylbenzenes using alkaline potassium permanganate. They can also be prepared by the acidic or alkaline hydrolysis of nitriles, amides, and esters. The carboxylation of Grignard reagents with solid carbon dioxide (dry ice) followed by acidification provides a reliable synthetic method that extends the carbon chain by one carbon atom.",
+      "definitions": [
+        {
+          "term": "Grignard Carboxylation",
+          "meaning": "The nucleophilic addition of an organomagnesium halide (R-MgX) to carbon dioxide (CO₂) followed by acid hydrolysis to produce a carboxylic acid with one additional carbon atom."
+        },
+        {
+          "term": "Nitrile Hydrolysis",
+          "meaning": "The progressive addition of water to an organic nitrile (-CN) in the presence of acid or base catalyst, proceeding via an amide intermediate to yield a carboxylic acid."
+        },
+        {
+          "term": "Benzylic Oxidation",
+          "meaning": "The vigorous oxidation of alkyl side-chains on aromatic rings containing at least one benzylic hydrogen to a carboxyl group (-COOH) using hot alkaline KMnO₄."
+        }
+      ],
+      "formulas": [
+        "R-CH₂OH + 2[O] —(alk. KMnO₄ / H₃O⁺)→ R-COOH",
+        "R-CN + 2H₂O + H⁺ —(Δ)→ R-COOH + NH₄⁺",
+        "R-MgX + O=C=O —(dry ether)→ R-COOMgX —(H₃O⁺)→ R-COOH + Mg(OH)X",
+        "Ar-CH₂R' —(1. alk. KMnO₄, Δ; 2. H₃O⁺)→ Ar-COOH"
+      ],
+      "workedExamples": [
+        {
+          "question": "How will you prepare benzoic acid from: (i) Ethylbenzene, (ii) Bromobenzene?",
+          "solution": "(i) Ethylbenzene is refluxed with alkaline KMnO₄ to form potassium benzoate, which on subsequent acidification gives benzoic acid:\nC₆H₅-CH₂CH₃ —(1. KMnO₄/KOH, Δ; 2. H₃O⁺)→ C₆H₅-COOH.\n(ii) Bromobenzene is reacted with magnesium in dry ether to form phenylmagnesium bromide, which is treated with solid CO₂ and hydrolysed with dilute acid:\nC₆H₅Br + Mg —(dry ether)→ C₆H₅MgBr —(1. CO₂; 2. H₃O⁺)→ C₆H₅COOH."
+        }
+      ],
+      "markingTips": [
+        "In the oxidation of alkylbenzenes, always mention that a benzylic hydrogen must be present; tertiary butylbenzene (C₆H₅-C(CH₃)₃) does not yield benzoic acid because it lacks benzylic hydrogens.",
+        "Always write both steps for Grignard carboxylation: (1) CO₂ in dry ether, followed by (2) H₃O⁺ acidification."
+      ],
+      "elaborate": {
+        "explanation": "Hydrolysis of nitriles provides a key method for ascending the homologous series: alkyl halide (R-X) reacts with KCN to form R-CN, which on complete hydrolysis yields R-COOH containing one more carbon atom than the original halide. Esters can be hydrolysed using mineral acids to directly give the carboxylic acid and alcohol, or via alkaline hydrolysis (saponification) yielding carboxylate salts that precipitate carboxylic acids upon acidification. In alkylbenzene oxidation, regardless of the alkyl chain length (methyl, ethyl, or propyl), the entire chain is cleaved down to a single -COOH group attached to the ring.",
+        "steps": [
+          "Determine if the product requires the same number of carbons or one extra carbon compared to the reactant.",
+          "If one carbon must be added: convert alkyl halide to nitrile (KCN) followed by hydrolysis, or form a Grignard reagent (R-MgX) and react with CO₂.",
+          "If the carbon count is identical: oxidise a 1° alcohol with acidified KMnO₄/K₂Cr₂O₇ or hydrolyse an existing acyl derivative (ester, anhydride, acyl chloride, or amide).",
+          "For aromatic carboxylic acids: oxidise alkylbenzenes possessing benzylic C-H using alkaline KMnO₄ with heating, followed by acidification."
+        ],
+        "workedExamples": [
+          {
+            "question": "Show the chemical equations to convert butan-1-ol to pentanoic acid.",
+            "solution": "Step 1: Convert butan-1-ol to 1-bromobutane using PBr₃ or HBr:\nCH₃CH₂CH₂CH₂OH + PBr₃ → CH₃CH₂CH₂CH₂Br + H₃PO₃.\nStep 2: React 1-bromobutane with alcoholic KCN to form pentanenitrile:\nCH₃CH₂CH₂CH₂Br + KCN → CH₃CH₂CH₂CH₂CN + KBr.\nStep 3: Hydrolyse pentanenitrile under acidic conditions with heating:\nCH₃CH₂CH₂CH₂CN + 2H₂O + H⁺ —(Δ)→ CH₃CH₂CH₂CH₂COOH + NH₄⁺ (Pentanoic acid)."
+          }
+        ],
+        "commonMistakes": [
+          "Attempting to oxidise tert-butylbenzene to benzoic acid using KMnO₄; no reaction occurs due to the lack of benzylic hydrogens.",
+          "Forgetting to include the final acidification step (H₃O⁺) after heating alkylbenzenes with alkaline KMnO₄, leaving the product incorrectly as the potassium salt."
+        ],
+        "quickRevision": [
+          "1° Alcohols and aldehydes oxidise to -COOH with acidified KMnO₄ or K₂Cr₂O₇.",
+          "R-CN + 2H₂O + H⁺ —(Δ)→ R-COOH + NH₄⁺.",
+          "R-MgX + CO₂ —(1. dry ether; 2. H₃O⁺)→ R-COOH (increases chain by 1 carbon).",
+          "Alkylbenzene + alk. KMnO₄ + heat followed by H₃O⁺ → Benzoic acid (benzylic H required)."
+        ]
+      }
+    },
+    {
+      "title": "Chemical Reactions and Acidity of Carboxylic Acids",
+      "explanation": "Carboxylic acids are significantly more acidic than alcohols and phenols because the carboxylate anion (R-COO⁻) is stabilized by two equivalent resonance structures that delocalise the negative charge over two electronegative oxygen atoms. Electron-withdrawing substituents increase acidity, whereas electron-donating substituents decrease it. Carboxylic acids undergo reactions involving cleavage of the O-H bond (salt formation), cleavage of the C-OH bond (formation of anhydrides, esters, acyl chlorides, and amides), decarboxylation, and halogenation at the α-position via the Hell-Volhard-Zelinsky (HVZ) reaction.",
+      "definitions": [
+        {
+          "term": "Esterification",
+          "meaning": "The reversible condensation reaction between a carboxylic acid and an alcohol in the presence of a mineral acid catalyst (conc. H₂SO₄ or dry HCl gas) to form an ester and water."
+        },
+        {
+          "term": "Hell-Volhard-Zelinsky (HVZ) Reaction",
+          "meaning": "The substitution of an α-hydrogen in an aliphatic carboxylic acid by chlorine or bromine using Cl₂ or Br₂ in the presence of red phosphorus, followed by hydrolysis to yield an α-halocarboxylic acid."
+        },
+        {
+          "term": "Decarboxylation",
+          "meaning": "The loss of a carbon dioxide molecule from a carboxylic acid or its sodium salt, typically achieved by heating with soda lime (NaOH and CaO in a 3:1 ratio)."
+        }
+      ],
+      "formulas": [
+        "pKa = -log₁₀ Ka",
+        "R-COOH + R'OH ⇌ R-COOR' + H₂O (conc. H₂SO₄ catalyst)",
+        "R-CH₂-COOH + X₂ —(1. Red P; 2. H₂O)→ R-CH(X)-COOH + HX (where X = Cl, Br)",
+        "R-COONa + NaOH —(CaO, Δ)→ R-H + Na₂CO₃"
+      ],
+      "workedExamples": [
+        {
+          "question": "Arrange the following carboxylic acids in increasing order of their acidic strength and justify your answer: F-CH₂-COOH, Cl-CH₂-COOH, CH₃-COOH, NO₂-CH₂-COOH.",
+          "solution": "Increasing order of acidity:\nCH₃-COOH < Cl-CH₂-COOH < F-CH₂-COOH < NO₂-CH₂-COOH.\nJustification: Acidic strength increases with the electron-withdrawing capacity (-I effect) of the α-substituent. Electron-withdrawing groups disperse the negative charge of the carboxylate anion, stabilising the conjugate base. The -I strength follows the order: -NO₂ > -F > -Cl > -H (methyl group has a +I electron-donating effect, which destabilises the anion)."
+        }
+      ],
+      "markingTips": [
+        "When comparing the acidity of carboxylic acids and phenols, emphasize that the carboxylate anion is stabilised by two equivalent resonating structures with the negative charge on electronegative oxygen atoms, whereas in phenoxide ion, the negative charge is delocalised over less electronegative carbon atoms.",
+        "Note that benzoic acid does NOT undergo Friedel-Crafts alkylation or acylation because the -COOH group is strongly deactivating and forms an unreactive complex with the Lewis acid catalyst AlCl₃."
+      ],
+      "elaborate": {
+        "explanation": "Carboxylic acids exist as hydrogen-bonded cyclic dimers in non-polar solvents and the vapour phase, giving them higher boiling points than alcohols of comparable molecular mass. In the HVZ reaction, phosphorus trihalide formed in situ converts a portion of the acid to acyl halide, which enolises rapidly; halogenation occurs at the α-carbon, and exchange with unreacted acid regenerates the acyl halide to sustain the cycle. On the benzene ring, the -COOH group is electron-withdrawing and meta-directing, guiding electrophilic substitutions (such as nitration and bromination) to the meta-position.",
+        "steps": [
+          "To predict acidity: identify -I or -M groups (increase acidity by lowering pKa) and +I or +M groups (decrease acidity by raising pKa).",
+          "Check distance of substituent from -COOH: the inductive effect diminishes sharply with increasing distance.",
+          "For HVZ reaction: verify the presence of at least one α-hydrogen; compounds without α-H (e.g., (CH₃)₃C-COOH or C₆H₅COOH) cannot undergo this reaction.",
+          "For decarboxylation: apply soda lime (NaOH + CaO, 3:1) and heat to strip -COONa, yielding an alkane with one fewer carbon atom."
+        ],
+        "workedExamples": [
+          {
+            "question": "Why does formic acid (HCOOH) give a positive Tollens' test while acetic acid (CH₃COOH) does not?",
+            "solution": "Formic acid possesses a dual structural identity: it contains both an aldehydic C-H bond (H-C=O) and a carboxylic acid hydroxyl group (-COOH). Because of the oxidisable aldehydic hydrogen, formic acid readily acts as a reducing agent and reduces Tollens' reagent [Ag(NH₃)₂]⁺ to metallic silver (silver mirror):\nHCOOH + 2[Ag(NH₃)₂]⁺ + 2OH⁻ → CO₂ + 2Ag↓ + 4NH₃ + 2H₂O.\nAcetic acid contains a methyl group attached to the carbonyl carbon instead of a hydrogen, lacks this reducing character, and therefore gives a negative Tollens' test."
+          }
+        ],
+        "commonMistakes": [
+          "Applying the HVZ reaction to benzoic acid or 2,2-dimethylpropanoic acid; neither compound has an α-hydrogen atom.",
+          "Writing that phenoxide is more stable than carboxylate because phenoxide has 5 resonance structures while carboxylate has only 2; carboxylate has 2 equivalent structures with the charge on oxygen, making it far more stable than phenoxide where charge resides mainly on carbon.",
+          "Attempting Friedel-Crafts alkylation or acylation on benzoic acid."
+        ],
+        "quickRevision": [
+          "Acidity order: Carboxylic acids > Phenols > Alcohols > Alkynes.",
+          "Substituent effects: -I / -M groups increase acidity; +I / +M groups decrease acidity.",
+          "Esterification: R-COOH + R'OH ⇌ R-COOR' + H₂O (catalysed by conc. H₂SO₄).",
+          "HVZ Reaction: R-CH₂-COOH + X₂/Red P followed by H₂O → R-CH(X)-COOH (requires α-H).",
+          "Soda lime decarboxylation: R-COONa + NaOH —(CaO, Δ)→ R-H + Na₂CO₃ (degrades chain by 1 carbon).",
+          "Ring substitution in benzoic acid: meta-directing; fails Friedel-Crafts reaction."
+        ]
+      }
+    }
+  ]
+}

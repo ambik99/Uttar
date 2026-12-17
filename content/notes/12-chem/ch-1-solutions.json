@@ -1,0 +1,354 @@
+{
+  "version": 1,
+  "subjectId": "12-chem",
+  "chapter": "Ch 1: Solutions",
+  "language": "english",
+  "summary": "This chapter examines homogeneous mixtures of two or more substances, establishing the mathematical relationships that describe their concentration and thermodynamic behaviour. It thoroughly covers solubility, Henry's law for gas solubility, Raoult's law for ideal and non-ideal liquid mixtures, colligative properties used to determine molar masses of non-volatile solutes, and the Van 't Hoff factor to account for abnormal molecular masses arising from electrolytic dissociation or molecular association.",
+  "topics": [
+    {
+      "title": "Types of Solutions and Expressing Concentration of Solutions",
+      "explanation": "Solutions are homogeneous mixtures consisting of a solvent and one or more solutes present at molecular or ionic dimensions. Concentrations are quantitatively expressed based on mass, volume, or mole quantities to suit different physical conditions. Temperature-independent units include mass percentage (w/w), parts per million (ppm), mole fraction (χ), and molality (m) because mass remains invariant with temperature changes, whereas molarity (M) and mass-by-volume percentage (w/v) depend on solution volume and vary with temperature.",
+      "definitions": [
+        {
+          "term": "Solution",
+          "meaning": "A homogeneous mixture of two or more chemically non-reacting substances whose composition and properties are completely uniform throughout."
+        },
+        {
+          "term": "Molarity (M)",
+          "meaning": "The concentration of a solution expressed as the number of moles of solute dissolved per litre (1 dm³) of the solution."
+        },
+        {
+          "term": "Molality (m)",
+          "meaning": "The concentration of a solution expressed as the number of moles of solute dissolved per kilogram (1000 g) of the solvent."
+        },
+        {
+          "term": "Mole Fraction (χ)",
+          "meaning": "The dimensionless ratio of the number of moles of a particular component to the total number of moles of all components present in the mixture."
+        },
+        {
+          "term": "Parts Per Million (ppm)",
+          "meaning": "The concentration unit representing the number of parts of a solute component per million (10⁶) parts of the solution, primarily used for trace pollutants."
+        }
+      ],
+      "formulas": [
+        "Mass % of component = (Mass of component in solution / Total mass of solution) × 100",
+        "Volume % of component = (Volume of component / Total volume of solution) × 100",
+        "ppm = (Mass of component / Total mass of solution) × 10⁶",
+        "Mole fraction of solute: χ₂ = n₂ / (n₁ + n₂), where χ₁ + χ₂ = 1",
+        "Molarity (M) = (w₂ × 1000) / (M₂ × V in mL)",
+        "Molality (m) = (w₂ × 1000) / (M₂ × w₁ in g)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Calculate the molality of 2.5 g of ethanoic acid (CH₃COOH) in 75 g of benzene.",
+          "solution": "Molar mass of ethanoic acid (CH₃COOH) = 2×12.01 + 4×1.008 + 2×16.00 = 60.05 g mol⁻¹. Number of moles of CH₃COOH (n₂) = 2.5 g / 60.05 g mol⁻¹ = 0.04163 mol. Mass of benzene solvent (w₁) = 75 g = 75 × 10⁻³ kg. Molality (m) = n₂ / w₁ in kg = 0.04163 mol / 0.075 kg = 0.555 mol kg⁻¹ (or 0.556 m)."
+        }
+      ],
+      "markingTips": [
+        "Always state units explicitly (e.g., mol kg⁻¹ for molality and mol L⁻¹ or M for molarity); omission of units results in a 0.5 mark deduction in CBSE boards.",
+        "When asked why molality is preferred over molarity in temperature-dependent studies, explicitly state that molality depends only on mass, which is temperature-independent, whereas volume changes with temperature."
+      ],
+      "elaborate": {
+        "explanation": "Concentration terms are mathematical descriptions of stoichiometry in liquid phases. In practical chemical handling, converting between density-based concentrations (molarity) and pure mass-based concentrations (molality, mole fraction) requires the precise use of the solution density (d in g mL⁻¹). If a solution contains w₂ grams of solute of molar mass M₂ in 100 g of solution, its volume is V = (100 / d) mL. For very dilute aqueous solutions, the density approaches 1.0 g mL⁻¹, making molality and molarity numerically close, but they diverge widely at higher concentrations or in non-aqueous solvents.",
+        "steps": [
+          "Step 1: Identify solute (subscript 2) and solvent (subscript 1) alongside their chemical formulas to calculate molar masses (M₁ and M₂).",
+          "Step 2: Note whether given quantities are based on total solution mass or solvent mass. Assume a convenient basis such as 100 g of solution for percentage problems or 1 L of solution for molarity conversions.",
+          "Step 3: Convert masses to moles using n = w / M.",
+          "Step 4: Use density (d = mass / volume) to translate between total solution mass and total solution volume whenever crossing between molality and molarity.",
+          "Step 5: Apply the respective concentration definition and write the numerical answer with correct significant figures and units."
+        ],
+        "workedExamples": [
+          {
+            "question": "A commercial sample of concentrated nitric acid is 68% HNO₃ by mass in aqueous solution and has a density of 1.504 g mL⁻¹. Calculate the molarity and molality of the acid.",
+            "solution": "Basis: 100 g of concentrated nitric acid solution. Mass of HNO₃ (w₂) = 68 g. Mass of water solvent (w₁) = 100 g - 68 g = 32 g = 0.032 kg. Molar mass of HNO₃ (M₂) = 1 + 14 + (3 × 16) = 63 g mol⁻¹. Moles of HNO₃ (n₂) = 68 g / 63 g mol⁻¹ = 1.0794 mol. Molality (m) = n₂ / w₁ in kg = 1.0794 mol / 0.032 kg = 33.73 mol kg⁻¹. Volume of 100 g solution = Mass / Density = 100 g / 1.504 g mL⁻¹ = 66.49 mL = 0.06649 L. Molarity (M) = n₂ / V in L = 1.0794 mol / 0.06649 L = 16.23 mol L⁻¹ (or 16.23 M)."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing the mass of the solvent with the mass of the entire solution when calculating molality. Always subtract solute mass from solution mass to find w₁.",
+          "Neglecting to convert solution volume from millilitres (mL) to litres (L) when applying the molarity formula."
+        ],
+        "quickRevision": [
+          "Mass %, ppm, mole fraction, and molality do not vary with temperature.",
+          "Molarity and volume percentage decrease as temperature increases due to thermal expansion of the liquid volume.",
+          "Formula connecting molarity (M), mass % (x), and density (d in g mL⁻¹): M = (10 × x × d) / M₂."
+        ]
+      }
+    },
+    {
+      "title": "Solubility and Henry's Law",
+      "explanation": "Solubility represents the maximum amount of solute that dissolves in a specific volume of solvent at a stated temperature and pressure. Dissolution of solids in liquids depends on solute-solvent intermolecular compatibility ('like dissolves like') and temperature: if the dissolution enthalpy is positive (endothermic), solubility increases with rising temperature; if negative (exothermic), it decreases. Pressure has no significant influence on solid-liquid systems. Conversely, the solubility of gases in liquids is highly sensitive to both temperature and pressure. Henry's law states that the partial pressure of a gas in the vapour phase (p) is directly proportional to the mole fraction of the gas dissolved in the liquid (χ): p = K_H × χ. Since gas dissolution is an exothermic condensation-like process, gas solubility invariably diminishes with increasing temperature, corresponding to higher Henry's law constant (K_H) values.",
+      "definitions": [
+        {
+          "term": "Solubility",
+          "meaning": "The maximum mass or mole quantity of a solute that can dissolve in a specified quantity of solvent at a given temperature and pressure to establish equilibrium."
+        },
+        {
+          "term": "Saturated Solution",
+          "meaning": "A dynamic equilibrium solution in which no more solute can dissolve at a specified temperature and pressure in the presence of excess undissolved solute."
+        },
+        {
+          "term": "Henry's Law",
+          "meaning": "A physical law stating that at constant temperature, the solubility of a gas dissolved in a liquid is directly proportional to the partial pressure of the gas above the liquid surface."
+        },
+        {
+          "term": "Henry's Law Constant (K_H)",
+          "meaning": "The proportionality constant in Henry's law equation p = K_H × χ, specific to each gas-solvent pair at a given temperature; its value increases as temperature increases."
+        }
+      ],
+      "formulas": [
+        "p = K_H × χ",
+        "χ = n_gas / (n_gas + n_solvent) ≈ n_gas / n_solvent (for very dilute aqueous solutions)"
+      ],
+      "workedExamples": [
+        {
+          "question": "If N₂ gas is bubbled through water at 293 K, how many millimoles of N₂ gas would dissolve in 1 litre of water? Assume that N₂ exerts a partial pressure of 0.987 bar and Henry's law constant for N₂ at 293 K is 76.48 kbar.",
+          "solution": "Given: p = 0.987 bar; K_H = 76.48 kbar = 76480 bar. According to Henry's law: χ = p / K_H = 0.987 bar / 76480 bar = 1.29 × 10⁻⁵. In 1 L of pure water, mass = 1000 g. Moles of H₂O (n₁) = 1000 g / 18 g mol⁻¹ = 55.55 mol. Since n₂ ≪ n₁, χ ≈ n₂ / n₁. Therefore, n₂ = χ × n₁ = 1.29 × 10⁻⁵ × 55.55 mol = 7.166 × 10⁻⁴ mol. Amount of N₂ in millimoles = 7.166 × 10⁻⁴ × 1000 mmol = 0.717 mmol."
+        }
+      ],
+      "markingTips": [
+        "Directly connect high K_H values with lower gas solubility. When explaining why aquatic species thrive in cold water, state: 'Lower temperature gives lower K_H, meaning higher dissolved O₂ concentration.'",
+        "Mention the limitations of Henry's law: it holds strictly only at moderate temperatures, low pressures, and when the gas does not chemically react with or dissociate in the solvent (e.g., NH₃ or HCl in water deviate)."
+      ],
+      "elaborate": {
+        "explanation": "Henry's law governs diverse biological and industrial phenomena. Carbonated beverages are bottled under high pressure to elevate the partial pressure of CO₂, forcing more gas into solution; upon uncapping, the pressure plummets to atmospheric levels, decreasing solubility and producing effervescence. Deep-sea divers breathe air diluted with helium (11.7% He, 56.2% N₂, 32.1% O₂) to prevent decompression sickness ('bends'); helium exhibits lower solubility in blood lipids and tissues than nitrogen. At high altitudes, low atmospheric partial pressure of oxygen produces lower dissolved oxygen levels in blood and tissues, causing cognitive fatigue and hypoxia ('anoxia') in mountaineers.",
+        "steps": [
+          "Step 1: Convert Henry's constant K_H and partial pressure p into identical pressure units (bar or atm).",
+          "Step 2: Calculate mole fraction of dissolved gas using χ = p / K_H.",
+          "Step 3: Determine the moles of the liquid solvent (for 1 kg of H₂O, n = 1000 / 18 = 55.55 mol).",
+          "Step 4: Use the dilute approximation χ ≈ n_gas / n_solvent to compute the absolute moles of dissolved gas, then convert to millimoles or grams as demanded by the question."
+        ],
+        "workedExamples": [
+          {
+            "question": "H₂S, a toxic gas with a rotten egg smell, is used for qualitative chemical analysis. If the solubility of H₂S in water at STP is 0.195 m, calculate the value of Henry's law constant for H₂S in bar.",
+            "solution": "Solubility = 0.195 m, which means 0.195 moles of H₂S are dissolved in 1000 g of water. Moles of H₂O (n₁) = 1000 g / 18.015 g mol⁻¹ = 55.51 mol. Moles of H₂S (n₂) = 0.195 mol. Mole fraction of H₂S (χ) = n₂ / (n₁ + n₂) = 0.195 / (55.51 + 0.195) = 0.195 / 55.705 = 0.00350. At STP, standard pressure p = 0.987 bar. Applying Henry's law: p = K_H × χ ⇒ K_H = p / χ = 0.987 bar / 0.00350 = 282 bar."
+          }
+        ],
+        "commonMistakes": [
+          "Failing to convert kbar to bar, which causes an error of 10³ in the final result.",
+          "Applying Henry's law to gases that react chemically with the solvent (such as NH₃ + H₂O ⇌ NH₄⁺ + OH⁻) without noting that the law applies strictly to the unreacted gas molecules."
+        ],
+        "quickRevision": [
+          "p = K_H × χ.",
+          "Higher temperature → higher K_H → lower gas solubility in liquid.",
+          "Aquatic animals prefer cold water because dissolved O₂ is higher.",
+          "Scuba cylinders are diluted with 11.7% He to prevent bends.",
+          "Low oxygen levels at high altitudes cause anoxia."
+        ]
+      }
+    },
+    {
+      "title": "Vapour Pressure of Liquid Solutions and Raoult's Law",
+      "explanation": "The vapour pressure of a liquid is the pressure exerted by its vapour when in dynamic phase equilibrium with the liquid at a given temperature. When a non-volatile solute is added, surface area occupied by solvent molecules decreases, reducing the rate of vaporization and lowering the vapour pressure. For a binary solution of volatile liquids, Raoult's law states that the partial vapour pressure of each volatile component equals its mole fraction in solution multiplied by the vapour pressure of the pure component: p₁ = p₁° × χ₁ and p₂ = p₂° × χ₂. Ideal solutions obey Raoult's law across all concentrations, showing zero enthalpy of mixing (Δ_mixH = 0) and zero volume change (Δ_mixV = 0) because intermolecular attractive forces between dissimilar molecules (A-B) are identical to those between like molecules (A-A and B-B). Non-ideal solutions show either positive deviations (A-B interactions are weaker than A-A and B-B; Δ_mixH > 0, Δ_mixV > 0; higher vapour pressure) or negative deviations (A-B interactions are stronger than A-A and B-B; Δ_mixH < 0, Δ_mixV < 0; lower vapour pressure).",
+      "definitions": [
+        {
+          "term": "Raoult's Law",
+          "meaning": "For any solution of volatile liquids, the partial vapour pressure of each component in the solution is directly proportional to its mole fraction present in the liquid phase."
+        },
+        {
+          "term": "Ideal Solution",
+          "meaning": "A solution in which every component obeys Raoult's law over the entire range of concentration, accompanied by Δ_mixH = 0 and Δ_mixV = 0."
+        },
+        {
+          "term": "Positive Deviation",
+          "meaning": "The non-ideal behavior observed when total vapour pressure is higher than predicted by Raoult's law because adhesive A-B interactions are weaker than cohesive A-A and B-B interactions."
+        },
+        {
+          "term": "Negative Deviation",
+          "meaning": "The non-ideal behavior observed when total vapour pressure is lower than predicted by Raoult's law because adhesive A-B interactions are stronger than cohesive A-A and B-B interactions."
+        },
+        {
+          "term": "Azeotrope",
+          "meaning": "A binary liquid mixture that boils at a constant temperature without change in composition, producing a vapour with the identical composition as the liquid phase."
+        }
+      ],
+      "formulas": [
+        "p₁ = p₁° × χ₁",
+        "p₂ = p₂° × χ₂",
+        "p_total = p₁ + p₂ = p₁° × χ₁ + p₂° × χ₂ = p₁° + (p₂° - p₁°) × χ₂",
+        "y₁ = p₁ / p_total (Dalton's law for mole fraction in vapour phase)",
+        "y₂ = p₂ / p_total"
+      ],
+      "workedExamples": [
+        {
+          "question": "Vapour pressures of chloroform (CHCl₃) and dichloromethane (CH₂Cl₂) at 298 K are 200 mm Hg and 415 mm Hg, respectively. Calculate the total vapour pressure of the solution prepared by mixing 25.5 g of CHCl₃ and 40.0 g of CH₂Cl₂ at 298 K.",
+          "solution": "Molar mass of CHCl₃ = 12.01 + 1.01 + (3 × 35.45) = 119.36 g mol⁻¹. Moles of CHCl₃ (n₁) = 25.5 g / 119.36 g mol⁻¹ = 0.2136 mol. Molar mass of CH₂Cl₂ = 12.01 + (2 × 1.01) + (2 × 35.45) = 84.91 g mol⁻¹. Moles of CH₂Cl₂ (n₂) = 40.0 g / 84.91 g mol⁻¹ = 0.4711 mol. Total moles = 0.2136 + 0.4711 = 0.6847 mol. Mole fraction of CH₂Cl₂ (χ₂) = 0.4711 / 0.6847 = 0.688. Mole fraction of CHCl₃ (χ₁) = 1 - 0.688 = 0.312. Applying Raoult's law: p_total = p₁° × χ₁ + p₂° × χ₂ = (200 mm Hg × 0.312) + (415 mm Hg × 0.688) = 62.4 mm Hg + 285.5 mm Hg = 347.9 mm Hg."
+        }
+      ],
+      "markingTips": [
+        "For deviations from Raoult's law, board answers must explicitly contrast intermolecular forces: write 'A-B < A-A and B-B' for positive deviation, and 'A-B > A-A and B-B' for negative deviation.",
+        "Remember that solutions exhibiting large positive deviations form minimum boiling azeotropes (e.g., ethanol-water 95.4% by volume), while those with large negative deviations form maximum boiling azeotropes (e.g., 68% HNO₃ - 32% H₂O by mass)."
+      ],
+      "elaborate": {
+        "explanation": "Raoult's law can be viewed as a special case of Henry's law wherein K_H equals p₁°. When a solute is volatile, both liquid-phase mole fractions (χ) and vapour-phase mole fractions (y) must be tracked. In fractional distillation, an ideal solution can be separated cleanly into its pure components because the vapour is richer in the more volatile component (the one with the higher pure vapour pressure). In contrast, an azeotrope cannot be separated by fractional distillation because the boiling liquid produces vapour of identical mole composition. Systems showing large positive deviations from ideality show a maximum in the vapour pressure curve, corresponding to a minimum boiling azeotrope. Systems showing large negative deviations show a minimum in the vapour pressure curve, corresponding to a maximum boiling azeotrope.",
+        "steps": [
+          "Step 1: Calculate molar masses and moles of all components in the liquid mixture.",
+          "Step 2: Determine liquid mole fractions (χ₁ and χ₂) ensuring that Σχ = 1.",
+          "Step 3: Multiply each liquid mole fraction by the respective pure vapour pressure (p_i = p_i° × χ_i).",
+          "Step 4: Sum partial pressures to calculate total vapour pressure: p_total = p₁ + p₂.",
+          "Step 5: To calculate vapour phase composition, apply Dalton's law of partial pressures: y_i = p_i / p_total."
+        ],
+        "workedExamples": [
+          {
+            "question": "Using the data from the worked example above (p_total = 347.9 mm Hg, p(CHCl₃) = 62.4 mm Hg, p(CH₂Cl₂) = 285.5 mm Hg), determine the mole fractions of chloroform and dichloromethane in the vapour phase at equilibrium.",
+            "solution": "Applying Dalton's law: y_i = p_i / p_total. Mole fraction of CH₂Cl₂ in vapour phase: y(CH₂Cl₂) = p(CH₂Cl₂) / p_total = 285.5 mm Hg / 347.9 mm Hg = 0.8206 ≈ 0.821. Mole fraction of CHCl₃ in vapour phase: y(CHCl₃) = p(CHCl₃) / p_total = 62.4 mm Hg / 347.9 mm Hg = 0.1794 ≈ 0.179. Note that the vapour phase is significantly enriched in dichloromethane (0.821 vs 0.688 in liquid) because dichloromethane is the more volatile component with a higher pure vapour pressure."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing mole fraction in liquid phase (χ) with mole fraction in vapour phase (y). Liquid phase governs Raoult's law; vapour phase follows Dalton's law.",
+          "Inverting enthalpy changes: students often incorrectly write Δ_mixH < 0 for positive deviation. Remember: positive deviation means endothermic mixing (Δ_mixH > 0)."
+        ],
+        "quickRevision": [
+          "Ideal solutions: Δ_mixH = 0, Δ_mixV = 0; examples: n-hexane + n-heptane, benzene + toluene, bromoethane + chloroethane.",
+          "Positive deviation: A-B weaker than A-A and B-B; Δ_mixH > 0, Δ_mixV > 0; forms minimum boiling azeotrope; example: ethanol + acetone.",
+          "Negative deviation: A-B stronger than A-A and B-B; Δ_mixH < 0, Δ_mixV < 0; forms maximum boiling azeotrope; example: acetone + chloroform, HNO₃ + water."
+        ]
+      }
+    },
+    {
+      "title": "Colligative Properties and Determination of Molar Mass",
+      "explanation": "Colligative properties are solution properties that depend exclusively on the total number of solute particles relative to the total number of particles present, regardless of their chemical identity. When a non-volatile, non-electrolyte solute is added to a volatile solvent, four colligative properties arise: (1) Relative Lowering of Vapour Pressure: (p₁° - p₁) / p₁° = χ₂; (2) Elevation of Boiling Point: ΔT_b = T_b - T_b° = K_b × m; (3) Depression of Freezing Point: ΔT_f = T_f° - T_f = K_f × m; and (4) Osmotic Pressure: π = C R T. Osmosis is the spontaneous passage of pure solvent into solution through a semipermeable membrane (SPM). Osmotic pressure is uniquely suited for determining the molar masses of polymers, proteins, and macromolecules because it provides measurable values at room temperature without requiring elevated temperatures that cause denaturation.",
+      "definitions": [
+        {
+          "term": "Colligative Properties",
+          "meaning": "Properties of dilute solutions that depend solely on the numerical concentration of solute particles, and not on the nature or chemical identity of the solute."
+        },
+        {
+          "term": "Relative Lowering of Vapour Pressure",
+          "meaning": "The ratio of the decrease in solvent vapour pressure upon dissolving a non-volatile solute to the vapour pressure of the pure solvent: (p₁° - p₁) / p₁°."
+        },
+        {
+          "term": "Molal Elevation Constant (K_b)",
+          "meaning": "The boiling point elevation produced when one mole of non-volatile solute is dissolved in one kilogram of solvent; also called the ebullioscopic constant."
+        },
+        {
+          "term": "Molal Depression Constant (K_f)",
+          "meaning": "The freezing point depression produced when one mole of non-volatile solute is dissolved in one kilogram of solvent; also called the cryoscopic constant."
+        },
+        {
+          "term": "Osmotic Pressure (π)",
+          "meaning": "The minimum external hydrostatic pressure that must be applied to the solution to prevent the inward osmotic flow of pure solvent across a semipermeable membrane."
+        },
+        {
+          "term": "Reverse Osmosis",
+          "meaning": "The process wherein solvent molecules are forced to flow from a concentrated solution into pure solvent through a semipermeable membrane by applying an external pressure exceeding the osmotic pressure."
+        }
+      ],
+      "formulas": [
+        "(p₁° - p₁) / p₁° = χ₂ = (w₂ / M₂) / [(w₁ / M₁) + (w₂ / M₂)] ≈ (w₂ × M₁) / (M₂ × w₁) (for dilute solutions)",
+        "ΔT_b = T_b - T_b° = K_b × m = (1000 × K_b × w₂) / (M₂ × w₁)",
+        "ΔT_f = T_f° - T_f = K_f × m = (1000 × K_f × w₂) / (M₂ × w₁)",
+        "π = C R T = (w₂ × R × T) / (M₂ × V)",
+        "K_b = (R × M₁ × (T_b°)²) / (1000 × Δ_vapH)",
+        "K_f = (R × M₁ × (T_f°)²) / (1000 × Δ_fusH)"
+      ],
+      "workedExamples": [
+        {
+          "question": "18.0 g of glucose (C₆H₁₂O₆) is dissolved in 1.0 kg of water in a saucepan. At what temperature will this solution boil at 1.013 bar? (K_b for water = 0.52 K kg mol⁻¹, boiling point of pure water = 373.15 K).",
+          "solution": "Molar mass of glucose (C₆H₁₂O₆) = 6×12 + 12×1 + 6×16 = 180 g mol⁻¹. Moles of glucose (n₂) = 18.0 g / 180 g mol⁻¹ = 0.10 mol. Mass of water solvent (w₁) = 1.0 kg. Molality (m) = 0.10 mol / 1.0 kg = 0.10 mol kg⁻¹. Boiling point elevation: ΔT_b = K_b × m = 0.52 K kg mol⁻¹ × 0.10 mol kg⁻¹ = 0.052 K. Boiling point of the solution (T_b) = T_b° + ΔT_b = 373.15 K + 0.052 K = 373.202 K (or 100.052 °C)."
+        }
+      ],
+      "markingTips": [
+        "Pay strict attention to subtraction order: ΔT_b = T_b - T_b° (elevation, solution boils higher), but ΔT_f = T_f° - T_f (depression, solution freezes lower).",
+        "Specify the SI/metric units of K_b and K_f as K kg mol⁻¹ or °C kg mol⁻¹. Writing K mol⁻¹ is incorrect and loses marks.",
+        "In osmotic pressure calculations, ensure the gas constant R matches pressure and volume units: use R = 0.0821 L atm mol⁻¹ K⁻¹ when pressure is in atm, or R = 0.0831 L bar mol⁻¹ K⁻¹ when pressure is in bar."
+      ],
+      "elaborate": {
+        "explanation": "Determination of molar mass using colligative properties is foundational in analytical chemistry. For polymers and proteins, freezing point depression or boiling point elevation measurements are unsuitable: polymers exhibit low solubility and very high molar masses (10⁴ to 10⁶ g mol⁻¹), which yields negligible ΔT values (often < 10⁻³ K) that cannot be detected with standard laboratory thermometers. In contrast, osmotic pressure at room temperature produces easily measurable liquid column heights (Δh) even for solutions as dilute as 10⁻⁴ M. Semi-permeable membranes employed industrially include synthetic cellulose acetate networks mounted on porous supports. In reverse osmosis (desalination), sea water is subjected to pressures greater than its osmotic pressure (approximately 30 bar), driving pure water across cellulose acetate membranes into the freshwater channel.",
+        "steps": [
+          "Step 1: Identify the given colligative property: relative lowering of vapour pressure, ΔT_b, ΔT_f, or π.",
+          "Step 2: Note down solvent properties: pure boiling point (T_b°), pure freezing point (T_f°), pure vapour pressure (p₁°), K_b, or K_f.",
+          "Step 3: Extract the temperature in Kelvin (T in K = °C + 273.15) and solution volume in litres (for π).",
+          "Step 4: Express the concentration term (molality m, mole fraction χ₂, or molarity C) in terms of w₂ and unknown M₂.",
+          "Step 5: Solve the algebraic equation for M₂ and express the answer with the unit g mol⁻¹."
+        ],
+        "workedExamples": [
+          {
+            "question": "A solution prepared by dissolving 1.26 g of a protein in 200 cm³ of aqueous solution has an osmotic pressure of 2.57 × 10⁻³ bar at 300 K. Calculate the molar mass of the protein. (R = 0.083 L bar mol⁻¹ K⁻¹).",
+            "solution": "Given: Mass of solute (w₂) = 1.26 g; Volume of solution (V) = 200 cm³ = 0.200 L; Osmotic pressure (π) = 2.57 × 10⁻³ bar; Temperature (T) = 300 K; R = 0.083 L bar mol⁻¹ K⁻¹. Formula: π = (w₂ × R × T) / (M₂ × V). Rearranging for M₂: M₂ = (w₂ × R × T) / (π × V) = (1.26 g × 0.083 L bar mol⁻¹ K⁻¹ × 300 K) / (2.57 × 10⁻³ bar × 0.200 L) = 31.374 / (5.14 × 10⁻⁴) = 61038.9 g mol⁻¹ ≈ 61039 g mol⁻¹."
+          }
+        ],
+        "commonMistakes": [
+          "Using Celsius instead of Kelvin in the osmotic pressure formula π = C R T.",
+          "Forgetting to convert the volume of solution V into litres (L) when using R = 0.0821 L atm mol⁻¹ K⁻¹ or R = 0.0831 L bar mol⁻¹ K⁻¹.",
+          "Confusing isotonic, hypertonic, and hypotonic conditions: a red blood cell placed in > 0.9% (w/v) NaCl (hypertonic) will shrink (plasmolysis); in < 0.9% NaCl (hypotonic), it will swell and burst."
+        ],
+        "quickRevision": [
+          "Relative lowering of vapour pressure: (p₁° - p₁) / p₁° = χ₂ ≈ (w₂ × M₁) / (M₂ × w₁).",
+          "Elevation of boiling point: ΔT_b = K_b × m.",
+          "Depression of freezing point: ΔT_f = K_f × m.",
+          "Osmotic pressure: π = C R T (best method for macromolecules).",
+          "Ethylene glycol is used as an antifreeze in car radiators because it lowers the freezing point of water."
+        ]
+      }
+    },
+    {
+      "title": "Abnormal Molar Masses and Van 't Hoff Factor",
+      "explanation": "When solutes dissociate or associate in a solution, the total number of solute particles changes from the stoichiometric input, causing colligative properties to deviate significantly from ideal predictions. Electrolytes (such as KCl, CaCl₂, and Na₂SO₄) dissociate into multiple ions, increasing particle count and yielding colligative values that are higher than expected; the experimentally determined molar mass is consequently smaller than the theoretical molar mass. Conversely, molecules containing polar functional groups (such as ethanoic acid or benzoic acid in non-polar solvents like benzene) associate via intermolecular hydrogen bonding into dimers, decreasing particle count and resulting in an abnormally high molar mass. The Van 't Hoff factor (i) accounts for this deviation. Modified colligative equations incorporate i as a direct multiplier. The degree of dissociation (α) or association (α) can be precisely determined from i and the number of ions or monomer units (n).",
+      "definitions": [
+        {
+          "term": "Abnormal Molar Mass",
+          "meaning": "A molar mass calculated from colligative property measurements that differs from the expected theoretical value due to solute association or dissociation in the solvent."
+        },
+        {
+          "term": "Van 't Hoff Factor (i)",
+          "meaning": "The ratio of the experimentally observed colligative property to the theoretical colligative property calculated assuming no dissociation or association."
+        },
+        {
+          "term": "Degree of Dissociation (α)",
+          "meaning": "The fraction of an electrolyte's total moles that dissociates into distinct ions in solution at a given concentration."
+        },
+        {
+          "term": "Degree of Association (α)",
+          "meaning": "The fraction of the total moles of a substance that combines to form multimers (such as dimers or trimers) in solution."
+        }
+      ],
+      "formulas": [
+        "i = Normal molar mass / Abnormal (experimental) molar mass",
+        "i = Observed colligative property / Calculated colligative property",
+        "i = Total moles of particles after association or dissociation / Initial moles of particles before association or dissociation",
+        "Degree of dissociation: α = (i - 1) / (n - 1), where n = number of ions produced per formula unit",
+        "Degree of association: α = (1 - i) / (1 - 1/n), where n = number of monomer units associating",
+        "(p₁° - p₁) / p₁° = i × (n₂ / n₁)",
+        "ΔT_b = i × K_b × m",
+        "ΔT_f = i × K_f × m",
+        "π = i × C × R × T"
+      ],
+      "workedExamples": [
+        {
+          "question": "2.0 g of benzoic acid (C₆H₅COOH) dissolved in 25.0 g of benzene shows a depression in freezing point of 1.62 K. The molal depression constant (K_f) of benzene is 4.9 K kg mol⁻¹. What is the percentage association of the acid if it forms a dimer in solution?",
+          "solution": "Molar mass of benzoic acid (C₆H₅COOH) = (7 × 12) + (6 × 1) + (2 × 16) = 122 g mol⁻¹. Experimental (abnormal) molar mass: M₂ = (1000 × K_f × w₂) / (ΔT_f × w₁) = (1000 × 4.9 K kg mol⁻¹ × 2.0 g) / (1.62 K × 25.0 g) = 9800 / 40.5 = 241.98 g mol⁻¹. Van 't Hoff factor: i = Normal M₂ / Abnormal M₂ = 122 g mol⁻¹ / 241.98 g mol⁻¹ = 0.504. Dimerization equilibrium: 2 C₆H₅COOH ⇌ (C₆H₅COOH)₂, hence n = 2. Degree of association: α = (1 - i) / (1 - 1/n) = (1 - 0.504) / (1 - 1/2) = 0.496 / 0.500 = 0.992. Percentage association = 0.992 × 100 = 99.2%."
+        }
+      ],
+      "markingTips": [
+        "Always state whether i > 1 (dissociation) or i < 1 (association) as part of your reasoning in theory questions.",
+        "Ensure i is included in every colligative equation whenever an electrolyte or associating solute is mentioned; writing ΔT_f = K_f × m instead of ΔT_f = i × K_f × m for an ionic salt immediately forfeits calculation marks."
+      ],
+      "elaborate": {
+        "explanation": "For an electrolyte A_x B_y dissociating according to A_x B_y ⇌ x A^(y+) + y B^(x-), each formula unit yields n = x + y ions. If α is the degree of dissociation, starting from 1 mole of electrolyte yields (1 - α) moles of undissociated solute, xα moles of cation, and yα moles of anion, giving total particles = 1 - α + xα + yα = 1 + (n - 1)α. Hence, i = [1 + (n - 1)α] / 1 ⇒ α = (i - 1) / (n - 1). For complete dissociation (α = 1), i = n (for NaCl, n = 2, i = 2; for CaCl₂ or K₂SO₄, n = 3, i = 3; for K₄[Fe(CN)₆], n = 5, i = 5). In real solutions, interionic attractions prevent complete independence of ions, yielding i slightly below n. For association, n molecules combine: n A ⇌ A_n. Starting with 1 mole, equilibrium moles = (1 - α) + α/n, giving i = 1 - α(1 - 1/n) ⇒ α = (1 - i) / (1 - 1/n).",
+        "steps": [
+          "Step 1: Write the balanced dissociation or association reaction and identify n (number of particles formed or combined).",
+          "Step 2: Express the equilibrium mole table in terms of degree of dissociation/association α to verify the formula for i.",
+          "Step 3: Calculate the experimental (abnormal) molar mass from the observed colligative property.",
+          "Step 4: Compute the Van 't Hoff factor: i = Normal M₂ / Abnormal M₂.",
+          "Step 5: Substitute i and n into α = (i - 1) / (n - 1) for dissociation, or α = (1 - i) / (1 - 1/n) for association, and multiply by 100 to obtain percentage."
+        ],
+        "workedExamples": [
+          {
+            "question": "Determine the mass of CaCl₂ (i = 2.47) that must be dissolved in 2.5 L of water so that its osmotic pressure is 0.75 atm at 27 °C. (Molar mass of CaCl₂ = 111.0 g mol⁻¹, R = 0.0821 L atm K⁻¹ mol⁻¹).",
+            "solution": "Given: V = 2.5 L; π = 0.75 atm; T = 27 °C = 27 + 273.15 = 300.15 K (use 300 K); i = 2.47; M₂ = 111.0 g mol⁻¹; R = 0.0821 L atm K⁻¹ mol⁻¹. Formula: π = i × C × R × T = i × (w₂ / M₂) × (R × T / V). Rearranging for w₂: w₂ = (π × M₂ × V) / (i × R × T) = (0.75 atm × 111.0 g mol⁻¹ × 2.5 L) / (2.47 × 0.0821 L atm K⁻¹ mol⁻¹ × 300 K) = 208.125 / 60.836 = 3.42 g. Therefore, 3.42 g of CaCl₂ must be dissolved."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing the value of n for complex salts: for K₂SO₄, n = 3 (2 K⁺ + 1 SO₄²⁻), not 2; for K₄[Fe(CN)₆], n = 5 (4 K⁺ + 1 [Fe(CN)₆]⁴⁻), not 10.",
+          "Assuming i = n without checking if the question provides an experimental colligative value or explicitly states 'complete dissociation'. If α is not 100%, i < n."
+        ],
+        "quickRevision": [
+          "Dissociation: number of particles increases, i > 1, experimental M < normal M; α = (i - 1) / (n - 1).",
+          "Association: number of particles decreases, i < 1, experimental M > normal M; α = (1 - i) / (1 - 1/n).",
+          "Non-electrolytes (urea, glucose, sucrose): no dissociation/association, i = 1.",
+          "Modified colligative formulas: always prepend 'i' to the right side of the standard equation: ΔT_b = i K_b m, ΔT_f = i K_f m, π = i C R T."
+        ]
+      }
+    }
+  ]
+}
