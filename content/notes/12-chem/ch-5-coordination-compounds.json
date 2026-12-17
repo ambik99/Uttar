@@ -1,0 +1,418 @@
+{
+  "version": 1,
+  "subjectId": "12-chem",
+  "chapter": "Ch 5: Coordination Compounds",
+  "language": "english",
+  "summary": "Coordination compounds are addition molecular compounds where a central transition metal atom or ion is bound to a fixed number of ions or neutral molecules (ligands) through coordinate bonds, retaining their identity in solid state as well as in solution. This chapter covers Werner's theory, systematic IUPAC nomenclature, structural and stereoisomerism, bonding theories including Valence Bond Theory (VBT) and Crystal Field Theory (CFT), and the factors governing stability and biological, metallurgical, and medicinal applications.",
+  "topics": [
+    {
+      "title": "Werner's Theory and Key Terminology of Coordination Compounds",
+      "explanation": "Alfred Werner established that transition metal complexes exhibit two types of valencies: primary (ionisable, corresponding to the oxidation state, satisfied by anions) and secondary (non-ionisable, corresponding to the coordination number, directional in space, satisfied by neutral molecules or anions). Coordination compounds consist of a central atom surrounded by ligands within a coordination sphere, separated from outer ionisable counter ions.",
+      "definitions": [
+        {
+          "term": "Primary Valency",
+          "meaning": "The ionisable valency of a central metal ion satisfied by anions, representing its formal oxidation state."
+        },
+        {
+          "term": "Secondary Valency",
+          "meaning": "The non-ionisable, directional valency of a central metal atom satisfied by neutral molecules or anions, equal to its coordination number."
+        },
+        {
+          "term": "Ligand",
+          "meaning": "An ion or neutral molecule that donates at least one electron pair to the central metal atom or ion to form a coordinate bond."
+        },
+        {
+          "term": "Denticity",
+          "meaning": "The number of donor atoms through which a single ligand binds to the central metal ion (unidentate, didentate, polydentate, or ambidentate)."
+        },
+        {
+          "term": "Coordination Number",
+          "meaning": "The total number of ligand donor atoms directly bonded to the central metal atom or ion in a coordination entity."
+        },
+        {
+          "term": "Chelate Ligand",
+          "meaning": "A di- or polydentate ligand that attaches to a single metal ion via two or more donor atoms to form a stable cyclic ring structure."
+        }
+      ],
+      "formulas": [
+        "Moles of AgCl precipitated = (Moles of complex) × (Number of ionisable Cl⁻ counter ions outside square brackets)"
+      ],
+      "workedExamples": [
+        {
+          "question": "When 1 mol of CoCl₃·5NH₃ is treated with excess AgNO₃ solution, 2 mol of AgCl is precipitated. Formulate the complex and write its secondary valency.",
+          "solution": "Step 1: Precipitation of 2 moles of AgCl per mole of complex proves that 2 chloride ions are present outside the coordination sphere as counter ions. Step 2: The remaining 1 chloride ion and all 5 ammonia molecules reside inside the coordination sphere to satisfy the secondary valency. Step 3: Structural formula = [Co(NH₃)₅Cl]Cl₂. The secondary valency (coordination number) of cobalt is 5 + 1 = 6."
+        }
+      ],
+      "markingTips": [
+        "Always enclose the coordination entity in square brackets, e.g., [Co(NH₃)₆]³⁺, and keep ionisable counter ions outside.",
+        "In Werner's formulations, represent primary valency by dashed lines (non-directional, ionisable) and secondary valency by solid lines (directional, non-ionisable)."
+      ],
+      "elaborate": {
+        "explanation": "Werner's theory proved that coordination complexes retain their identity in solution, distinguishing them from double salts (such as Mohr's salt, FeSO₄·(NH₄)₂SO₄·6H₂O, or potash alum) which dissociate completely into constituent simple ions in water. Ligands are classified by denticity: unidentate (e.g., Cl⁻, H₂O, NH₃), didentate (e.g., oxalate C₂O₄²⁻, ethane-1,2-diamine 'en'), and polydentate (e.g., EDTA⁴⁻ which is hexadentate). Ambidentate ligands possess two different donor atoms through which they can coordinate alternatively (e.g., -NO₂⁻ through N and -ONO⁻ through O; -SCN⁻ through S and -NCS⁻ through N).",
+        "steps": [
+          "Step 1: Use precipitation stoichiometry (moles of AgCl with AgNO₃, or BaSO₄ with BaCl₂) to establish the number of counter ions outside the coordination entity.",
+          "Step 2: Place all remaining ligands inside the coordination sphere to satisfy the characteristic coordination number (usually 4 or 6) of the transition metal.",
+          "Step 3: Calculate the oxidation state of the central metal by equating the sum of ligand charges and metal charge to the net charge of the sphere."
+        ],
+        "workedExamples": [
+          {
+            "question": "A coordination compound has the empirical formula CrCl₃·6H₂O. One mole of this compound loses two moles of H₂O on dehydration with concentrated H₂SO₄ and yields one mole of AgCl on treatment with AgNO₃. Write the structural formula of the complex.",
+            "solution": "Step 1: Loss of 2 H₂O molecules on treatment with concentrated H₂SO₄ indicates that 2 water molecules are present as water of hydration outside the coordination sphere. Step 2: Precipitation of 1 mol of AgCl shows that only 1 Cl⁻ is an ionisable counter ion outside the sphere. Step 3: The coordination sphere must hold the remaining 4 H₂O molecules and 2 Cl⁻ ions, giving a coordination number of 6: [Cr(H₂O)₄Cl₂]Cl·2H₂O."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing double salts with coordination complexes: double salts completely lose their identity in water, while complex ions remain intact.",
+          "Treating ambidentate ligands as bidentate: ambidentate ligands contain two potential donor atoms but bind using only one donor atom at a time."
+        ],
+        "quickRevision": [
+          "Primary valency = Oxidation State (satisfied by anions, ionisable).",
+          "Secondary valency = Coordination Number (satisfied by neutral molecules or anions, non-ionisable, directional).",
+          "EDTA⁴⁻ is a hexadentate chelating ligand; ox²⁻ and en are didentate ligands."
+        ]
+      }
+    },
+    {
+      "title": "Nomenclature of Coordination Compounds",
+      "explanation": "Coordination compounds are systematically named following IUPAC rules. The cation is always named first regardless of whether it is a simple or complex ion. Within the coordination entity, ligands are named in alphabetical order before the name of the central metal atom, followed by the oxidation state of the metal indicated by Roman numerals in parentheses.",
+      "definitions": [
+        {
+          "term": "Anionic Ligand",
+          "meaning": "A negatively charged ligand whose IUPAC name ends with the suffix '-ido' (e.g., chlorido for Cl⁻, oxalato for C₂O₄²⁻, cyanido for CN⁻)."
+        },
+        {
+          "term": "Neutral Ligand",
+          "meaning": "An uncharged ligand having specific names in complexes, such as aqua for H₂O, ammine for NH₃, carbonyl for CO, and nitrosyl for NO."
+        },
+        {
+          "term": "Anionic Complex Entity",
+          "meaning": "A coordination sphere bearing a net negative charge, requiring the name of the central metal to end with the suffix '-ate' (e.g., ferrate, cuprate, cobaltate)."
+        }
+      ],
+      "formulas": [
+        "Net charge on coordination entity = Charge on central metal ion + ∑(Charge on each coordinated ligand)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Write the IUPAC name of the complex [Co(NH₃)₄(H₂O)Cl]Cl₂.",
+          "solution": "Step 1: Identify the ligands: four NH₃ (tetraammine), one H₂O (aqua), and one Cl⁻ (chlorido). Step 2: Arrange ligands alphabetically: ammine comes before aqua, which comes before chlorido. Step 3: Determine the oxidation state of Co: x + 4(0) + 1(0) + 1(-1) + 2(-1) = 0 ⇒ x = +3. Step 4: The coordination sphere is cationic, so the metal name is cobalt(III), followed by the counter ion chloride. IUPAC Name: tetraammineaquachloridocobalt(III) chloride."
+        },
+        {
+          "question": "Write the chemical formula of potassium trioxalatochromate(III).",
+          "solution": "Step 1: Cation is potassium (K⁺). Step 2: Complex anion contains chromium(III) and three bidentate oxalate ligands (C₂O₄²⁻): [Cr(C₂O₄)₃]ⁿ. Step 3: Calculate charge on the complex anion: +3 + 3(-2) = -3. Step 4: Balance the 3- charge of [Cr(C₂O₄)₃]³⁻ with three K⁺ ions. Formula: K₃[Cr(C₂O₄)₃]."
+        }
+      ],
+      "markingTips": [
+        "Never leave a space between ligand names and the metal name within the coordination sphere.",
+        "Ensure 'ammine' is spelt with a double 'm' for NH₃, whereas organic amines have a single 'm'.",
+        "Use prefixes bis-, tris-, and tetrakis- when the ligand name itself contains a numerical prefix (e.g., bis(ethane-1,2-diamine))."
+      ],
+      "elaborate": {
+        "explanation": "IUPAC nomenclature requires strict compliance with conventions: when naming an anionic complex entity, certain metals take their Latin root names ending in '-ate': iron becomes ferrate, silver becomes argentate, lead becomes plumbate, tin becomes stannate, and gold becomes aurate. Simple prefixes like di-, tri-, and tetra- are ignored when alphabetising ligands, but prefixes indicating complex ligands (bis, tris) are placed with the ligand in parentheses.",
+        "steps": [
+          "Step 1: Determine the oxidation state of the central metal atom/ion algebraically.",
+          "Step 2: Name the cation first, followed by the anion, separated by a space.",
+          "Step 3: List ligands alphabetically before the central metal ion, ignoring multiplying prefixes (di-, tri-).",
+          "Step 4: If the coordination sphere is an anion, add '-ate' to the metal name (or its Latin stem).",
+          "Step 5: Write the oxidation state of the metal as a Roman numeral in parentheses immediately after the metal name without any space."
+        ],
+        "workedExamples": [
+          {
+            "question": "Write the IUPAC names for: (i) [Pt(NH₃)₂Cl(NO₂)] and (ii) [Cr(en)₃]Cl₃.",
+            "solution": "(i) For [Pt(NH₃)₂Cl(NO₂)]: Ligands are ammine, chlorido, and nitrito-N. Metal oxidation state: x + 2(0) + (-1) + (-1) = 0 ⇒ x = +2. Name: diamminechloridonitrito-N-platinum(II). (ii) For [Cr(en)₃]Cl₃: Ligand is ethane-1,2-diamine (requires 'tris'). Metal oxidation state: x + 3(0) - 3 = 0 ⇒ x = +3. Complex is cationic. Name: tris(ethane-1,2-diamine)chromium(III) chloride."
+          }
+        ],
+        "commonMistakes": [
+          "Writing 'chloro' or 'cyano' instead of the modern IUPAC approved 'chlorido' and 'cyanido'.",
+          "Appending the suffix '-ate' to a cationic or neutral complex (e.g., writing 'cobaltate' for [Co(NH₃)₆]³⁺ instead of 'cobalt').",
+          "Leaving spaces between ligand names inside the coordination entity."
+        ],
+        "quickRevision": [
+          "Naming order: Cation first, then anion.",
+          "Ligands: Listed alphabetically; anionic end in '-ido', neutral have special names (aqua, ammine, carbonyl).",
+          "Anionic complex: Metal suffix becomes '-ate' (e.g., ferrate, cuprate, platinate).",
+          "Oxidation state: Written in Roman numerals in parentheses directly after the metal."
+        ]
+      }
+    },
+    {
+      "title": "Isomerism in Coordination Compounds",
+      "explanation": "Isomers are coordination compounds that have the same chemical formula but different arrangements of atoms. They are broadly divided into structural isomerism (linkage, coordination, ionisation, and solvate isomerism) and stereoisomerism (geometrical and optical isomerism). Stereoisomerism is especially prominent in coordination complexes with coordination numbers 4 (square planar) and 6 (octahedral).",
+      "definitions": [
+        {
+          "term": "Ionisation Isomerism",
+          "meaning": "Isomerism that arises when the counter ion in a coordination compound is itself a potential ligand and can displace a ligand from the coordination sphere, yielding different ions in solution."
+        },
+        {
+          "term": "Linkage Isomerism",
+          "meaning": "Isomerism that occurs in complexes containing ambidentate ligands that can bind to the central metal via different donor atoms."
+        },
+        {
+          "term": "Coordination Isomerism",
+          "meaning": "Isomerism that arises from the interchange of ligands between cationic and anionic coordination entities of different metal ions present in the same compound."
+        },
+        {
+          "term": "Solvate (Hydrate) Isomerism",
+          "meaning": "Isomerism in which water molecules are either directly bonded to the metal as ligands or retained as free water of crystallization in the crystal lattice."
+        },
+        {
+          "term": "Geometrical Isomerism",
+          "meaning": "Stereoisomerism involving ligands occupying positions either adjacent to each other (cis) or opposite to each other (trans), or on the same triangular face (fac) versus along a meridian (mer)."
+        },
+        {
+          "term": "Optical Isomerism",
+          "meaning": "Stereoisomerism in chiral complexes that lack an improper axis of rotation, giving non-superimposable mirror images called enantiomers (dextro and laevo)."
+        }
+      ],
+      "formulas": [
+        "Enantiomeric pair = Non-superimposable mirror images (d-isomer and l-isomer)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Give a chemical test to distinguish between the ionisation isomers [Co(NH₃)₅SO₄]Br and [Co(NH₃)₅Br]SO₄.",
+          "solution": "Step 1: Dissolve each isomer in water. [Co(NH₃)₅SO₄]Br releases Br⁻ counter ions, while [Co(NH₃)₅Br]SO₄ releases SO₄²⁻ counter ions. Step 2: Add aqueous AgNO₃: [Co(NH₃)₅SO₄]Br gives a pale yellow precipitate of AgBr (soluble in concentrated NH₄OH), whereas [Co(NH₃)₅Br]SO₄ gives no precipitate. Step 3: Add aqueous BaCl₂: [Co(NH₃)₅Br]SO₄ yields a white precipitate of BaSO₄, whereas [Co(NH₃)₅SO₄]Br gives no precipitate."
+        },
+        {
+          "question": "Draw the geometrical isomers of the square planar complex [Pt(NH₃)₂Cl₂].",
+          "solution": "The square planar complex [Pt(NH₃)₂Cl₂] of type [Ma₂b₂] exhibits two geometrical isomers: (i) Cis-isomer: both Cl⁻ ligands occupy adjacent coordination positions at a 90° bond angle (this isomer is known as cisplatin, an anticancer drug). (ii) Trans-isomer: both Cl⁻ ligands occupy mutually opposite positions at a 180° bond angle."
+        }
+      ],
+      "markingTips": [
+        "Remember that tetrahedral complexes with formula [Ma₂b₂] or [Mabcd] do NOT show geometrical isomerism because all four ligand positions are mutually adjacent and equidistant.",
+        "Remember that trans-[Co(en)₂Cl₂]⁺ has an internal plane of symmetry and a center of inversion; it is achiral and optically inactive. Cis-[Co(en)₂Cl₂]⁺ is chiral and optically active."
+      ],
+      "elaborate": {
+        "explanation": "Geometrical isomerism is widespread in coordination complexes: square planar complexes [Ma₂b₂] and [Ma₂bc] exhibit cis and trans forms. Octahedral complexes [Ma₄b₂] show cis and trans isomerism, while complexes of the type [Ma₃b₃] (such as [Co(NH₃)₃(NO₂)₃]) exhibit facial (fac) and meridional (mer) isomerism. Optical isomerism is common in octahedral complexes containing didentate chelating ligands, such as [Co(en)₃]³⁺ and cis-[Co(en)₂Cl₂]⁺.",
+        "steps": [
+          "Step 1: Check connectivity: exchange of counter ion/ligand = ionisation; ambidentate ligand present = linkage; cation + anion complexes exchanging ligands = coordination; water inside/outside = solvate.",
+          "Step 2: Check geometry: If coordination number = 4 and square planar [Ma₂b₂], draw cis and trans. If tetrahedral, no geometrical isomers exist.",
+          "Step 3: If coordination number = 6: [Ma₄b₂] gives cis/trans; [Ma₃b₃] gives fac/mer.",
+          "Step 4: Check optical activity: if the complex has a plane of symmetry or center of inversion (like trans-[M(AA)₂b₂]), it is optically inactive; if asymmetric (like cis-[M(AA)₂b₂] or [M(AA)₃]), draw its non-superimposable mirror images."
+        ],
+        "workedExamples": [
+          {
+            "question": "Why is trans-[Co(en)₂Cl₂]⁺ optically inactive while cis-[Co(en)₂Cl₂]⁺ is optically active?",
+            "solution": "In trans-[Co(en)₂Cl₂]⁺, the two Cl⁻ ligands occupy opposite axial positions (180°) and the two en ligands lie in the equatorial plane. This molecule possesses a center of symmetry and horizontal/vertical planes of symmetry, making its mirror image completely superimposable; hence it is achiral and optically inactive. In cis-[Co(en)₂Cl₂]⁺, the two Cl⁻ ligands are at 90° to each other, destroying all planes of symmetry and centers of inversion. It is chiral, exists as non-superimposable mirror images (dextrorotatory and laevorotatory enantiomers), and is optically active."
+          }
+        ],
+        "commonMistakes": [
+          "Drawing geometrical isomers for tetrahedral complexes; tetrahedral geometry has all positions identical (109.5°), so geometrical isomerism is impossible.",
+          "Assuming trans-[Co(en)₂Cl₂]⁺ is optically active because it contains chelating 'en' ligands; the trans arrangement introduces a plane of symmetry that eliminates chirality."
+        ],
+        "quickRevision": [
+          "Ambidentate ligands (NO₂⁻/ONO⁻, SCN⁻/NCS⁻) → Linkage isomerism.",
+          "Square planar [Ma₂b₂] → Cis and Trans isomers.",
+          "Octahedral [Ma₃b₃] → Facial (fac) and Meridional (mer) isomers.",
+          "Octahedral [M(AA)₃] and cis-[M(AA)₂b₂] → Optically active enantiomers (d and l)."
+        ]
+      }
+    },
+    {
+      "title": "Valence Bond Theory (VBT)",
+      "explanation": "Valence Bond Theory treats metal-ligand bonding as the donation of electron pairs from filled ligand orbitals into empty hybridised metal orbitals. Depending on whether inner (n-1)d orbitals or outer nd orbitals are used, octahedral complexes are classified as inner orbital (low-spin) complexes (d²sp³) or outer orbital (high-spin) complexes (sp³d²). The theory directly correlates hybridisation with molecular geometry and magnetic properties.",
+      "definitions": [
+        {
+          "term": "Inner Orbital Complex",
+          "meaning": "An octahedral complex in which inner (n-1)d orbitals participate in hybridisation (d²sp³), typically formed in the presence of strong field ligands and often having fewer unpaired electrons."
+        },
+        {
+          "term": "Outer Orbital Complex",
+          "meaning": "An octahedral complex in which outer nd orbitals participate in hybridisation (sp³d²), typically formed in the presence of weak field ligands and exhibiting high spin."
+        },
+        {
+          "term": "Spin-Only Magnetic Moment",
+          "meaning": "The magnetic moment arising exclusively from electron spin angular momentum, used to quantify paramagnetism in Bohr Magnetons (BM)."
+        },
+        {
+          "term": "Diamagnetic Substance",
+          "meaning": "A substance with all electrons paired, causing it to be weakly repelled by an external magnetic field."
+        },
+        {
+          "term": "Paramagnetic Substance",
+          "meaning": "A substance possessing one or more unpaired electrons, causing it to be attracted into an external magnetic field."
+        }
+      ],
+      "formulas": [
+        "μ_s = √(n(n + 2)) BM (where n is the number of unpaired electrons and BM is Bohr Magneton)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Using Valence Bond Theory, predict the hybridisation, geometry, and magnetic behaviour of [Co(NH₃)₆]³⁺.",
+          "solution": "Step 1: Electronic configuration of Co (atomic number 27) is [Ar] 3d⁷ 4s². Cobalt is in the +3 oxidation state: Co³⁺ = [Ar] 3d⁶ 4s⁰ 4p⁰. Step 2: Under the influence of NH₃ (a strong field ligand), the six 3d electrons pair up against Hund's rule into three 3d orbitals, vacating two 3d orbitals: 3d⁶ = (↿⇂)(↿⇂)(↿⇂)( )( ). Step 3: Two 3d, one 4s, and three 4p orbitals hybridise to give six d²sp³ hybrid orbitals. Step 4: Six lone pairs from six NH₃ molecules occupy these hybrid orbitals. Step 5: Geometry is octahedral. Since all electrons are paired (n = 0), the complex is diamagnetic and is an inner orbital (low spin) complex."
+        },
+        {
+          "question": "[Ni(CN)₄]²⁻ is diamagnetic whereas [NiCl₄]²⁻ is paramagnetic with two unpaired electrons. Explain using VBT.",
+          "solution": "Ni²⁺ has configuration [Ar] 3d⁸. In [Ni(CN)₄]²⁻, CN⁻ is a strong field ligand and forces the two unpaired 3d electrons to pair up, vacating one 3d orbital. Hybridisation is dsp² (square planar geometry). With n = 0, it is diamagnetic. In [NiCl₄]²⁻, Cl⁻ is a weak field ligand and cannot force pairing. Hybridisation uses 4s and three 4p orbitals giving sp³ (tetrahedral geometry). The two unpaired 3d electrons remain (n = 2), making it paramagnetic with μ = √(2(2+2)) = √8 ≈ 2.83 BM."
+        }
+      ],
+      "markingTips": [
+        "Explicitly state: the oxidation state, electronic configuration of the free metal ion, orbital occupancy after ligand approach, type of hybridisation, geometry, and value of n with calculated μ_s in BM.",
+        "State units 'BM' (Bohr Magneton) when quoting magnetic moments."
+      ],
+      "elaborate": {
+        "explanation": "Valence Bond Theory provides a qualitative model for geometries and magnetic properties. However, VBT has notable limitations: it gives no quantitative interpretation of magnetic data, cannot explain the origins of absorption spectra (colours of coordination compounds), cannot explain why ligands vary in field strength, and fails to provide a quantitative interpretation of thermodynamic or kinetic stabilities.",
+        "steps": [
+          "Step 1: Deduce the oxidation state of the central metal atom/ion.",
+          "Step 2: Write down the ground state electronic configuration of the metal ion.",
+          "Step 3: Evaluate ligand field strength: strong field ligands (CN⁻, CO, en, NH₃) typically pair up d-electrons; weak field ligands (F⁻, Cl⁻, Br⁻, I⁻, H₂O) do not force pairing.",
+          "Step 4: Hybridise the appropriate number of vacant orbitals matching the coordination number (4 → sp³ or dsp²; 6 → d²sp³ or sp³d²).",
+          "Step 5: Count unpaired electrons (n) to assign diamagnetic (n = 0) or paramagnetic (n > 0) nature, and compute μ_s = √(n(n + 2)) BM."
+        ],
+        "workedExamples": [
+          {
+            "question": "Compare [Fe(CN)₆]³⁻ and [FeF₆]³⁻ using VBT in terms of hybridisation, geometry, and magnetic moment.",
+            "solution": "Fe³⁺ has the electronic configuration [Ar] 3d⁵. In [Fe(CN)₆]³⁻: CN⁻ is a strong field ligand, forcing pairing of four 3d electrons, leaving one unpaired electron: (↿⇂)(↿⇂)(↿)( )( ). Two 3d, one 4s, and three 4p orbitals hybridise giving d²sp³ (octahedral, inner orbital complex). With n = 1, μ_s = √(1(3)) = 1.73 BM (weakly paramagnetic). In [FeF₆]³⁻: F⁻ is a weak field ligand and cannot cause pairing; five unpaired electrons remain in 3d: (↿)(↿)(↿)(↿)(↿). One 4s, three 4p, and two 4d orbitals hybridise giving sp³d² (octahedral, outer orbital complex). With n = 5, μ_s = √(5(7)) = √35 ≈ 5.92 BM (strongly paramagnetic)."
+          }
+        ],
+        "commonMistakes": [
+          "Assuming [Ni(CO)₄] is dsp²; in [Ni(CO)₄], nickel is in the 0 oxidation state (3d⁸ 4s²), and CO causes 4s electrons to shift into 3d, yielding 3d¹⁰ and an sp³ tetrahedral geometry.",
+          "Assuming all Co³⁺ complexes are diamagnetic; [CoF₆]³⁻ contains weak field F⁻ ligands and is outer orbital (sp³d²), high spin, and paramagnetic with n = 4."
+        ],
+        "quickRevision": [
+          "Strong field ligands (CO, CN⁻, en, NH₃) → Force pairing → Inner orbital d²sp³ (low spin).",
+          "Weak field ligands (halides, H₂O) → No pairing → Outer orbital sp³d² (high spin).",
+          "Coordination number 4: sp³ = Tetrahedral; dsp² = Square planar.",
+          "Coordination number 6: d²sp³ = Inner orbital octahedral; sp³d² = Outer orbital octahedral.",
+          "Magnetic moment formula: μ_s = √(n(n + 2)) BM."
+        ]
+      }
+    },
+    {
+      "title": "Crystal Field Theory (CFT)",
+      "explanation": "Crystal Field Theory considers the metal-ligand bond as purely electrostatic interactions between the positive metal cation and negative or dipolar ligands. The approach of ligands destroys the degeneracy of the five d-orbitals of the metal ion, splitting them into energy levels with different energies: t₂g and eg sets in octahedral complexes, and e and t₂ sets in tetrahedral complexes. CFT successfully accounts for the colour, spectra, and magnetic properties of complexes.",
+      "definitions": [
+        {
+          "term": "Crystal Field Splitting Energy (Δₒ or Δₜ)",
+          "meaning": "The energy difference between the split sets of d-orbitals caused by the electrostatic field of surrounding ligands."
+        },
+        {
+          "term": "Spectrochemical Series",
+          "meaning": "An experimentally determined series arranging ligands in increasing order of their crystal field splitting ability (field strength)."
+        },
+        {
+          "term": "t₂g Orbitals",
+          "meaning": "The lower energy triply degenerate set of d-orbitals (dxy, dyz, dzx) in an octahedral field, whose lobes point between the Cartesian axes."
+        },
+        {
+          "term": "eg Orbitals",
+          "meaning": "The higher energy doubly degenerate set of d-orbitals (dx²-y², dz²) in an octahedral field, whose lobes point directly along the Cartesian axes toward the ligands."
+        },
+        {
+          "term": "Pairing Energy (P)",
+          "meaning": "The electrostatic energy required to force two electrons into the same orbital against Coulombic repulsion."
+        },
+        {
+          "term": "d-d Transition",
+          "meaning": "The electronic excitation of an electron from a lower split d-orbital (t₂g) to a higher split d-orbital (eg) upon absorbing specific wavelengths of visible light, imparting colour to the complex."
+        }
+      ],
+      "formulas": [
+        "Δₜ = (4/9)Δₒ",
+        "CFSE (octahedral) = [-0.4 × n(t₂g) + 0.6 × n(eg)]Δₒ + mP"
+      ],
+      "workedExamples": [
+        {
+          "question": "A metal ion with a d⁴ configuration forms an octahedral complex. Write its electronic configuration if: (i) Δₒ > P, and (ii) Δₒ < P.",
+          "solution": "Step 1: In an octahedral field, the d-orbitals split into t₂g (lower) and eg (higher). Step 2: For (i) Δₒ > P (strong field ligand / low spin): Pairing in t₂g requires less energy than crossing Δₒ into eg. Hence, all 4 electrons occupy t₂g: configuration is t₂g⁴ eg⁰. Step 3: For (ii) Δₒ < P (weak field ligand / high spin): Overcoming Δₒ requires less energy than pairing. Hund's rule applies across all 5 orbitals: configuration is t₂g³ eg¹."
+        },
+        {
+          "question": "Why is [Ti(H₂O)₆]³⁺ violet in colour, but becomes colourless upon heating?",
+          "solution": "Step 1: In [Ti(H₂O)₆]³⁺, titanium is Ti³⁺ with configuration 3d¹ (t₂g¹ eg⁰). The single d-electron absorbs yellow-green light (wavelength ~498 nm) and is excited from t₂g to eg (d-d transition), transmitting complementary violet light. Step 2: Upon heating, the coordinated H₂O ligands are driven off, eliminating the ligand field and crystal field splitting. Without splitting, d-d transitions cannot occur, making anhydrous titanium(III) compounds colourless."
+        }
+      ],
+      "markingTips": [
+        "In octahedral complexes, always include the 'g' subscript (t₂g and eg) because an inversion center is present; in tetrahedral complexes, omit 'g' (write e and t₂) because tetrahedral geometry has no inversion center.",
+        "Remember that tetrahedral complexes are ALWAYS high-spin because Δₜ = (4/9)Δₒ, which is rarely large enough to exceed the pairing energy P."
+      ],
+      "elaborate": {
+        "explanation": "In an octahedral complex, the ligands approach along the x, y, and z axes. Consequently, the dx²-y² and dz² orbitals experience greater electrostatic repulsion and are raised in energy by +0.6 Δₒ (+3/5 Δₒ), whereas dxy, dyz, and dzx experience less repulsion and are lowered by -0.4 Δₒ (-2/5 Δₒ). In tetrahedral complexes, four ligands approach between the axes; thus, dxy, dyz, dzx (t₂) are raised in energy by +0.4 Δₜ, and dx²-y², dz² (e) are lowered by -0.6 Δₜ. Colour in transition metal complexes arises from d-d transitions, provided that the d-shell is partially filled (d¹ to d⁹). Complexes with d⁰ (e.g., Sc³⁺, Ti⁴⁺) or d¹⁰ (e.g., Zn²⁺, Cu⁺) cannot undergo d-d transitions and are colourless.",
+        "steps": [
+          "Step 1: Determine the d^n configuration of the central transition metal ion.",
+          "Step 2: Compare ligand strength using the Spectrochemical Series: I⁻ < Br⁻ < S²⁻ < SCN⁻ < Cl⁻ < N₃⁻ < F⁻ < OH⁻ < C₂O₄²⁻ < H₂O < NCS⁻ < edta⁴⁻ < NH₃ < en < CN⁻ < CO.",
+          "Step 3: If Δₒ > P (strong field): Pair electrons in t₂g first before occupying eg (low spin).",
+          "Step 4: If Δₒ < P (weak field): Distribute electrons singly in t₂g and eg following Hund's rule before pairing (high spin).",
+          "Step 5: For tetrahedral complexes, always assign high spin in e and t₂ orbitals using Δₜ = (4/9)Δₒ."
+        ],
+        "workedExamples": [
+          {
+            "question": "Calculate the Crystal Field Stabilisation Energy (CFSE) of [CoF₆]³⁻ and [Co(NH₃)₆]³⁺ in terms of Δₒ.",
+            "solution": "Co³⁺ has configuration 3d⁶. (i) In [CoF₆]³⁻: F⁻ is a weak field ligand (Δₒ < P), yielding high spin configuration t₂g⁴ eg². CFSE = [4(-0.4) + 2(0.6)]Δₒ = [-1.6 + 1.2]Δₒ = -0.4 Δₒ. (ii) In [Co(NH₃)₆]³⁺: NH₃ is a strong field ligand (Δₒ > P), yielding low spin configuration t₂g⁶ eg⁰. CFSE = [6(-0.4) + 0(0.6)]Δₒ + 2P = -2.4 Δₒ + 2P (where 2P represents the two extra electron pairs formed relative to the spherical field)."
+          }
+        ],
+        "commonMistakes": [
+          "Writing 'eg' and 't₂g' for tetrahedral complexes: the 'g' subscript (gerade) is forbidden for tetrahedral fields because tetrahedral geometry lacks a center of inversion.",
+          "Expecting colour in d⁰ or d¹⁰ complexes: species like [Sc(H₂O)₆]³⁺ (d⁰) or [Zn(H₂O)₆]²⁺ (d¹⁰) are completely colourless because d-d transitions cannot occur."
+        ],
+        "quickRevision": [
+          "Spectrochemical series order: Halides < O-donors (H₂O, ox²⁻) < N-donors (NH₃, en) < C-donors (CN⁻, CO).",
+          "Octahedral: eg is +0.6 Δₒ, t₂g is -0.4 Δₒ.",
+          "Tetrahedral: t₂ is +0.4 Δₜ, e is -0.6 Δₜ; Δₜ = (4/9)Δₒ.",
+          "Strong field (Δₒ > P) → Low spin; Weak field (Δₒ < P) → High spin.",
+          "Colour requires a partially filled d-orbital (d¹ to d⁹) for d-d transition."
+        ]
+      }
+    },
+    {
+      "title": "Stability and Applications of Coordination Compounds",
+      "explanation": "The stability of a complex in solution refers to the degree of association between the metal ion and ligands at equilibrium, expressed quantitatively by stepwise (k₁, k₂, ...) and overall (β_n) stability constants. Greater stability is imparted by higher charge-to-radius ratio of the metal ion, higher ligand basicity, and the chelate effect. Coordination compounds find critical applications in analytical chemistry, metallurgy, catalysis, biology, and medicine.",
+      "definitions": [
+        {
+          "term": "Overall Stability Constant (β_n)",
+          "meaning": "The equilibrium constant for the overall formation of a complex from the free metal ion and ligands: M + nL ⇌ ML_n, given by [ML_n] / ([M][L]ⁿ)."
+        },
+        {
+          "term": "Instability Constant (Dissociation Constant)",
+          "meaning": "The reciprocal of the overall formation stability constant (1 / β_n), representing the tendency of a complex to dissociate into its components."
+        },
+        {
+          "term": "Chelate Effect",
+          "meaning": "The enhanced thermodynamic stability of a coordination complex formed by polydentate chelating ligands compared to analogous complexes of unidentate ligands, driven predominantly by a large positive entropy change (ΔS > 0)."
+        }
+      ],
+      "formulas": [
+        "β_n = k₁ × k₂ × k₃ × ... × k_n",
+        "log β_n = log k₁ + log k₂ + log k₃ + ... + log k_n",
+        "K_instability = 1 / β_n"
+      ],
+      "workedExamples": [
+        {
+          "question": "Calculate the overall stability constant β₄ and overall instability constant for [Cu(NH₃)₄]²⁺ if its stepwise stability constants are log k₁ = 4.0, log k₂ = 3.2, log k₃ = 2.7, and log k₄ = 2.0.",
+          "solution": "Step 1: Calculate log β₄ using log β₄ = log k₁ + log k₂ + log k₃ + log k₄ = 4.0 + 3.2 + 2.7 + 2.0 = 11.9. Step 2: Compute β₄: β₄ = 10¹¹·⁹ ≈ 7.94 × 10¹¹. Step 3: Instability constant K_instability = 1 / β₄ = 1 / (7.94 × 10¹¹) ≈ 1.26 × 10⁻¹²."
+        },
+        {
+          "question": "Name two biologically important coordination compounds and identify the central metal ion in each.",
+          "solution": "1. Chlorophyll: A coordination compound of magnesium (Mg²⁺), essential for photosynthesis in green plants. 2. Haemoglobin: A coordination compound of iron (Fe²⁺) with a porphyrin ring, responsible for carrying oxygen in the blood. (Also Vitamin B₁₂: A coordination complex of cobalt, Co³⁺)."
+        }
+      ],
+      "markingTips": [
+        "Attribute the chelate effect to an increase in entropy (ΔS > 0), because one multidentate ligand displaces multiple unidentate ligands, increasing the total number of free molecules.",
+        "Know specific medicinal applications: cis-platin is used in cancer chemotherapy; EDTA is used in the treatment of lead poisoning; and D-penicillamine is used for copper toxicity (Wilson's disease)."
+      ],
+      "elaborate": {
+        "explanation": "Thermodynamic stability of complexes depends on: (1) Charge and size of the metal ion: higher positive charge and smaller ionic radius yield higher charge density, increasing stability (Irving-Williams series for divalent ions: Mn²⁺ < Fe²⁺ < Co²⁺ < Ni²⁺ < Cu²⁺ > Zn²⁺). (2) Nature of ligand: more basic ligands form more stable complexes. (3) Chelate effect: ring formation creates exceptionally stable complexes. Key applications include: (a) Qualitative analysis: separation of Ag⁺, Pb²⁺, Hg₂²⁺ and confirmation of Ni²⁺ with dimethylglyoxime (DMG) forming a rosy red complex [Ni(dmg)₂]. (b) Metallurgy: cyanidation of gold and silver to form soluble [Au(CN)₂]⁻ and [Ag(CN)₂]⁻, and purification of nickel via volatile [Ni(CO)₄] in the Mond process. (c) Catalysis: Wilkinson catalyst, [RhCl(PPh₃)₃], used in the homogeneous hydrogenation of alkenes.",
+        "steps": [
+          "Step 1: To evaluate relative stability, examine the oxidation state of the metal (higher oxidation state → higher stability).",
+          "Step 2: For identical oxidation states, assess ionic radii; smaller metal ion yields stronger electrostatic attraction and higher stability.",
+          "Step 3: Check for chelating ligands (en, ox²⁻, EDTA⁴⁻); chelates possess much larger β_n values than complexes with monodentate ligands.",
+          "Step 4: Use β_n = k₁ × k₂ × ... × k_n to compute overall constants, and invert β_n to find instability constants."
+        ],
+        "workedExamples": [
+          {
+            "question": "Which complex is more stable: [Fe(CN)₆]³⁻ or [Fe(CN)₆]⁴⁻? Explain on the basis of metal ion properties.",
+            "solution": "Step 1: The oxidation state of iron in [Fe(CN)₆]³⁻ is +3 (Fe³⁺), while in [Fe(CN)₆]⁴⁻ it is +2 (Fe²⁺). Step 2: Fe³⁺ has a higher nuclear charge and a smaller ionic radius (radius of Fe³⁺ = 64 pm) than Fe²⁺ (radius of Fe²⁺ = 78 pm). Step 3: Fe³⁺ has a significantly higher charge density (charge/radius ratio) than Fe²⁺, enabling it to polarise and bind the cyanido ligands more strongly. Hence, [Fe(CN)₆]³⁻ has a higher stability constant and is more stable than [Fe(CN)₆]⁴⁻."
+          }
+        ],
+        "commonMistakes": [
+          "Assuming that stepwise stability constants increase; in fact, k₁ > k₂ > k₃ > ... > k_n because as more ligands bind, electrostatic attraction decreases and steric hindrance increases.",
+          "Writing the formula of cisplatin without the 'cis' designator; only cis-[Pt(NH₃)₂Cl₂] is an active anticancer drug; trans-[Pt(NH₃)₂Cl₂] is biologically inactive."
+        ],
+        "quickRevision": [
+          "Overall stability constant: β_n = k₁ × k₂ × ... × k_n; Instability constant = 1 / β_n.",
+          "Chelate effect: Multidentate cyclic coordination stabilizes complexes via positive entropy change (ΔS > 0).",
+          "Biological role: Chlorophyll (Mg), Haemoglobin (Fe), Vitamin B₁₂ (Co).",
+          "Medical uses: Cisplatin (anticancer), EDTA (lead poisoning), D-penicillamine (excess copper).",
+          "Industrial/Analytical uses: Mond process for Ni via [Ni(CO)₄], Wilkinson catalyst [RhCl(PPh₃)₃] for alkene hydrogenation, DMG for Ni²⁺ detection."
+        ]
+      }
+    }
+  ]
+}

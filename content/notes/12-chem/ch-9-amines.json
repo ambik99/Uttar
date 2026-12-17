@@ -1,0 +1,321 @@
+{
+  "version": 1,
+  "subjectId": "12-chem",
+  "chapter": "Ch 9: Amines",
+  "language": "english",
+  "summary": "This chapter covers the classification, structure, IUPAC nomenclature, and methods of preparation of aliphatic and aromatic amines. It details their physical properties, the structural and environmental factors governing their basicity in gaseous and aqueous media, and their distinguishing chemical tests including the Carbylamine and Hinsberg reactions. Finally, it addresses the diazotisation process, chemical reactions, and immense synthetic importance of arenediazonium salts in organic synthesis.",
+  "topics": [
+    {
+      "title": "Structure, Classification, and Nomenclature of Amines",
+      "explanation": "Amines are organic nitrogen compounds derived by replacing one, two, or three hydrogen atoms of ammonia with alkyl or aryl groups. The nitrogen atom in amines is sp³ hybridised with a pyramidal geometry, where the fourth tetrahedral position is occupied by an unshared electron pair, leading to bond angles such as 108° in trimethylamine. Amines are classified as primary (1°), secondary (2°), or tertiary (3°) depending on the number of substituted hydrogen atoms.",
+      "definitions": [
+        {
+          "term": "Primary (1°) Amine",
+          "meaning": "An amine in which only one hydrogen atom of ammonia is replaced by an alkyl or aryl group, having the characteristic functional group –NH₂."
+        },
+        {
+          "term": "Secondary (2°) Amine",
+          "meaning": "An amine in which two hydrogen atoms of ammonia are replaced by alkyl or aryl groups, possessing the functional group >NH (imino group)."
+        },
+        {
+          "term": "Tertiary (3°) Amine",
+          "meaning": "An amine in which all three hydrogen atoms of ammonia are replaced by alkyl or aryl groups, possessing a tertiary nitrogen atom (>N–)."
+        }
+      ],
+      "formulas": [
+        "Primary amine: R–NH₂",
+        "Secondary amine: R–NH–R' or R₂NH",
+        "Tertiary amine: R–N(R')–R'' or R₃N",
+        "General molecular formula for aliphatic amines: CₙH₂ₙ₊₃N",
+        "Bond angle in (CH₃)₃N: ∠C–N–C = 108°"
+      ],
+      "workedExamples": [
+        {
+          "question": "Write the IUPAC names of: (i) CH₃–CH(NH₂)–CH₂–CH₃, (ii) (CH₃)₂N–CH₂–CH₃.",
+          "solution": "(i) The longest carbon chain containing the –NH₂ group consists of 4 carbon atoms with the amino group at C-2. Hence, the IUPAC name is Butan-2-amine. (ii) The parent chain has two carbon atoms (ethane) attached to nitrogen, and two methyl groups are substituents on the nitrogen atom. Hence, the IUPAC name is N,N-Dimethylethanamine."
+        }
+      ],
+      "markingTips": [
+        "Always use the locant 'N-' for substituents attached to nitrogen in secondary and tertiary amines (e.g., N-Methylethanamine).",
+        "Retain the terminal 'e' of the alkane name when adding diamine suffix, such as Hexane-1,6-diamine, not Hexan-1,6-diamine."
+      ],
+      "elaborate": {
+        "explanation": "Nitrogen in amines is sp³ hybridised. Due to greater lone pair-bond pair repulsions compared to bond pair-bond pair repulsions, the C–N–C or C–N–H bond angles are compressed below the standard tetrahedral angle of 109.5°. Under IUPAC rules, the terminal '-e' of the corresponding alkane name is replaced by the suffix '-amine'. When multiple amino groups are present, retain the full alkane name and attach the appropriate suffix such as diamine or triamine with locants.",
+        "steps": [
+          "Step 1: Identify the longest continuous carbon chain attached to the amino group as the parent alkane.",
+          "Step 2: Number the carbon chain from the end that gives the lowest locant to the amino nitrogen.",
+          "Step 3: For secondary and tertiary amines, name the largest carbon chain as the parent alkanamine and designate any other attached alkyl groups as 'N-alkyl' prefixes in alphabetical order."
+        ],
+        "workedExamples": [
+          {
+            "question": "Give the IUPAC names of: (i) H₂N–CH₂–CH₂–NH₂, (ii) C₆H₅–N(CH₃)₂.",
+            "solution": "(i) The parent chain contains two carbons with amino groups on C-1 and C-2; retaining the terminal 'e' gives Ethane-1,2-diamine. (ii) The parent aromatic amine is benzenamine (aniline) substituted with two methyl groups on the nitrogen, giving N,N-Dimethylbenzenamine (or N,N-Dimethylaniline)."
+          }
+        ],
+        "commonMistakes": [
+          "Dropping the letter 'e' from the alkane name in diamines (writing 'ethan-1,2-diamine' instead of 'ethane-1,2-diamine').",
+          "Confusing tertiary amines (e.g., (CH₃)₃N) with tertiary alkyl compounds; tertiary amine refers to three carbons attached to nitrogen, not a tertiary carbon atom."
+        ],
+        "quickRevision": [
+          "Pyramidal geometry with sp³ hybridisation.",
+          "Primary: RNH₂, Secondary: R₂NH, Tertiary: R₃N.",
+          "Diamines retain the terminal 'e' of the alkane name.",
+          "Common name of benzenamine is aniline."
+        ]
+      }
+    },
+    {
+      "title": "Methods of Preparation of Amines",
+      "explanation": "Amines can be synthesised through various reduction pathways and nucleophilic substitution reactions. Nitro compounds are reduced using active metals in acidic medium (Fe/HCl) or catalytic hydrogenation. Nitriles and amides are reduced by LiAlH₄ to primary amines. Gabriel phthalimide synthesis enables the preparation of pure aliphatic primary amines, while Hoffmann bromamide degradation produces primary amines with one less carbon atom than the starting amide.",
+      "definitions": [
+        {
+          "term": "Hoffmann's Ammonolysis",
+          "meaning": "The nucleophilic substitution reaction where an alkyl halide reacts with an ethanolic solution of ammonia in a sealed tube at 373 K to produce a mixture of 1°, 2°, 3° amines and quaternary ammonium salts."
+        },
+        {
+          "term": "Gabriel Phthalimide Synthesis",
+          "meaning": "A synthetic method used exclusively for the preparation of pure aliphatic primary amines by reacting phthalimide with alcoholic KOH, followed by alkylation with an alkyl halide and subsequent alkaline hydrolysis."
+        },
+        {
+          "term": "Hoffmann Bromamide Degradation",
+          "meaning": "The conversion of an acid amide into a primary amine containing one carbon atom less by treatment with bromine in aqueous or ethanolic sodium hydroxide."
+        }
+      ],
+      "formulas": [
+        "R–NO₂ + 3H₂ ⎯⎯(Pd/C)→ R–NH₂ + 2H₂O",
+        "R–NO₂ + 6[H] ⎯⎯(Fe + HCl)→ R–NH₂ + 2H₂O",
+        "R–C≡N ⎯⎯(LiAlH₄)→ R–CH₂–NH₂",
+        "R–CONH₂ ⎯⎯(1. LiAlH₄ / 2. H₂O)→ R–CH₂–NH₂",
+        "R–CONH₂ + Br₂ + 4NaOH → R–NH₂ + Na₂CO₃ + 2NaBr + 2H₂O"
+      ],
+      "workedExamples": [
+        {
+          "question": "Write the chemical equations to prepare: (i) Ethanamine from ethanamide, (ii) Aniline from nitrobenzene using the industrially preferred acidic reduction.",
+          "solution": "(i) Ethanamide has 2 carbon atoms and ethanamine also has 2 carbon atoms; reduction with LiAlH₄ is used: CH₃CONH₂ ⎯⎯(1. LiAlH₄ / 2. H₂O)→ CH₃CH₂NH₂ + H₂O. (ii) Reduction of nitrobenzene using Fe and HCl: C₆H₅NO₂ + 6[H] ⎯⎯(Fe + HCl)→ C₆H₅NH₂ + 2H₂O."
+        }
+      ],
+      "markingTips": [
+        "When asked why Fe/HCl is preferred over Sn/HCl for the reduction of nitro compounds, state: 'FeCl₂ formed gets hydrolysed to release HCl, so only a small catalytic amount of HCl is required.'",
+        "Never suggest Gabriel phthalimide synthesis for aniline or aromatic amines; mention explicitly that aryl halides do not undergo nucleophilic substitution with phthalimide anion."
+      ],
+      "elaborate": {
+        "explanation": "Hoffmann bromamide degradation involves an intramolecular migration of an alkyl or aryl group from the carbonyl carbon to the electron-deficient nitrogen atom, leading to an amine with a degraded carbon chain (loss of carbonyl carbon as carbonate). In Gabriel synthesis, phthalimide is acidic because of the two adjacent electron-withdrawing carbonyl groups. Deprotonation yields a nucleophilic phthalimide anion which displaces the halide ion via an SN2 mechanism. Aromatic amines cannot be made by this method because aryl halides do not undergo nucleophilic aromatic substitution under normal conditions due to partial double bond character.",
+        "steps": [
+          "Step 1: To decrease the carbon chain by one carbon atom (step-down), convert the carboxylic acid to an amide using NH₃ and heat, followed by Hoffmann bromamide degradation (Br₂ + 4NaOH).",
+          "Step 2: To increase the carbon chain by one carbon atom (step-up), treat the alkyl halide with alcoholic KCN to form a nitrile, then reduce with LiAlH₄ or H₂/Ni to produce the primary amine.",
+          "Step 3: To prepare pure 1° aliphatic amines free of 2° or 3° amines, choose Gabriel phthalimide synthesis."
+        ],
+        "workedExamples": [
+          {
+            "question": "How will you convert: (i) Chlorobenzene to Aniline, (ii) Propanoic acid to Ethanamine?",
+            "solution": "(i) Chlorobenzene cannot undergo direct Gabriel synthesis. Treat chlorobenzene with Cu₂O and NH₃ at 473 K under 60 atm: 2C₆H₅Cl + 2NH₃ + Cu₂O ⎯⎯(473 K, 60 atm)→ 2C₆H₅NH₂ + Cu₂Cl₂ + H₂O. Alternatively, nitrate chlorobenzene, reduce, and dehalogenate. (ii) Propanoic acid has 3 carbons while ethanamine has 2 carbons (step-down). React CH₃CH₂COOH with SOCl₂ to form CH₃CH₂COCl, then treat with excess NH₃ to obtain CH₃CH₂CONH₂. Finally, treat with Br₂ and aqueous NaOH: CH₃CH₂CONH₂ + Br₂ + 4NaOH → CH₃CH₂NH₂ + Na₂CO₃ + 2NaBr + 2H₂O."
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting the stoichiometric coefficient of 4 for NaOH in the Hoffmann bromamide reaction (Br₂ + 4NaOH).",
+          "Using Gabriel phthalimide synthesis to synthesise aromatic amines like aniline or 2-aminotoluene."
+        ],
+        "quickRevision": [
+          "Reduction of nitro compounds: Fe + HCl preferred.",
+          "Nitrile reduction gives primary amines with retained carbon count.",
+          "Amide reduction with LiAlH₄ preserves carbon chain length.",
+          "Hoffmann degradation removes one carbonyl carbon: RCONH₂ → RNH₂.",
+          "Gabriel phthalimide: pure 1° aliphatic amines only."
+        ]
+      }
+    },
+    {
+      "title": "Physical Properties and Basicity of Amines",
+      "explanation": "Lower aliphatic amines are volatile liquids or gases with a fishy odour. Primary and secondary amines engage in intermolecular hydrogen bonding via polar N–H bonds, resulting in higher boiling points than non-polar hydrocarbons of similar molar masses, but lower than alcohols due to nitrogen's lower electronegativity. Amines are Lewis and Brønsted bases because of the unshared electron pair on nitrogen. The basic strength of aliphatic amines in aqueous solution is determined by a balance among inductive (+I) effects, steric hindrance of alkyl groups, and solvation energy of the substituted ammonium cation.",
+      "definitions": [
+        {
+          "term": "Basicity Constant (Kb)",
+          "meaning": "The equilibrium constant for the reaction of an amine with water: R–NH₂ + H₂O ⇌ R–NH₃⁺ + OH⁻; a larger Kb denotes a stronger base."
+        },
+        {
+          "term": "pKb",
+          "meaning": "The negative logarithm of the basicity constant: pKb = –log₁₀ Kb; a lower pKb value indicates a stronger base."
+        },
+        {
+          "term": "Solvation Effect",
+          "meaning": "The stabilization of the substituted ammonium cation through hydrogen bonding with water molecules, decreasing in the order: 1° > 2° > 3°."
+        }
+      ],
+      "formulas": [
+        "Kb = [R–NH₃⁺][OH⁻] / [R–NH₂]",
+        "pKb = –log₁₀ Kb",
+        "Basicity order in gas phase: (CH₃)₃N > (CH₃)₂NH > CH₃NH₂ > NH₃ (3° > 2° > 1° > NH₃)",
+        "Basicity order of methyl amines in aqueous solution: (CH₃)₂NH > CH₃NH₂ > (CH₃)₃N > NH₃ (2° > 1° > 3° > NH₃)",
+        "Basicity order of ethyl amines in aqueous solution: (C₂H₅)₂NH > (C₂H₅)₃N > C₂H₅NH₂ > NH₃ (2° > 3° > 1° > NH₃)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Arrange the following compounds in increasing order of basic strength in aqueous solution: C₆H₅NH₂, (C₂H₅)₂NH, C₂H₅NH₂, NH₃, (C₂H₅)₃N.",
+          "solution": "Aliphatic amines are more basic than ammonia, which is more basic than aromatic amines. Among ethyl-substituted amines in aqueous medium, the basicity order is 2° > 3° > 1°. Hence, the overall increasing order of basic strength is: C₆H₅NH₂ < NH₃ < C₂H₅NH₂ < (C₂H₅)₃N < (C₂H₅)₂NH."
+        }
+      ],
+      "markingTips": [
+        "Be attentive to whether the question asks for 'gaseous phase' or 'aqueous medium' basicity order.",
+        "Remember the mnemonic for aqueous basicity: 213 for Methyl groups ((CH₃)₂NH > CH₃NH₂ > (CH₃)₃N) and 231 for Ethyl groups ((C₂H₅)₂NH > (C₂H₅)₃N > C₂H₅NH₂).",
+        "Remember that higher basicity means lower pKb value."
+      ],
+      "elaborate": {
+        "explanation": "In the gas phase, basicity depends solely on the +I inductive effect of alkyl groups, which stabilises the positive charge on the conjugate acid (3° > 2° > 1° > NH₃). In aqueous medium, three competing factors operate: (i) Inductive effect (+I) favours 3° > 2° > 1°, (ii) Solvation effect favours 1° > 2° > 3° because RNH₃⁺ forms 3 hydrogen bonds with water whereas R₃NH⁺ forms only 1, and (iii) Steric hindrance opposes alkyl group crowding in 3° amines. The net balance gives 2° > 1° > 3° for methyl amines and 2° > 3° > 1° for ethyl amines. Aniline is a much weaker base than ammonia because the lone pair of nitrogen is delocalised into the benzene ring over 5 resonating structures, making it less available for protonation. Furthermore, anilinium ion is stabilised by only 2 resonating structures, whereas aniline has 5 resonating structures.",
+        "steps": [
+          "Step 1: Check the state: if gas phase, order is strictly 3° > 2° > 1° > NH₃.",
+          "Step 2: If aqueous, identify the alkyl group: Methyl follows the '213' rule; Ethyl follows the '231' rule.",
+          "Step 3: Place aromatic amines below ammonia because of resonance delocalisation of the nitrogen lone pair.",
+          "Step 4: For substituted anilines, electron-donating groups (–OCH₃, –CH₃) at the para position increase basicity (lower pKb), while electron-withdrawing groups (–NO₂, –CN, –X) decrease basicity (higher pKb)."
+        ],
+        "workedExamples": [
+          {
+            "question": "Account for the following: (i) pKb of aniline is higher than that of methylamine. (ii) Primary amines have higher boiling points than tertiary amines of comparable molar mass.",
+            "solution": "(i) A higher pKb denotes a weaker base. In aniline, the unshared electron pair on nitrogen is delocalised over the aromatic ring through resonance (+R effect), reducing its availability for protonation. In methylamine, the +I inductive effect of the methyl group increases electron density on nitrogen, making methylamine a stronger base with a lower pKb. (ii) Primary amines possess two polar N–H bonds capable of forming extensive intermolecular hydrogen bonding. Tertiary amines have no hydrogen atoms attached to nitrogen and cannot form intermolecular hydrogen bonds with each other, leading to lower boiling points."
+          }
+        ],
+        "commonMistakes": [
+          "Inverting the relationship between pKb and base strength: a stronger base has a lower pKb, not a higher one.",
+          "Applying the aqueous basicity order (213 or 231) when the question specifies 'in the gas phase'."
+        ],
+        "quickRevision": [
+          "Gas phase: 3° > 2° > 1° > NH₃.",
+          "Aqueous methyl: 2° > 1° > 3° > NH₃ (213).",
+          "Aqueous ethyl: 2° > 3° > 1° > NH₃ (231).",
+          "Aniline < NH₃ due to resonance delocalisation of nitrogen lone pair.",
+          "Higher basicity = Larger Kb = Smaller pKb."
+        ]
+      }
+    },
+    {
+      "title": "Chemical Reactions of Amines and Distinguishing Tests",
+      "explanation": "Amines behave as nucleophiles due to the lone pair of electrons on nitrogen. They undergo alkylation, acylation, benzoylation, and reaction with nitrous acid. The Carbylamine test serves as an exclusive diagnostic test for primary aliphatic and aromatic amines. The Hinsberg test (using benzenesulphonyl chloride) distinguishes between 1°, 2°, and 3° amines based on the presence of acidic hydrogen atoms on nitrogen. Direct electrophilic aromatic substitution on aniline yields polysubstituted or meta-substituted products unless the activating amino group is modulated by acetylation.",
+      "definitions": [
+        {
+          "term": "Carbylamine Reaction",
+          "meaning": "The reaction in which aliphatic or aromatic primary amines are heated with chloroform and ethanolic potassium hydroxide to form foul-smelling isocyanides (carbylamines)."
+        },
+        {
+          "term": "Hinsberg's Reagent",
+          "meaning": "Benzenesulphonyl chloride (C₆H₅SO₂Cl), used to distinguish between primary, secondary, and tertiary amines."
+        },
+        {
+          "term": "Protection of Amino Group",
+          "meaning": "The reduction of the activating power of the –NH₂ group in aniline by converting it into an acetamido group (–NHCOCH₃) via reaction with acetic anhydride before carrying out electrophilic substitution."
+        }
+      ],
+      "formulas": [
+        "Carbylamine test: R–NH₂ + CHCl₃ + 3KOH ⎯⎯(Δ)→ R–NC + 3KCl + 3H₂O",
+        "Acylation: R–NH₂ + CH₃COCl ⎯⎯(Pyridine)→ R–NHCOCH₃ + HCl",
+        "Reaction with HNO₂ (1° aliphatic): R–NH₂ + HNO₂ ⎯⎯(NaNO₂ + HCl, 273–278 K)→ R–OH + N₂↑ + H₂O",
+        "Hinsberg (1° amine): C₆H₅SO₂Cl + R–NH₂ → C₆H₅SO₂NHR (soluble in aqueous KOH) + HCl",
+        "Hinsberg (2° amine): C₆H₅SO₂Cl + R₂NH → C₆H₅SO₂NR₂ (insoluble in aqueous KOH) + HCl"
+      ],
+      "workedExamples": [
+        {
+          "question": "Give one chemical test with observation and reaction equation to distinguish between: (i) Ethylamine and Diethylamine, (ii) Aniline and N-Methylaniline.",
+          "solution": "(i) Carbylamine test: Heat each sample with chloroform and ethanolic KOH. Ethylamine (1° amine) gives an offensive, foul smell of ethyl isocyanide: CH₃CH₂NH₂ + CHCl₃ + 3KOH ⎯⎯(Δ)→ CH₃CH₂NC + 3KCl + 3H₂O. Diethylamine (2° amine) does not show this test. Alternatively, Hinsberg test: Ethylamine forms N-ethylbenzenesulphonamide which dissolves in KOH, whereas diethylamine forms N,N-diethylbenzenesulphonamide which is insoluble in KOH. (ii) Carbylamine test: Aniline (1° aromatic amine) produces foul-smelling phenyl isocyanide upon heating with CHCl₃ and alc. KOH: C₆H₅NH₂ + CHCl₃ + 3KOH ⎯⎯(Δ)→ C₆H₅NC + 3KCl + 3H₂O. N-Methylaniline (2° amine) does not give this reaction."
+        }
+      ],
+      "markingTips": [
+        "In distinguishing tests, always specify: 1. Name of the reagent, 2. Visible observation for both compounds, 3. The complete balanced chemical equation.",
+        "Remember that aniline does NOT undergo Friedel-Crafts alkylation or acylation because it forms an adduct/salt with the Lewis acid catalyst AlCl₃."
+      ],
+      "elaborate": {
+        "explanation": "Nitration of aniline with conc. HNO₃ and conc. H₂SO₄ yields 51% p-nitroaniline, 47% m-nitroaniline, and 2% o-nitroaniline. The surprisingly high 47% meta yield occurs because aniline is protonated under strongly acidic conditions to the anilinium ion (–NH₃⁺), which is strongly deactivating and meta-directing. To obtain p-nitroaniline as the predominant product, the –NH₂ group is first protected by acetylation with (CH₃CO)₂O and pyridine to acetanilide. The lone pair of nitrogen in acetanilide is delocalised towards the carbonyl oxygen, reducing its electron donation to the benzene ring. Subsequent nitration and acidic or alkaline hydrolysis yields p-nitroaniline. Sulphonation of aniline yields anilinium hydrogen sulphate, which upon heating at 453–473 K produces sulphanilic acid, existing predominantly as a dipolar zwitterion.",
+        "steps": [
+          "Step 1: In the Hinsberg test, react the unknown amine with C₆H₅SO₂Cl.",
+          "Step 2: Primary amines produce N-alkylbenzenesulphonamide, which has an acidic hydrogen on nitrogen and dissolves in aqueous KOH. Acidification precipitates it back.",
+          "Step 3: Secondary amines produce N,N-dialkylbenzenesulphonamide, which has no acidic hydrogen and remains insoluble in aqueous KOH.",
+          "Step 4: Tertiary amines do not react with benzenesulphonyl chloride due to the absence of hydrogen on nitrogen.",
+          "Step 5: To prepare monobromoaniline or mononitroaniline from aniline, protect the –NH₂ group with acetic anhydride, perform bromination or nitration, and hydrolyse the protective amide group."
+        ],
+        "workedExamples": [
+          {
+            "question": "Explain the following observations: (i) Aniline does not undergo Friedel-Crafts reaction. (ii) Treatment of aniline with bromine water gives a white precipitate immediately.",
+            "solution": "(i) Aniline is a Lewis base and reacts with the Lewis acid catalyst AlCl₃ to form an insoluble complex: C₆H₅NH₂ + AlCl₃ → C₆H₅NH₂⁺–AlCl₃⁻. Due to the positive charge acquired by nitrogen, it acts as a strongly deactivating group, thereby preventing electrophilic substitution. (ii) The –NH₂ group strongly activates the aromatic ring through resonance (+R effect). Electrophilic attack by bromine occurs rapidly at all available ortho and para positions, precipitating 2,4,6-tribromoaniline as a white solid: C₆H₅NH₂ + 3Br₂ (aq) → 2,4,6-Tribromoaniline↓ + 3HBr."
+          }
+        ],
+        "commonMistakes": [
+          "Stating that secondary or tertiary amines show positive Carbylamine test (it is strictly exclusive to 1° aliphatic and 1° aromatic amines).",
+          "Forgetting that the sulphonamide of a 1° amine is soluble in aqueous alkali because of the acidic hydrogen atom attached to nitrogen."
+        ],
+        "quickRevision": [
+          "Carbylamine test: 1° amines only (foul-smelling RNC).",
+          "Hinsberg: 1° gives alkali-soluble product, 2° gives alkali-insoluble product, 3° does not react.",
+          "Aniline + Br₂ (aq) → white ppt of 2,4,6-tribromoaniline.",
+          "Direct nitration of aniline gives 47% meta isomer due to anilinium ion formation.",
+          "Friedel-Crafts fails due to complex formation with AlCl₃.",
+          "Sulphanilic acid exists as a zwitterion: ⁺H₃N–C₆H₄–SO₃⁻."
+        ]
+      }
+    },
+    {
+      "title": "Arenediazonium Salts: Preparation, Reactions, and Synthetic Utility",
+      "explanation": "Arenediazonium salts have the general formula ArN₂⁺X⁻ (where X⁻ = Cl⁻, Br⁻, HSO₄⁻, BF₄⁻). Benzenediazonium chloride is prepared by reacting cold aniline with nitrous acid (generated in situ from NaNO₂ and HCl) at 273–278 K (0–5 °C), a reaction termed diazotisation. These salts are stable only in cold solution due to resonance delocalisation of charge. Their synthetic versatility stems from two reaction types: displacement reactions where N₂ gas is released to yield halobenzenes, benzonitrile, phenol, or benzene; and azo coupling reactions where the diazo group is retained to produce brightly coloured azo dyes.",
+      "definitions": [
+        {
+          "term": "Diazotisation",
+          "meaning": "The chemical process of converting an aromatic primary amine into an arenediazonium salt by reaction with nitrous acid (NaNO₂ + dilute HCl) at 273–278 K."
+        },
+        {
+          "term": "Sandmeyer Reaction",
+          "meaning": "The introduction of –Cl, –Br, or –CN groups into the benzene ring by treating an arenediazonium salt with cuprous salts (Cu₂Cl₂, Cu₂Br₂, or CuCN) in the corresponding acid."
+        },
+        {
+          "term": "Coupling Reaction",
+          "meaning": "The electrophilic substitution reaction between an arenediazonium salt and an electron-rich aromatic substrate (phenol or aromatic amine) to form a coloured azo compound containing the –N=N– linkage."
+        }
+      ],
+      "formulas": [
+        "Diazotisation: C₆H₅NH₂ + NaNO₂ + 2HCl ⎯⎯(273–278 K)→ C₆H₅N₂⁺Cl⁻ + NaCl + 2H₂O",
+        "Sandmeyer (Chlorobenzene): C₆H₅N₂⁺Cl⁻ ⎯⎯(Cu₂Cl₂ / HCl)→ C₆H₅Cl + N₂",
+        "Sandmeyer (Bromobenzene): C₆H₅N₂⁺Cl⁻ ⎯⎯(Cu₂Br₂ / HBr)→ C₆H₅Br + N₂",
+        "Sandmeyer (Benzonitrile): C₆H₅N₂⁺Cl⁻ ⎯⎯(CuCN / KCN)→ C₆H₅CN + N₂",
+        "Gattermann reaction: C₆H₅N₂⁺Cl⁻ ⎯⎯(Cu / HCl)→ C₆H₅Cl + N₂ + CuCl",
+        "Replacement by I: C₆H₅N₂⁺Cl⁻ + KI → C₆H₅I + KCl + N₂",
+        "Replacement by F (Balz-Schiemann): C₆H₅N₂⁺Cl⁻ + HBF₄ → C₆H₅N₂⁺BF₄⁻ ⎯⎯(Δ)→ C₆H₅F + BF₃ + N₂",
+        "Reduction to benzene: C₆H₅N₂⁺Cl⁻ + H₃PO₂ + H₂O ⎯⎯(Cu⁺)→ C₆H₆ + N₂ + H₃PO₃ + HCl",
+        "Reduction to benzene: C₆H₅N₂⁺Cl⁻ + CH₃CH₂OH → C₆H₆ + N₂ + CH₃CHO + HCl",
+        "Coupling with phenol: C₆H₅N₂⁺Cl⁻ + C₆H₅OH ⎯⎯(pH 9–10)→ p-HOC₆H₄–N=N–C₆H₅ (orange dye) + Cl⁻ + H₂O",
+        "Coupling with aniline: C₆H₅N₂⁺Cl⁻ + C₆H₅NH₂ ⎯⎯(pH 4–5)→ p-H₂NC₆H₄–N=N–C₆H₅ (yellow dye) + Cl⁻ + H₂O"
+      ],
+      "workedExamples": [
+        {
+          "question": "How will you synthesise: (i) Fluorobenzene from aniline, (ii) p-Hydroxyazobenzene from benzenediazonium chloride?",
+          "solution": "(i) Step 1: Diazotise aniline with NaNO₂ and HCl at 273–278 K to produce benzenediazonium chloride: C₆H₅NH₂ + NaNO₂ + 2HCl ⎯⎯(273–278 K)→ C₆H₅N₂⁺Cl⁻ + NaCl + 2H₂O. Step 2: Treat with fluoroboric acid (HBF₄) to precipitate benzenediazonium fluoroborate: C₆H₅N₂⁺Cl⁻ + HBF₄ → C₆H₅N₂⁺BF₄⁻ + HCl. Step 3: Heat the dry fluoroborate salt to obtain fluorobenzene: C₆H₅N₂⁺BF₄⁻ ⎯⎯(Δ)→ C₆H₅F + BF₃ + N₂. (ii) React benzenediazonium chloride with phenol in a mildly alkaline medium (pH 9–10) at 273–278 K: C₆H₅N₂⁺Cl⁻ + C₆H₅OH + NaOH ⎯⎯(273–278 K)→ p-HOC₆H₄–N=N–C₆H₅ (orange dye) + NaCl + H₂O."
+        }
+      ],
+      "markingTips": [
+        "Always state the diazotisation temperature range as 273–278 K (or 0–5 °C); above 278 K, the diazonium salt hydrolyses to phenol.",
+        "Distinguish between Sandmeyer and Gattermann reactions: Sandmeyer uses cuprous halide (Cu₂Cl₂/HCl), whereas Gattermann uses copper powder in halogen acid (Cu/HCl). Yields are superior in the Sandmeyer reaction."
+      ],
+      "elaborate": {
+        "explanation": "Arenediazonium salts are indispensable intermediates because groups that cannot be introduced directly onto the benzene ring (such as –F, –I, –OH, and –CN) can be installed via replacement of the diazonium group. Iodobenzene is prepared simply by warming with aqueous KI without any copper catalyst. The diazonium group can also be reductively replaced by hydrogen using hypophosphorous acid (H₃PO₂) or ethanol, allowing the –NH₂ group to serve as a directing and activating group during synthesis before being removed. In azo coupling, the diazonium ion acts as a weak electrophile attacking the electron-rich para position of phenol (at alkaline pH 9–10, forming phenoxide ion) or aniline (at mildly acidic pH 4–5).",
+        "steps": [
+          "Step 1: Diazotise primary aromatic amine with NaNO₂ and dilute HCl at 273–278 K.",
+          "Step 2: For halogenation: use Cu₂Cl₂/HCl for –Cl; Cu₂Br₂/HBr for –Br; KI (aq) and heat for –I; HBF₄ followed by thermal decomposition for –F.",
+          "Step 3: For reduction (removal of diazo group to –H): react with H₃PO₂/H₂O or CH₃CH₂OH.",
+          "Step 4: For hydrolysis to phenol: warm the aqueous diazonium solution above 283 K.",
+          "Step 5: For azo dye formation: mix cold diazonium salt with phenol at pH 9–10 (orange azo dye) or with aniline at pH 4–5 (yellow azo dye)."
+        ],
+        "workedExamples": [
+          {
+            "question": "How will you convert aniline into 1,3,5-tribromobenzene?",
+            "solution": "Step 1: Bromination: Treat aniline with excess bromine water: C₆H₅NH₂ + 3Br₂ (aq) → 2,4,6-Tribromoaniline + 3HBr. Step 2: Diazotisation: Treat 2,4,6-tribromoaniline with NaNO₂ and dilute HCl at 273–278 K to form 2,4,6-tribromobenzenediazonium chloride. Step 3: Deamination: Heat 2,4,6-tribromobenzenediazonium chloride with hypophosphorous acid (H₃PO₂) and water in the presence of Cu⁺ ions: 2,4,6-Br₃C₆H₂N₂⁺Cl⁻ + H₃PO₂ + H₂O ⎯⎯(Cu⁺)→ 1,3,5-Tribromobenzene + N₂ + H₃PO₃ + HCl."
+          }
+        ],
+        "commonMistakes": [
+          "Using a copper catalyst for the iodination of diazonium salts (only aqueous KI is required).",
+          "Heating above 278 K during diazotisation, which hydrolyses the diazonium salt into phenol."
+        ],
+        "quickRevision": [
+          "Diazotisation requires NaNO₂ + HCl at 273–278 K.",
+          "Sandmeyer: Cu₂X₂/HX (X = Cl, Br, CN); Gattermann: Cu/HX.",
+          "Iodobenzene: KI and heat; Fluorobenzene: HBF₄ and heat (Balz-Schiemann).",
+          "Deamination (ArN₂⁺ → ArH): H₃PO₂/H₂O or CH₃CH₂OH.",
+          "Coupling with phenol gives orange dye (pH 9–10); coupling with aniline gives yellow dye (pH 4–5)."
+        ]
+      }
+    }
+  ]
+}

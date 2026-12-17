@@ -1,0 +1,319 @@
+{
+  "version": 1,
+  "subjectId": "12-chem",
+  "chapter": "Ch 4: The d- and f-Block Elements",
+  "language": "english",
+  "summary": "This chapter covers the d-block (transition elements) and f-block (inner transition elements: lanthanoids and actinoids) of the periodic table. It details their electronic configurations, trends in physical and chemical properties, variable oxidation states, magnetic behaviour, complex and interstitial compound formation, and catalytic properties. It also encompasses the preparation, properties, and oxidising actions of potassium dichromate and potassium permanganate, alongside the causes and consequences of lanthanoid and actinoid contractions.",
+  "topics": [
+    {
+      "title": "Position in the Periodic Table and Electronic Configuration of d-Block Elements",
+      "explanation": "The d-block elements occupy groups 3 to 12 in the periodic table, bridging the highly electropositive s-block elements and the electronegative p-block elements. They are defined as elements having incompletely filled (n-1)d orbitals in their ground state or in any one of their stable oxidation states. Elements like zinc, cadmium, and mercury have completely filled (n-1)d¹⁰ configurations in their elemental states as well as in their common oxidation states, and are therefore considered non-typical transition elements.",
+      "definitions": [
+        {
+          "term": "Transition Element",
+          "meaning": "An element having partially filled d-orbitals in its ground state or in any one of its common oxidation states."
+        },
+        {
+          "term": "d-Block Element",
+          "meaning": "An element in which the differentiating electron enters the penultimate (n-1)d subshell."
+        }
+      ],
+      "formulas": [
+        "General valence shell electronic configuration: (n-1)d¹⁻¹⁰ ns¹⁻²"
+      ],
+      "workedExamples": [
+        {
+          "question": "On what ground can you say that scandium (Z = 21) is a transition element but zinc (Z = 30) is not?",
+          "solution": "Scandium (Z = 21) has the ground state electronic configuration [Ar] 3d¹ 4s². Because its 3d subshell is incompletely filled, it is classified as a transition element. In contrast, zinc (Z = 30) has the ground state configuration [Ar] 3d¹⁰ 4s² and forms the Zn²⁺ ion with configuration [Ar] 3d¹⁰. Because d-orbitals are completely filled in both its ground state and common oxidation state, zinc is not considered a transition element."
+        }
+      ],
+      "markingTips": [
+        "Always state both the ground state and common oxidation state conditions explicitly to earn full marks when defining a transition element."
+      ],
+      "elaborate": {
+        "explanation": "Within the 3d transition series, electrons progressively occupy the five degenerate 3d orbitals. Chromium (Z = 24) and copper (Z = 29) deviate from the expected Aufbau filling, exhibiting [Ar] 3d⁵ 4s¹ and [Ar] 3d¹⁰ 4s¹ configurations respectively. This occurs because symmetrical half-filled (d⁵) and completely filled (d¹⁰) subshells provide extra stability resulting from maximum exchange energy and reduced electron-electron repulsion.",
+        "steps": [
+          "Step 1: Determine the total number of electrons from the atomic number Z.",
+          "Step 2: Assign the noble gas core ([Ar] for the 3d series).",
+          "Step 3: Allocate one or two electrons to the ns orbital, checking whether a 3d⁵ or 3d¹⁰ configuration can be achieved.",
+          "Step 4: Place the remaining valence electrons into the (n-1)d subshell."
+        ],
+        "workedExamples": [
+          {
+            "question": "Silver atom has completely filled d-orbitals (4d¹⁰) in its ground state. How can you say that it is a transition element?",
+            "solution": "Silver (Z = 47) has the ground state electron configuration [Kr] 4d¹⁰ 5s¹. However, it exhibits a +2 oxidation state in compounds like AgF₂, where its electronic configuration is [Kr] 4d⁹. Since it possesses an incompletely filled 4d subshell in one of its stable oxidation states (+2), silver is categorized as a transition element."
+          }
+        ],
+        "commonMistakes": [
+          "Writing the ground-state electronic configuration of Cr as [Ar] 3d⁴ 4s² and Cu as [Ar] 3d⁹ 4s² instead of their stable half-filled and fully filled configurations."
+        ],
+        "quickRevision": [
+          "Transition elements have partially filled (n-1)d subshells.",
+          "Zn, Cd, and Hg are not typical transition elements due to d¹⁰ configurations in atomic and ionic states.",
+          "Cr is [Ar] 3d⁵ 4s¹ and Cu is [Ar] 3d¹⁰ 4s¹ due to exchange energy stabilization."
+        ]
+      }
+    },
+    {
+      "title": "Physical Properties and Trends in the First Row Transition Elements",
+      "explanation": "Transition metals display typical metallic characteristics such as high tensile strength, ductility, malleability, high thermal and electrical conductivity, and high melting and boiling points. The high enthalpies of atomisation and melting points are due to strong metallic bonding involving both ns and unpaired (n-1)d electrons. Across the 3d series, atomic and ionic radii decrease initially, remain almost constant from Cr to Cu due to shielding by 3d electrons counteracting increasing nuclear charge, and slightly increase at Zn due to interelectronic repulsions.",
+      "definitions": [
+        {
+          "term": "Enthalpy of Atomisation",
+          "meaning": "The amount of enthalpy change required to break the metallic lattice into free gaseous atoms completely."
+        },
+        {
+          "term": "Lanthanoid Contraction",
+          "meaning": "The steady decrease in the atomic and ionic radii of elements across the lanthanoid series with increasing atomic number, caused by poor shielding of 4f electrons."
+        }
+      ],
+      "formulas": [
+        "Z_eff = Z - σ (Effective nuclear charge)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Why do transition elements of the 3d series exhibit high enthalpies of atomisation?",
+          "solution": "Transition metals have a large number of unpaired electrons in their (n-1)d and ns subshells. These unpaired electrons participate in strong interatomic metallic bonding and covalent overlap, creating a strong cohesive lattice that requires large amounts of energy to atomise."
+        }
+      ],
+      "markingTips": [
+        "Always attribute high atomisation enthalpies to the participation of both (n-1)d and ns electrons in interatomic metallic bonding."
+      ],
+      "elaborate": {
+        "explanation": "Ionisation enthalpies generally increase across the 3d series due to increasing nuclear charge, though the trend has minor irregularities caused by variations in electronic stability after electron loss. A crucial consequence of the lanthanoid series filling before the 5d transition elements is that 4d and 5d elements of corresponding groups (such as Zr and Hf, Nb and Ta) possess virtually identical atomic radii. The poor shielding of 4f electrons allows nuclear charge to pull outer orbitals strongly, cancelling the expected radius increase from 4d to 5d.",
+        "steps": [
+          "Step 1: Write down the electronic configuration of the element.",
+          "Step 2: Identify the number of unpaired d-electrons participating in metallic bonding.",
+          "Step 3: Correlate the bonding strength with physical parameters such as melting point and enthalpy of atomisation.",
+          "Step 4: Use lanthanoid contraction to justify size similarities between corresponding 4d and 5d elements."
+        ],
+        "workedExamples": [
+          {
+            "question": "Why do zirconium (Zr) and hafnium (Hf) possess almost identical atomic radii (160 pm and 159 pm)?",
+            "solution": "Hafnium is preceded by the 14 lanthanoid elements where the 4f subshell is progressively filled. Because 4f electrons provide very poor shielding against increasing positive nuclear charge, the entire electron cloud shrinks. This phenomenon, known as lanthanoid contraction, compensates for the normal radius increase between the 4d and 5d periods, making the atomic radii of Zr and Hf nearly identical."
+          }
+        ],
+        "commonMistakes": [
+          "Assuming atomic radius always increases uniformly down every transition metal group without accounting for lanthanoid contraction in 4d/5d pairs."
+        ],
+        "quickRevision": [
+          "Enthalpies of atomisation peak near the middle of the series where unpaired d-electrons are maximized.",
+          "Atomic radii plateau in the middle of the 3d series due to d-electron screening.",
+          "Zr and Hf have identical radii due to lanthanoid contraction."
+        ]
+      }
+    },
+    {
+      "title": "Oxidation States and Standard Electrode Potentials",
+      "explanation": "Transition metals exhibit variable oxidation states because the energy difference between (n-1)d and ns orbitals is very small, allowing electrons from both levels to participate in chemical bonding. The maximum oxidation state increases across the series up to manganese (+7) and then decreases towards zinc (+2). Standard reduction potentials E°(M²⁺/M) reflect the thermodynamic balance between enthalpy of sublimation, ionisation enthalpies, and enthalpy of hydration. Copper is the only 3d metal with a positive E° value (+0.34 V), making it incapable of liberating H₂ from dilute acids.",
+      "definitions": [
+        {
+          "term": "Standard Electrode Potential (E°)",
+          "meaning": "The measure of the tendency of a chemical species to be reduced, determined at standard state conditions (298 K, 1 atm, 1 mol L⁻¹ ion concentration) relative to the standard hydrogen electrode."
+        },
+        {
+          "term": "Disproportionation Reaction",
+          "meaning": "A redox reaction in which an element in an intermediate oxidation state is simultaneously oxidised and reduced to two different oxidation states."
+        }
+      ],
+      "formulas": [
+        "Δ_rH° = Δ_subH° + Δ_iH₁° + Δ_iH₂° + Δ_hydH° (Thermodynamic cycle for E°(M²⁺/M))"
+      ],
+      "workedExamples": [
+        {
+          "question": "Why is the standard electrode potential E° for the Cu²⁺/Cu couple positive (+0.34 V)?",
+          "solution": "The transformation of Cu(s) to Cu²⁺(aq) requires high sublimation energy and high first and second ionisation enthalpies (Δ_iH₁° + Δ_iH₂°). The hydration enthalpy released by Cu²⁺(aq) is not large enough to compensate for this heavy energy input. As the overall free energy change is positive, the reduction of Cu²⁺ to Cu is spontaneous, resulting in a positive E° value."
+        }
+      ],
+      "markingTips": [
+        "When explaining standard electrode potential trends, explicitly mention all three energy components: enthalpy of sublimation, ionization enthalpies, and hydration enthalpy."
+      ],
+      "elaborate": {
+        "explanation": "The relative stabilities of oxidation states in aqueous solution depend heavily on solvation energetics and crystal field stabilisation energy. For example, Cr²⁺ is strongly reducing because it oxidises to Cr³⁺, which has a half-filled, exceptionally stable t_2g³ configuration in an octahedral field. Conversely, Mn³⁺ is strongly oxidising because gaining an electron forms Mn²⁺ with a stable half-filled 3d⁵ configuration. Similarly, Cu⁺ undergoes disproportionation in aqueous solution to Cu²⁺ and Cu because the much more negative hydration enthalpy of Cu²⁺ outweighs its second ionisation enthalpy.",
+        "steps": [
+          "Step 1: Determine the initial and final oxidation states of the transition metal.",
+          "Step 2: Write out the d-orbital electronic configuration for both states.",
+          "Step 3: Evaluate stability based on d⁰, d³ (t_2g³), d⁵, or d¹⁰ arrangements.",
+          "Step 4: Relate thermodynamic driving force to oxidising or reducing character."
+        ],
+        "workedExamples": [
+          {
+            "question": "Why is Cr²⁺ reducing in nature whereas Mn³⁺ is oxidising, even though both have a d⁴ configuration?",
+            "solution": "Cr²⁺ has a 3d⁴ configuration and acts as a reducing agent by losing an electron to become Cr³⁺, which possesses an extra-stable half-filled t_2g³ configuration in aqueous medium. Conversely, Mn³⁺ also has a 3d⁴ configuration but acts as a strong oxidising agent by gaining an electron to form Mn²⁺, which achieves an extra-stable half-filled 3d⁵ configuration."
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting that Cu⁺ disproportionates in water, and stating that Cu⁺ is more stable than Cu²⁺ in aqueous medium solely based on its 3d¹⁰ configuration."
+        ],
+        "quickRevision": [
+          "Manganese shows the widest range of oxidation states (+2 to +7).",
+          "E°(Cu²⁺/Cu) is positive (+0.34 V); copper does not displace H₂ from dilute acids.",
+          "Cr²⁺ is reducing (forms stable t_2g³ Cr³⁺); Mn³⁺ is oxidising (forms stable d⁵ Mn²⁺).",
+          "2Cu⁺(aq) → Cu²⁺(aq) + Cu(s) occurs due to the high hydration energy of Cu²⁺."
+        ]
+      }
+    },
+    {
+      "title": "Magnetic Properties, Colour, Catalytic Activity, and Complex Formation",
+      "explanation": "Transition metal ions frequently exhibit paramagnetism due to the presence of unpaired electrons, which generate a magnetic moment calculated using the spin-only formula. Most transition metal compounds are coloured because absorbed visible light excites unpaired electrons from lower to higher energy split d-orbitals (d-d transitions). Furthermore, transition metals readily form complex compounds because of their small ionic size, high charge density, and available vacant d-orbitals. They act as versatile catalysts and form interstitial compounds and alloys.",
+      "definitions": [
+        {
+          "term": "Spin-Only Magnetic Moment",
+          "meaning": "The magnetic moment generated solely by the spin angular momentum of unpaired electrons, expressed in Bohr Magnetons (BM)."
+        },
+        {
+          "term": "d-d Transition",
+          "meaning": "The absorption of visible light causing the excitation of an electron between split d-orbitals within the same d-subshell."
+        },
+        {
+          "term": "Interstitial Compounds",
+          "meaning": "Compounds formed when small non-metallic atoms like H, C, or N are trapped inside the interstitial vacancies of a transition metal lattice."
+        }
+      ],
+      "formulas": [
+        "μ = √(n(n + 2)) BM (where n is the number of unpaired electrons)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Calculate the spin-only magnetic moment of an M²⁺ ion with atomic number 25.",
+          "solution": "For Z = 25 (Manganese), the neutral atom configuration is [Ar] 3d⁵ 4s². The divalent ion M²⁺ loses two 4s electrons, giving [Ar] 3d⁵. The number of unpaired electrons is n = 5. Using the spin-only formula: μ = √(5(5 + 2)) = √35 ≈ 5.92 BM."
+        }
+      ],
+      "markingTips": [
+        "Always include the unit 'BM' (Bohr Magneton) when presenting numerical answers for magnetic moments."
+      ],
+      "elaborate": {
+        "explanation": "The catalytic activity of transition metals and their complexes is due to their capacity to exhibit multiple oxidation states, form unstable intermediates, and provide extensive surface areas for reactant adsorption that lower activation energy (e.g., V₂O₅ in the Contact process, finely divided Fe in Haber's process). Interstitial compounds (like TiC, Fe₃H, VH₀.₅₆) are non-stoichiometric, have higher melting points than the parent metals, are very hard, retain electrical conductivity, and are chemically unreactive. Alloy formation is facilitated because the atomic radii of transition metals are within 15% of each other, allowing smooth mutual substitution within crystal lattices.",
+        "steps": [
+          "Step 1: Deduce the oxidation state of the metal ion.",
+          "Step 2: Determine its d-electron count and the number of unpaired electrons (n).",
+          "Step 3: If n = 0, state that the substance is diamagnetic and colourless.",
+          "Step 4: If n > 0, calculate μ using √(n(n + 2)) and attribute color to d-d absorption transitions."
+        ],
+        "workedExamples": [
+          {
+            "question": "Why are Sc³⁺ and Zn²⁺ salts colourless and diamagnetic, whereas Ti³⁺ and Cu²⁺ salts are coloured and paramagnetic?",
+            "solution": "Sc³⁺ ([Ar] 3d⁰) and Zn²⁺ ([Ar] 3d¹⁰) have no unpaired d-electrons (n = 0). With empty or completely filled d-subshells, d-d transitions cannot occur under visible light absorption, rendering their compounds colourless, and the lack of unpaired electrons makes them diamagnetic. In contrast, Ti³⁺ ([Ar] 3d¹) and Cu²⁺ ([Ar] 3d⁹) contain unpaired d-electrons (n = 1), which allow d-d transitions resulting in complementary transmitted colours and paramagnetism."
+          }
+        ],
+        "commonMistakes": [
+          "Assuming all transition metal ions are coloured; ions with d⁰ (e.g., Sc³⁺, Ti⁴⁺) or d¹⁰ (e.g., Zn²⁺, Cu⁺) configurations are colourless."
+        ],
+        "quickRevision": [
+          "Paramagnetism arises from unpaired electrons; μ = √(n(n + 2)) BM.",
+          "Color is caused by d-d transitions; d⁰ and d¹⁰ ions are colourless.",
+          "Catalytic activity stems from variable valency and surface adsorption.",
+          "Interstitial compounds are hard, retain conductivity, and are non-stoichiometric."
+        ]
+      }
+    },
+    {
+      "title": "Potassium Dichromate (K₂Cr₂O₇) and Potassium Permanganate (KMnO₄)",
+      "explanation": "Potassium dichromate (K₂Cr₂O₇) and potassium permanganate (KMnO₄) are industrially vital transition metal oxo-salts that act as potent oxidising agents. K₂Cr₂O₇ is prepared from chromite ore (FeCr₂O₄) via fusion with Na₂CO₃, followed by acidification to produce sodium dichromate, which is then converted into K₂Cr₂O₇ using KCl. In aqueous solution, yellow chromate (CrO₄²⁻) and orange dichromate (Cr₂O₇²⁻) are interconvertible depending on pH. KMnO₄ is prepared by alkaline oxidative fusion of pyrolusite (MnO₂) to green manganate (K₂MnO₄), followed by electrolytic or acidic oxidation to purple permanganate.",
+      "definitions": [
+        {
+          "term": "Chromate-Dichromate Equilibrium",
+          "meaning": "The pH-dependent dynamic equilibrium between tetrahedral yellow chromate ions and orange dichromate ions: 2CrO₄²⁻ + 2H⁺ ⇌ Cr₂O₇²⁻ + H₂O."
+        },
+        {
+          "term": "Permanganate Ion",
+          "meaning": "The deep purple tetrahedral oxoanion MnO₄⁻ containing manganese in its highest oxidation state (+7)."
+        }
+      ],
+      "formulas": [
+        "2CrO₄²⁻ + 2H⁺ ⇌ Cr₂O₇²⁻ + H₂O",
+        "Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O",
+        "MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O (Acidic Medium)",
+        "MnO₄⁻ + 2H₂O + 3e⁻ → MnO₂ + 4OH⁻ (Neutral/Faintly Alkaline Medium)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Write the balanced ionic equation for the oxidation of Fe²⁺ to Fe³⁺ by acidified potassium dichromate solution.",
+          "solution": "Reduction half-reaction: Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O. Oxidation half-reaction: 6Fe²⁺ → 6Fe³⁺ + 6e⁻. Combining both gives the overall balanced ionic equation: Cr₂O₇²⁻ + 14H⁺ + 6Fe²⁺ → 2Cr³⁺ + 6Fe³⁺ + 7H₂O."
+        }
+      ],
+      "markingTips": [
+        "Ensure both mass and net charge are strictly balanced on both sides of ionic redox equations for KMnO₄ and K₂Cr₂O₇."
+      ],
+      "elaborate": {
+        "explanation": "Potassium dichromate is preferred as a primary standard in volumetric titrations because it is non-hygroscopic, unlike sodium dichromate. In Cr₂O₇²⁻, two tetrahedral CrO₄ units share a corner with a Cr-O-Cr bridge angle of 126°. KMnO₄ functions as an oxidiser across acidic, neutral, and alkaline media. In acidic medium, MnO₄⁻ is reduced to Mn²⁺ (consuming 5 electrons), oxidising I⁻ to I₂, C₂O₄²⁻ to CO₂, Fe²⁺ to Fe³⁺, and S²⁻ to S. In neutral or faintly alkaline medium, MnO₄⁻ is reduced to MnO₂ (consuming 3 electrons), oxidising I⁻ to iodate (IO₃⁻) and S₂O₃²⁻ to SO₄²⁻.",
+        "steps": [
+          "Step 1: Write down the correct reduction half-reaction for the oxoanion depending on pH.",
+          "Step 2: Write the oxidation half-reaction for the reducing agent.",
+          "Step 3: Multiply the half-reactions by suitable integers to balance electron gain and loss.",
+          "Step 4: Sum the half-reactions, cancel common species, and verify conservation of charge."
+        ],
+        "workedExamples": [
+          {
+            "question": "Write the balanced ionic equations for the reaction of KMnO₄ with potassium iodide in: (i) acidic medium, (ii) faintly alkaline medium.",
+            "solution": "(i) In acidic medium: 2MnO₄⁻ + 16H⁺ + 10I⁻ → 2Mn²⁺ + 5I₂ + 8H₂O. (ii) In faintly alkaline medium: 2MnO₄⁻ + H₂O + I⁻ → 2MnO₂ + 2OH⁻ + IO₃⁻."
+          }
+        ],
+        "commonMistakes": [
+          "Writing I₂ instead of IO₃⁻ as the oxidation product of iodide when reacting with KMnO₄ in neutral or faintly alkaline medium."
+        ],
+        "quickRevision": [
+          "Yellow CrO₄²⁻ changes to orange Cr₂O₇²⁻ in acid; orange Cr₂O₇²⁻ changes to yellow CrO₄²⁻ in alkali.",
+          "In acidic medium, Cr₂O₇²⁻ gains 6e⁻ to form Cr³⁺; MnO₄⁻ gains 5e⁻ to form Mn²⁺.",
+          "In faintly alkaline medium, MnO₄⁻ gains 3e⁻ to form MnO₂.",
+          "Alkaline KMnO₄ oxidises iodide (I⁻) to iodate (IO₃⁻)."
+        ]
+      }
+    },
+    {
+      "title": "The f-Block Elements: Lanthanoids and Actinoids",
+      "explanation": "The f-block elements are classified into two series: the lanthanoids (4f series, from Ce to Lu) and the actinoids (5f series, from Th to Lr). They are characterized by the progressive filling of inner (n-2)f subshells. Lanthanoids predominantly display the +3 oxidation state, with occasional +2 and +4 states shown when ions achieve stable 4f⁰, 4f⁷, or 4f¹⁴ configurations. Actinoids exhibit a wider variety of oxidation states (up to +7) because the 5f, 6d, and 7s energy levels are comparable in energy.",
+      "definitions": [
+        {
+          "term": "Lanthanoids",
+          "meaning": "The series of 14 elements following lanthanum (Z = 57), from Cerium (Z = 58) to Lutetium (Z = 71), in which electrons progressively fill the 4f subshell."
+        },
+        {
+          "term": "Actinoids",
+          "meaning": "The series of 14 elements following actinium (Z = 89), from Thorium (Z = 90) to Lawrencium (Z = 103), in which electrons progressively fill the 5f subshell."
+        },
+        {
+          "term": "Actinoid Contraction",
+          "meaning": "The steady decrease in atomic and ionic radii across the actinoid series caused by the very poor shielding of 5f electrons."
+        }
+      ],
+      "formulas": [
+        "General configuration of Lanthanoids: [Xe] 4f¹⁻¹⁴ 5d⁰⁻¹ 6s²",
+        "General configuration of Actinoids: [Rn] 5f¹⁻¹⁴ 6d⁰⁻² 7s²"
+      ],
+      "workedExamples": [
+        {
+          "question": "Why does cerium exhibit a +4 oxidation state, and what is the chemical behaviour of Ce⁴⁺?",
+          "solution": "Cerium has the ground state configuration [Xe] 4f¹ 5d¹ 6s². By losing 4 electrons, it forms Ce⁴⁺ with the stable noble gas configuration [Xe] 4f⁰. Although thermodynamically favored electronically, the +3 oxidation state is the most stable general state for lanthanoids; hence, Ce⁴⁺ acts as a powerful oxidising agent in aqueous solution, readily reducing to Ce³⁺."
+        }
+      ],
+      "markingTips": [
+        "State that the +3 oxidation state is the predominant state of lanthanoids to explain why Ce⁴⁺ acts as an oxidant and Eu²⁺ acts as a reductant."
+      ],
+      "elaborate": {
+        "explanation": "Lanthanoid contraction causes the basic strength of lanthanoid hydroxides to decrease systematically from La(OH)₃ to Lu(OH)₃. As the ionic radius decreases from La³⁺ to Lu³⁺, the charge density increases, enhancing polarizing power and increasing covalent character in the Ln-OH bond (according to Fajan's rules), making OH⁻ release harder. Actinoid contraction is greater from element to element than lanthanoid contraction because 5f electrons are more diffused in space and provide even poorer shielding than 4f electrons. Most actinoids are radioactive and chemically more reactive than lanthanoids.",
+        "steps": [
+          "Step 1: Write down the electronic configuration of the lanthanoid or actinoid species.",
+          "Step 2: Identify whether loss or gain of electrons yields an empty (f⁰), half-filled (f⁷), or filled (f¹⁴) subshell.",
+          "Step 3: Apply lanthanoid contraction to deduce trends in ionic size, covalent character, and hydroxide basicity."
+        ],
+        "workedExamples": [
+          {
+            "question": "Which is more basic: La(OH)₃ or Lu(OH)₃? Explain on the basis of lanthanoid contraction.",
+            "solution": "La(OH)₃ is more basic than Lu(OH)₃. Due to lanthanoid contraction, the ionic radius decreases from La³⁺ (103 pm) to Lu³⁺ (86 pm). The smaller Lu³⁺ ion has higher charge density and greater polarizing power, conferring higher covalent character to the Lu-OH bond than the La-OH bond. Consequently, La-OH breaks more easily to liberate OH⁻ ions in water, making La(OH)₃ the stronger base."
+          }
+        ],
+        "commonMistakes": [
+          "Stating that lanthanoids show a wide range of oxidation states like actinoids; lanthanoids are largely confined to +3 with rare +2 and +4 states."
+        ],
+        "quickRevision": [
+          "Common oxidation state of both series is +3.",
+          "Lanthanoid contraction causes La(OH)₃ to be most basic and Lu(OH)₃ to be least basic.",
+          "Ce⁴⁺ is a strong oxidising agent (forms Ce³⁺); Eu²⁺ is a strong reducing agent (forms Eu³⁺).",
+          "Actinoid contraction is greater than lanthanoid contraction due to poorer shielding by 5f electrons.",
+          "Actinoids show higher oxidation states (+3 to +7) due to smaller energy gaps between 5f, 6d, and 7s."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "version": 1,
+  "subjectId": "12-chem",
+  "chapter": "Ch 10: Biomolecules",
+  "language": "english",
+  "summary": "This chapter covers the chemistry of living systems, focusing on the structures, classifications, and biological roles of essential biomolecules. It explores carbohydrates, proteins, nucleic acids, vitamins, and hormones, detailing reactions of glucose, protein denaturation, and nucleic acid architecture according to the NCERT CBSE Class 12 syllabus.",
+  "topics": [
+    {
+      "title": "Carbohydrates: Classification and Monosaccharides",
+      "explanation": "Carbohydrates are optically active polyhydroxy aldehydes or polyhydroxy ketones, or substances that yield such units upon hydrolysis. Monosaccharides are the simplest carbohydrate units that cannot be further hydrolyzed into smaller polyhydroxy units. D-Glucose is an aldohexose known as dextrose, and D-fructose is a ketohexose. The open-chain structure of glucose was deduced through sequential chemical reactions, but its inability to undergo certain reactions (such as forming a 2,4-DNP derivative or reacting with NaHSO₃) revealed the existence of cyclic hemiacetal forms, leading to α and β anomers differing at the anomeric carbon (C-1).",
+      "definitions": [
+        {
+          "term": "Carbohydrate",
+          "meaning": "An optically active polyhydroxy aldehyde or polyhydroxy ketone, or a compound which gives such units on hydrolysis."
+        },
+        {
+          "term": "Anomers",
+          "meaning": "Stereoisomers of cyclic saccharides that differ in spatial configuration only at the hemiacetal or hemiketal carbon (C-1 in aldoses, C-2 in ketoses)."
+        },
+        {
+          "term": "Mutarotation",
+          "meaning": "The spontaneous change in the specific rotation of an optically active cyclic hemiacetal sugar in solution until an equilibrium mixture of α and β forms is established."
+        },
+        {
+          "term": "Reducing Sugar",
+          "meaning": "Any carbohydrate capable of reducing Fehling's solution or Tollens' reagent due to the availability of a free aldehyde or ketone group (or free hemiacetal/hemiketal center)."
+        }
+      ],
+      "formulas": [
+        "C₁₂H₂₂O₁₁ + H₂O —(H⁺)→ C₆H₁₂O₆ (D-Glucose) + C₆H₁₂O₆ (D-Fructose)",
+        "(C₆H₁₀O₅)ₙ + nH₂O —(H⁺, 393 K, 2–3 atm)→ nC₆H₁₂O₆",
+        "CHO-(CHOH)₄-CH₂OH + HI —(Δ)→ CH₃-CH₂-CH₂-CH₂-CH₂-CH₃ (n-Hexane)",
+        "CHO-(CHOH)₄-CH₂OH + Br₂/H₂O → COOH-(CHOH)₄-CH₂OH (Gluconic acid)",
+        "CHO-(CHOH)₄-CH₂OH + conc. HNO₃ → COOH-(CHOH)₄-COOH (Saccharic acid)",
+        "CHO-(CHOH)₄-CH₂OH + 5(CH₃CO)₂O → CHO-(CHOCOCH₃)₄-CH₂OCOCH₃ + 5CH₃COOH"
+      ],
+      "workedExamples": [
+        {
+          "question": "What is the structural evidence that all six carbon atoms in D-glucose form a continuous, unbranched chain?",
+          "solution": "When D-glucose is subjected to prolonged heating with hydroiodic acid (HI) and red phosphorus, it undergoes complete reduction to yield n-hexane: CHO-(CHOH)₄-CH₂OH + HI —(Δ)→ CH₃-CH₂-CH₂-CH₂-CH₂-CH₃. The formation of n-hexane confirms that all six carbon atoms are linked in an unbranched, straight chain."
+        },
+        {
+          "question": "State the reaction that establishes the presence of a primary alcoholic group in D-glucose.",
+          "solution": "Oxidation of D-glucose with concentrated nitric acid (a strong oxidizing agent) yields saccharic acid (a dicarboxylic acid), where both the terminal aldehyde (-CHO) and the terminal primary alcohol (-CH₂OH) are oxidized: CHO-(CHOH)₄-CH₂OH + [O] —(conc. HNO₃)→ COOH-(CHOH)₄-COOH. Since bromine water oxidizes only -CHO to -COOH yielding gluconic acid, the further oxidation of gluconic acid or glucose by HNO₃ to a dicarboxylic acid proves that the terminal group is a primary alcohol (-CH₂OH)."
+        }
+      ],
+      "markingTips": [
+        "Clearly differentiate between the action of bromine water (mild oxidizing agent, oxidizes -CHO only to yield gluconic acid) and concentrated nitric acid (strong oxidizing agent, oxidizes both -CHO and terminal -CH₂OH to yield saccharic acid). Confusing these two reagents loses the full 1 mark.",
+        "When explaining why glucose pentaacetate does not form an oxime with hydroxylamine, state explicitly: 'Glucose pentaacetate does not contain a free -CHO group because it exists locked in a cyclic hemiacetal ring structure.'"
+      ],
+      "elaborate": {
+        "explanation": "Although open-chain formulas account for many reactions of glucose, glucose does not give Schiff's test, does not form hydrogen sulphite addition products with NaHSO₃, and the pentaacetate of glucose does not react with hydroxylamine. This proves the absence of a free -CHO group in the static state. The -CHO group forms an intramolecular hemiacetal with the -OH group at C-5, producing a six-membered pyranose ring. This creates a new chiral center at C-1 (anomeric carbon). The two isomers formed are α-D-(+)-glucopyranose (having the -OH at C-1 on the right in Fischer projection, pointing downwards in Haworth projection) and β-D-(+)-glucopyranose (having the -OH at C-1 on the left in Fischer, pointing upwards in Haworth). D-Fructose is a ketohexose that forms a five-membered furanose ring through an intramolecular hemiketal linkage between the C-2 ketone and the C-5 hydroxyl group.",
+        "steps": [
+          "Step 1: Identify whether the sugar is an aldose (-CHO) or ketose (>C=O) and count the total number of carbon atoms.",
+          "Step 2: Assign D or L configuration by inspecting the configuration of the lowest asymmetric carbon (C-5 in hexoses): if -OH is on the right in the standard Fischer projection, it is D; if on the left, it is L.",
+          "Step 3: Convert the open-chain Fischer projection into a Haworth cyclic projection: groups on the right side of the Fischer projection point downwards in the Haworth ring, while groups on the left point upwards.",
+          "Step 4: Locate the anomeric carbon (C-1 in aldoses, C-2 in ketoses) and confirm α (anomeric -OH trans/opposite to -CH₂OH group) or β (anomeric -OH cis/same side as -CH₂OH group)."
+        ],
+        "workedExamples": [
+          {
+            "question": "Glucose and fructose have the same molecular formula C₆H₁₂O₆. Give one chemical test to distinguish between them.",
+            "solution": "Reaction with Bromine Water (Br₂/H₂O): Glucose rapidly decolourises bromine water and is oxidized to gluconic acid, because bromine water is a mild oxidizing agent that selectively oxidizes aldehydes. Fructose, being a ketose, does not undergo oxidation with bromine water under the same conditions and fails to decolourise bromine water."
+          },
+          {
+            "question": "Account for the fact that D-(+)-glucose undergoes mutarotation in aqueous solution.",
+            "solution": "When pure crystalline α-D-glucopyranose (specific rotation +112°) or β-D-glucopyranose (specific rotation +19°) is dissolved in water, the ring spontaneously opens to an open-chain aldehyde intermediate and recloses, establishing a dynamic equilibrium containing ~36% α-anomer, ~64% β-anomer, and <0.02% open chain. The optical rotation steadily changes until it reaches an equilibrium value of +52.7°. This spontaneous change in optical rotation to reach equilibrium is called mutarotation."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing the D/L spatial descriptor with the optical signs d/l or (+)/(-). 'D' and 'L' represent the absolute configuration relative to glyceraldehyde, whereas '(+)' and '(-)' represent experimental optical rotation measured using a polarimeter.",
+          "Assuming fructose cannot reduce Tollens' or Fehling's reagent because it is a ketone. In alkaline testing medium, fructose undergoes keto-enol tautomerism (Lobry de Bruyn-Alberda van Ekenstein rearrangement) to yield aldoses (glucose and mannose), hence fructose is a reducing sugar."
+        ],
+        "quickRevision": [
+          "Glucose open-chain proof: HI → n-hexane; NH₂OH → oxime; HCN → cyanohydrin; Br₂/H₂O → gluconic acid; HNO₃ → saccharic acid; acetic anhydride → pentaacetate.",
+          "Anomeric carbon is C-1 in glucose and C-2 in fructose; α and β forms are diastereomers differing solely at this carbon.",
+          "Glucose pentaacetate has no free -CHO group and does not react with NH₂OH."
+        ]
+      }
+    },
+    {
+      "title": "Disaccharides and Polysaccharides",
+      "explanation": "Disaccharides are formed when two monosaccharide units condense with the loss of a water molecule, creating an oxide linkage called a glycosidic linkage. Sucrose is a non-reducing sugar consisting of α-D-glucose and β-D-fructose joined via a C-1 to C-2 glycosidic bond. Maltose consists of two α-D-glucose units joined by an α-1,4-glycosidic bond, while lactose is composed of β-D-galactose and β-D-glucose linked through a β-1,4-glycosidic bond. Polysaccharides are polymers of monosaccharides joined by glycosidic bonds. Starch is a storage polysaccharide in plants composed of amylose and amylopectin, cellulose is a structural linear polymer of β-D-glucose found in plant cell walls, and glycogen is the animal carbohydrate storage polymer stored in liver and muscle tissue.",
+      "definitions": [
+        {
+          "term": "Glycosidic Linkage",
+          "meaning": "An ether/oxide linkage (–C–O–C–) formed between two monosaccharide units by the elimination of a water molecule."
+        },
+        {
+          "term": "Invert Sugar",
+          "meaning": "The equimolar mixture of D-(+)-glucose and D-(-)-fructose obtained by the hydrolysis of dextrorotatory sucrose, which exhibits overall levorotation."
+        },
+        {
+          "term": "Amylose",
+          "meaning": "The water-soluble component of starch (15–20%) consisting of a long, unbranched chain of α-D-(+)-glucose units held together by α-(1→4) glycosidic linkages."
+        },
+        {
+          "term": "Amylopectin",
+          "meaning": "The water-insoluble component of starch (80–85%) consisting of branched chains where α-D-(+)-glucose units are linked by α-(1→4) bonds and branching occurs via α-(1→6) linkages."
+        }
+      ],
+      "formulas": [
+        "C₁₂H₂₂O₁₁ (Sucrose, [α] = +66.5°) + H₂O —(H⁺ or Invertase)→ C₆H₁₂O₆ (D-(+)-Glucose, [α] = +52.5°) + C₆H₁₂O₆ (D-(-)-Fructose, [α] = -92.4°)",
+        "Net specific rotation of hydrolyzed sucrose: [α] = (+52.5° + (-92.4°)) / 2 = -19.95° (Levorotatory)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Why is sucrose considered a non-reducing sugar, while maltose is classified as a reducing sugar?",
+          "solution": "In sucrose, the glycosidic bond is formed between the anomeric carbon C-1 of α-D-glucose and the anomeric carbon C-2 of β-D-fructose. Since both potential reducing (carbonyl) groups are locked in the glycosidic linkage, neither ring can open to generate a free carbonyl group; hence, sucrose is non-reducing. In maltose, the glycosidic bond joins C-1 of one α-D-glucose to C-4 of the second α-D-glucose. The C-1 anomeric carbon of the second glucose unit remains free and can open to an aldehyde group to reduce Tollens' or Fehling's reagents; hence, maltose is reducing."
+        },
+        {
+          "question": "What happens during the inversion of cane sugar (sucrose)? Explain with optical signs.",
+          "solution": "Sucrose is dextrorotatory with a specific rotation of +66.5°. On hydrolysis by dilute acid or the enzyme invertase, it yields an equimolar mixture of D-(+)-glucose (+52.5°) and D-(-)-fructose (-92.4°). Because the levorotation of D-(-)-fructose (-92.4°) is numerically greater than the dextrorotation of D-(+)-glucose (+52.5°), the net resulting mixture is levorotatory (-19.95°). Since the sign of optical rotation inverts from dextro (+) to levo (-), the process is called inversion of sugar, and the mixture is called invert sugar."
+        }
+      ],
+      "markingTips": [
+        "In board questions asking for structural differences between amylose and amylopectin, include both solubility differences (amylose is water-soluble; amylopectin is insoluble) and bonding differences (amylose has only α-(1→4) linkages; amylopectin has α-(1→4) linear chains and α-(1→6) branching points).",
+        "Always state the specific carbon positions involved in glycosidic bonds: Sucrose: α-D-Glc(1) → β-D-Fru(2); Maltose: α-D-Glc(1) → D-Glc(4); Lactose: β-D-Gal(1) → D-Glc(4)."
+      ],
+      "elaborate": {
+        "explanation": "Carbohydrates are stored in plants as starch and in animals as glycogen. Starch consists of amylose (linear helical chain that traps iodine molecules to produce an intense blue colour) and amylopectin (branched chain yielding red-violet colour with iodine). Cellulose is a linear polymer made exclusively of β-D-glucose units connected by β-(1→4) glycosidic bonds; the linear chains lie side-by-side held together by extensive inter- and intra-molecular hydrogen bonds, imparting tensile strength. Humans cannot digest cellulose because human digestive enzymes lack cellulase required to cleave β-glycosidic linkages. Glycogen has a structure similar to amylopectin but features much more frequent branching (every 8 to 12 glucose units), allowing rapid enzymatic mobilization of glucose during metabolic demand.",
+        "steps": [
+          "Step 1: Identify the monosaccharide constituents upon complete acid hydrolysis.",
+          "Step 2: Determine which carbons provide the connecting oxygen bridge.",
+          "Step 3: Check whether any hemiacetal carbon is free (unbonded). If a hemiacetal carbon is unbonded, classify the sugar as a reducing sugar; if all hemiacetal/hemiketal carbons are tied up in glycosidic bonds, classify as a non-reducing sugar.",
+          "Step 4: Specify the α or β stereochemistry at the glycosidic junction."
+        ],
+        "workedExamples": [
+          {
+            "question": "Differentiate between starch and cellulose on the basis of monomer units and the type of glycosidic linkage present.",
+            "solution": "Monomer units: Starch is a polymer composed entirely of α-D-glucose units, whereas cellulose is composed entirely of β-D-glucose units. Glycosidic linkages: In starch, glucose units are linked by α-(1→4) glycosidic bonds in amylose, with additional α-(1→6) branch linkages in amylopectin. In cellulose, the β-D-glucose units are linked exclusively via linear β-(1→4) glycosidic linkages."
+          },
+          {
+            "question": "Why is glycogen commonly referred to as 'animal starch'?",
+            "solution": "Glycogen is called animal starch because its chemical structure is very similar to amylopectin (consisting of α-(1→4) chains and α-(1→6) branches), and it serves the primary role of carbohydrate energy storage in animals (stored mainly in liver and muscles), just as starch serves as energy storage in plants."
+          }
+        ],
+        "commonMistakes": [
+          "Stating that lactose consists of two glucose units. Lactose is composed of β-D-galactose and β-D-glucose.",
+          "Assuming humans can digest cellulose. Cellulose cannot be digested by humans because our gastrointestinal tract lacks the cellulase enzyme capable of hydrolyzing β-(1→4) glycosidic bonds."
+        ],
+        "quickRevision": [
+          "Sucrose = α-D-glucose + β-D-fructose (C1–C2 bond; non-reducing; invert sugar).",
+          "Maltose = two α-D-glucose units (α-1,4 bond; reducing).",
+          "Lactose = β-D-galactose + β-D-glucose (β-1,4 bond; reducing).",
+          "Starch = Amylose (water-soluble, unbranched, α-1,4) + Amylopectin (water-insoluble, branched, α-1,4 and α-1,6).",
+          "Cellulose = β-D-glucose linear polymer (β-1,4 bonds)."
+        ]
+      }
+    },
+    {
+      "title": "Proteins: Amino Acids, Structure, and Denaturation",
+      "explanation": "Proteins are high-molecular-weight polymers of α-amino acids linked together by peptide bonds (amide linkages). Amino acids contain both an amino (-NH₂) group and a carboxyl (-COOH) group attached to the same carbon atom (α-carbon). In aqueous solution, amino acids undergo internal proton transfer to form dipolar ions termed zwitterions. Naturally occurring α-amino acids (except glycine) are chiral and exhibit L-stereochemical configuration. Proteins are classified by shape into fibrous proteins (insoluble in water, e.g., keratin, collagen, myosin) and globular proteins (soluble in water, e.g., insulin, albumin). Protein architecture is described at four levels: primary, secondary (α-helix and β-pleated sheet stabilized by hydrogen bonding), tertiary (three-dimensional folding stabilized by disulphide, ionic, and hydrophobic interactions), and quaternary. Denaturation alters secondary and tertiary structures under physical or chemical stress without cleaving primary peptide bonds.",
+      "definitions": [
+        {
+          "term": "Zwitterion",
+          "meaning": "A dipolar ion formed by internal neutralization wherein the carboxyl group donates a proton to the amino group, bearing both a positive and a negative charge while remaining electrically neutral overall."
+        },
+        {
+          "term": "Isoelectric Point (pI)",
+          "meaning": "The specific pH of an aqueous solution at which an amino acid exists predominantly as a neutral zwitterion and does not migrate toward either electrode in an electric field."
+        },
+        {
+          "term": "Peptide Linkage",
+          "meaning": "The covalent amide bond (–CO–NH–) formed between the carboxyl group of one α-amino acid and the α-amino group of another, accompanied by the loss of a water molecule."
+        },
+        {
+          "term": "Denaturation of Proteins",
+          "meaning": "A process occurring when a native protein is subjected to physical changes (e.g., heat) or chemical changes (e.g., pH shifts), causing loss of biological activity due to the uncoiling of tertiary and secondary structures while primary structure remains intact."
+        },
+        {
+          "term": "Essential Amino Acids",
+          "meaning": "Amino acids that cannot be synthesized in the human body and must be supplied regularly in the diet (e.g., valine, leucine, lysine)."
+        }
+      ],
+      "formulas": [
+        "H₂N-CHR-COOH ⇌ ⁺H₃N-CHR-COO⁻ (Zwitterion)",
+        "In acidic medium (pH < pI): ⁺H₃N-CHR-COO⁻ + H⁺ ⇌ ⁺H₃N-CHR-COOH (Cation, moves to cathode)",
+        "In basic medium (pH > pI): ⁺H₃N-CHR-COO⁻ + OH⁻ ⇌ H₂N-CHR-COO⁻ + H₂O (Anion, moves to anode)",
+        "R₁-CH(NH₂)-COOH + R₂-CH(NH₂)-COOH → R₁-CH(NH₂)-CO-NH-CH(R₂)-COOH + H₂O"
+      ],
+      "workedExamples": [
+        {
+          "question": "Why is glycine the only naturally occurring α-amino acid that is optically inactive?",
+          "solution": "An organic molecule is optically active if it contains at least one asymmetric (chiral) carbon atom bonded to four different groups. The general structure of an α-amino acid is R-CH(NH₂)-COOH. In glycine, the side group R is a hydrogen atom (H), giving the formula H₂N-CH₂-COOH. The α-carbon is bonded to two identical hydrogen atoms; therefore, it lacks an asymmetric carbon center and is achiral, making glycine optically inactive."
+        },
+        {
+          "question": "What structural changes occur during the coagulation of egg white upon boiling?",
+          "solution": "Egg white contains the globular, water-soluble protein albumin. Upon boiling (heat treatment), physical denaturation occurs: the hydrogen bonds and hydrophobic interactions stabilizing the secondary and tertiary structures rupture. The globular protein uncoils and individual polypeptide chains intertwine to form a random, insoluble fibrous network. The primary structure (amino acid sequence connected by peptide bonds) remains intact throughout this process."
+        }
+      ],
+      "markingTips": [
+        "When explaining protein denaturation, explicitly mention that 'secondary and tertiary structures are destroyed, while the primary structure remains intact.' Leaving out primary structure preservation frequently causes a 1-mark penalty.",
+        "Clearly state that hydrogen bonds are responsible for stabilizing both α-helix and β-pleated sheet secondary structures: an α-helix features intramolecular H-bonding between the -C=O of residue n and the -NH of residue (n+4), whereas a β-pleated sheet involves intermolecular H-bonding between adjacent peptide backbones."
+      ],
+      "elaborate": {
+        "explanation": "Amino acids have high melting points and high aqueous solubility because of their dipolar ionic (zwitterionic) crystal lattice. Primary structure represents the specific linear sequence of amino acids joined via peptide bonds; any change in this sequence alters or inactivates biological function (e.g., sickle cell anaemia results from replacing glutamic acid with valine at position 6 of the β-chain of haemoglobin). Secondary structure describes local regular folding: the α-helix is a right-handed coil held by intramolecular hydrogen bonds between the -NH- of one amino acid and the >C=O of an amino acid four units ahead; the β-pleated sheet involves intermolecular hydrogen bonds between adjacent chains aligned parallel or antiparallel. Tertiary structure represents overall 3D folding of polypeptides into fibrous or globular conformations, maintained by hydrogen bonds, disulphide (-S-S-) bridges, ionic (salt) bonds, and hydrophobic interactions. Quaternary structure refers to the spatial arrangement of two or more polypeptide subunits (e.g., haemoglobin consists of 4 subunits).",
+        "steps": [
+          "Step 1: Write out the structural formula of each α-amino acid identifying the -NH₂ and -COOH attached to the α-carbon.",
+          "Step 2: Eliminate an -OH from the carboxyl group of the first amino acid and an -H from the amino group of the second amino acid to write the -CO-NH- peptide linkage.",
+          "Step 3: Name the peptide starting from the N-terminal amino acid (free -NH₂) to the C-terminal amino acid (free -COOH).",
+          "Step 4: Distinguish secondary, tertiary, and quaternary levels by identifying the non-covalent forces and folding geometry involved."
+        ],
+        "workedExamples": [
+          {
+            "question": "Give one chemical distinction between fibrous and globular proteins with suitable examples.",
+            "solution": "Fibrous Proteins: Linear polypeptide chains lie parallel to each other held by disulphide and hydrogen bonds, forming fibre-like structures that are insoluble in water. Examples: Keratin (hair, wool, nails) and Myosin (muscles). Globular Proteins: Polypeptide chains fold upon themselves into a spherical, compact shape where hydrophobic groups are shielded internally, making them soluble in water. Examples: Insulin and Serum Albumin."
+          },
+          {
+            "question": "Write the structural formula of the zwitterion form of alanine (2-aminopropanoic acid).",
+            "solution": "Alanine has R = -CH₃. In its zwitterionic form, the carboxyl group transfers a proton to the amino group: ⁺H₃N-CH(CH₃)-COO⁻."
+          }
+        ],
+        "commonMistakes": [
+          "Thinking that denaturation breaks the primary peptide linkages. Denaturation never hydrolyzes peptide bonds; only harsh acid/base digestion or enzymatic cleavage can break the primary structure.",
+          "Confusing the location of H-bonding in α-helix and β-pleated sheet: α-helix has intramolecular hydrogen bonds within a single chain, whereas β-pleated sheets have intermolecular hydrogen bonds between adjacent peptide backbones."
+        ],
+        "quickRevision": [
+          "Zwitterion: ⁺H₃N-CHR-COO⁻ (dipolar, neutral overall).",
+          "Glycine is the only achiral (optically inactive) natural α-amino acid.",
+          "Primary: peptide bonds; Secondary (α-helix, β-sheet): H-bonds; Tertiary: disulphide, salt bridges, hydrophobic, H-bonds.",
+          "Denaturation disrupts secondary and tertiary structures; primary structure remains unaffected."
+        ]
+      }
+    },
+    {
+      "title": "Nucleic Acids: Composition, Structure, and Biological Functions",
+      "explanation": "Nucleic acids are biopolymers present in living cells responsible for the storage and transmission of hereditary information and the biosynthesis of proteins. There are two major types: deoxyribonucleic acid (DNA) and ribonucleic acid (RNA). Chemically, nucleic acids are long-chain polymers composed of repeating monomeric units called nucleotides; hence they are polynucleotides. Each nucleotide consists of three chemical constituents: a pentose sugar (β-D-2-deoxyribose in DNA, β-D-ribose in RNA), a heterocyclic nitrogenous base (purines: Adenine [A], Guanine [G]; pyrimidines: Cytosine [C], Thymine [T] in DNA or Uracil [U] in RNA), and a phosphate group. Nucleotides are joined together by phosphodiester linkages connecting C-3′ of one sugar to C-5′ of the adjacent sugar.",
+      "definitions": [
+        {
+          "term": "Nucleoside",
+          "meaning": "A unit formed by the attachment of a heterocyclic nitrogenous base to the C-1′ position of a pentose sugar via an N-glycosidic linkage."
+        },
+        {
+          "term": "Nucleotide",
+          "meaning": "A nucleoside esterified with a phosphoric acid group at the C-5′ position of the pentose sugar unit (Nucleotide = Nucleoside + Phosphate)."
+        },
+        {
+          "term": "Phosphodiester Linkage",
+          "meaning": "The covalent ester bridge linking the 3′-hydroxyl group of the pentose sugar of one nucleotide to the 5′-hydroxyl group of the sugar of the next nucleotide through a phosphate unit."
+        },
+        {
+          "term": "Replication",
+          "meaning": "The biological process by which a single double-stranded DNA molecule produces two identical copies of itself before cell division."
+        }
+      ],
+      "formulas": [
+        "Nucleoside = Nitrogenous Base + Pentose Sugar",
+        "Nucleotide = Nitrogenous Base + Pentose Sugar + Phosphate Group = Nucleoside + Phosphate",
+        "Polynucleotide Chain: –[Sugar–Phosphate]ₙ– backbone with Bases attached at C-1′",
+        "Watson-Crick Base Pairing: A = T (two hydrogen bonds), G ≡ C (three hydrogen bonds)"
+      ],
+      "workedExamples": [
+        {
+          "question": "If a double-stranded DNA has 20% of cytosine, calculate the percentage of adenine in the DNA sample.",
+          "solution": "According to Chargaff's rule, in double-stranded DNA, the amount of guanine equals cytosine (%G = %C), and the amount of adenine equals thymine (%A = %T). Given %C = 20%, therefore %G = 20%. Total (%G + %C) = 20% + 20% = 40%. The remaining percentage represents (%A + %T) = 100% - 40% = 60%. Since %A = %T, the percentage of adenine is %A = 60% / 2 = 30%."
+        },
+        {
+          "question": "A segment of one strand of DNA has the base sequence 5′-A-T-G-C-C-T-A-3′. Write the base sequence of the complementary strand.",
+          "solution": "In DNA, base pairing rules dictate that Adenine (A) pairs with Thymine (T) via 2 hydrogen bonds, and Guanine (G) pairs with Cytosine (C) via 3 hydrogen bonds. The complementary strand runs in the antiparallel direction: 3′-T-A-C-G-G-A-T-5′ (or written 5′-T-A-G-G-C-A-T-3′)."
+        }
+      ],
+      "markingTips": [
+        "When asked to differentiate between nucleosides and nucleotides, clearly specify that nucleotides contain a phosphate group esterified at the C-5′ position of the pentose sugar, whereas nucleosides completely lack phosphate.",
+        "Remember that Thymine is present in DNA, whereas Uracil is present in RNA. Writing 'Uracil is in DNA' results in an immediate loss of marks."
+      ],
+      "elaborate": {
+        "explanation": "James Watson and Francis Crick proposed the double-helix model of DNA. DNA consists of two right-handed polynucleotide chains running antiparallel to each other (one 5′→3′, the other 3′→5′). The sugar-phosphate units form the external backbone, while nitrogenous bases point inward, perpendicular to the helix axis. The two chains are held together by specific, complementary hydrogen bonds: Adenine pairs exclusively with Thymine (A=T) through two hydrogen bonds, and Guanine pairs exclusively with Cytosine (G≡C) through three hydrogen bonds. Because of this complementarity, the sequence of bases in one strand strictly dictates the sequence in the other. RNA occurs as three main types: messenger RNA (m-RNA), ribosomal RNA (r-RNA), and transfer RNA (t-RNA), which function cooperatively in directing protein synthesis.",
+        "steps": [
+          "Step 1: Identify the pentose sugar present: β-D-ribose (RNA) has an -OH at C-2′, while β-D-2-deoxyribose (DNA) has only -H at C-2′.",
+          "Step 2: Identify the nitrogenous bases: Purines are A and G; Pyrimidines are C and T in DNA, C and U in RNA.",
+          "Step 3: Connect base to C-1′ of sugar to draw nucleoside; add phosphate to C-5′ of sugar to obtain nucleotide.",
+          "Step 4: Connect nucleotides by drawing phosphodiester bonds between the 3′-OH of one nucleotide and 5′-OH of the next."
+        ],
+        "workedExamples": [
+          {
+            "question": "Give three distinct structural differences between DNA and RNA.",
+            "solution": "1. Sugar unit: DNA contains β-D-2-deoxyribose sugar, whereas RNA contains β-D-ribose sugar. 2. Nitrogenous bases: DNA contains Adenine, Guanine, Cytosine, and Thymine; RNA contains Adenine, Guanine, Cytosine, and Uracil (Uracil replaces Thymine). 3. Strand architecture: DNA typically exists as a double-stranded double helix, whereas RNA typically exists as a single-stranded polynucleotide fold."
+          },
+          {
+            "question": "Which site of the pentose sugar forms a linkage with the nitrogenous base and which site forms the phosphodiester linkage?",
+            "solution": "The nitrogenous base is attached to carbon C-1′ of the pentose sugar via an N-glycosidic bond. The phosphodiester linkage forms between the C-3′ hydroxyl group of one pentose sugar and the C-5′ carbon (via phosphate ester) of the adjacent pentose sugar."
+          }
+        ],
+        "commonMistakes": [
+          "Writing that RNA contains thymine or that DNA contains uracil.",
+          "Confusing the numbering of the base and the sugar: carbon atoms of the pentose sugar are denoted with primes (1′, 2′, 3′, 4′, 5′) to distinguish them from the ring positions of the nitrogenous bases."
+        ],
+        "quickRevision": [
+          "DNA = β-D-2-deoxyribose + A, G, C, T + phosphate.",
+          "RNA = β-D-ribose + A, G, C, U + phosphate.",
+          "Base pairing: A=T (2 H-bonds) and G≡C (3 H-bonds).",
+          "Nucleoside = Base + Sugar; Nucleotide = Base + Sugar + Phosphate.",
+          "Linkage between nucleotides: 3′–5′ phosphodiester bond."
+        ]
+      }
+    },
+    {
+      "title": "Vitamins and Hormones",
+      "explanation": "Vitamins are essential organic compounds required in small dietary quantities to carry out specific biological functions for normal growth, health, and metabolic maintenance of organisms. They cannot be synthesized in adequate quantities by the human body (except vitamin D in skin exposed to sunlight). Based on their solubility, vitamins are classified into fat-soluble vitamins (Vitamins A, D, E, and K) and water-soluble vitamins (B-complex vitamins and Vitamin C). Hormones are intercellular chemical messengers synthesized by endocrine (ductless) glands and released directly into the bloodstream to trigger specific physiological and biochemical responses in target organs and tissues.",
+      "definitions": [
+        {
+          "term": "Vitamins",
+          "meaning": "Organic compounds essential in trace amounts in the human diet to maintain normal health, metabolic growth, and reproduction, the deficiency of which causes specific disorders."
+        },
+        {
+          "term": "Fat-Soluble Vitamins",
+          "meaning": "Vitamins that are soluble in fats and organic solvents but insoluble in water (Vitamins A, D, E, and K); they are stored in the liver and adipose tissues."
+        },
+        {
+          "term": "Water-Soluble Vitamins",
+          "meaning": "Vitamins that dissolve readily in water (Vitamin C and B-group vitamins); they are readily excreted in urine and must be regularly supplied in the daily diet (except Vitamin B₁₂)."
+        },
+        {
+          "term": "Hormones",
+          "meaning": "Biochemical substances produced by ductless (endocrine) glands that travel through the circulatory system to target organs to regulate physiological and metabolic activities."
+        }
+      ],
+      "formulas": [
+        "Vitamin C (Ascorbic Acid): C₆H₈O₆",
+        "Blood glucose regulation: Glucose —(Insulin)→ Glycogen (Lowering blood sugar levels)",
+        "Glycogen breakdown: Glycogen —(Glucagon)→ Glucose (Elevating blood sugar levels)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Why must Vitamin C be supplied regularly in human diet, whereas Vitamin A can be consumed at intervals?",
+          "solution": "Vitamin C (ascorbic acid) is a water-soluble vitamin. Because it dissolves readily in water, excess amounts are not stored in significant quantities in the human body and are continuously excreted through urine; therefore, it must be regularly replenished in the diet. Conversely, Vitamin A is fat-soluble; it dissolves in lipids and is stored in the liver and adipose tissues, so daily dietary consumption is not mandatory."
+        },
+        {
+          "question": "Name the deficiency disease associated with each of the following vitamins: (i) Vitamin B₁, (ii) Vitamin D, (iii) Vitamin K, (iv) Vitamin A.",
+          "solution": "(i) Vitamin B₁ (Thiamine): Beriberi (loss of appetite, muscle weakness). (ii) Vitamin D: Rickets in children (bone deformities) and Osteomalacia in adults. (iii) Vitamin K: Increased blood clotting time (hemorrhage). (iv) Vitamin A: Xerophthalmia (hardening of cornea) and night blindness."
+        }
+      ],
+      "markingTips": [
+        "Remember the major exception among water-soluble vitamins: Vitamin B₁₂ (cyanocobalamin) is water-soluble, yet it is stored in the liver for several months to years.",
+        "When naming deficiency diseases, spell terms precisely as found in NCERT: Xerophthalmia (Vitamin A), Cheilosis/cracking of lips (Vitamin B₂), Convulsions (Vitamin B₆), Pernicious anaemia (Vitamin B₁₂)."
+      ],
+      "elaborate": {
+        "explanation": "Vitamins play vital roles as coenzymes in cellular metabolism. A balanced intake is essential because hypovitaminosis causes deficiency symptoms, whereas hypervitaminosis (excess intake of fat-soluble vitamins like A and D) can cause toxicity since they cannot be excreted easily. Hormones maintain homeostasis. Endocrine glands release hormones directly into the bloodstream without ducts: 1. Steroid hormones: testosterone, estrogen, and progesterone regulate secondary sexual characteristics; cortisol and cortisone modulate carbohydrate and mineral metabolism. 2. Peptide/protein hormones: Insulin (secreted by β-cells of islets of Langerhans in the pancreas) decreases blood glucose levels; glucagon increases blood glucose by stimulating glycogenolysis. 3. Amine hormones: Adrenaline (epinephrine) and noradrenaline (secreted by the adrenal medulla) prepare the body for 'fight or flight' emergency responses; thyroxine (iodinated derivative of tyrosine secreted by the thyroid gland) regulates basal metabolic rate.",
+        "steps": [
+          "Step 1: Classify the vitamin based on solubility: Fat-soluble (A, D, E, K) or Water-soluble (B-complex, C).",
+          "Step 2: Match the vitamin with its active chemical name (e.g., Vitamin C = ascorbic acid, Vitamin B₁ = thiamine).",
+          "Step 3: Associate the vitamin with its characteristic clinical deficiency symptom.",
+          "Step 4: For hormones, categorize by chemical nature (steroid, peptide, or amino acid derivative) and pinpoint its primary endocrine organ and target physiological role."
+        ],
+        "workedExamples": [
+          {
+            "question": "Name the hormone responsible for maintaining blood glucose levels and state the disease caused by its deficiency.",
+            "solution": "Insulin is the polypeptide hormone secreted by the β-cells of the pancreas responsible for lowering and regulating blood glucose levels by promoting its uptake and conversion to glycogen. Deficiency or hyposecretion of insulin results in Diabetes Mellitus, characterized by elevated blood glucose levels (hyperglycemia) and glucose excretion in urine."
+          },
+          {
+            "question": "What is the biological importance of Vitamin K in human physiology?",
+            "solution": "Vitamin K is essential for the post-translational carboxylation of clotting factors (such as prothrombin) in the liver. A deficiency of Vitamin K impairs blood coagulation, resulting in increased blood clotting time and excessive bleeding (hemorrhage) from even minor injuries."
+          }
+        ],
+        "commonMistakes": [
+          "Classifying Vitamin B₁₂ as a fat-soluble vitamin because it is stored in the liver. It is chemically a water-soluble vitamin, but it uniquely accumulates in the liver due to specific binding proteins.",
+          "Confusing the physiological roles of insulin and glucagon: insulin lowers blood sugar levels by forming glycogen, whereas glucagon raises blood sugar levels by breaking down glycogen."
+        ],
+        "quickRevision": [
+          "Fat-soluble: A, D, E, K; Water-soluble: B-group, C.",
+          "Deficiencies: Vit A → Xerophthalmia; Vit B₁ → Beriberi; Vit B₂ → Cheilosis; Vit B₁₂ → Pernicious anaemia; Vit C → Scurvy; Vit D → Rickets; Vit K → Prolonged blood clotting time.",
+          "Insulin lowers blood glucose; Glucagon increases blood glucose; Adrenaline regulates stress response.",
+          "Thyroxine contains iodine; its deficiency leads to hypothyroidism and enlargement of thyroid gland (goitre)."
+        ]
+      }
+    }
+  ]
+}
