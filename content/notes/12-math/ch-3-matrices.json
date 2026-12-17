@@ -1,0 +1,292 @@
+{
+  "version": 1,
+  "subjectId": "12-math",
+  "chapter": "Ch 3: Matrices",
+  "language": "english",
+  "summary": "Chapter 3 introduces matrices as rectangular arrays of numbers or functions, covering their orders, types, and algebraic operations. It details the properties of matrix addition, scalar multiplication, and non-commutative matrix multiplication, along with transposes. Students also master symmetric and skew-symmetric decompositions and establish the foundational properties of invertible matrices for the CBSE Class 12 board examination.",
+  "topics": [
+    {
+      "title": "Concept, Order, Types, and Equality of Matrices",
+      "explanation": "A matrix is an ordered rectangular array of numbers or functions arranged in horizontal rows and vertical columns. A matrix having m rows and n columns is described as a matrix of order m × n, where each entry is denoted by aᵢⱼ with i indicating the row and j indicating the column. Matrices are classified according to their dimensions and internal patterns into row, column, square, diagonal, scalar, identity, and zero matrices. Two matrices are said to be equal if and only if they have the identical order and every pair of corresponding elements is equal.",
+      "definitions": [
+        {
+          "term": "Matrix",
+          "meaning": "An ordered rectangular arrangement of real numbers, complex numbers, or functions enclosed within square brackets [ ] or parentheses ( )."
+        },
+        {
+          "term": "Order of a Matrix",
+          "meaning": "The specification m × n for a matrix possessing m horizontal rows and n vertical columns, containing a total of mn elements."
+        },
+        {
+          "term": "Square Matrix",
+          "meaning": "A matrix in which the number of rows equals the number of columns (m = n)."
+        },
+        {
+          "term": "Diagonal Matrix",
+          "meaning": "A square matrix in which all non-diagonal entries are zero, meaning aᵢⱼ = 0 whenever i ≠ j."
+        },
+        {
+          "term": "Scalar Matrix",
+          "meaning": "A diagonal matrix whose principal diagonal entries are all identical non-zero scalars, meaning aᵢⱼ = 0 for i ≠ j and aᵢⱼ = k for i = j."
+        },
+        {
+          "term": "Identity Matrix",
+          "meaning": "A scalar matrix whose principal diagonal elements are all equal to 1, denoted by I or Iₙ."
+        },
+        {
+          "term": "Zero Matrix",
+          "meaning": "A matrix of any order whose entries are all equal to 0, denoted by O."
+        },
+        {
+          "term": "Equality of Matrices",
+          "meaning": "Two matrices A = [aᵢⱼ] and B = [bᵢⱼ] are equal (A = B) if they share the same order m × n and aᵢⱼ = bᵢⱼ for all valid pairs of i and j."
+        }
+      ],
+      "formulas": [
+        "Total number of elements in a matrix of order m × n = m × n",
+        "General element specification: A = [aᵢⱼ]ₘₓₙ where 1 ≤ i ≤ m and 1 ≤ j ≤ n",
+        "Identity matrix condition: I = [eᵢⱼ]ₙₓₙ where eᵢⱼ = 1 when i = j and eᵢⱼ = 0 when i ≠ j"
+      ],
+      "workedExamples": [
+        {
+          "question": "Construct a 2 × 2 matrix A = [aᵢⱼ] whose elements are defined by aᵢⱼ = |3i - 2j| / 2.",
+          "solution": "For a 2 × 2 matrix, i ∈ {1, 2} and j ∈ {1, 2}. Step 1: Compute a₁₁ = |3(1) - 2(1)| / 2 = |1| / 2 = 1/2. Step 2: Compute a₁₂ = |3(1) - 2(2)| / 2 = |-1| / 2 = 1/2. Step 3: Compute a₂₁ = |3(2) - 2(1)| / 2 = |4| / 2 = 2. Step 4: Compute a₂₂ = |3(2) - 2(2)| / 2 = |2| / 2 = 1. Therefore, A = [[1/2, 1/2], [2, 1]]."
+        },
+        {
+          "question": "Find the values of x, y, z, and w from the matrix equation: [[x - y, 2x + z], [2x - y, 3z + w]] = [[-1, 5], [0, 13]].",
+          "solution": "Equating corresponding entries: (1) x - y = -1, (2) 2x - y = 0, (3) 2x + z = 5, (4) 3z + w = 13. From (2), y = 2x. Substituting y = 2x into (1) gives x - 2x = -1, so -x = -1, yielding x = 1. Then y = 2(1) = 2. Substituting x = 1 into (3) yields 2(1) + z = 5, so z = 3. Substituting z = 3 into (4) gives 3(3) + w = 13, so 9 + w = 13, giving w = 4. Hence, x = 1, y = 2, z = 3, w = 4."
+        }
+      ],
+      "markingTips": [
+        "In board exams, always set up explicit scalar linear equations for corresponding elements when solving for unknown variables; writing direct answers without pairing steps loses method marks.",
+        "Ensure square brackets [ ] or round parentheses ( ) are used; writing elements between vertical bars | | is penalized as that represents a determinant."
+      ],
+      "elaborate": {
+        "explanation": "Understanding matrices requires distinguishing between their global order and individual addressable entries aᵢⱼ. Matrices are not single numerical quantities; rather, they are structured data sets governed by matrix algebra. When constructing matrices under given functional rules, calculate each element systematically row by row. For matrix equality, order equivalence is a strict prerequisite before equating entries.",
+        "steps": [
+          "Step 1: Check whether the two given matrices share identical row and column dimensions (orders).",
+          "Step 2: Equate corresponding elements at identical indices (i, j) to establish a system of algebraic equations.",
+          "Step 3: Solve the simultaneous equations sequentially, ensuring that the computed values satisfy all entry pairings consistently.",
+          "Step 4: Write down the final unique values of the variables clearly."
+        ],
+        "workedExamples": [
+          {
+            "question": "Find the number of all possible matrices of order 3 × 3 with each entry being either 0, 1, or 2.",
+            "solution": "A 3 × 3 matrix contains 3 × 3 = 9 distinct element positions. Each position can be filled independently by any one of the 3 numbers: 0, 1, or 2. By the Fundamental Principle of Counting, the total number of distinct matrices possible is 3⁹ = 19683."
+          }
+        ],
+        "commonMistakes": [
+          "Assuming matrices of different dimensions (such as 2 × 3 and 3 × 2) can be equal because they contain the same number of elements.",
+          "Confusing scalar matrices with diagonal matrices: all scalar matrices are diagonal matrices, but not all diagonal matrices are scalar matrices.",
+          "Failing to verify if the evaluated variable satisfies all equating relations in an overdetermined system."
+        ],
+        "quickRevision": [
+          "Order = (number of rows m) × (number of columns n).",
+          "Diagonal and scalar matrices must strictly be square matrices.",
+          "Equality holds if and only if orders match and aᵢⱼ = bᵢⱼ for all i, j."
+        ]
+      }
+    },
+    {
+      "title": "Operations on Matrices: Addition, Scalar Multiplication, and Multiplication",
+      "explanation": "Matrix addition is defined only when two matrices have identical orders, performed by summing corresponding elements. Scalar multiplication involves multiplying every individual element of a matrix by a constant scalar k. Matrix multiplication AB is defined if and only if the number of columns in the pre-multiplier A equals the number of rows in the post-multiplier B. Matrix multiplication is row-by-column, associative, distributive over addition, but generally non-commutative (AB ≠ BA). Crucially, the product of two non-zero matrices can yield a zero matrix (existence of zero divisors).",
+      "definitions": [
+        {
+          "term": "Matrix Addition",
+          "meaning": "The operation of combining two matrices of the same order m × n into a single matrix of order m × n whose entries are the sum of corresponding entries."
+        },
+        {
+          "term": "Scalar Multiplication",
+          "meaning": "The product of a scalar k and a matrix A = [aᵢⱼ], resulting in a matrix kA = [k · aᵢⱼ] of the same order."
+        },
+        {
+          "term": "Negative of a Matrix",
+          "meaning": "The matrix -A defined as (-1)A, satisfying A + (-A) = O."
+        },
+        {
+          "term": "Matrix Multiplication",
+          "meaning": "The algebraic product of matrix A (order m × n) and matrix B (order n × p) producing matrix C (order m × p), where cᵢⱼ is the dot product of the i-th row of A and the j-th column of B."
+        },
+        {
+          "term": "Zero Divisors",
+          "meaning": "Non-zero matrices A and B such that their product AB equals the zero matrix O."
+        }
+      ],
+      "formulas": [
+        "(A + B)ᵢⱼ = aᵢⱼ + bᵢⱼ (for matrices of identical order)",
+        "(kA)ᵢⱼ = k · aᵢⱼ",
+        "cᵢⱼ = ∑ₖ₌₁ⁿ aᵢₖbₖⱼ (where A is m × n and B is n × p)",
+        "A(BC) = (AB)C (Associative Property)",
+        "A(B + C) = AB + AC and (A + B)C = AC + BC (Distributive Property)",
+        "AI = IA = A (Multiplicative Identity)",
+        "AB ≠ BA in general (Non-commutativity)"
+      ],
+      "workedExamples": [
+        {
+          "question": "If A = [[1, 3], [2, 1]] and B = [[2, -1], [0, 4]], calculate 3A - 2B.",
+          "solution": "Step 1: Compute 3A = [[3(1), 3(3)], [3(2), 3(1)]] = [[3, 9], [6, 3]]. Step 2: Compute 2B = [[2(2), 2(-1)], [2(0), 2(4)]] = [[4, -2], [0, 8]]. Step 3: Perform subtraction 3A - 2B = [[3 - 4, 9 - (-2)], [6 - 0, 3 - 8]] = [[-1, 11], [6, -5]]."
+        },
+        {
+          "question": "Find the product AB if A = [[1, -2, 3], [0, 4, 2]] and B = [[2, 1], [-1, 0], [3, -2]].",
+          "solution": "Matrix A has order 2 × 3 and B has order 3 × 2. The number of columns of A (3) matches the number of rows of B (3), so product AB exists with order 2 × 2. Entry c₁₁ = (1)(2) + (-2)(-1) + (3)(3) = 2 + 2 + 9 = 13. Entry c₁₂ = (1)(1) + (-2)(0) + (3)(-2) = 1 + 0 - 6 = -5. Entry c₂₁ = (0)(2) + (4)(-1) + (2)(3) = 0 - 4 + 6 = 2. Entry c₂₂ = (0)(1) + (4)(0) + (2)(-2) = 0 + 0 - 4 = -4. Hence, AB = [[13, -5], [2, -4]]."
+        }
+      ],
+      "markingTips": [
+        "In matrix multiplication, clearly show at least one full summation step (e.g., row element × column element sums) to ensure full partial-credit scoring.",
+        "Never swap matrix order when multiplying; AB and BA are completely different operations and writing BA instead of AB is penalised immediately."
+      ],
+      "elaborate": {
+        "explanation": "Matrix multiplication is fundamentally different from real number multiplication. Compatibility requires inner dimensions to match: (m × n) × (n × p) → (m × p). Even if both AB and BA exist (which occurs when both matrices are square of order n), they generally yield different matrices. Furthermore, standard algebraic identities like (A + B)² = A² + 2AB + B² do not hold unless AB = BA; the correct identity is (A + B)² = A² + AB + BA + B².",
+        "steps": [
+          "Step 1: Write down the order of matrix A (m × n) and matrix B (r × p). Verify that n = r.",
+          "Step 2: Note the order of the resulting matrix C as m × p.",
+          "Step 3: To compute entry cᵢⱼ, take the i-th row of A and the j-th column of B, multiply corresponding entries, and add the products together.",
+          "Step 4: Assemble all calculated elements cᵢⱼ into the target matrix bracket."
+        ],
+        "workedExamples": [
+          {
+            "question": "Given A = [[2, -1], [3, 2]], prove that A² - 4A + 7I = O.",
+            "solution": "Step 1: Compute A² = A · A = [[2, -1], [3, 2]] · [[2, -1], [3, 2]] = [[(4 - 3), (-2 - 2)], [(6 + 6), (-3 + 4)]] = [[1, -4], [12, 1]]. Step 2: Compute 4A = [[8, -4], [12, 8]]. Step 3: Compute 7I = 7[[1, 0], [0, 1]] = [[7, 0], [0, 7]]. Step 4: Substitute into expression: A² - 4A + 7I = [[1, -4], [12, 1]] - [[8, -4], [12, 8]] + [[7, 0], [0, 7]] = [[1 - 8 + 7, -4 - (-4) + 0], [12 - 12 + 0, 1 - 8 + 7]] = [[0, 0], [0, 0]] = O. Hence proved."
+          }
+        ],
+        "commonMistakes": [
+          "Multiplying matrices entry-by-entry instead of performing the row-by-column sum of products.",
+          "Assuming AB = O implies that A = O or B = O. Non-zero matrices can have a zero matrix product.",
+          "Expanding (A - B)(A + B) as A² - B² without accounting for non-commutativity: (A - B)(A + B) = A² + AB - BA - B²."
+        ],
+        "quickRevision": [
+          "Addition requires exact same order: Aₘₓₙ + Bₘₓₙ.",
+          "Multiplication condition: columns of first = rows of second (Aₘₓₙ · Bₙₓₚ = Cₘₓₚ).",
+          "AB is generally NOT equal to BA.",
+          "AB = O does not necessarily imply A = O or B = O."
+        ]
+      }
+    },
+    {
+      "title": "Transpose of a Matrix, Symmetric and Skew-Symmetric Matrices",
+      "explanation": "The transpose of an m × n matrix A, denoted by Aᵀ or A', is the n × m matrix obtained by interchanging its rows and columns. A square matrix A is symmetric if Aᵀ = A, and it is skew-symmetric if Aᵀ = -A. A defining property of skew-symmetric matrices is that all their diagonal elements are identically zero. Any square matrix can be uniquely expressed as the sum of a symmetric matrix and a skew-symmetric matrix using the identity A = ½(A + Aᵀ) + ½(A - Aᵀ).",
+      "definitions": [
+        {
+          "term": "Transpose of a Matrix",
+          "meaning": "The matrix formed by swapping the rows and columns of matrix A, meaning if A = [aᵢⱼ]ₘₓₙ, then Aᵀ = [aⱼᵢ]ₙₓₘ."
+        },
+        {
+          "term": "Symmetric Matrix",
+          "meaning": "A square matrix A = [aᵢⱼ] satisfying Aᵀ = A, which implies aᵢⱼ = aⱼᵢ for all i and j."
+        },
+        {
+          "term": "Skew-Symmetric Matrix",
+          "meaning": "A square matrix A = [aᵢⱼ] satisfying Aᵀ = -A, which implies aᵢⱼ = -aⱼᵢ for all i and j, and aᵢᵢ = 0 for all i."
+        }
+      ],
+      "formulas": [
+        "(Aᵀ)ᵀ = A",
+        "(kA)ᵀ = kAᵀ (where k is any scalar)",
+        "(A + B)ᵀ = Aᵀ + Bᵀ",
+        "(AB)ᵀ = BᵀAᵀ (Reversal Law for Transpose)",
+        "For any square matrix A with real entries: A + Aᵀ is symmetric, and A - Aᵀ is skew-symmetric",
+        "A = ½(A + Aᵀ) + ½(A - Aᵀ) (Unique sum representation)"
+      ],
+      "workedExamples": [
+        {
+          "question": "If A = [[-2, 3], [1, 2]] and B = [[1, 0], [-1, 2]], find (A + 2B)ᵀ.",
+          "solution": "Step 1: Compute 2B = [[2, 0], [-2, 4]]. Step 2: Compute A + 2B = [[-2 + 2, 3 + 0], [1 + (-2), 2 + 4]] = [[0, 3], [-1, 6]]. Step 3: Take the transpose by swapping rows and columns: (A + 2B)ᵀ = [[0, -1], [3, 6]]."
+        },
+        {
+          "question": "Express matrix A = [[3, 5], [1, -1]] as the sum of a symmetric and a skew-symmetric matrix.",
+          "solution": "Step 1: Find Aᵀ = [[3, 1], [5, -1]]. Step 2: Let P = ½(A + Aᵀ) = ½([[3+3, 5+1], [1+5, -1+(-1)]]) = ½[[6, 6], [6, -2]] = [[3, 3], [3, -1]]. Verify Pᵀ = [[3, 3], [3, -1]] = P, so P is symmetric. Step 3: Let Q = ½(A - Aᵀ) = ½([[3-3, 5-1], [1-5, -1-(-1)]]) = ½[[0, 4], [-4, 0]] = [[0, 2], [-2, 0]]. Verify Qᵀ = [[0, -2], [2, 0]] = -Q, so Q is skew-symmetric. Step 4: Check P + Q = [[3+0, 3+2], [3-2, -1+0]] = [[3, 5], [1, -1]] = A. Thus, A = [[3, 3], [3, -1]] + [[0, 2], [-2, 0]]."
+        }
+      ],
+      "markingTips": [
+        "In questions asking to express a matrix as the sum of symmetric and skew-symmetric components, you must explicitly show that Pᵀ = P and Qᵀ = -Q, and that P + Q = A. Skipping verification loses marks.",
+        "Remember that the transpose of a product reverses order: (AB)ᵀ = BᵀAᵀ. Writing AᵀBᵀ is a severe error."
+      ],
+      "elaborate": {
+        "explanation": "The transpose operation flips a matrix across its main diagonal. When applied to square matrices, the concepts of symmetry and skew-symmetry emerge. For a skew-symmetric matrix, aᵢⱼ = -aⱼᵢ. When i = j, this becomes aᵢᵢ = -aᵢᵢ ⇒ 2aᵢᵢ = 0 ⇒ aᵢᵢ = 0, proving that every element along the principal diagonal of a skew-symmetric matrix must be zero. The decomposition theorem shows that any square matrix can be uniquely split into a symmetric component P = ½(A + Aᵀ) and a skew-symmetric component Q = ½(A - Aᵀ).",
+        "steps": [
+          "Step 1: Calculate the transpose Aᵀ by writing the rows of A as columns.",
+          "Step 2: Compute P = ½(A + Aᵀ). Verify that Pᵀ = P to confirm symmetry.",
+          "Step 3: Compute Q = ½(A - Aᵀ). Verify that Qᵀ = -Q to confirm skew-symmetry, checking that diagonal entries are zero.",
+          "Step 4: Add P and Q together to confirm that P + Q reproduces the original matrix A."
+        ],
+        "workedExamples": [
+          {
+            "question": "If A and B are symmetric matrices of the same order, prove that AB - BA is a skew-symmetric matrix.",
+            "solution": "Given that A and B are symmetric, we have Aᵀ = A and Bᵀ = B. Let C = AB - BA. Taking transpose on both sides: Cᵀ = (AB - BA)ᵀ = (AB)ᵀ - (BA)ᵀ. Applying the reversal law of transpose: Cᵀ = BᵀAᵀ - AᵀBᵀ. Substituting Bᵀ = B and Aᵀ = A: Cᵀ = BA - AB = -(AB - BA) = -C. Since Cᵀ = -C, AB - BA is a skew-symmetric matrix."
+          }
+        ],
+        "commonMistakes": [
+          "Writing (AB)ᵀ = AᵀBᵀ instead of BᵀAᵀ.",
+          "Writing non-zero values on the principal diagonal of a skew-symmetric matrix.",
+          "Forgetting to divide by 2 when computing ½(A + Aᵀ) and ½(A - Aᵀ)."
+        ],
+        "quickRevision": [
+          "(AB)ᵀ = BᵀAᵀ (Reversal law).",
+          "A is symmetric if Aᵀ = A; skew-symmetric if Aᵀ = -A.",
+          "Principal diagonal entries of every skew-symmetric matrix are always 0.",
+          "A = ½(A + Aᵀ) + ½(A - Aᵀ)."
+        ]
+      }
+    },
+    {
+      "title": "Invertible Matrices and Properties of Inverses",
+      "explanation": "If A is a square matrix of order n, and there exists another square matrix B of order n such that AB = BA = Iₙ, then B is called the inverse of A, denoted by A⁻¹, and matrix A is said to be invertible. A rectangular matrix cannot possess an inverse because row and column counts must agree for both left and right identity products to match. The inverse of a square matrix, if it exists, is unique. The reversal law also applies to inverses: (AB)⁻¹ = B⁻¹A⁻¹.",
+      "definitions": [
+        {
+          "term": "Invertible Matrix",
+          "meaning": "A square matrix A for which there exists a square matrix B of the same order such that AB = BA = I."
+        },
+        {
+          "term": "Matrix Inverse",
+          "meaning": "The unique matrix B satisfying AB = BA = I, denoted symbolically as B = A⁻¹."
+        },
+        {
+          "term": "Uniqueness of Inverse",
+          "meaning": "A theorem stating that if an inverse of a square matrix exists, it is strictly unique."
+        }
+      ],
+      "formulas": [
+        "AB = BA = Iₙ ⇔ B = A⁻¹ and A = B⁻¹",
+        "(A⁻¹)⁻¹ = A",
+        "(AB)⁻¹ = B⁻¹A⁻¹ (Reversal Law for Inverse)",
+        "(Aᵀ)⁻¹ = (A⁻¹)ᵀ"
+      ],
+      "workedExamples": [
+        {
+          "question": "If A = [[2, 3], [1, 2]], prove that A² - 4A + I = O. Hence, determine A⁻¹.",
+          "solution": "Step 1: Compute A² = [[2, 3], [1, 2]] · [[2, 3], [1, 2]] = [[4 + 3, 6 + 6], [2 + 2, 3 + 4]] = [[7, 12], [4, 7]]. Step 2: Compute 4A = [[8, 12], [4, 8]]. Step 3: Evaluate A² - 4A + I = [[7, 12], [4, 7]] - [[8, 12], [4, 8]] + [[1, 0], [0, 1]] = [[7 - 8 + 1, 12 - 12 + 0], [4 - 4 + 0, 7 - 8 + 1]] = [[0, 0], [0, 0]] = O. Step 4: To find A⁻¹ from the equation, rewrite A² - 4A + I = O as I = 4A - A². Pre-multiply both sides by A⁻¹: A⁻¹I = 4A⁻¹A - A⁻¹A² ⇒ A⁻¹ = 4I - A. Step 5: Calculate A⁻¹ = 4[[1, 0], [0, 1]] - [[2, 3], [1, 2]] = [[4, 0], [0, 4]] - [[2, 3], [1, 2]] = [[2, -3], [-1, 2]]."
+        }
+      ],
+      "markingTips": [
+        "When a question asks to 'Hence find A⁻¹', do not compute the inverse using the adjugate or determinants. You must use the given polynomial equation by multiplying by A⁻¹; using other methods results in zero marks for that sub-part.",
+        "Always state whether you are pre-multiplying or post-multiplying by A⁻¹ because matrix multiplication is non-commutative."
+      ],
+      "elaborate": {
+        "explanation": "Matrix inversion serves as the analogue to division in scalar arithmetic, because division by a matrix is undefined. Only square matrices can be invertible, but not all square matrices possess an inverse. The uniqueness of an inverse can be proven rigorously: suppose B and C are both inverses of A. Then AB = BA = I and AC = CA = I. Consider B = BI = B(AC) = (BA)C = IC = C. Hence B = C. The reversal law (AB)⁻¹ = B⁻¹A⁻¹ is verified similarly: (AB)(B⁻¹A⁻¹) = A(BB⁻¹)A⁻¹ = A(I)A⁻¹ = AA⁻¹ = I.",
+        "steps": [
+          "Step 1: For polynomial equations f(A) = O, isolate the identity matrix I on one side: cI = g(A).",
+          "Step 2: State clearly whether you are pre-multiplying or post-multiplying both sides by A⁻¹.",
+          "Step 3: Apply the properties A⁻¹A = I and A⁻¹I = A⁻¹.",
+          "Step 4: Solve for A⁻¹ in terms of linear combinations of A and I, then compute the numerical entries."
+        ],
+        "workedExamples": [
+          {
+            "question": "Prove that for any two invertible matrices A and B of the same order, (AB)⁻¹ = B⁻¹A⁻¹.",
+            "solution": "By the definition of an invertible matrix, if a matrix C satisfies (AB)C = I and C(AB) = I, then C = (AB)⁻¹. Consider the product (AB)(B⁻¹A⁻¹). Using the associative property: (AB)(B⁻¹A⁻¹) = A(BB⁻¹)A⁻¹. Since BB⁻¹ = I: A(BB⁻¹)A⁻¹ = A(I)A⁻¹ = (AI)A⁻¹ = AA⁻¹ = I. Similarly, consider (B⁻¹A⁻¹)(AB): (B⁻¹A⁻¹)(AB) = B⁻¹(A⁻¹A)B = B⁻¹(I)B = (B⁻¹I)B = B⁻¹B = I. Since (AB)(B⁻¹A⁻¹) = (B⁻¹A⁻¹)(AB) = I, by uniqueness of the inverse, (AB)⁻¹ = B⁻¹A⁻¹."
+          }
+        ],
+        "commonMistakes": [
+          "Writing (AB)⁻¹ = A⁻¹B⁻¹ instead of the correct reversal law B⁻¹A⁻¹.",
+          "Attempting to divide matrices as A / B, which is an undefined mathematical expression.",
+          "Omitting the pre-multiplication or post-multiplication justification when manipulating polynomial matrix identities."
+        ],
+        "quickRevision": [
+          "Inverse exists only for square matrices.",
+          "If AB = BA = I, then B = A⁻¹.",
+          "Inverse of an invertible matrix is unique.",
+          "(AB)⁻¹ = B⁻¹A⁻¹ and (A⁻¹)⁻¹ = A."
+        ]
+      }
+    }
+  ]
+}

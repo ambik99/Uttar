@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "subjectId": "12-math",
+  "chapter": "Ch 8: Application of Integrals",
+  "language": "english",
+  "summary": "Chapter 8 covers the practical application of definite integrals to compute the area of plane regions bounded by simple curves such as straight lines, circles, parabolas, and ellipses in standard forms. Students learn to set up integral expressions using vertical or horizontal approximating strips, determine appropriate integration limits via points of intersection, and exploit geometric symmetry to calculate bounded areas precisely.",
+  "topics": [
+    {
+      "title": "Area Under Simple Curves Using Definite Integrals",
+      "explanation": "The definite integral represents the signed area between a continuous curve and a coordinate axis. When a curve y = f(x) lies entirely above the x-axis on an interval [a, b], the total area of the region enclosed by the curve, the x-axis, and the vertical ordinates x = a and x = b is obtained by summing infinitely thin vertical strips of height y and width dx. Similarly, if the curve is expressed as x = g(y) bounded by the y-axis and horizontal lines y = c and y = d, horizontal strips of length x and thickness dy are integrated. If a portion of the curve dips below the coordinate axis, the definite integral evaluates to a negative quantity, requiring the absolute value of each sub-region to ensure the geometric area remains positive.",
+      "definitions": [
+        {
+          "term": "Elementary Strip",
+          "meaning": "A infinitesimally thin rectangular element of area, taken either vertically with width dx and height y, or horizontally with height dy and length x, used as the building block of definite integration."
+        },
+        {
+          "term": "Bounded Region",
+          "meaning": "A closed geometric region on the Cartesian plane completely enclosed by a set of curves, straight lines, or coordinate axes."
+        }
+      ],
+      "formulas": [
+        "Area = ∫ₐᵇ y dx = ∫ₐᵇ f(x) dx (for f(x) ≥ 0, bounded by x = a, x = b, and the x-axis)",
+        "Area = ∫꜀ᵈ x dy = ∫꜀ᵈ g(y) dy (for g(y) ≥ 0, bounded by y = c, y = d, and the y-axis)",
+        "Area = |∫ₐᵇ f(x) dx| (when f(x) ≤ 0 over the entire interval [a, b])"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the area of the region bounded by the curve y = 3x², the x-axis, and the ordinates x = 1 and x = 3.",
+          "solution": "Step 1: Identify the bounding curve and the limits of integration. Here, y = 3x² is non-negative on [1, 3], and the ordinates are x = 1 and x = 3. Step 2: Set up the definite integral for the area using vertical strips: Area = ∫₁³ y dx = ∫₁³ 3x² dx. Step 3: Evaluate the antiderivative: ∫ 3x² dx = [x³]. Step 4: Substitute the integration limits: Area = [x³]₁³ = 3³ - 1³ = 27 - 1 = 26. Therefore, the required area is 26 sq units."
+        }
+      ],
+      "markingTips": [
+        "Always state the formula Area = ∫ y dx or ∫ x dy with correct limits before evaluating to secure method marks.",
+        "Do not omit the unit 'sq units' or 'square units' in the final statement; omitting it can lead to a deduction of half a mark."
+      ],
+      "elaborate": {
+        "explanation": "Calculating the area under a curve requires understanding the relationship between the independent variable and the bounding coordinate axis. Setting up an elementary strip is fundamental: a vertical strip has area dA = y dx, while a horizontal strip has area dA = x dy. Choosing between vertical and horizontal integration depends entirely on whichever choice simplifies the algebraic expression of the integrand and prevents splitting the integral into multiple parts.",
+        "steps": [
+          "Step 1: Sketch a rough labeled graph indicating all curves, boundaries, and intersection coordinates.",
+          "Step 2: Decide whether to use vertical strips (dx) or horizontal strips (dy) based on the curve equations.",
+          "Step 3: Determine the lower and upper limits of integration from the given lines or intersection points.",
+          "Step 4: Express y in terms of x (for vertical strips) or x in terms of y (for horizontal strips).",
+          "Step 5: Integrate the function, apply the fundamental theorem of calculus, and simplify to obtain the positive area value."
+        ],
+        "workedExamples": [
+          {
+            "question": "Find the area of the region bounded by the curve x = 2y², the y-axis, and the abscissae y = 1 and y = 4.",
+            "solution": "Step 1: The curve is a rightward-opening parabola x = 2y² bounded by the y-axis and horizontal lines y = 1 and y = 4. Step 2: Since the boundary is along the y-axis, use horizontal strips of length x and thickness dy: Area = ∫₁⁴ x dy. Step 3: Substitute x = 2y² into the integral: Area = ∫₁⁴ 2y² dy. Step 4: Compute the definite integral: [2y³/3]₁⁴ = (2/3)(4³ - 1³) = (2/3)(64 - 1) = (2/3)(63) = 42. Step 5: State the final result: The required bounded area is 42 sq units."
+          }
+        ],
+        "commonMistakes": [
+          "Integrating y dx with respect to y-limits instead of x-limits. Limits must strictly match the differential variable.",
+          "Forgetting to take the absolute value when a curve lies below the x-axis, resulting in an incorrect negative area."
+        ],
+        "quickRevision": [
+          "Vertical strip: dA = y dx, integrate across x-boundaries from left to right.",
+          "Horizontal strip: dA = x dy, integrate across y-boundaries from bottom to top.",
+          "Geometric area is always non-negative: if f(x) < 0, Area = |∫ f(x) dx|."
+        ]
+      }
+    },
+    {
+      "title": "Area of Standard Symmetrical Closed Curves (Circles and Ellipses)",
+      "explanation": "Standard second-degree closed curves such as circles (x² + y² = a²) and ellipses (x²/a² + y²/b² = 1) exhibit bilateral symmetry across both coordinate axes. Instead of integrating over the complete domain, symmetry allows us to calculate the area of a single quadrant and multiply the result by four. Evaluating the area of these curves relies heavily on the standard irrational algebraic integral formula involving √(a² - x²). Applying this approach correctly yields the classic geometric formulas for the area of a circle and an ellipse.",
+      "definitions": [
+        {
+          "term": "Quadrant Symmetry",
+          "meaning": "A geometric property where the four quadrants of a centered curve are congruent, allowing the total area to be calculated as 4 times the area of the first quadrant."
+        },
+        {
+          "term": "Standard Form of Ellipse",
+          "meaning": "The equation x²/a² + y²/b² = 1, where 2a and 2b represent the lengths of the major and minor axes respectively."
+        }
+      ],
+      "formulas": [
+        "∫ √(a² - x²) dx = (x/2)√(a² - x²) + (a²/2) sin⁻¹(x/a) + C",
+        "Area of Circle x² + y² = a²: Area = 4 × ∫₀ᵃ √(a² - x²) dx = πa²",
+        "Area of Ellipse x²/a² + y²/b² = 1: Area = 4 × (b/a) ∫₀ᵃ √(a² - x²) dx = πab"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the area of the region enclosed by the ellipse x²/25 + y²/16 = 1 using the method of integration.",
+          "solution": "Step 1: Express y in terms of x for the first quadrant where y ≥ 0: y²/16 = 1 - x²/25 ⇒ y = (4/5)√(25 - x²). Step 2: Use symmetry across both axes. The total area is 4 times the area in the first quadrant from x = 0 to x = 5: Area = 4 × ∫₀⁵ (4/5)√(25 - x²) dx = (16/5) ∫₀⁵ √(25 - x²) dx. Step 3: Apply the standard integration formula ∫ √(a² - x²) dx = (x/2)√(a² - x²) + (a²/2) sin⁻¹(x/a): Area = (16/5) [ (x/2)√(25 - x²) + (25/2) sin⁻¹(x/5) ]₀⁵. Step 4: Substitute upper limit x = 5: (5/2)(0) + (25/2) sin⁻¹(1) = (25/2)(π/2) = 25π/4. Step 5: Substitute lower limit x = 0: (0/2)(5) + (25/2) sin⁻¹(0) = 0. Step 6: Compute final value: Area = (16/5) × (25π/4) = 20π sq units."
+        }
+      ],
+      "markingTips": [
+        "A rough sketch showing the curve, axes, and shaded first quadrant is strictly required by CBSE marking schemes and carries 1 full mark.",
+        "Explicitly quote the formula ∫ √(a² - x²) dx before substituting values; direct answers without intermediate integration steps will lose marks."
+      ],
+      "elaborate": {
+        "explanation": "Closed curves like circles and ellipses are symmetric with respect to both the x-axis and the y-axis. When setting up the integral for the total area, integrating over the entire domain directly is unnecessary and often leads to algebraic errors with inverse trigonometric principal values. By isolating the first quadrant where both x and y are positive, the limits run smoothly from 0 to the semi-axis length a, and multiplying by 4 gives the complete enclosed area.",
+        "steps": [
+          "Step 1: Draw a neat sketch of the given circle or ellipse and shade the portion lying in the first quadrant.",
+          "Step 2: Express y as a positive function of x: y = (b/a)√(a² - x²).",
+          "Step 3: State the symmetry argument clearly: Total Area = 4 × (Area in the first quadrant).",
+          "Step 4: Set the integration limits from x = 0 to x = a.",
+          "Step 5: Apply the formula ∫ √(a² - x²) dx = (x/2)√(a² - x²) + (a²/2) sin⁻¹(x/a).",
+          "Step 6: Evaluate at x = a and x = 0, noting sin⁻¹(1) = π/2 and sin⁻¹(0) = 0, then multiply by 4."
+        ],
+        "workedExamples": [
+          {
+            "question": "Find the area of the smaller region bounded by the circle x² + y² = 16 and the vertical line x = 2.",
+            "solution": "Step 1: The circle has radius 4 centered at (0, 0). The line x = 2 is vertical, cutting the circle into a smaller right region and a larger left region. Step 2: The region of interest is bounded by x = 2 and x = 4, symmetric above and below the x-axis. Therefore, Area = 2 × ∫₂⁴ y dx = 2 × ∫₂⁴ √(16 - x²) dx. Step 3: Evaluate using the standard formula: Area = 2 [ (x/2)√(16 - x²) + (16/2) sin⁻¹(x/4) ]₂⁴ = 2 [ (x/2)√(16 - x²) + 8 sin⁻¹(x/4) ]₂⁴. Step 4: Evaluate at upper limit x = 4: (4/2)(0) + 8 sin⁻¹(1) = 8(π/2) = 4π. Step 5: Evaluate at lower limit x = 2: (2/2)√(16 - 4) + 8 sin⁻¹(2/4) = √12 + 8 sin⁻¹(1/2) = 2√3 + 8(π/6) = 2√3 + 4π/3. Step 6: Subtract lower limit from upper limit and multiply by 2: Area = 2 [ 4π - (2√3 + 4π/3) ] = 2 [ 8π/3 - 2√3 ] = (16π/3 - 4√3) sq units."
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting the factor of 4 when computing the full area of an ellipse or circle, leaving only the first quadrant area.",
+          "Writing sin⁻¹(1) as π instead of π/2 during boundary evaluation."
+        ],
+        "quickRevision": [
+          "Area of ellipse x²/a² + y²/b² = 1 is πab sq units.",
+          "Area of circle x² + y² = a² is πa² sq units.",
+          "Always take advantage of symmetry to integrate over [0, a] and multiply by the appropriate factor."
+        ]
+      }
+    },
+    {
+      "title": "Area Bounded Between a Parabola and a Straight Line",
+      "explanation": "Problems involving a parabola and a line require finding the area enclosed between two intersecting curves. The first essential step is to solve the equations simultaneously to locate their points of intersection, which determine the limits of integration. An elementary vertical strip stretching between the two curves has length equal to (y_upper - y_lower) and width dx. Alternatively, if the parabola opens horizontally along the x-axis, choosing horizontal strips of length (x_right - x_left) and width dy is often algebraically simpler and avoids the necessity of splitting the integral into piecewise parts.",
+      "definitions": [
+        {
+          "term": "Upper and Lower Curves",
+          "meaning": "In vertical slicing, the curve with larger y-values across the interval is the upper curve y_upper, and the other is the lower curve y_lower."
+        },
+        {
+          "term": "Points of Intersection",
+          "meaning": "The coordinates (x, y) where two geometric curves meet, obtained by solving their system of equations simultaneously to establish integration limits."
+        }
+      ],
+      "formulas": [
+        "Area = ∫ₐᵇ (y_upper - y_lower) dx (using vertical strips)",
+        "Area = ∫꜀ᵈ (x_right - x_left) dy (using horizontal strips)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the area of the region enclosed by the parabola y = x² and the line y = 2x.",
+          "solution": "Step 1: Find the points of intersection by setting the y-values equal: x² = 2x ⇒ x² - 2x = 0 ⇒ x(x - 2) = 0. Thus, x = 0 and x = 2. The intersection points are (0, 0) and (2, 4). Step 2: Determine which curve is upper on the interval [0, 2]. For x = 1, y_line = 2(1) = 2 and y_parabola = 1² = 1. Since 2 > 1, the line is the upper curve (y_upper = 2x) and the parabola is the lower curve (y_lower = x²). Step 3: Set up the integral: Area = ∫₀² (2x - x²) dx. Step 4: Integrate term by term: [x² - x³/3]₀² = (2² - 2³/3) - 0 = 4 - 8/3 = 4/3 sq units."
+        }
+      ],
+      "markingTips": [
+        "Always show the algebraic solution for finding the points of intersection; examiners award 1 mark for finding correct limits.",
+        "Clearly establish which curve is above the other by testing an interior test point or sketching the curves accurately."
+      ],
+      "elaborate": {
+        "explanation": "When finding the area between a conic section and a linear boundary, the choice between vertical strips and horizontal strips can drastically reduce computation time. For a parabola with axis along the x-axis like y² = 4ax intersected by an inclined line, using vertical strips often requires dividing the region into two separate parts because the lower boundary changes from the lower branch of the parabola to the line. Integrating with horizontal strips dy along the y-axis keeps the right curve and left curve uniform throughout the entire interval, eliminating the need to partition the region.",
+        "steps": [
+          "Step 1: Solve the system of equations simultaneously to find the coordinates of intersection.",
+          "Step 2: Sketch both curves, clearly showing the bounded region and intersection points.",
+          "Step 3: Decide whether vertical strips (dx) or horizontal strips (dy) provide a single unbroken integral.",
+          "Step 4: Formulate the integrand: (y_upper - y_lower) for dx integration, or (x_right - x_left) for dy integration.",
+          "Step 5: Integrate within the established limits, apply bounds, and state the final result with units."
+        ],
+        "workedExamples": [
+          {
+            "question": "Find the area of the region bounded by the parabola y² = 2x and the straight line y = x - 4.",
+            "solution": "Step 1: Solve for intersection points. From the line equation, x = y + 4. Substitute this into the parabola equation: y² = 2(y + 4) ⇒ y² - 2y - 8 = 0. Factoring gives (y - 4)(y + 2) = 0, so y = 4 or y = -2. The corresponding x-values are x = 4 + 4 = 8 and x = -2 + 4 = 2. The intersection points are (2, -2) and (8, 4). Step 2: Use horizontal strips dy since integrating with respect to y covers the entire region between y = -2 and y = 4 without splitting. Step 3: Identify the bounding curves in terms of y: Right boundary is the line: x_right = y + 4. Left boundary is the parabola: x_left = y²/2. Step 4: Set up the integral: Area = ∫₋₂⁴ (x_right - x_left) dy = ∫₋₂⁴ (y + 4 - y²/2) dy. Step 5: Evaluate the antiderivative: [y²/2 + 4y - y³/6]₋₂⁴. Step 6: Substitute upper limit y = 4: 4²/2 + 4(4) - 4³/6 = 8 + 16 - 64/6 = 24 - 32/3 = 40/3. Step 7: Substitute lower limit y = -2: (-2)²/2 + 4(-2) - (-2)³/6 = 2 - 8 - (-8/6) = -6 + 4/3 = -14/3. Step 8: Calculate difference: Area = 40/3 - (-14/3) = 54/3 = 18 sq units."
+          }
+        ],
+        "commonMistakes": [
+          "Setting up the integrand as (y_lower - y_upper), which yields a negative area and loses accuracy marks.",
+          "Overlooking that using vertical strips for y² = 4ax requires splitting the integral into two separate regions at the vertex."
+        ],
+        "quickRevision": [
+          "Points of intersection define the integration limits.",
+          "Vertical strips: Area = ∫ (y_top - y_bottom) dx.",
+          "Horizontal strips: Area = ∫ (x_right - x_left) dy; ideal when parabolas open horizontally."
+        ]
+      }
+    },
+    {
+      "title": "Area of Piecewise and Modulus Bounded Regions",
+      "explanation": "Certain bounded regions involve piecewise functions or absolute value expressions such as y = |x - a|. By definition, the absolute value function alters its algebraic formulation across critical points where the argument vanishes. To compute the area enclosed by such functions and boundary lines, the integration interval must be divided into sub-intervals at the critical points. The function is rewritten without modulus bars in each specific domain, allowing standard definite integration on each sub-interval before summing the individual areas.",
+      "definitions": [
+        {
+          "term": "Critical Split Point",
+          "meaning": "The value of the variable where the expression inside the absolute value brackets equals zero, causing the function to change its algebraic definition."
+        },
+        {
+          "term": "Piecewise Integration",
+          "meaning": "The technique of dividing a definite integral over [a, b] into the sum of integrals over [a, c] and [c, b] using the property ∫ₐᵇ f(x) dx = ∫ₐᶜ f(x) dx + ∫꜀ᵇ f(x) dx."
+        }
+      ],
+      "formulas": [
+        "|x - a| = (x - a) when x ≥ a, and -(x - a) when x < a",
+        "∫ₐᵇ f(x) dx = ∫ₐᶜ f(x) dx + ∫꜀ᵇ f(x) dx (where a < c < b)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the area bounded by the curve y = |x - 1|, the x-axis, and the lines x = -1 and x = 3.",
+          "solution": "Step 1: Identify the critical split point of the absolute value function. The term |x - 1| changes behavior at x = 1: y = -(x - 1) = 1 - x for x < 1, and y = x - 1 for x ≥ 1. Step 2: Split the integral at x = 1 across the given interval [-1, 3]: Area = ∫₋₁¹ (1 - x) dx + ∫₁³ (x - 1) dx. Step 3: Evaluate the first integral: [x - x²/2]₋₁¹ = (1 - 1/2) - (-1 - 1/2) = 1/2 - (-3/2) = 2. Step 4: Evaluate the second integral: [x²/2 - x]₁³ = (9/2 - 3) - (1/2 - 1) = 3/2 - (-1/2) = 2. Step 5: Sum the areas of both sub-regions: Total Area = 2 + 2 = 4 sq units."
+        }
+      ],
+      "markingTips": [
+        "You must explicitly show the piecewise definition of the modulus function before setting up integrals; skipping the definition can cost 1 method mark.",
+        "Verify the calculated area using the geometric formula for triangles whenever the boundary consists of straight lines to ensure accuracy."
+      ],
+      "elaborate": {
+        "explanation": "Absolute value equations represent V-shaped lines or reflected curves. When finding regions defined by inequalities such as y ≥ x² and y ≤ |x|, the region typically possesses reflectional symmetry about the y-axis because both functions are even. Exploiting this symmetry reduces the workload by integrating only over the positive domain [0, b] where |x| = x, and then doubling the computed area.",
+        "steps": [
+          "Step 1: Set the expression inside the modulus to zero to find the transition point(s).",
+          "Step 2: Redefine the function piecewise for each sub-interval without modulus signs.",
+          "Step 3: Check for symmetry about the coordinate axes to simplify calculations where possible.",
+          "Step 4: Find intersection points between the modulus curve and other boundary curves in the domain.",
+          "Step 5: Set up separate integrals for each sub-interval and compute each part carefully.",
+          "Step 6: Add the resulting sub-areas together to find the total enclosed area."
+        ],
+        "workedExamples": [
+          {
+            "question": "Find the area of the region bounded by {(x, y): y ≥ x², y ≤ |x|}.",
+            "solution": "Step 1: The region is bounded below by the parabola y = x² and above by the modulus function y = |x|. Step 2: Both curves y = x² and y = |x| are symmetric about the y-axis since f(-x) = f(x). Therefore, Total Area = 2 × (Area in the first quadrant where x ≥ 0). Step 3: In the first quadrant, x ≥ 0, so |x| = x. Step 4: Find the intersection point in the first quadrant: x² = x ⇒ x(x - 1) = 0 ⇒ x = 0 and x = 1. Step 5: For x in [0, 1], the upper curve is the line y = x and the lower curve is the parabola y = x². Step 6: Formulate the integral for the first quadrant: Area₁ = ∫₀¹ (x - x²) dx = [x²/2 - x³/3]₀¹ = (1/2 - 1/3) - 0 = 1/6. Step 7: Multiply by 2 to account for both sides of symmetry: Total Area = 2 × (1/6) = 1/3 sq units."
+          }
+        ],
+        "commonMistakes": [
+          "Integrating |x| directly without splitting the domain into intervals where x is positive and negative.",
+          "Applying symmetry without confirming that both the upper and lower bounding curves are even functions."
+        ],
+        "quickRevision": [
+          "Find critical points by setting the expression inside the absolute value to 0.",
+          "Split the integration interval at every critical point within the bounds.",
+          "If boundaries are symmetric even functions, compute area for x ≥ 0 and multiply by 2."
+        ]
+      }
+    }
+  ]
+}

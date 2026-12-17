@@ -1,0 +1,278 @@
+{
+  "version": 1,
+  "subjectId": "12-math",
+  "chapter": "Ch 1: Relations and Functions",
+  "language": "english",
+  "summary": "This chapter establishes the core foundational concepts of relations and functions in higher mathematics. It covers reflexive, symmetric, transitive, and equivalence relations along with equivalence classes, followed by the rigorous classification of functions into one-to-one (injective), onto (surjective), and bijective mappings.",
+  "topics": [
+    {
+      "title": "Types of Relations: Reflexive, Symmetric, and Transitive",
+      "explanation": "A relation R on a non-empty set A is defined as any subset of the Cartesian product A × A. Depending on how elements pair with themselves and with each other, relations are classified into reflexive, symmetric, and transitive relations. If a relation fails any condition for even a single element or pair, it does not belong to that category.",
+      "definitions": [
+        {
+          "term": "Empty Relation",
+          "meaning": "A relation R on a set A is an empty relation if no element of A is related to any element of A; that is, R = ∅ ⊂ A × A."
+        },
+        {
+          "term": "Universal Relation",
+          "meaning": "A relation R on a set A is a universal relation if every element of A is related to every element of A; that is, R = A × A."
+        },
+        {
+          "term": "Reflexive Relation",
+          "meaning": "A relation R on a set A is reflexive if (a, a) ∈ R for every element a ∈ A."
+        },
+        {
+          "term": "Symmetric Relation",
+          "meaning": "A relation R on a set A is symmetric if (a, b) ∈ R implies that (b, a) ∈ R for all a, b ∈ A."
+        },
+        {
+          "term": "Transitive Relation",
+          "meaning": "A relation R on a set A is transitive if (a, b) ∈ R and (b, c) ∈ R together imply that (a, c) ∈ R for all a, b, c ∈ A."
+        }
+      ],
+      "formulas": [
+        "Total relations on a set with n elements = 2ⁿ²",
+        "Reflexivity condition: ∀ a ∈ A, (a, a) ∈ R",
+        "Symmetry condition: (a, b) ∈ R ⇒ (b, a) ∈ R, ∀ a, b ∈ A",
+        "Transitivity condition: (a, b) ∈ R and (b, c) ∈ R ⇒ (a, c) ∈ R, ∀ a, b, c ∈ A"
+      ],
+      "workedExamples": [
+        {
+          "question": "Let A = {1, 2, 3}. Examine the relation R = {(1, 1), (2, 2), (3, 3), (1, 2), (2, 1), (2, 3)} on set A for reflexivity, symmetry, and transitivity.",
+          "solution": "Step 1: Check reflexivity. Since (1, 1) ∈ R, (2, 2) ∈ R, and (3, 3) ∈ R, every element a ∈ A satisfies (a, a) ∈ R. Thus, R is reflexive. Step 2: Check symmetry. We see that (2, 3) ∈ R, but (3, 2) ∉ R. Thus, R is not symmetric. Step 3: Check transitivity. We observe that (1, 2) ∈ R and (2, 3) ∈ R, but (1, 3) ∉ R. Hence, R is not transitive."
+        },
+        {
+          "question": "Show that the relation R on the set of real numbers ℝ defined by R = {(a, b) : a ≤ b³} is neither reflexive, symmetric, nor transitive.",
+          "solution": "Step 1: Reflexivity: Consider a = 1/2 ∈ ℝ. Then a³ = (1/2)³ = 1/8. Since 1/2 ≤ 1/8 is false, (1/2, 1/2) ∉ R. Thus, R is not reflexive. Step 2: Symmetry: Consider a = 1 and b = 2. Since 1 ≤ 2³ = 8, (1, 2) ∈ R. However, 2 ≤ 1³ = 1 is false, so (2, 1) ∉ R. Thus, R is not symmetric. Step 3: Transitivity: Choose a = 7, b = 2, c = 1.3. Here 7 ≤ 2³ = 8, so (7, 2) ∈ R. Also, 2 ≤ (1.3)³ = 2.197, so (2, 1.3) ∈ R. But 7 ≤ (1.3)³ = 2.197 is false, which implies (7, 1.3) ∉ R. Thus, R is not transitive."
+        }
+      ],
+      "markingTips": [
+        "Always state a concrete counterexample with real numerical values when proving that a relation does not satisfy reflexivity, symmetry, or transitivity.",
+        "To prove reflexivity, always state the universal quantifier 'for all a ∈ A'; checking a subset of elements earns zero credit for that step."
+      ],
+      "elaborate": {
+        "explanation": "A relation is fundamentally a subset of ordered pairs. The trivial relations on any set A are the empty relation ∅ and the universal relation A × A. In CBSE examinations, questions routinely present algebraic inequalities or divisibility rules on infinite sets such as ℝ or ℤ. Testing reflexivity requires testing an identity pair (a, a). Testing symmetry requires assuming (a, b) ∈ R as a given premise and strictly testing if (b, a) follows. Testing transitivity requires assuming two linked pairs (a, b) ∈ R and (b, c) ∈ R and deducing whether (a, c) ∈ R must hold. If no such linked pair exists, the relation is vacuously transitive.",
+        "steps": [
+          "Step 1: Identify the underlying set A and write down the defining rule of the relation R.",
+          "Step 2: For reflexivity, replace b with a in the rule. Check whether the statement holds ∀ a ∈ A. If it fails for any value, state that specific counterexample.",
+          "Step 3: For symmetry, assume (a, b) ∈ R is true. Use algebraic operations to see if (b, a) necessarily satisfies the rule. If not, state a specific numerical pair where (a, b) ∈ R but (b, a) ∉ R.",
+          "Step 4: For transitivity, assume both (a, b) ∈ R and (b, c) ∈ R. Combine the two resulting algebraic statements to check whether (a, c) ∈ R. If false, construct a counterexample."
+        ],
+        "workedExamples": [
+          {
+            "question": "Let ℤ be the set of integers. Prove that the relation R = {(a, b) ∈ ℤ × ℤ : 3 divides (a - b)} is reflexive, symmetric, and transitive.",
+            "solution": "Step 1: Reflexivity: For any a ∈ ℤ, a - a = 0 = 3 × 0, which is divisible by 3. Thus, (a, a) ∈ R for all a ∈ ℤ. So, R is reflexive. Step 2: Symmetry: Let (a, b) ∈ R. Then 3 divides (a - b), meaning a - b = 3k for some k ∈ ℤ. Then b - a = -(a - b) = 3(-k). Since -k ∈ ℤ, 3 divides (b - a). Hence, (b, a) ∈ R. Therefore, R is symmetric. Step 3: Transitivity: Let (a, b) ∈ R and (b, c) ∈ R. Then a - b = 3k₁ and b - c = 3k₂ for integers k₁, k₂. Adding both equations gives (a - b) + (b - c) = 3k₁ + 3k₂ ⇒ a - c = 3(k₁ + k₂). Since k₁ + k₂ ∈ ℤ, 3 divides (a - c), so (a, c) ∈ R. Therefore, R is transitive."
+          }
+        ],
+        "commonMistakes": [
+          "Assuming symmetry or transitivity by looking only at diagonal pairs like (1, 1).",
+          "Claiming a relation is not transitive when there are no pairs of the form (a, b) and (b, c) with matching middle elements; in such cases, transitivity is vacuously true.",
+          "Neglecting domain restrictions, such as using fractional values when the relation is defined strictly on integers ℤ."
+        ],
+        "quickRevision": [
+          "Reflexive: (a, a) ∈ R for every a ∈ A.",
+          "Symmetric: (a, b) ∈ R ⇒ (b, a) ∈ R.",
+          "Transitive: (a, b) ∈ R and (b, c) ∈ R ⇒ (a, c) ∈ R.",
+          "A single counterexample is sufficient to disprove any of these properties."
+        ]
+      }
+    },
+    {
+      "title": "Equivalence Relations and Equivalence Classes",
+      "explanation": "A relation that satisfies reflexivity, symmetry, and transitivity simultaneously is called an equivalence relation. An equivalence relation partitions the given set into mutually disjoint subsets known as equivalence classes, where all elements within a class are related to each other, and no element in one class is related to an element in another.",
+      "definitions": [
+        {
+          "term": "Equivalence Relation",
+          "meaning": "A relation R on a set A is an equivalence relation if and only if R is reflexive, symmetric, and transitive."
+        },
+        {
+          "term": "Equivalence Class",
+          "meaning": "Given an equivalence relation R on a set A, the equivalence class of an element a ∈ A, denoted by [a], is the set of all elements x ∈ A such that (x, a) ∈ R; that is, [a] = {x ∈ A : (x, a) ∈ R}."
+        },
+        {
+          "term": "Partition of a Set",
+          "meaning": "A decomposition of a set A into a collection of pairwise disjoint, non-empty subsets whose union is the entire set A."
+        }
+      ],
+      "formulas": [
+        "[a] = {x ∈ A : (x, a) ∈ R}",
+        "If (a, b) ∈ R, then [a] = [b]",
+        "If (a, b) ∉ R, then [a] ∩ [b] = ∅",
+        "⋃ [a] for all distinct equivalence classes = A"
+      ],
+      "workedExamples": [
+        {
+          "question": "Let A = {x ∈ ℤ : 0 ≤ x ≤ 12}. Show that R = {(a, b) : |a - b| is a multiple of 4} is an equivalence relation. Find the equivalence class [2].",
+          "solution": "Step 1: Reflexivity: For all a ∈ A, |a - a| = 0 = 4 × 0, which is a multiple of 4. Thus (a, a) ∈ R. R is reflexive. Step 2: Symmetry: Let (a, b) ∈ R. Then |a - b| = 4k for some k ∈ ℤ⁺ ∪ {0}. Since |b - a| = |-(a - b)| = |a - b| = 4k, |b - a| is also a multiple of 4. Thus (b, a) ∈ R. R is symmetric. Step 3: Transitivity: Let (a, b) ∈ R and (b, c) ∈ R. Then a - b = ±4k₁ and b - c = ±4k₂ for non-negative integers k₁, k₂. Adding gives a - c = (a - b) + (b - c) = 4(±k₁ ± k₂), which is a multiple of 4. Hence |a - c| is a multiple of 4, so (a, c) ∈ R. R is transitive. Since R is reflexive, symmetric, and transitive, it is an equivalence relation. Step 4: Find [2]: [2] = {x ∈ A : |x - 2| is a multiple of 4}. Testing values x ∈ {0, 1, 2, ..., 12}: for x = 2, |2 - 2| = 0; for x = 6, |6 - 2| = 4; for x = 10, |10 - 2| = 8. Thus, [2] = {2, 6, 10}."
+        }
+      ],
+      "markingTips": [
+        "To earn full marks on equivalence class questions, ensure every element listed in [a] belongs strictly to the domain set A.",
+        "Organize the response into three distinct labelled sections: (i) Reflexive, (ii) Symmetric, (iii) Transitive, followed by an explicit concluding sentence."
+      ],
+      "elaborate": {
+        "explanation": "Equivalence relations provide a rigorous way to generalize the concept of equality. Whenever an equivalence relation is defined on a set A, it naturally splits A into non-overlapping 'cells' or equivalence classes. Any two equivalence classes are either completely identical or completely disjoint. The fundamental theorem of equivalence relations states that any equivalence relation on a set A yields a partition of A, and conversely, any partition of A induces an equivalence relation on A.",
+        "steps": [
+          "Step 1: Check reflexivity by substituting identical terms into the given relationship.",
+          "Step 2: Check symmetry by showing that the premise (x, y) ∈ R leads to the conclusion (y, x) ∈ R.",
+          "Step 3: Check transitivity by using two equations derived from (x, y) ∈ R and (y, z) ∈ R to deduce (x, z) ∈ R.",
+          "Step 4: Conclude that R is an equivalence relation.",
+          "Step 5: To compute [a], substitute the specific element a into the relational rule and solve for all valid domain elements x."
+        ],
+        "workedExamples": [
+          {
+            "question": "Let ℕ be the set of natural numbers. Define a relation R on ℕ × ℕ by (a, b) R (c, d) ⇔ a + d = b + c. Prove that R is an equivalence relation, and find the equivalence class [(2, 5)].",
+            "solution": "Step 1: Reflexivity: For any (a, b) ∈ ℕ × ℕ, a + b = b + a (by commutativity of addition in ℕ). Thus, (a, b) R (a, b). Hence, R is reflexive. Step 2: Symmetry: Let (a, b) R (c, d). Then a + d = b + c. Rearranging gives c + b = d + a, which is c + b = a + d. Therefore, c + b = d + a ⇒ c + b = a + d ⇒ c + b = d + a. Writing as required: c + b = d + a implies (c, d) R (a, b). Hence, R is symmetric. Step 3: Transitivity: Let (a, b) R (c, d) and (c, d) R (e, f). Then a + d = b + c and c + f = d + e. Adding these two equations gives (a + d) + (c + f) = (b + c) + (d + e). Cancelling c + d from both sides yields a + f = b + e. Thus, (a, b) R (e, f). Hence, R is transitive. Therefore, R is an equivalence relation on ℕ × ℕ. Step 4: Find [(2, 5)]: [(2, 5)] = {(x, y) ∈ ℕ × ℕ : (x, y) R (2, 5)}. By definition, x + 5 = y + 2 ⇒ y = x + 3. Since x, y ∈ ℕ, we substitute x = 1, 2, 3, ... to get [(2, 5)] = {(1, 4), (2, 5), (3, 6), (4, 7), ...}."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing the coordinates in relations on Cartesian products like (ℕ × ℕ), leading to algebraic errors in cross terms.",
+          "Listing elements outside the specified universal set when calculating an equivalence class.",
+          "Stating that equivalence classes can have partial overlaps; [a] ∩ [b] must be either ∅ or [a] = [b]."
+        ],
+        "quickRevision": [
+          "An equivalence relation is reflexive, symmetric, and transitive.",
+          "Equivalence classes are pairwise disjoint: [a] ∩ [b] = ∅ if [a] ≠ [b].",
+          "The union of all equivalence classes recovers the whole set: ⋃ [a] = A."
+        ]
+      }
+    },
+    {
+      "title": "Types of Functions: One-to-One, Onto, and Bijective",
+      "explanation": "A function f : A → B associates every element of set A with a unique element of set B. A function is one-to-one (injective) if distinct domain elements have distinct images. It is onto (surjective) if the range equals the entire codomain B. A function that is both injective and surjective is bijective.",
+      "definitions": [
+        {
+          "term": "Injective Function (One-to-One)",
+          "meaning": "A function f : A → B is injective if f(x₁) = f(x₂) implies x₁ = x₂ for all x₁, x₂ ∈ A."
+        },
+        {
+          "term": "Many-to-One Function",
+          "meaning": "A function f : A → B is many-to-one if there exist at least two distinct elements x₁, x₂ ∈ A such that f(x₁) = f(x₂)."
+        },
+        {
+          "term": "Surjective Function (Onto)",
+          "meaning": "A function f : A → B is surjective if for every element y ∈ B, there exists at least one element x ∈ A such that f(x) = y; that is, Range of f = Codomain B."
+        },
+        {
+          "term": "Bijective Function",
+          "meaning": "A function f : A → B is bijective if it is both one-to-one (injective) and onto (surjective)."
+        }
+      ],
+      "formulas": [
+        "Injectivity test: f(x₁) = f(x₂) ⇒ x₁ = x₂",
+        "Surjectivity condition: ∀ y ∈ Codomain B, ∃ x ∈ Domain A such that f(x) = y",
+        "Range(f) = {f(x) : x ∈ A} = B (for surjection)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Prove that the function f : ℝ → ℝ defined by f(x) = 5x - 7 is a bijective function.",
+          "solution": "Step 1: Test for injectivity: Let x₁, x₂ ∈ ℝ such that f(x₁) = f(x₂). Then 5x₁ - 7 = 5x₂ - 7. Adding 7 to both sides gives 5x₁ = 5x₂. Dividing by 5 yields x₁ = x₂. Thus, f is one-to-one (injective). Step 2: Test for surjectivity: Let y be an arbitrary element in the codomain ℝ. Set y = f(x) ⇒ y = 5x - 7 ⇒ 5x = y + 7 ⇒ x = (y + 7)/5. Since y ∈ ℝ, (y + 7)/5 is also a real number, meaning x ∈ ℝ (the domain). Evaluating f(x) gives f((y + 7)/5) = 5((y + 7)/5) - 7 = y + 7 - 7 = y. Thus, every y ∈ ℝ has a pre-image in the domain. Hence, f is onto (surjective). Step 3: Conclusion: Since f is both injective and surjective, f is a bijective function."
+        },
+        {
+          "question": "Show that the function f : ℕ → ℕ defined by f(x) = x² + x + 1 is one-to-one but not onto.",
+          "solution": "Step 1: Test for injectivity: Let x₁, x₂ ∈ ℕ such that f(x₁) = f(x₂). Then x₁² + x₁ + 1 = x₂² + x₂ + 1 ⇒ (x₁² - x₂²) + (x₁ - x₂) = 0 ⇒ (x₁ - x₂)(x₁ + x₂ + 1) = 0. Since x₁, x₂ ∈ ℕ, x₁ ≥ 1 and x₂ ≥ 1, so x₁ + x₂ + 1 ≥ 3 ≠ 0. Therefore, x₁ - x₂ = 0 ⇒ x₁ = x₂. Thus, f is one-to-one. Step 2: Test for surjectivity: Consider y = 1 ∈ ℕ (the codomain). If f(x) = 1, then x² + x + 1 = 1 ⇒ x(x + 1) = 0 ⇒ x = 0 or x = -1. Neither 0 nor -1 belongs to the natural numbers ℕ. Thus, 1 has no pre-image in ℕ. Hence, f is not onto."
+        }
+      ],
+      "markingTips": [
+        "When proving surjectivity, you must explicitly show that the solved x belongs to the domain for every y in the codomain.",
+        "Never stop after finding x in terms of y; compute f(x) to demonstrate it evaluates back to y."
+      ],
+      "elaborate": {
+        "explanation": "Understanding injectivity and surjectivity requires careful attention to the domain and codomain. A function with the same algebraic formula can have entirely different properties if its domain or codomain is altered. For example, f(x) = x² is neither injective nor surjective on ℝ → ℝ, but it is strictly bijective on [0, ∞) → [0, ∞). On graphs, the horizontal line test states that if every horizontal line y = c intersects the graph at most once, the function is injective; if it intersects at least once for every c in the codomain, the function is surjective.",
+        "steps": [
+          "Step 1: Identify domain A and codomain B clearly.",
+          "Step 2: To establish injectivity, assume f(x₁) = f(x₂). Use algebraic manipulation to simplify the equation. If the only solution is x₁ = x₂, it is injective. If an alternative solution exists (such as x₁ = -x₂), provide a numerical counterexample to prove it is not injective.",
+          "Step 3: To establish surjectivity, let y ∈ B. Set f(x) = y and solve for x in terms of y. Check if this x always exists and lies in domain A for every y ∈ B. If there is any y with no valid x ∈ A, state that value as a counterexample.",
+          "Step 4: If both injectivity and surjectivity are proven, state that f is bijective."
+        ],
+        "workedExamples": [
+          {
+            "question": "Show that the function f : ℝ - {2} → ℝ - {1} defined by f(x) = (x - 1)/(x - 2) is a bijection.",
+            "solution": "Step 1: Injectivity: Let x₁, x₂ ∈ ℝ - {2} such that f(x₁) = f(x₂). Then (x₁ - 1)/(x₁ - 2) = (x₂ - 1)/(x₂ - 2). Cross-multiplying gives (x₁ - 1)(x₂ - 2) = (x₂ - 1)(x₁ - 2) ⇒ x₁x₂ - 2x₁ - x₂ + 2 = x₁x₂ - 2x₂ - x₁ + 2. Cancelling identical terms x₁x₂ + 2 leaves -2x₁ - x₂ = -2x₂ - x₁ ⇒ -x₁ = -x₂ ⇒ x₁ = x₂. Hence, f is one-to-one (injective). Step 2: Surjectivity: Let y ∈ ℝ - {1}. Set y = (x - 1)/(x - 2) ⇒ y(x - 2) = x - 1 ⇒ xy - 2y = x - 1 ⇒ xy - x = 2y - 1 ⇒ x(y - 1) = 2y - 1 ⇒ x = (2y - 1)/(y - 1). Since y ≠ 1, the denominator is non-zero, so x is a well-defined real number. Furthermore, if x = 2, then 2 = (2y - 1)/(y - 1) ⇒ 2y - 2 = 2y - 1 ⇒ -2 = -1, which is impossible. Thus, x ≠ 2, so x ∈ ℝ - {2} (the domain). Finally, f(x) = [((2y - 1)/(y - 1)) - 1] / [((2y - 1)/(y - 1)) - 2] = [(2y - 1 - y + 1)/(y - 1)] / [(2y - 1 - 2y + 2)/(y - 1)] = y/1 = y. Therefore, f is onto (surjective). Since f is both injective and surjective, f is bijective."
+          }
+        ],
+        "commonMistakes": [
+          "Failing to verify whether x = (2y - 1)/(y - 1) can equal the excluded domain point (x = 2).",
+          "Assuming that because an algebraic formula can be solved for x, the function is automatically onto, without checking whether x falls in the specified domain.",
+          "Ignoring the number system specified: formulas behave very differently on ℤ versus ℝ."
+        ],
+        "quickRevision": [
+          "Injective: f(x₁) = f(x₂) ⇒ x₁ = x₂.",
+          "Surjective: Range = Codomain. Every y in codomain has an x in domain.",
+          "Bijective: Both injective and surjective.",
+          "Changing domain or codomain changes the classification of the function completely."
+        ]
+      }
+    },
+    {
+      "title": "Counting Formulas for Relations and Functions",
+      "explanation": "Combinatorics provides formulas to count the number of possible relations, specific types of relations, and mapping classifications between finite sets. These formulas appear frequently in CBSE Class 12 Section A multiple-choice and assertion-reason questions.",
+      "definitions": [
+        {
+          "term": "Cardinality",
+          "meaning": "The number of distinct elements present in a finite set, denoted by |A| or n(A)."
+        },
+        {
+          "term": "Injective Mapping Count",
+          "meaning": "The number of distinct ways to map elements from a domain of size m to a codomain of size n without repeating images, possible only when m ≤ n."
+        },
+        {
+          "term": "Bijective Mapping Count",
+          "meaning": "The total number of one-to-one and onto mappings from a set of n elements onto another set of n elements, given by n!."
+        }
+      ],
+      "formulas": [
+        "Total relations from A to B: 2ᵐⁿ, where |A| = m, |B| = n",
+        "Total relations on set A: 2ⁿ², where |A| = n",
+        "Number of reflexive relations on A: 2ⁿ⁽ⁿ⁻¹⁾",
+        "Number of symmetric relations on A: 2ⁿ⁽ⁿ⁺¹⁾/²",
+        "Total functions from A to B: nᵐ, where |A| = m, |B| = n",
+        "Number of injective functions from A to B: ⁿPₘ = n! / (n - m)! if n ≥ m, and 0 if n < m",
+        "Number of onto functions from A to B when |B| = 2: 2ᵐ - 2, where |A| = m ≥ 2",
+        "Number of bijections from A to B when |A| = |B| = n: n! (and 0 if |A| ≠ |B|)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Let A = {1, 2, 3, 4} and B = {x, y}. Find the total number of onto functions that can be defined from set A to set B.",
+          "solution": "Step 1: Identify cardinalities: m = |A| = 4 and n = |B| = 2. Step 2: Total number of functions from A to B is nᵐ = 2⁴ = 16. Step 3: A function from A to B fails to be onto if all elements of A map to a single element in B. There are exactly 2 such constant functions (all elements map to x, or all map to y). Step 4: Number of onto functions = 2⁴ - 2 = 16 - 2 = 14."
+        },
+        {
+          "question": "If a set A contains 3 elements, find the number of: (i) reflexive relations, and (ii) symmetric relations that can be defined on A.",
+          "solution": "Step 1: Here n = 3. Step 2: Number of reflexive relations on A = 2ⁿ⁽ⁿ⁻¹⁾ = 2³⁽³⁻¹⁾ = 2³⁽²⁾ = 2⁶ = 64. Step 3: Number of symmetric relations on A = 2ⁿ⁽ⁿ⁺¹⁾/² = 2³⁽⁴⁾/² = 2¹²/² = 2⁶ = 64."
+        }
+      ],
+      "markingTips": [
+        "Memorize 2ᵐ - 2 for counting onto functions onto a 2-element set; it is frequently tested in 1-mark objective questions.",
+        "Always write down the formula before inserting numbers to secure partial credit if an arithmetic error occurs."
+      ],
+      "elaborate": {
+        "explanation": "Counting relations and functions relies on the fundamental counting principle. A relation on set A is any subset of A × A. Since |A × A| = n², there are 2ⁿ² subsets. For reflexivity, the n pairs of the form (a, a) must be included, leaving n² - n pairs with 2 choices each, giving 2ⁿ⁽ⁿ⁻¹⁾. For symmetry, each diagonal element has 2 choices, and each of the (n² - n)/2 symmetric pairs {(a, b), (b, a)} must be chosen together, giving n + (n² - n)/2 = n(n + 1)/2 independent choices, resulting in 2ⁿ⁽ⁿ⁺¹⁾/² relations. For functions from A to B, each of the m elements of A can be assigned any of the n elements in B independently, giving n × n × ... × n (m times) = nᵐ.",
+        "steps": [
+          "Step 1: Identify m = |Domain| and n = |Codomain|.",
+          "Step 2: For total functions, compute nᵐ (codomain raised to domain).",
+          "Step 3: For injections, check if m ≤ n. If m > n, the count is 0. If m ≤ n, compute ⁿPₘ.",
+          "Step 4: For bijections, verify whether m = n. If m ≠ n, count is 0. If m = n, compute n!.",
+          "Step 5: For reflexive and symmetric relations, apply 2ⁿ⁽ⁿ⁻¹⁾ and 2ⁿ⁽ⁿ⁺¹⁾/² respectively."
+        ],
+        "workedExamples": [
+          {
+            "question": "Let A = {1, 2, 3} and B = {a, b, c, d}. Determine: (i) total number of relations from A to B, (ii) total number of functions from A to B, (iii) number of one-to-one functions from A to B, and (iv) number of onto functions from A to B.",
+            "solution": "Step 1: Identify cardinalities: m = |A| = 3 and n = |B| = 4. Step 2: Total number of relations = 2ᵐⁿ = 2³ˣ⁴ = 2¹² = 4096. Step 3: Total number of functions = nᵐ = 4³ = 64. Step 4: Number of one-to-one functions = ⁴P₃ = 4! / (4 - 3)! = 24 / 1 = 24. Step 5: Number of onto functions: Since m < n (3 < 4), by the Pigeonhole Principle, no function can cover all 4 elements in the codomain using only 3 elements in the domain. Thus, the number of onto functions is 0."
+          }
+        ],
+        "commonMistakes": [
+          "Inverting base and exponent: calculating mⁿ instead of nᵐ for the total number of functions.",
+          "Calculating non-zero onto functions when |Domain| < |Codomain|, which is mathematically impossible.",
+          "Calculating non-zero one-to-one functions when |Domain| > |Codomain|."
+        ],
+        "quickRevision": [
+          "Total functions f : A → B is nᵐ, where m = |A|, n = |B|.",
+          "Injections f : A → B is ⁿPₘ if m ≤ n, otherwise 0.",
+          "Bijections f : A → B is n! if m = n, otherwise 0.",
+          "Reflexive relations on set of size n is 2ⁿ⁽ⁿ⁻¹⁾.",
+          "Symmetric relations on set of size n is 2ⁿ⁽ⁿ⁺¹⁾/²."
+        ]
+      }
+    }
+  ]
+}

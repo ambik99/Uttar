@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "subjectId": "12-math",
+  "chapter": "Ch 2: Inverse Trigonometric Functions",
+  "language": "english",
+  "summary": "Chapter 2 explores inverse trigonometric functions by restricting the domains of standard trigonometric functions to make them bijective. It defines the principal value branches, domains, and ranges for all six inverse trigonometric functions alongside their graphical representations. The chapter focuses on evaluating principal values and simplifying composite expressions using standard reflection and domain-reduction properties.",
+  "topics": [
+    {
+      "title": "Basic Concepts, Domains, and Principal Value Branches",
+      "explanation": "Trigonometric functions are periodic and many-to-one over their natural domains, which means their inverses do not exist globally. To define inverse trigonometric functions, the domain of each trigonometric function is restricted to a specific interval where the function is strictly monotonic and bijective. The inverse function determines the angle that corresponds to a given trigonometric ratio. The standard interval selected by convention and prescribed by the CBSE syllabus is termed the principal value branch. Evaluating any inverse trigonometric expression requires mapping the outcome strictly within its designated principal value branch.",
+      "definitions": [
+        {
+          "term": "Inverse Trigonometric Function",
+          "meaning": "A function that reverses the operation of a trigonometric function on a restricted domain, returning the angle that yields a given ratio."
+        },
+        {
+          "term": "Principal Value Branch",
+          "meaning": "The standard restricted codomain interval of an inverse trigonometric function selected to ensure bijectivity and uniqueness of values."
+        },
+        {
+          "term": "Principal Value",
+          "meaning": "The unique value of an inverse trigonometric function that lies within its designated principal value branch."
+        }
+      ],
+      "formulas": [
+        "sin⁻¹x : [-1, 1] → [-π/2, π/2]",
+        "cos⁻¹x : [-1, 1] → [0, π]",
+        "tan⁻¹x : ℝ → (-π/2, π/2)",
+        "cosec⁻¹x : (-∞, -1] ∪ [1, ∞) → [-π/2, π/2] - {0}",
+        "sec⁻¹x : (-∞, -1] ∪ [1, ∞) → [0, π] - {π/2}",
+        "cot⁻¹x : ℝ → (0, π)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the principal value of cos⁻¹(-1/√2).",
+          "solution": "Let y = cos⁻¹(-1/√2). By definition, cos y = -1/√2, where y ∈ [0, π]. Since cos(π/4) = 1/√2 and cosine is negative in the second quadrant, we write cos y = -cos(π/4) = cos(π - π/4) = cos(3π/4). Because 3π/4 lies within the principal value branch [0, π], the principal value is 3π/4."
+        },
+        {
+          "question": "Find the principal value of cosec⁻¹(-2/√3).",
+          "solution": "Let θ = cosec⁻¹(-2/√3). This implies cosec θ = -2/√3, where θ ∈ [-π/2, π/2] - {0}. We know that cosec(π/3) = 2/√3. Since cosec(-x) = -cosec(x), we have cosec(-π/3) = -2/√3. Because -π/3 lies in [-π/2, 0) ⊂ [-π/2, π/2] - {0}, the principal value is -π/3."
+        }
+      ],
+      "markingTips": [
+        "Always state the principal value branch interval explicitly in your answer (e.g., 'Since the range of cos⁻¹x is [0, π]...'), as 1 mark is often allocated directly for mentioning the correct branch.",
+        "Never write angles in degrees; answers for inverse trigonometric functions must strictly be expressed in radians unless specified otherwise."
+      ],
+      "elaborate": {
+        "explanation": "To construct an inverse function f⁻¹, the original function f must be bijective (both one-to-one and onto). Since sin x is periodic with period 2π, sin(0) = sin(π) = sin(2π) = 0, which violates injectivity. Restricting the domain of sin x to [-π/2, π/2] makes it strictly increasing from -1 to 1, hence bijective. The inverse function sin⁻¹x accepts a real number x ∈ [-1, 1] and maps it back to an angle in [-π/2, π/2]. Similarly, cos x is restricted to [0, π] where it decreases monotonically from 1 to -1. For tan x, the open interval (-π/2, π/2) gives a bijection onto ℝ. For sec x, cosec x, and cot x, points corresponding to asymptotes (such as x = π/2 for sec x and x = 0 for cosec x) are excluded to preserve continuity on the principal branch.",
+        "steps": [
+          "Step 1: Identify the given numerical argument x and check whether it belongs to the domain of the respective inverse trigonometric function.",
+          "Step 2: Equate the expression to an angle variable θ (e.g., θ = f⁻¹(x)), which implies f(θ) = x.",
+          "Step 3: Recall the principal value branch interval for f⁻¹.",
+          "Step 4: Determine the reference acute angle α such that f(α) = |x|.",
+          "Step 5: Adjust α into the correct quadrant according to the sign of x and the allowed principal range: for sin⁻¹, tan⁻¹, cosec⁻¹, use -α for negative inputs; for cos⁻¹, sec⁻¹, cot⁻¹, use π - α.",
+          "Step 6: Confirm that the resulting angle θ strictly lies inside the principal branch interval and write the conclusion in radians."
+        ],
+        "workedExamples": [
+          {
+            "question": "Find the domain of the function f(x) = sin⁻¹(2x - 5) + cos⁻¹(x/3).",
+            "solution": "For sin⁻¹(2x - 5) to be defined, its argument must satisfy -1 ≤ 2x - 5 ≤ 1. Adding 5 across the inequality yields 4 ≤ 2x ≤ 6, which simplifies to 2 ≤ x ≤ 3. Thus, x ∈ [2, 3]. For cos⁻¹(x/3) to be defined, its argument must satisfy -1 ≤ x/3 ≤ 1, which implies -3 ≤ x ≤ 3. Thus, x ∈ [-3, 3]. The domain of f(x) is the intersection of both intervals: [2, 3] ∩ [-3, 3] = [2, 3]. Hence, the domain of the function is [2, 3]."
+          },
+          {
+            "question": "Evaluate the principal value of cot⁻¹(-√3) + sec⁻¹(-2).",
+            "solution": "Let α = cot⁻¹(-√3). Since cot(π/6) = √3 and the principal branch of cot⁻¹ is (0, π), cot⁻¹(-√3) = π - π/6 = 5π/6. Let β = sec⁻¹(-2). Since sec(π/3) = 2 and the principal branch of sec⁻¹ is [0, π] - {π/2}, sec⁻¹(-2) = π - π/3 = 2π/3. Adding both values gives: 5π/6 + 2π/3 = 5π/6 + 4π/6 = 9π/6 = 3π/2. Therefore, cot⁻¹(-√3) + sec⁻¹(-2) = 3π/2."
+          }
+        ],
+        "commonMistakes": [
+          "Assuming cot⁻¹(-x) = -cot⁻¹x by analogy with tan⁻¹x; the principal range of cot⁻¹ is (0, π), so cot⁻¹(-x) = π - cot⁻¹x.",
+          "Writing sec⁻¹(-2) = -sec⁻¹(2) = -π/3; sec⁻¹ takes values in [0, π] - {π/2}, so negative inputs map to the second quadrant (π - π/3 = 2π/3).",
+          "Confusing the notation sin⁻¹x with (sin x)⁻¹; remember that sin⁻¹x denotes the inverse angle function arcsin x, whereas (sin x)⁻¹ = 1/sin x = cosec x."
+        ],
+        "quickRevision": [
+          "Principal branches: sin⁻¹, cosec⁻¹, tan⁻¹ use variations of [-π/2, π/2].",
+          "Principal branches: cos⁻¹, sec⁻¹, cot⁻¹ use variations of [0, π].",
+          "Domains: sin⁻¹ and cos⁻¹ have [-1, 1]; tan⁻¹ and cot⁻¹ have ℝ; sec⁻¹ and cosec⁻¹ have (-∞, -1] ∪ [1, ∞)."
+        ]
+      }
+    },
+    {
+      "title": "Graphs of Inverse Trigonometric Functions",
+      "explanation": "The graph of an inverse function y = f⁻¹(x) is obtained geometrically by reflecting the graph of y = f(x) across the line y = x. For inverse trigonometric functions, the horizontal axis represents the numerical ratio (x-axis) and the vertical axis represents the angle in radians (y-axis). Because the domain of each inverse function is restricted to the range of the original function and its range is restricted to the principal value branch, each graph is a single bounded, continuous curve or segmented continuous curve. Analyzing these graphs helps visualize boundedness, monotonicity, intercepts, and horizontal asymptotes.",
+      "definitions": [
+        {
+          "term": "Reflection Principle",
+          "meaning": "The geometric property where the graph of y = f⁻¹(x) is the mirror image of the restricted graph y = f(x) across the line y = x."
+        },
+        {
+          "term": "Horizontal Asymptote of an Inverse Function",
+          "meaning": "A horizontal line y = c towards which the curve y = f⁻¹(x) approaches indefinitely as x tends to +∞ or -∞."
+        }
+      ],
+      "formulas": [
+        "Horizontal asymptotes for y = tan⁻¹x: y = π/2 (as x → ∞) and y = -π/2 (as x → -∞)",
+        "Horizontal asymptotes for y = cot⁻¹x: y = 0 (as x → ∞) and y = π (as x → -∞)",
+        "Horizontal asymptote for y = sec⁻¹x: y = π/2",
+        "Horizontal asymptote for y = cosec⁻¹x: y = 0"
+      ],
+      "workedExamples": [
+        {
+          "question": "State the coordinates of the endpoints and inflection point of the graph y = sin⁻¹x, and describe its monotonicity.",
+          "solution": "The graph of y = sin⁻¹x has domain [-1, 1] and range [-π/2, π/2]. Its endpoints are (-1, -π/2) and (1, π/2). It passes through the origin (0, 0), which serves as its point of inflection. Since sin⁻¹x increases continuously as x moves from -1 to 1, the function is strictly increasing throughout its domain."
+        },
+        {
+          "question": "For what values of x is the graph of y = cos⁻¹x above the line y = π/2?",
+          "solution": "We set cos⁻¹x > π/2. From the principal value branch [0, π], cos⁻¹x = π/2 occurs at x = 0. Because cos⁻¹x is a strictly decreasing function on [-1, 1], cos⁻¹x > π/2 corresponds to inputs strictly less than 0. Since the domain is [-1, 1], the required set of values is [-1, 0)."
+        }
+      ],
+      "markingTips": [
+        "When sketching graphs in exam questions, clearly mark the coordinates of boundary endpoints and indicate horizontal asymptotes using dashed lines to secure full marks.",
+        "Do not draw periodic extensions; an inverse trigonometric graph must only be drawn for its principal value branch unless another branch is explicitly asked."
+      ],
+      "elaborate": {
+        "explanation": "Each graph is derived by switching the axes of the corresponding restricted trigonometric curve. For y = sin⁻¹x, the curve is S-shaped, bounded inside the rectangle [-1, 1] × [-π/2, π/2]. It is odd and symmetric about the origin. For y = cos⁻¹x, the curve decreases strictly from (-1, π) to (1, 0), passing through (0, π/2); it is neither even nor odd but point-symmetric about (0, π/2). The graph of y = tan⁻¹x is strictly increasing across all of ℝ, bounded between the horizontal asymptotes y = -π/2 and y = π/2. For cot⁻¹x, the graph decreases strictly from asymptote y = π on the left to asymptote y = 0 on the right. sec⁻¹x and cosec⁻¹x consist of two separate branches separated by the interval (-1, 1) on the x-axis, with sec⁻¹x having asymptote y = π/2 and cosec⁻¹x having asymptote y = 0.",
+        "steps": [
+          "Step 1: Identify the domain of the function to mark the horizontal boundaries on the x-axis.",
+          "Step 2: Identify the range (principal value branch) to mark the lower and upper limits on the vertical y-axis.",
+          "Step 3: Plot crucial anchor points: intercepts with both coordinate axes (where x = 0 and where y = 0) and the boundary endpoints.",
+          "Step 4: Draw horizontal dashed lines for any asymptotes (such as y = ±π/2 for tan⁻¹x or y = 0, π for cot⁻¹x).",
+          "Step 5: Connect anchor points with a smooth curve obeying the function's monotonicity (increasing for sin⁻¹, tan⁻¹, sec⁻¹; decreasing for cos⁻¹, cot⁻¹, cosec⁻¹)."
+        ],
+        "workedExamples": [
+          {
+            "question": "Find the range of the function g(x) = 3cos⁻¹(x/2) - π/4, and describe its behavior using its graph.",
+            "solution": "The basic function is cos⁻¹(u), whose range is [0, π]. Since the scaling inside, x/2, only stretches the domain horizontally to [-2, 2], the range of cos⁻¹(x/2) remains [0, π]. Multiplying by 3 scales the range vertically: 0 ≤ 3cos⁻¹(x/2) ≤ 3π. Subtracting π/4 shifts the entire graph downward: -π/4 ≤ 3cos⁻¹(x/2) - π/4 ≤ 3π - π/4 = 11π/4. Hence, the range is [-π/4, 11π/4]. Graphically, since cos⁻¹ is strictly decreasing, g(x) is also strictly decreasing across its domain [-2, 2]."
+          },
+          {
+            "question": "Determine whether the function f(x) = tan⁻¹x + cot⁻¹x is constant using graphical properties and principal branch values.",
+            "solution": "The function f(x) is defined for all x ∈ ℝ. For any x > 0, let tan⁻¹x = θ where θ ∈ (0, π/2). Then cot θ = 1/x, which means cot⁻¹x = π/2 - θ. Thus, tan⁻¹x + cot⁻¹x = θ + (π/2 - θ) = π/2. For x = 0, tan⁻¹(0) + cot⁻¹(0) = 0 + π/2 = π/2. For x < 0, let x = -t where t > 0. Then tan⁻¹(-t) + cot⁻¹(-t) = -tan⁻¹t + π - cot⁻¹t = π - (tan⁻¹t + cot⁻¹t) = π - π/2 = π/2. Graphically, the curves y = tan⁻¹x and y = cot⁻¹x add up at every vertical coordinate to produce the horizontal line y = π/2 for all real x."
+          }
+        ],
+        "commonMistakes": [
+          "Drawing vertical asymptotes instead of horizontal asymptotes for tan⁻¹x and cot⁻¹x.",
+          "Assuming the graph of y = cos⁻¹x is symmetric across the y-axis; it is not an even function because cos⁻¹(-x) = π - cos⁻¹x ≠ cos⁻¹x.",
+          "Plotting sec⁻¹x or cosec⁻¹x in the gap region -1 < x < 1 where neither function is defined."
+        ],
+        "quickRevision": [
+          "y = sin⁻¹x: strictly increasing, domain [-1, 1], range [-π/2, π/2], passes through (0, 0).",
+          "y = cos⁻¹x: strictly decreasing, domain [-1, 1], range [0, π], y-intercept is (0, π/2).",
+          "y = tan⁻¹x: strictly increasing, domain ℝ, range (-π/2, π/2), asymptotes y = ±π/2.",
+          "y = cot⁻¹x: strictly decreasing, domain ℝ, range (0, π), asymptotes y = 0 and y = π."
+        ]
+      }
+    },
+    {
+      "title": "Properties and Evaluation of Trigonometric Compositions",
+      "explanation": "A central focus of the CBSE syllabus is the correct evaluation of composite functions involving trigonometric and inverse trigonometric operations. The identity f(f⁻¹(x)) = x holds universally across the domain of f⁻¹ because f⁻¹(x) yields an angle whose ratio under f is automatically x. However, the reverse composition f⁻¹(f(θ)) = θ is valid only if the angle θ already belongs to the principal value branch of f⁻¹. If θ lies outside this interval, θ must first be converted using periodicity and quadrant identities into an equivalent angle within the principal branch. Furthermore, the behavior under negative inputs partitions the inverse functions into two distinct families: odd functions like sin⁻¹(-x) = -sin⁻¹x and supplementary-shift functions like cos⁻¹(-x) = π - cos⁻¹x.",
+      "definitions": [
+        {
+          "term": "Self-Inverse Identity",
+          "meaning": "The operational property f(f⁻¹(x)) = x, which is valid for all x in the domain of the inverse function f⁻¹."
+        },
+        {
+          "term": "Branch Reduction",
+          "meaning": "The algebraic process of rewriting an angle θ outside the principal value branch as an equivalent angle inside the branch so that f⁻¹(f(θ)) can be evaluated."
+        }
+      ],
+      "formulas": [
+        "sin⁻¹(sin θ) = θ iff θ ∈ [-π/2, π/2]",
+        "cos⁻¹(cos θ) = θ iff θ ∈ [0, π]",
+        "tan⁻¹(tan θ) = θ iff θ ∈ (-π/2, π/2)",
+        "sin(sin⁻¹x) = x, cos(cos⁻¹x) = x for x ∈ [-1, 1]",
+        "sin⁻¹(-x) = -sin⁻¹x, tan⁻¹(-x) = -tan⁻¹x, cosec⁻¹(-x) = -cosec⁻¹x",
+        "cos⁻¹(-x) = π - cos⁻¹x, sec⁻¹(-x) = π - sec⁻¹x, cot⁻¹(-x) = π - cot⁻¹x",
+        "sin⁻¹x + cos⁻¹x = π/2 for x ∈ [-1, 1]",
+        "tan⁻¹x + cot⁻¹x = π/2 for x ∈ ℝ",
+        "sec⁻¹x + cosec⁻¹x = π/2 for |x| ≥ 1"
+      ],
+      "workedExamples": [
+        {
+          "question": "Evaluate sin⁻¹(sin(3π/5)).",
+          "solution": "The principal branch for sin⁻¹ is [-π/2, π/2]. Here, 3π/5 lies outside [-π/2, π/2] because 3π/5 > π/2. We rewrite sin(3π/5) using the identity sin(π - x) = sin x: sin(3π/5) = sin(π - 2π/5) = sin(2π/5). Now, 2π/5 lies in [-π/2, π/2]. Therefore, sin⁻¹(sin(3π/5)) = sin⁻¹(sin(2π/5)) = 2π/5."
+        },
+        {
+          "question": "Find the value of cos(sec⁻¹(-5/3)).",
+          "solution": "Let θ = sec⁻¹(-5/3). Then sec θ = -5/3. Since cos θ = 1/sec θ for any angle where sec θ is defined, we have cos(sec⁻¹(-5/3)) = cos θ = 1/(-5/3) = -3/5."
+        }
+      ],
+      "markingTips": [
+        "Never write sin⁻¹(sin θ) = θ blindly without verifying whether θ belongs to [-π/2, π/2]; board examiners specifically test angles that fall outside the principal branch.",
+        "Show the intermediate reduction step (e.g., cos(7π/6) = cos(2π - 5π/6) = cos(5π/6)) clearly to secure full method marks."
+      ],
+      "elaborate": {
+        "explanation": "Composite evaluation questions require strict attention to which function is evaluated first. When evaluating f(f⁻¹(x)), the input is a real value in the domain of f⁻¹ and the output is always x; for example, sin(sin⁻¹(0.4)) = 0.4. When evaluating f⁻¹(f(θ)), the result can only equal θ if θ is in the principal value branch. If θ is outside, we use trigonometric identities: for cosine, cos(2π - θ) = cos θ or cos(θ - 2π) = cos θ; for sine, sin(π - θ) = sin θ or sin(θ - 2π) = sin θ; for tangent, tan(θ - π) = tan θ. Additionally, reciprocal relations connect the functions: cosec⁻¹x = sin⁻¹(1/x) for |x| ≥ 1, sec⁻¹x = cos⁻¹(1/x) for |x| ≥ 1, and for cotangent, cot⁻¹x = tan⁻¹(1/x) if x > 0, but cot⁻¹x = π + tan⁻¹(1/x) if x < 0. Finally, the co-function sum identity states that the sum of an inverse function and its co-function equals π/2.",
+        "steps": [
+          "Step 1: Inspect whether the given expression is of the form f⁻¹(f(θ)) or f(g⁻¹(x)).",
+          "Step 2: If it is f⁻¹(f(θ)), check whether θ lies within the principal value branch of f⁻¹.",
+          "Step 3: If θ is not in the principal range, use standard periodic or allied-angle identities (such as θ = π ± α or 2π ± α) to find an angle α ∈ principal range such that f(θ) = f(α).",
+          "Step 4: Conclude that f⁻¹(f(θ)) = f⁻¹(f(α)) = α.",
+          "Step 5: If the expression involves mixed functions like sin(cos⁻¹x), let θ = cos⁻¹x, draw a reference right triangle with adjacent = x and hypotenuse = 1, find opposite = √(1 - x²), and evaluate sin θ.",
+          "Step 6: For negative arguments, apply the appropriate identity: either -f⁻¹(x) or π - f⁻¹(x)."
+        ],
+        "workedExamples": [
+          {
+            "question": "Evaluate cos⁻¹(cos(13π/6)) + tan⁻¹(tan(7π/6)).",
+            "solution": "First, consider cos⁻¹(cos(13π/6)). The angle 13π/6 = 2π + π/6 ∉ [0, π]. Using cos(2π + x) = cos x, we have cos(13π/6) = cos(π/6). Since π/6 ∈ [0, π], cos⁻¹(cos(13π/6)) = π/6. Next, consider tan⁻¹(tan(7π/6)). The angle 7π/6 = π + π/6 ∉ (-π/2, π/2). Using tan(π + x) = tan x, we have tan(7π/6) = tan(π/6). Since π/6 ∈ (-π/2, π/2), tan⁻¹(tan(7π/6)) = π/6. Combining the two results: π/6 + π/6 = 2π/6 = π/3."
+          },
+          {
+            "question": "Find the exact value of tan(2sin⁻¹(4/5)).",
+            "solution": "Let α = sin⁻¹(4/5). Then sin α = 4/5, where α ∈ (0, π/2). In a right triangle with opposite = 4 and hypotenuse = 5, adjacent = √(5² - 4²) = 3. Therefore, tan α = 4/3. We need to evaluate tan(2α). Using the double-angle identity for tangent: tan(2α) = (2tan α) / (1 - tan²α). Substituting tan α = 4/3 gives: tan(2α) = (2 × (4/3)) / (1 - (4/3)²) = (8/3) / (1 - 16/9) = (8/3) / (-7/9) = (8/3) × (-9/7) = -24/7."
+          }
+        ],
+        "commonMistakes": [
+          "Simplifying cos⁻¹(cos(7π/6)) directly to 7π/6; the range of cos⁻¹ is [0, π], so one must rewrite cos(7π/6) as cos(2π - 5π/6) = cos(5π/6) to get 5π/6.",
+          "Assuming cot⁻¹(x) = tan⁻¹(1/x) for all x; when x < 0, cot⁻¹x is in (π/2, π) while tan⁻¹(1/x) is in (-π/2, 0), so cot⁻¹x = π + tan⁻¹(1/x).",
+          "Forgetting that sin(cos⁻¹x) = √(1 - x²) must always be non-negative because cos⁻¹x produces an angle in [0, π], where sine is non-negative."
+        ],
+        "quickRevision": [
+          "f⁻¹(f(θ)) = θ ONLY when θ is in the principal value branch.",
+          "sin⁻¹(sin θ): shift using π - θ or θ - 2π into [-π/2, π/2].",
+          "cos⁻¹(cos θ): shift using 2π - θ into [0, π].",
+          "tan⁻¹(tan θ): shift using θ - π or θ + π into (-π/2, π/2).",
+          "Complementary sum identities: sin⁻¹x + cos⁻¹x = π/2, tan⁻¹x + cot⁻¹x = π/2, sec⁻¹x + cosec⁻¹x = π/2."
+        ]
+      }
+    }
+  ]
+}

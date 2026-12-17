@@ -1,0 +1,306 @@
+{
+  "version": 1,
+  "subjectId": "12-math",
+  "chapter": "Ch 9: Differential Equations",
+  "language": "english",
+  "summary": "This chapter covers the fundamental concepts of ordinary differential equations, focusing on determining their order and degree, and distinguishing between general and particular solutions. It details analytical techniques for solving first-order, first-degree differential equations using separation of variables, homogeneous differential equation substitutions, and integrating factors for linear differential equations.",
+  "topics": [
+    {
+      "title": "Basic Concepts: Order and Degree of Differential Equations",
+      "explanation": "A differential equation is an equation involving an independent variable, a dependent variable, and one or more derivatives of the dependent variable with respect to the independent variable. The order of a differential equation is the order of the highest-order derivative appearing in the equation. The degree of a differential equation is the power of the highest-order derivative, provided the differential equation is expressible as a polynomial equation in derivatives.",
+      "definitions": [
+        {
+          "term": "Differential Equation",
+          "meaning": "An equation that involves independent variables, dependent variables, and derivatives of the dependent variable."
+        },
+        {
+          "term": "Order of a Differential Equation",
+          "meaning": "The order of the highest-order derivative present in the given differential equation."
+        },
+        {
+          "term": "Degree of a Differential Equation",
+          "meaning": "The highest exponent of the highest-order derivative occurring in the equation, after making the equation free from radicals and fractions as far as derivatives are concerned."
+        }
+      ],
+      "formulas": [
+        "F(x, y, y', y'', ..., y⁽ⁿ⁾) = 0"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the order and degree (if defined) of the differential equation: (d²y/dx²)³ + x(dy/dx)⁴ + sin(dy/dx) = 0.",
+          "solution": "Step 1: Identify the highest order derivative occurring in the equation. The highest derivative is d²y/dx², so the order is 2. Step 2: Check if the differential equation is a polynomial in its derivatives. Because of the transcendental term sin(dy/dx), the equation cannot be expressed as a polynomial in its derivatives. Hence, the degree is not defined."
+        },
+        {
+          "question": "Determine the order and degree of the differential equation: [1 + (dy/dx)²]^(3/2) = 4(d²y/dx²).",
+          "solution": "Step 1: Eliminate fractional powers involving derivatives by squaring both sides: [1 + (dy/dx)²]³ = 16(d²y/dx²)². Step 2: Identify the highest-order derivative, which is d²y/dx². Thus, the order is 2. Step 3: Identify the power of this highest-order derivative. The exponent on d²y/dx² is 2. Therefore, the degree is 2."
+        }
+      ],
+      "markingTips": [
+        "Always clear fractional and radical powers on derivatives before writing down the degree.",
+        "Remember that degree is only undefined when derivatives are trapped inside functions like sin(y'), cos(y'), e^(y'), or ln(y'). Non-linear terms of x or y (such as sin x or eʸ) do not affect the degree."
+      ],
+      "elaborate": {
+        "explanation": "The order of every differential equation is a positive integer that always exists. In contrast, the degree is defined only when the differential equation can be written as a polynomial in terms of its derivatives. When terms such as sin(dy/dx), cos(d²y/dx²), e^(dy/dx), or ln(dy/dx) are present and cannot be eliminated algebraically, the equation ceases to be a polynomial in derivatives, making the degree not defined.",
+        "steps": [
+          "Locate all the derivative terms appearing in the given equation.",
+          "Identify the highest derivative present to determine the order.",
+          "Eliminate fractional powers and fractional terms involving derivatives by suitable algebraic operations (such as squaring or cross-multiplying).",
+          "Check whether the resulting equation can be written strictly as a polynomial in the derivatives.",
+          "If yes, read off the exponent of the highest-order derivative as the degree; if no, state that the degree is not defined."
+        ],
+        "workedExamples": [
+          {
+            "question": "Find the sum of the order and degree of the differential equation: d/dx[(dy/dx)³] = 0.",
+            "solution": "Step 1: Carry out the differentiation with respect to x using the chain rule: 3(dy/dx)² · (d²y/dx²) = 0. Step 2: The highest-order derivative present is d²y/dx², so the order is 2. Step 3: The equation is a polynomial in its derivatives, and the power of d²y/dx² is 1, so the degree is 1. Step 4: Sum of order and degree = 2 + 1 = 3."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing the power of a lower-order derivative (e.g., (dy/dx)⁴) with the degree of the equation.",
+          "Stating degree is undefined when x or y is inside a trigonometric or exponential function instead of a derivative."
+        ],
+        "quickRevision": [
+          "Order = highest derivative order.",
+          "Degree = power of highest derivative when the equation is a polynomial in derivatives.",
+          "Order is always defined; degree may be not defined."
+        ]
+      }
+    },
+    {
+      "title": "General and Particular Solutions of Differential Equations",
+      "explanation": "A solution of a differential equation is a relation between the variables that satisfies the equation identically. A general solution is an integral curve family containing a number of arbitrary constants exactly equal to the order of the differential equation. A particular solution is obtained by assigning specific values to these arbitrary constants based on given initial or boundary conditions.",
+      "definitions": [
+        {
+          "term": "General Solution",
+          "meaning": "A solution of a differential equation that contains as many arbitrary constants as the order of the equation."
+        },
+        {
+          "term": "Particular Solution",
+          "meaning": "A solution obtained from the general solution by giving specific numerical values to the arbitrary constants."
+        },
+        {
+          "term": "Initial Value Problem",
+          "meaning": "A differential equation together with specified values of the unknown function and its derivatives at a single point."
+        }
+      ],
+      "formulas": [
+        "Number of arbitrary constants in general solution of order n = n",
+        "Number of arbitrary constants in particular solution of order n = 0"
+      ],
+      "workedExamples": [
+        {
+          "question": "Verify that y = A cos(3x) + B sin(3x) is a general solution of the differential equation d²y/dx² + 9y = 0.",
+          "solution": "Step 1: Compute the first derivative: dy/dx = -3A sin(3x) + 3B cos(3x). Step 2: Compute the second derivative: d²y/dx² = -9A cos(3x) - 9B sin(3x) = -9[A cos(3x) + B sin(3x)] = -9y. Step 3: Substitute into the differential equation: d²y/dx² + 9y = -9y + 9y = 0. Step 4: Since the order is 2 and the solution contains 2 essential arbitrary constants (A and B), y is the general solution."
+        },
+        {
+          "question": "How many arbitrary constants are present in the particular solution of a differential equation of order 4?",
+          "solution": "By definition, a particular solution is obtained by assigning specific numerical values to all arbitrary constants. Therefore, the number of arbitrary constants in any particular solution is 0, regardless of the order of the differential equation."
+        }
+      ],
+      "markingTips": [
+        "In 1-mark objective questions, double check whether the question asks for 'general solution' (n constants) or 'particular solution' (0 constants).",
+        "When verifying a solution, clearly write down LHS and RHS substitution steps to secure full methodology marks."
+      ],
+      "elaborate": {
+        "explanation": "Geometrically, the general solution of an n-th order differential equation represents an n-parameter family of curves. When boundary or initial conditions are applied (e.g., y(x₀) = y₀), fixed values are assigned to the constants, identifying one unique member of that family, which is the particular solution.",
+        "steps": [
+          "Differentiate the given function repeatedly up to the order of the target differential equation.",
+          "Substitute the function and its computed derivatives into the left-hand side of the differential equation.",
+          "Simplify algebraically or trigonometrically to show that LHS = RHS.",
+          "To find a particular solution, substitute the given initial values (x, y) into the general solution to form equations for the arbitrary constants.",
+          "Solve for the arbitrary constants and substitute them back into the general solution."
+        ],
+        "workedExamples": [
+          {
+            "question": "Verify that y = C e²ˣ + 3x is a solution of dy/dx - 2y = 3 - 6x, and find the particular solution satisfying y(0) = 5.",
+            "solution": "Step 1: Compute dy/dx = 2C e²ˣ + 3. Step 2: Substitute into LHS: dy/dx - 2y = (2C e²ˣ + 3) - 2(C e²ˣ + 3x) = 2C e²ˣ + 3 - 2C e²ˣ - 6x = 3 - 6x = RHS. Verified. Step 3: Apply the condition y(0) = 5: 5 = C e⁰ + 3(0) ⇒ C = 5. Step 4: The particular solution is y = 5e²ˣ + 3x."
+          }
+        ],
+        "commonMistakes": [
+          "Writing that a particular solution of an order n equation has n constants.",
+          "Forgetting to verify the identity identically for all x in the domain."
+        ],
+        "quickRevision": [
+          "Order n general solution has n independent arbitrary constants.",
+          "Particular solution has zero arbitrary constants.",
+          "Verification requires showing LHS = RHS identically."
+        ]
+      }
+    },
+    {
+      "title": "Method of Separation of Variables",
+      "explanation": "A first-order, first-degree differential equation is said to be of the variable separable type if it can be written so that all terms in y and the differential dy are on one side, and all terms in x and the differential dx are on the other. Integrating both sides independently yields the general solution.",
+      "definitions": [
+        {
+          "term": "Separation of Variables",
+          "meaning": "The process of rewriting a differential equation such that each differential is associated only with functions of its own variable."
+        },
+        {
+          "term": "Constant of Integration",
+          "meaning": "An arbitrary constant added to the expression after finding indefinite integrals of both separated sides."
+        }
+      ],
+      "formulas": [
+        "dy/dx = f(x) · g(y) ⇒ (1/g(y)) dy = f(x) dx",
+        "∫ (1/g(y)) dy = ∫ f(x) dx + C"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the general solution of the differential equation: dy/dx = (1 + y²)/(1 + x²).",
+          "solution": "Step 1: Separate the variables: dy/(1 + y²) = dx/(1 + x²). Step 2: Integrate both sides: ∫ dy/(1 + y²) = ∫ dx/(1 + x²). Step 3: Evaluate the integrals: tan⁻¹(y) = tan⁻¹(x) + C."
+        },
+        {
+          "question": "Find the particular solution of dy/dx = -4xy² given that y = 1 when x = 0.",
+          "solution": "Step 1: Separate variables: dy/y² = -4x dx. Step 2: Integrate both sides: ∫ y⁻² dy = -4 ∫ x dx ⇒ -1/y = -2x² + C. Step 3: Rearrange: 1/y = 2x² - C (let k = -C, so 1/y = 2x² + k). Step 4: Substitute x = 0, y = 1: 1/1 = 0 + k ⇒ k = 1. Step 5: Substitute k = 1: 1/y = 2x² + 1 ⇒ y = 1/(2x² + 1)."
+        }
+      ],
+      "markingTips": [
+        "Ensure dy and dx always appear in the numerator of their respective sides before integrating.",
+        "Never forget to add the arbitrary constant '+ C' immediately upon performing the integration step."
+      ],
+      "elaborate": {
+        "explanation": "When an equation dy/dx = f(x, y) can be algebraically factored into a product or quotient of a pure x-function and a pure y-function, separation of variables is the simplest method. Sometimes equations of the form dy/dx = f(ax + by + c) can also be transformed into variable separable form by introducing the substitution u = ax + by + c.",
+        "steps": [
+          "Factor the expression to check if dy/dx = g(x) · h(y).",
+          "Multiply or divide to group all terms containing y with dy, and all terms containing x with dx: (1/h(y)) dy = g(x) dx.",
+          "Apply the integral sign to both sides: ∫ [1/h(y)] dy = ∫ g(x) dx.",
+          "Evaluate both integrals using standard integration formulas and add an arbitrary constant C.",
+          "If initial conditions are provided, solve for C and write down the particular solution."
+        ],
+        "workedExamples": [
+          {
+            "question": "Solve the initial value problem: (x + 2)(dy/dx) = 4x²y, given y(-1) = 1.",
+            "solution": "Step 1: Separate the variables: dy/y = [4x²/(x + 2)] dx. Step 2: Perform polynomial division on the right side: 4x²/(x + 2) = 4x - 8 + 16/(x + 2). Step 3: Integrate both sides: ∫ (1/y) dy = ∫ (4x - 8 + 16/(x + 2)) dx. Step 4: ln|y| = 2x² - 8x + 16 ln|x + 2| + C. Step 5: Apply x = -1, y = 1: ln|1| = 2(-1)² - 8(-1) + 16 ln|1| + C ⇒ 0 = 2 + 8 + 0 + C ⇒ C = -10. Step 6: Hence, ln|y| = 2x² - 8x + 16 ln|x + 2| - 10."
+          }
+        ],
+        "commonMistakes": [
+          "Writing (1/y) dy as ln(y) without absolute value signs where variables can be negative.",
+          "Integrating terms before fully separating the variables."
+        ],
+        "quickRevision": [
+          "Format: h(y) dy = g(x) dx.",
+          "Integrate both sides independently.",
+          "Add the integration constant on one side only."
+        ]
+      }
+    },
+    {
+      "title": "Homogeneous Differential Equations",
+      "explanation": "A differential equation of the form dy/dx = F(x, y) is called homogeneous if F(x, y) is a homogeneous function of degree zero, meaning F(λx, λy) = λ⁰ F(x, y) = F(x, y). Such an equation can always be written as dy/dx = g(y/x) and is solved by the substitution y = vx. If the equation is given as dx/dy = h(x/y), it is solved using the substitution x = vy.",
+      "definitions": [
+        {
+          "term": "Homogeneous Function",
+          "meaning": "A function f(x, y) is homogeneous of degree n if f(λx, λy) = λⁿ f(x, y) for any non-zero real number λ."
+        },
+        {
+          "term": "Homogeneous Differential Equation",
+          "meaning": "A first order differential equation dy/dx = f(x, y) where f(x, y) is a homogeneous function of degree zero."
+        }
+      ],
+      "formulas": [
+        "f(λx, λy) = λⁿ f(x, y) (Degree n function)",
+        "dy/dx = g(y/x) ⇒ substitute y = vx, dy/dx = v + x(dv/dx)",
+        "dx/dy = h(x/y) ⇒ substitute x = vy, dx/dy = v + y(dv/dy)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Show that the differential equation (x² + y²) dx - 2xy dy = 0 is homogeneous and find its general solution.",
+          "solution": "Step 1: Rewrite as dy/dx = (x² + y²)/(2xy). Step 2: Let F(x, y) = (x² + y²)/(2xy). Then F(λx, λy) = [(λx)² + (λy)²] / [2(λx)(λy)] = λ²(x² + y²) / [λ²(2xy)] = λ⁰ F(x, y). Thus, it is a homogeneous differential equation of degree 0. Step 3: Substitute y = vx, so dy/dx = v + x(dv/dx). Step 4: v + x(dv/dx) = (x² + v²x²)/(2x²v) = (1 + v²)/(2v). Step 5: x(dv/dx) = (1 + v²)/(2v) - v = (1 - v²)/(2v). Step 6: Separate variables: [2v/(1 - v²)] dv = dx/x. Step 7: Integrate: -ln|1 - v²| = ln|x| + ln|C| ⇒ ln|x(1 - v²)| = -ln|C| = ln|C₁|. Step 8: x[1 - (y²/x²)] = C₁ ⇒ x - y²/x = C₁ ⇒ x² - y² = C₁x."
+        }
+      ],
+      "markingTips": [
+        "CBSE marking schemes dedicate 1 full mark for testing homogeneity using F(λx, λy) = λ⁰ F(x, y). Do not skip this step.",
+        "Always express the final answer in terms of original variables x and y by substituting back v = y/x or v = x/y."
+      ],
+      "elaborate": {
+        "explanation": "Homogeneous differential equations often emerge from geometric problems. When an equation involves functions of (x/y), such as in [1 + e^(x/y)] dx + e^(x/y)(1 - x/y) dy = 0, it is algebraically much simpler to express the equation as dx/dy = h(x/y) and substitute x = vy rather than y = vx.",
+        "steps": [
+          "Express the differential equation as dy/dx = F(x, y) or dx/dy = G(x, y).",
+          "Test homogeneity by showing F(λx, λy) = λ⁰ F(x, y).",
+          "If in the form dy/dx = g(y/x), put y = vx and differentiate: dy/dx = v + x(dv/dx).",
+          "If in the form dx/dy = h(x/y), put x = vy and differentiate: dx/dy = v + y(dv/dy).",
+          "Substitute into the equation and simplify to isolate terms of v and the independent variable.",
+          "Separate variables and integrate both sides.",
+          "Replace v with y/x (or x/y) and simplify to obtain the final relation."
+        ],
+        "workedExamples": [
+          {
+            "question": "Solve the differential equation: x(dy/dx) = y[ln(y) - ln(x) + 1].",
+            "solution": "Step 1: Express as dy/dx = (y/x)[ln(y/x) + 1]. This is homogeneous since RHS depends only on (y/x). Step 2: Substitute y = vx, dy/dx = v + x(dv/dx). Step 3: v + x(dv/dx) = v[ln(v) + 1] = v ln(v) + v. Step 4: Subtract v from both sides: x(dv/dx) = v ln(v). Step 5: Separate variables: dv/[v ln(v)] = dx/x. Step 6: Integrate: ∫ dv/[v ln(v)] = ∫ dx/x. Let t = ln(v), dt = (1/v) dv. Then ∫ dt/t = ln|t| = ln|ln(v)|. Step 7: ln|ln(v)| = ln|x| + ln|C| = ln|Cx| ⇒ ln(v) = Cx. Step 8: Replace v with y/x: ln(y/x) = Cx ⇒ y/x = e^(Cx) ⇒ y = x e^(Cx)."
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting the product rule when differentiating y = vx, writing dy/dx = x(dv/dx) instead of v + x(dv/dx).",
+          "Attempting to use y = vx when the equation is given with terms like e^(x/y), which requires x = vy."
+        ],
+        "quickRevision": [
+          "Homogeneity test: F(λx, λy) = λ⁰ F(x, y).",
+          "dy/dx form → use y = vx and dy/dx = v + x(dv/dx).",
+          "dx/dy form → use x = vy and dx/dy = v + y(dv/dy)."
+        ]
+      }
+    },
+    {
+      "title": "Linear Differential Equations",
+      "explanation": "A first-order differential equation is linear if the dependent variable and its derivative appear only in the first degree and are not multiplied together. The standard form with dependent variable y is dy/dx + Py = Q, where P and Q are constants or functions of x only. The alternative standard form with dependent variable x is dx/dy + P₁x = Q₁, where P₁ and Q₁ are constants or functions of y only. Both forms are solved using an integrating factor.",
+      "definitions": [
+        {
+          "term": "Linear Differential Equation",
+          "meaning": "An equation in which the dependent variable and its derivative occur only in the first power and are not multiplied together."
+        },
+        {
+          "term": "Integrating Factor (I.F.)",
+          "meaning": "A factor that, when multiplied with a linear differential equation, turns the left side into the exact derivative of the product of the dependent variable and this factor."
+        }
+      ],
+      "formulas": [
+        "Standard Form 1: dy/dx + Py = Q (P, Q are functions of x)",
+        "Integrating Factor 1: I.F. = e^(∫ P dx)",
+        "General Solution 1: y · (I.F.) = ∫ [Q · (I.F.)] dx + C",
+        "Standard Form 2: dx/dy + P₁x = Q₁ (P₁, Q₁ are functions of y)",
+        "Integrating Factor 2: I.F. = e^(∫ P₁ dy)",
+        "General Solution 2: x · (I.F.) = ∫ [Q₁ · (I.F.)] dy + C"
+      ],
+      "workedExamples": [
+        {
+          "question": "Solve the differential equation: dy/dx + 3y = e⁻²ˣ.",
+          "solution": "Step 1: The equation is in standard form dy/dx + Py = Q with P = 3 and Q = e⁻²ˣ. Step 2: Compute the Integrating Factor: I.F. = e^(∫ 3 dx) = e³ˣ. Step 3: Write the general solution: y · (I.F.) = ∫ [Q · (I.F.)] dx + C. Step 4: y · e³ˣ = ∫ (e⁻²ˣ · e³ˣ) dx + C = ∫ eˣ dx + C = eˣ + C. Step 5: Solve for y: y = e⁻²ˣ + C e⁻³ˣ."
+        },
+        {
+          "question": "Find the general solution of: x(dy/dx) + 2y = x³ (x > 0).",
+          "solution": "Step 1: Divide by x to write in standard form: dy/dx + (2/x)y = x². Step 2: Identify P = 2/x and Q = x². Step 3: Find I.F. = e^(∫ (2/x) dx) = e^(2 ln(x)) = e^(ln(x²)) = x². Step 4: Multiply by I.F. and integrate: y · x² = ∫ (x² · x²) dx + C = ∫ x⁴ dx + C = x⁵/5 + C. Step 5: Hence, y = x³/5 + C x⁻²."
+        }
+      ],
+      "markingTips": [
+        "Ensure the coefficient of dy/dx or dx/dy is 1 before reading off P and Q.",
+        "Use the logarithm identity e^(k ln x) = e^(ln xᵏ) = xᵏ correctly when simplifying the Integrating Factor."
+      ],
+      "elaborate": {
+        "explanation": "The integrating factor technique works because d/dx [y · e^(∫ P dx)] = (dy/dx) e^(∫ P dx) + y · P e^(∫ P dx) = e^(∫ P dx) [dy/dx + Py]. Multiplying the standard form by I.F. makes the left side an exact derivative, allowing direct integration. For equations where y appears to higher powers or inside radicals, examine if the equation is linear in x by computing dx/dy.",
+        "steps": [
+          "Convert the given equation into standard linear form: dy/dx + Py = Q or dx/dy + P₁x = Q₁.",
+          "Identify P and Q (or P₁ and Q₁).",
+          "Compute the integral ∫ P dx (or ∫ P₁ dy).",
+          "Determine the Integrating Factor: I.F. = e^(∫ P dx). Simplify using e^(ln f(x)) = f(x).",
+          "Apply the general solution formula: y · (I.F.) = ∫ [Q · (I.F.)] dx + C.",
+          "Evaluate the resulting integral on the right-hand side and simplify."
+        ],
+        "workedExamples": [
+          {
+            "question": "Solve the differential equation: (1 + y²) dx + (x - e^(tan⁻¹ y)) dy = 0.",
+            "solution": "Step 1: Notice that y has degree 2, while x is linear. Rearrange to find dx/dy: (1 + y²)(dx/dy) + x = e^(tan⁻¹ y) ⇒ dx/dy + [1/(1 + y²)]x = e^(tan⁻¹ y)/(1 + y²). Step 2: This is linear of the form dx/dy + P₁x = Q₁, with P₁ = 1/(1 + y²) and Q₁ = e^(tan⁻¹ y)/(1 + y²). Step 3: I.F. = e^(∫ 1/(1 + y²) dy) = e^(tan⁻¹ y). Step 4: Write the general solution: x · (I.F.) = ∫ [Q₁ · (I.F.)] dy + C ⇒ x · e^(tan⁻¹ y) = ∫ [e^(tan⁻¹ y)/(1 + y²)] · e^(tan⁻¹ y) dy + C. Step 5: Let u = tan⁻¹ y, then du = dy/(1 + y²). The integral becomes ∫ e²ᵘ du = (1/2)e²ᵘ = (1/2)e^(2 tan⁻¹ y). Step 6: Therefore, x · e^(tan⁻¹ y) = (1/2)e^(2 tan⁻¹ y) + C ⇒ x = (1/2)e^(tan⁻¹ y) + C e^(-tan⁻¹ y)."
+          }
+        ],
+        "commonMistakes": [
+          "Identifying P without dividing by the coefficient of dy/dx first.",
+          "Simplifying e^(-ln x) to -x instead of x⁻¹ = 1/x.",
+          "Forgetting to integrate Q · I.F. with respect to the correct variable (dx for Type 1, dy for Type 2)."
+        ],
+        "quickRevision": [
+          "Type 1: dy/dx + Py = Q → I.F. = e^(∫ P dx) → y(I.F.) = ∫ Q(I.F.) dx + C.",
+          "Type 2: dx/dy + P₁x = Q₁ → I.F. = e^(∫ P₁ dy) → x(I.F.) = ∫ Q₁(I.F.) dy + C.",
+          "Key identity: e^(ln f(x)) = f(x)."
+        ]
+      }
+    }
+  ]
+}

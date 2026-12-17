@@ -1,0 +1,349 @@
+{
+  "version": 1,
+  "subjectId": "12-math",
+  "chapter": "Ch 7: Integrals",
+  "language": "english",
+  "summary": "Chapter 7 covers indefinite and definite integrals as anti-derivatives and areas under curves respectively. It presents essential techniques including substitution, partial fractions, and integration by parts, alongside standard integral forms. The chapter concludes with the Fundamental Theorem of Calculus and operational properties of definite integrals to solve complex evaluation problems.",
+  "topics": [
+    {
+      "title": "Integration as the Inverse Process of Differentiation",
+      "explanation": "Integration is the inverse operation of differentiation. While differentiation finds the rate of change of a function, integration finds the original function when its derivative is known. Because the derivative of any constant is zero, evaluating an indefinite integral yields an entire family of parallel curves that differ only by an arbitrary constant C.",
+      "definitions": [
+        {
+          "term": "Anti-derivative (Primitive)",
+          "meaning": "A differentiable function F(x) such that its derivative equals the given function f(x), expressed as d/dx [F(x)] = f(x)."
+        },
+        {
+          "term": "Constant of Integration",
+          "meaning": "An arbitrary real number C added to an anti-derivative to represent every member of the family of curves having the same derivative."
+        },
+        {
+          "term": "Integrand",
+          "meaning": "The function f(x) that is being integrated in the mathematical expression ∫ f(x) dx."
+        }
+      ],
+      "formulas": [
+        "∫ xⁿ dx = (xⁿ⁺¹)/(n + 1) + C, where n ≠ -1",
+        "∫ (1/x) dx = ln|x| + C",
+        "∫ eˣ dx = eˣ + C",
+        "∫ aˣ dx = (aˣ / ln a) + C, where a > 0, a ≠ 1",
+        "∫ sin x dx = -cos x + C",
+        "∫ cos x dx = sin x + C",
+        "∫ sec² x dx = tan x + C",
+        "∫ cosec² x dx = -cot x + C",
+        "∫ sec x tan x dx = sec x + C",
+        "∫ cosec x cot x dx = -cosec x + C"
+      ],
+      "workedExamples": [
+        {
+          "question": "Evaluate the indefinite integral: ∫ (5x⁴ - 3x² + 2/x - 4eˣ) dx.",
+          "solution": "Apply the linearity rule of integration to separate each term: ∫ (5x⁴ - 3x² + 2/x - 4eˣ) dx = 5∫ x⁴ dx - 3∫ x² dx + 2∫ (1/x) dx - 4∫ eˣ dx. Integrate each term using standard formulas: 5(x⁵/5) - 3(x³/3) + 2 ln|x| - 4eˣ + C. Simplify coefficients: x⁵ - x³ + 2 ln|x| - 4eˣ + C."
+        }
+      ],
+      "markingTips": [
+        "Always append the arbitrary constant of integration '+ C' for indefinite integrals; omitting it incurs a penalty of ½ mark.",
+        "Write logarithmic arguments inside modulus bars, i.e., ln|x|, to ensure proper domain definition."
+      ],
+      "elaborate": {
+        "explanation": "Geometrically, the indefinite integral ∫ f(x) dx represents a family of curves obtained by shifting any one curve parallel to itself along the y-axis. At every point on these curves having the same x-coordinate x₀, the tangents are parallel and share the exact same slope f(x₀).",
+        "steps": [
+          "Step 1: Simplify algebraic expressions by carrying out division or expanding products.",
+          "Step 2: Apply linearity properties: ∫ [k₁ f(x) ± k₂ g(x)] dx = k₁ ∫ f(x) dx ± k₂ ∫ g(x) dx.",
+          "Step 3: Integrate each individual term using standard anti-derivative rules.",
+          "Step 4: Combine all individual constants into a single constant of integration C."
+        ],
+        "workedExamples": [
+          {
+            "question": "Find the anti-derivative: ∫ ((x³ - 1)/x²) dx.",
+            "solution": "Divide each term in the numerator by the denominator: (x³ - 1)/x² = x - x⁻². Rewrite the integral: ∫ (x - x⁻²) dx = ∫ x dx - ∫ x⁻² dx. Apply the power rule: = (x²/2) - (x⁻¹/(-1)) + C = x²/2 + 1/x + C."
+          }
+        ],
+        "commonMistakes": [
+          "Using the power rule on 1/x to obtain x⁰/0 instead of the logarithmic form ln|x|.",
+          "Confusing differentiation rules with integration rules for trigonometric signs, such as writing ∫ cos x dx = -sin x + C instead of +sin x + C."
+        ],
+        "quickRevision": [
+          "Integration is the anti-derivative process: d/dx [F(x)] = f(x) ⇔ ∫ f(x) dx = F(x) + C.",
+          "Linearity rule: constants factor out, and integrals split across additions and subtractions."
+        ]
+      }
+    },
+    {
+      "title": "Integration by Substitution and Using Trigonometric Identities",
+      "explanation": "When an integrand cannot be integrated directly, changing the variable of integration transforms it into a standard elementary form. This technique, called the method of substitution, uses the chain rule in reverse. Similarly, trigonometric identities allow products and higher powers of trigonometric functions to be rewritten as linear combinations of sines and cosines.",
+      "definitions": [
+        {
+          "term": "Method of Substitution",
+          "meaning": "A technique of evaluating integrals by substituting a new variable t = g(x) such that dt = g'(x) dx, converting the integral into an easier standard form."
+        }
+      ],
+      "formulas": [
+        "∫ f(g(x)) g'(x) dx = ∫ f(t) dt, where t = g(x)",
+        "∫ tan x dx = ln|sec x| + C = -ln|cos x| + C",
+        "∫ cot x dx = ln|sin x| + C",
+        "∫ sec x dx = ln|sec x + tan x| + C",
+        "∫ cosec x dx = ln|cosec x - cot x| + C",
+        "sin² x = (1 - cos 2x)/2",
+        "cos² x = (1 + cos 2x)/2"
+      ],
+      "workedExamples": [
+        {
+          "question": "Evaluate the integral: ∫ 3x² cos(x³ + 4) dx.",
+          "solution": "Notice that 3x² is the derivative of the inside term x³ + 4. Let t = x³ + 4. Differentiating with respect to x gives dt = 3x² dx. Substitute t and dt into the original integral: ∫ cos(t) dt = sin(t) + C. Substitute the original expression for t back into the answer: sin(x³ + 4) + C."
+        }
+      ],
+      "markingTips": [
+        "Clearly declare the substitution t = g(x) and its differential dt = g'(x) dx; skipping this step loses method marks.",
+        "Remember to substitute the original variable back into the final answer for indefinite integrals."
+      ],
+      "elaborate": {
+        "explanation": "Substitution is applicable when an integrand contains a function together with its derivative as a multiplicative factor: ∫ [f(x)]ⁿ f'(x) dx or ∫ [f'(x)/f(x)] dx. Trigonometric products like sin(ax)cos(bx) are evaluated by transforming products to sums using standard identities such as 2 sin A cos B = sin(A + B) + sin(A - B).",
+        "steps": [
+          "Step 1: Identify a function g(x) whose derivative g'(x) appears in the integrand.",
+          "Step 2: Set t = g(x) and find dt = g'(x) dx.",
+          "Step 3: Express the entire integral in terms of t and dt, ensuring no terms in x remain.",
+          "Step 4: Integrate the simplified function of t using standard formulas.",
+          "Step 5: Replace t with g(x) to state the final solution in terms of x and add + C."
+        ],
+        "workedExamples": [
+          {
+            "question": "Evaluate: ∫ sin³ x dx.",
+            "solution": "Decompose sin³ x as sin² x · sin x = (1 - cos² x) sin x. The integral is ∫ (1 - cos² x) sin x dx. Let t = cos x, then dt = -sin x dx, which implies sin x dx = -dt. Substitute into the integral: ∫ (1 - t²)(-dt) = ∫ (t² - 1) dt = t³/3 - t + C. Replace t with cos x: (cos³ x)/3 - cos x + C."
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting to replace dx with dt/g'(x), resulting in mixed variables x and t in the integrand.",
+          "Dropping the negative sign when substituting for differentials, such as when differentiating cos x to -sin x."
+        ],
+        "quickRevision": [
+          "If the numerator is the derivative of the denominator, ∫ [f'(x) / f(x)] dx = ln|f(x)| + C.",
+          "If the integrand has the form [f(x)]ⁿ f'(x), the integral is [f(x)]ⁿ⁺¹ / (n + 1) + C (for n ≠ -1)."
+        ]
+      }
+    },
+    {
+      "title": "Integrals of Some Particular Functions",
+      "explanation": "Integrals involving quadratic expressions in the denominator can be solved by applying a standard set of formulas. When the quadratic expression contains a linear term, the technique of completing the square is employed to transform the expression into one of the standard forms involving sums or differences of two squares.",
+      "definitions": [
+        {
+          "term": "Completing the Square",
+          "meaning": "An algebraic manipulation that rewrites a quadratic polynomial ax² + bx + c in the form a[(x + b/(2a))² ± k²]."
+        }
+      ],
+      "formulas": [
+        "∫ dx / (x² - a²) = (1/(2a)) ln|(x - a)/(x + a)| + C",
+        "∫ dx / (a² - x²) = (1/(2a)) ln|(a + x)/(a - x)| + C",
+        "∫ dx / (x² + a²) = (1/a) tan⁻¹(x/a) + C",
+        "∫ dx / √(a² - x²) = sin⁻¹(x/a) + C",
+        "∫ dx / √(x² - a²) = ln|x + √(x² - a²)| + C",
+        "∫ dx / √(x² + a²) = ln|x + √(x² + a²)| + C"
+      ],
+      "workedExamples": [
+        {
+          "question": "Evaluate: ∫ dx / (x² - 6x + 13).",
+          "solution": "Complete the square for the denominator: x² - 6x + 13 = (x - 3)² - 9 + 13 = (x - 3)² + 4 = (x - 3)² + 2². The integral becomes ∫ dx / ((x - 3)² + 2²). Use the standard formula ∫ dx / (u² + a²) = (1/a) tan⁻¹(u/a) + C with u = x - 3 and a = 2: = (1/2) tan⁻¹((x - 3)/2) + C."
+        }
+      ],
+      "markingTips": [
+        "Always show the step where completing the square is carried out; this step holds an explicit ½ or 1 mark in CBSE marking schemes.",
+        "Do not put a 1/a factor outside sin⁻¹(x/a); 1/a appears only in the formula for tan⁻¹(x/a) and the logarithmic forms."
+      ],
+      "elaborate": {
+        "explanation": "For integrands with a linear numerator and quadratic denominator, such as (px + q)/(ax² + bx + c) or (px + q)/√(ax² + bx + c), express the numerator as A · d/dx(ax² + bx + c) + B. This decomposes the problem into two sub-integrals: one solvable by direct derivative substitution and the second by completing the square.",
+        "steps": [
+          "Step 1: Write px + q = A(2ax + b) + B.",
+          "Step 2: Equate coefficients of x and constant terms to find values for A and B.",
+          "Step 3: Split the integral into two parts: I = A ∫ (2ax + b)/(ax² + bx + c) dx + B ∫ dx/(ax² + bx + c).",
+          "Step 4: Solve the first part by setting t = ax² + bx + c.",
+          "Step 5: Solve the second part by completing the square and applying the matching particular formula.",
+          "Step 6: Combine results and add the constant C."
+        ],
+        "workedExamples": [
+          {
+            "question": "Find ∫ (2x + 5) / √(x² + 4x + 10) dx.",
+            "solution": "Express numerator: 2x + 5 = A · d/dx(x² + 4x + 10) + B = A(2x + 4) + B. Equating coefficients gives 2A = 2 ⇒ A = 1, and 4A + B = 5 ⇒ 4(1) + B = 5 ⇒ B = 1. Split integral: ∫ (2x + 4)/√(x² + 4x + 10) dx + ∫ 1/√(x² + 4x + 10) dx. For the first part, let t = x² + 4x + 10, dt = (2x + 4) dx: ∫ dt/√t = 2√t = 2√(x² + 4x + 10). For the second part, complete the square: x² + 4x + 10 = (x + 2)² + (√6)². Using formula: ln|(x + 2) + √(x² + 4x + 10)|. Total: 2√(x² + 4x + 10) + ln|(x + 2) + √(x² + 4x + 10)| + C."
+          }
+        ],
+        "commonMistakes": [
+          "Writing (1/a) sin⁻¹(x/a) instead of sin⁻¹(x/a).",
+          "Errors with signs when completing the square with a negative coefficient of x², such as in √(7 - 6x - x²)."
+        ],
+        "quickRevision": [
+          "∫ dx / (x² + a²) = (1/a) tan⁻¹(x/a) + C.",
+          "∫ dx / √(a² - x²) = sin⁻¹(x/a) + C.",
+          "∫ dx / √(x² ± a²) = ln|x + √(x² ± a²)| + C."
+        ]
+      }
+    },
+    {
+      "title": "Integration by Partial Fractions",
+      "explanation": "A rational function P(x)/Q(x) where the degree of P(x) is strictly less than the degree of Q(x) is called a proper rational function. Any proper rational function can be decomposed into a sum of simpler fractions called partial fractions. If the rational function is improper, polynomial division must be applied first before decomposition.",
+      "definitions": [
+        {
+          "term": "Proper Rational Function",
+          "meaning": "A ratio of two polynomials P(x)/Q(x) where the degree of the numerator P(x) is strictly less than the degree of the denominator Q(x)."
+        },
+        {
+          "term": "Partial Fraction Decomposition",
+          "meaning": "The method of rewriting a proper rational function as a sum of simpler rational fractions whose denominators are factors of the original denominator."
+        }
+      ],
+      "formulas": [
+        "(px + q)/((x - a)(x - b)) = A/(x - a) + B/(x - b)",
+        "(px + q)/((x - a)²) = A/(x - a) + B/(x - a)²",
+        "(px² + qx + r)/((x - a)(x² + bx + c)) = A/(x - a) + (Bx + C)/(x² + bx + c)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Evaluate the integral: ∫ ((x - 1) / ((x + 1)(x + 2))) dx.",
+          "solution": "Decompose into partial fractions: (x - 1)/((x + 1)(x + 2)) = A/(x + 1) + B/(x + 2). Multiply both sides by (x + 1)(x + 2): x - 1 = A(x + 2) + B(x + 1). Set x = -1: -1 - 1 = A(-1 + 2) ⇒ -2 = A(1) ⇒ A = -2. Set x = -2: -2 - 1 = B(-2 + 1) ⇒ -3 = B(-1) ⇒ B = 3. Integrate: ∫ [-2/(x + 1) + 3/(x + 2)] dx = -2 ln|x + 1| + 3 ln|x + 2| + C = ln|((x + 2)³)/((x + 1)²)| + C."
+        }
+      ],
+      "markingTips": [
+        "Always check whether the rational function is proper; failing to divide an improper rational function first leads to complete loss of credit.",
+        "Show clear algebraic working when calculating constants A, B, and C."
+      ],
+      "elaborate": {
+        "explanation": "When the degree of P(x) is greater than or equal to that of Q(x), divide P(x) by Q(x) to write P(x)/Q(x) = T(x) + R(x)/Q(x), where deg(R) < deg(Q). Then decompose the remaining proper fraction R(x)/Q(x). Each linear factor (x - a) yields a term A/(x - a), repeated factors (x - a)² yield A/(x - a) + B/(x - a)², and quadratic factors (x² + bx + c) yield (Ax + B)/(x² + bx + c).",
+        "steps": [
+          "Step 1: Compare polynomial degrees. If deg(numerator) ≥ deg(denominator), perform long division.",
+          "Step 2: Factorize the denominator into linear and irreducible quadratic factors.",
+          "Step 3: Set up the partial fractions with unknown constants A, B, C...",
+          "Step 4: Clear denominators to form a polynomial identity.",
+          "Step 5: Determine constants by substituting roots or equating coefficients of like powers of x.",
+          "Step 6: Integrate each partial fraction separately using logarithms or inverse tangent formulas."
+        ],
+        "workedExamples": [
+          {
+            "question": "Evaluate: ∫ (x² + 1) / ((x - 1)(x - 2)²) dx.",
+            "solution": "Set up decomposition: (x² + 1)/((x - 1)(x - 2)²) = A/(x - 1) + B/(x - 2) + C/(x - 2)². Multiply by denominator: x² + 1 = A(x - 2)² + B(x - 1)(x - 2) + C(x - 1). Substitute x = 1: 1² + 1 = A(1 - 2)² ⇒ 2 = A(1) ⇒ A = 2. Substitute x = 2: 2² + 1 = C(2 - 1) ⇒ 5 = C(1) ⇒ C = 5. Equate x² coefficients: 1 = A + B ⇒ 1 = 2 + B ⇒ B = -1. Now integrate: ∫ [2/(x - 1) - 1/(x - 2) + 5/(x - 2)²] dx = 2 ln|x - 1| - ln|x - 2| - 5/(x - 2) + C."
+          }
+        ],
+        "commonMistakes": [
+          "Omitting the intermediate power term for repeated factors, such as writing A/(x - a)² instead of A/(x - a) + B/(x - a)².",
+          "Placing a simple constant B in the numerator above an irreducible quadratic factor instead of (Bx + C)."
+        ],
+        "quickRevision": [
+          "Always ensure deg(numerator) < deg(denominator) before assuming partial fractions.",
+          "Repeated factors (x - a)ⁿ require n terms with denominators ascending from power 1 to n."
+        ]
+      }
+    },
+    {
+      "title": "Integration by Parts and Special Integrals",
+      "explanation": "Integration by parts is the integration counterpart to the product rule of differentiation. It is used to integrate products of two functions. The function to be taken as the first function is chosen using the ILATE rule. A special class of integrals involving eˣ and square roots of quadratic terms are also evaluated using this method.",
+      "definitions": [
+        {
+          "term": "ILATE Rule",
+          "meaning": "A priority rule to choose the first function u(x): Inverse trigonometric, Logarithmic, Algebraic, Trigonometric, Exponential."
+        },
+        {
+          "term": "Integration by Parts",
+          "meaning": "A method of integrating the product of two functions using the relation ∫ u v dx = u ∫ v dx - ∫ [u' (∫ v dx)] dx."
+        }
+      ],
+      "formulas": [
+        "∫ u · v dx = u ∫ v dx - ∫ [u' · (∫ v dx)] dx",
+        "∫ eˣ [f(x) + f'(x)] dx = eˣ f(x) + C",
+        "∫ √(a² - x²) dx = (x/2)√(a² - x²) + (a²/2) sin⁻¹(x/a) + C",
+        "∫ √(x² - a²) dx = (x/2)√(x² - a²) - (a²/2) ln|x + √(x² - a²)| + C",
+        "∫ √(x² + a²) dx = (x/2)√(x² + a²) + (a²/2) ln|x + √(x² + a²)| + C"
+      ],
+      "workedExamples": [
+        {
+          "question": "Evaluate the integral: ∫ x cos x dx.",
+          "solution": "Choose u = x (Algebraic, first function) and v = cos x (Trigonometric, second function) using ILATE. Then u' = 1 and ∫ v dx = sin x. Apply integration by parts formula: ∫ x cos x dx = x · sin x - ∫ (1 · sin x) dx = x sin x - (-cos x) + C = x sin x + cos x + C."
+        }
+      ],
+      "markingTips": [
+        "Clearly identify u and v before applying integration by parts to ensure method marks.",
+        "When using ∫ eˣ [f(x) + f'(x)] dx = eˣ f(x) + C, explicitly state what f(x) and f'(x) are."
+      ],
+      "elaborate": {
+        "explanation": "Single inverse trigonometric or logarithmic functions like ln x and tan⁻¹ x are integrated by setting the function itself as u and introducing 1 as the second function v. Integrals of the form ∫ eᵃˣ sin bx dx cycle back to the original integral after two rounds of integration by parts, allowing the integral to be solved algebraically.",
+        "steps": [
+          "Step 1: Choose u (first function) and v (second function) according to the ILATE rule.",
+          "Step 2: Compute du/dx and integrate v to obtain ∫ v dx.",
+          "Step 3: Apply ∫ u v dx = u ∫ v dx - ∫ [u' ∫ v dx] dx.",
+          "Step 4: Integrate the remaining integral. If it matches the original integral I, gather all I terms on one side.",
+          "Step 5: Add the integration constant C to complete the answer."
+        ],
+        "workedExamples": [
+          {
+            "question": "Evaluate: ∫ eˣ ((1 + sin x) / (1 + cos x)) dx.",
+            "solution": "Rewrite using half-angle formulas: (1 + sin x)/(1 + cos x) = (1 + 2 sin(x/2) cos(x/2)) / (2 cos²(x/2)) = (1/2) sec²(x/2) + tan(x/2). The integral becomes: ∫ eˣ [tan(x/2) + (1/2) sec²(x/2)] dx. Let f(x) = tan(x/2). Then f'(x) = (1/2) sec²(x/2). This matches the standard form ∫ eˣ [f(x) + f'(x)] dx = eˣ f(x) + C. The integral evaluates to: eˣ tan(x/2) + C."
+          }
+        ],
+        "commonMistakes": [
+          "Selecting u and v in reverse order, which complicates rather than simplifies the integral.",
+          "Sign mistakes in the subtraction sign of the formula: - ∫ [u' ∫ v dx] dx."
+        ],
+        "quickRevision": [
+          "ILATE hierarchy: Inverse trig → Logarithmic → Algebraic → Trigonometric → Exponential.",
+          "∫ ln x dx = x ln x - x + C (obtained using parts with v = 1).",
+          "∫ eˣ [f(x) + f'(x)] dx = eˣ f(x) + C."
+        ]
+      }
+    },
+    {
+      "title": "Definite Integrals and Fundamental Properties",
+      "explanation": "A definite integral evaluates to a unique numerical value, representing the net signed area bounded by the curve y = f(x), the x-axis, and the vertical lines x = a and x = b. The Fundamental Theorem of Calculus establishes the connection between differentiation and integration, while definite integral properties provide rapid evaluation tools without computing complicated primitives.",
+      "definitions": [
+        {
+          "term": "Second Fundamental Theorem of Calculus",
+          "meaning": "If f is continuous on [a, b] and F is an anti-derivative of f, then ∫ₐᵇ f(x) dx = [F(x)]ₐᵇ = F(b) - F(a)."
+        },
+        {
+          "term": "Definite Integral",
+          "meaning": "The net numerical value of an anti-derivative evaluated between limits a and b, completely independent of the integration constant."
+        }
+      ],
+      "formulas": [
+        "P₀: ∫ₐᵇ f(x) dx = ∫ₐᵇ f(t) dt",
+        "P₁: ∫ₐᵇ f(x) dx = -∫ᵦᵃ f(x) dx, and ∫ₐᵃ f(x) dx = 0",
+        "P₂: ∫ₐᵇ f(x) dx = ∫ₐᶜ f(x) dx + ∫꜀ᵇ f(x) dx",
+        "P₃: ∫ₐᵇ f(x) dx = ∫ₐᵇ f(a + b - x) dx",
+        "P₄ (King's Property): ∫₀ᵃ f(x) dx = ∫₀ᵃ f(a - x) dx",
+        "P₅: ∫₀²ᵃ f(x) dx = ∫₀ᵃ f(x) dx + ∫₀ᵃ f(2a - x) dx",
+        "P₆: ∫₀²ᵃ f(x) dx = 2 ∫₀ᵃ f(x) dx if f(2a - x) = f(x), and 0 if f(2a - x) = -f(x)",
+        "P₇: ∫₋ₐᵃ f(x) dx = 2 ∫₀ᵃ f(x) dx if f(-x) = f(x), and 0 if f(-x) = -f(x)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Evaluate the definite integral: I = ∫₀^(π/2) (√sin x) / (√sin x + √cos x) dx.",
+          "solution": "Given: I = ∫₀^(π/2) (√sin x) / (√sin x + √cos x) dx ... (1). Apply property P₄: ∫₀ᵃ f(x) dx = ∫₀ᵃ f(a - x) dx: I = ∫₀^(π/2) (√sin(π/2 - x)) / (√sin(π/2 - x) + √cos(π/2 - x)) dx = ∫₀^(π/2) (√cos x) / (√cos x + √sin x) dx ... (2). Add equations (1) and (2): 2I = ∫₀^(π/2) [(√sin x + √cos x) / (√sin x + √cos x)] dx = ∫₀^(π/2) 1 dx = [x]₀^(π/2) = π/2 - 0 = π/2. Therefore, I = π/4."
+        }
+      ],
+      "markingTips": [
+        "State the exact property being used by name or mathematical formula; this carries 1 mark.",
+        "When using substitution in definite integrals, always change the lower and upper limits according to the substitution variable."
+      ],
+      "elaborate": {
+        "explanation": "Property P₂ is essential for evaluating integrals of piecewise and modulus functions |f(x)| by dividing the interval of integration at the points where the function changes its analytical form or sign. Properties P₆ and P₇ use symmetry about the origin or axes to evaluate integrals across symmetric intervals [-a, a] or [0, 2a].",
+        "steps": [
+          "Step 1: Inspect limits of integration. If [-a, a], check whether the integrand is even or odd using f(-x).",
+          "Step 2: For absolute value functions |g(x)|, solve g(x) = 0 to locate split points in [a, b], then apply P₂.",
+          "Step 3: For trigonometric fractions with limits [0, a] or [a, b], apply P₄ or P₃ (King's Property).",
+          "Step 4: Add the transformed integral to the original integral I to form 2I and simplify the integrand.",
+          "Step 5: Evaluate the resulting simple integral and divide by 2 to find I."
+        ],
+        "workedExamples": [
+          {
+            "question": "Evaluate: ∫₋₁² |2x - 1| dx.",
+            "solution": "The expression 2x - 1 changes sign at x = 1/2. For x < 1/2, |2x - 1| = -(2x - 1) = 1 - 2x. For x ≥ 1/2, |2x - 1| = 2x - 1. Split using P₂: ∫₋₁² |2x - 1| dx = ∫₋₁^(1/2) (1 - 2x) dx + ∫_(1/2)² (2x - 1) dx. Evaluate first integral: [x - x²]₋₁^(1/2) = (1/2 - 1/4) - (-1 - 1) = 1/4 - (-2) = 9/4. Evaluate second integral: [x² - x]_(1/2)² = (4 - 2) - (1/4 - 1/2) = 2 - (-1/4) = 9/4. Total value = 9/4 + 9/4 = 18/4 = 9/2."
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting to change integration limits when substituting a new variable t = g(x).",
+          "Assuming a function is odd without explicitly demonstrating that f(-x) = -f(x).",
+          "Forgetting to divide by 2 at the conclusion after evaluating 2I."
+        ],
+        "quickRevision": [
+          "∫₋ₐᵃ f(x) dx = 0 whenever f(x) is an odd function.",
+          "∫₀ᵃ f(x) dx = ∫₀ᵃ f(a - x) dx is the most frequently tested property in CBSE board exams.",
+          "Always split absolute value integrals at the roots of the expression inside the modulus bars."
+        ]
+      }
+    }
+  ]
+}

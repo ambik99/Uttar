@@ -1,0 +1,264 @@
+{
+  "version": 1,
+  "subjectId": "12-math",
+  "chapter": "Ch 10: Vector Algebra",
+  "language": "english",
+  "summary": "Vector Algebra provides an essential algebraic framework for analyzing directed quantities in three-dimensional space, bridging geometric concepts with coordinate computations. This chapter encompasses vector classifications, direction cosines and ratios, component representation, vector addition, section formula, scalar (dot) products with orthogonal projections, and vector (cross) products with geometric applications to computing areas.",
+  "topics": [
+    {
+      "title": "Basic Concepts, Types of Vectors, and Direction Cosines",
+      "explanation": "A vector is a mathematical quantity possessing both magnitude and direction, geometrically depicted as a directed line segment with an initial point and a terminal point. Position vectors pinpoint coordinates in space relative to an origin O(0, 0, 0). The orientation of a vector in three-dimensional space is uniquely described by its direction angles α, β, and γ, whose cosines form direction cosines l, m, and n that satisfy the fundamental identity l² + m² + n² = 1.",
+      "definitions": [
+        {
+          "term": "Position Vector",
+          "meaning": "A directed segment extending from the origin O(0, 0, 0) to an arbitrary point P(x, y, z), defined algebraically as r→ = OP→ = xî + yĵ + zk̂."
+        },
+        {
+          "term": "Unit Vector",
+          "meaning": "A vector whose magnitude is exactly 1 unit, evaluated in the direction of any non-zero vector a→ by dividing the vector by its magnitude: â = a→ / |a→|."
+        },
+        {
+          "term": "Collinear Vectors",
+          "meaning": "Two or more vectors parallel to the same straight line regardless of their magnitudes and senses of direction, satisfying a→ = λb→ for some non-zero real scalar λ."
+        },
+        {
+          "term": "Direction Cosines",
+          "meaning": "The cosines of the angles α, β, and γ that a directed vector makes with the positive directions of the x, y, and z axes respectively, denoted by l = cos α, m = cos β, and n = cos γ."
+        }
+      ],
+      "formulas": [
+        "|r→| = √(x² + y² + z²)",
+        "l² + m² + n² = 1 or cos²α + cos²β + cos²γ = 1",
+        "l = a / √(a² + b² + c²), m = b / √(a² + b² + c²), n = c / √(a² + b² + c²)",
+        "â = a→ / |a→|"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find a unit vector in the direction of the vector a→ = 2î - 3ĵ + 6k̂, and state its direction cosines.",
+          "solution": "First, compute the magnitude of the given vector: |a→| = √(2² + (-3)² + 6²) = √(4 + 9 + 36) = √49 = 7. The unit vector in the direction of a→ is obtained by dividing each component by |a→|: â = a→ / |a→| = (2/7)î - (3/7)ĵ + (6/7)k̂. Since â = lî + mĵ + nk̂, the direction cosines of a→ are l = 2/7, m = -3/7, and n = 6/7."
+        }
+      ],
+      "markingTips": [
+        "Always verify that the sum of the squares of your calculated direction cosines equals 1 (l² + m² + n² = 1) to catch sign or arithmetic slips.",
+        "Do not confuse direction ratios (a, b, c) with direction cosines (l, m, n); direction ratios are proportional values and do not square-sum to 1."
+      ],
+      "elaborate": {
+        "explanation": "Vectors are classified by their geometric properties: zero vector (magnitude 0, indeterminate direction), unit vector (magnitude 1), coinitial vectors (sharing the same initial point), equal vectors (same magnitude and identical direction), and negative of a vector (same magnitude, opposite direction). Direction ratios a, b, c are any real numbers proportional to the direction cosines l, m, n. Knowing direction ratios allows instantaneous conversion to direction cosines by normalizing with √(a² + b² + c²).",
+        "steps": [
+          "1. Formulate the vector from given coordinates or identify component coefficients.",
+          "2. Compute the magnitude using the Euclidean norm formula |r→| = √(x² + y² + z²).",
+          "3. Normalize the vector to establish the unit vector â = a→ / |a→|.",
+          "4. Read off the coefficients of î, ĵ, and k̂ of the unit vector as the direction cosines l, m, and n."
+        ],
+        "workedExamples": [
+          {
+            "question": "Show that the points A(1, -2, 3), B(2, 3, -4), and C(0, -7, 10) are collinear, and determine the ratio in which B divides line segment AC.",
+            "solution": "Form the displacement vectors: AB→ = (2 - 1)î + (3 - (-2))ĵ + (-4 - 3)k̂ = î + 5ĵ - 7k̂. BC→ = (0 - 2)î + (-7 - 3)ĵ + (10 - (-4))k̂ = -2î - 10ĵ + 14k̂ = -2(î + 5ĵ - 7k̂). Since BC→ = -2 AB→, the vectors AB→ and BC→ are parallel and share the common point B, proving A, B, and C are collinear. Moreover, |BC→| = 2|AB→| and the vectors have opposite directions, which indicates that B divides AC externally in the ratio 1 : 2."
+          }
+        ],
+        "commonMistakes": [
+          "Writing direction angles α, β, γ instead of their cosines when asked for direction cosines.",
+          "Omitting the hat symbol on a unit vector or confusing a zero scalar with the zero vector 0→."
+        ],
+        "quickRevision": [
+          "Unit vector: â = a→ / |a→|.",
+          "Direction cosines satisfy l² + m² + n² = 1.",
+          "Two vectors a→ and b→ are collinear if and only if a→ = λb→."
+        ]
+      }
+    },
+    {
+      "title": "Vector Addition, Components, and the Section Formula",
+      "explanation": "Vector addition follows geometric principles established by the triangle and parallelogram laws. Decomposing vectors into orthogonal rectangular components along the x, y, and z axes enables straightforward algebraic addition, subtraction, and scalar multiplication. The section formula provides the position vector of a point dividing the segment joining two given points in a specified ratio internally or externally.",
+      "definitions": [
+        {
+          "term": "Triangle Law of Vector Addition",
+          "meaning": "If two vectors are represented in magnitude and direction by two consecutive sides of a triangle, their sum is represented by the third side directed from the initial point of the first to the terminal point of the second: AB→ + BC→ = AC→."
+        },
+        {
+          "term": "Parallelogram Law of Vector Addition",
+          "meaning": "If two vectors are represented in magnitude and direction by two adjacent sides of a parallelogram, their resultant is given by the diagonal passing through their common intersection point."
+        },
+        {
+          "term": "Section Formula (Internal Division)",
+          "meaning": "The position vector r→ of a point R dividing the directed segment joining points with position vectors a→ and b→ internally in the ratio m : n is r→ = (m b→ + n a→) / (m + n)."
+        },
+        {
+          "term": "Section Formula (External Division)",
+          "meaning": "The position vector r→ of a point R dividing the directed segment joining points with position vectors a→ and b→ externally in the ratio m : n is r→ = (m b→ - n a→) / (m - n), where m ≠ n."
+        }
+      ],
+      "formulas": [
+        "a→ + b→ = (a₁ + b₁)î + (a₂ + b₂)ĵ + (a₃ + b₃)k̂",
+        "λa→ = (λa₁)î + (λa₂)ĵ + (λa₃)k̂",
+        "Displacement vector P₁P₂→ = (x₂ - x₁)î + (y₂ - y₁)ĵ + (z₂ - z₁)k̂",
+        "Internal division: r→ = (m b→ + n a→) / (m + n)",
+        "External division: r→ = (m b→ - n a→) / (m - n)",
+        "Midpoint position vector: r→ = (a→ + b→) / 2"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the position vector of a point R which divides the line joining two points P and Q with position vectors OP→ = î + 2ĵ - k̂ and OQ→ = -î + ĵ + k̂ in the ratio 2 : 1 (i) internally, and (ii) externally.",
+          "solution": "Let a→ = î + 2ĵ - k̂, b→ = -î + ĵ + k̂, m = 2, and n = 1. (i) For internal division: r→ = (2(-î + ĵ + k̂) + 1(î + 2ĵ - k̂)) / (2 + 1) = (-2î + 2ĵ + 2k̂ + î + 2ĵ - k̂) / 3 = (-î + 4ĵ + k̂) / 3 = -(1/3)î + (4/3)ĵ + (1/3)k̂. (ii) For external division: r→ = (2(-î + ĵ + k̂) - 1(î + 2ĵ - k̂)) / (2 - 1) = (-2î + 2ĵ + 2k̂ - î - 2ĵ + k̂) / 1 = -3î + 3k̂."
+        }
+      ],
+      "markingTips": [
+        "In the section formula, ensure scalar m multiplies the terminal vector b→ and n multiplies the initial vector a→; reversing these yields an incorrect vector and zero marks.",
+        "Clearly state whether internal or external division is being evaluated before substituting into the formulas."
+      ],
+      "elaborate": {
+        "explanation": "Vector addition satisfies commutativity (a→ + b→ = b→ + a→) and associativity ((a→ + b→) + c→ = a→ + (b→ + c→)). The additive identity is the zero vector 0→, and the additive inverse of a→ is -a→. Scalar multiplication distributes over vector addition: λ(a→ + b→) = λa→ + λb→ and (k + λ)a→ = ka→ + λa→. The position vector of the centroid of a triangle with vertices a→, b→, and c→ is simply the arithmetic mean G→ = (a→ + b→ + c→) / 3.",
+        "steps": [
+          "1. Formulate position vectors of given endpoints from coordinate inputs.",
+          "2. Compute displacement vectors via terminal minus initial position vectors: P₁P₂→ = OP₂→ - OP₁→.",
+          "3. For division problems, assign ratio terms m and n accurately to corresponding opposite vectors.",
+          "4. Combine like unit vector components along î, ĵ, and k̂ to express the simplified final vector."
+        ],
+        "workedExamples": [
+          {
+            "question": "The position vectors of the vertices of triangle ABC are a→ = 3î - 4ĵ - 4k̂, b→ = 2î - ĵ + k̂, and c→ = î - 3ĵ - 5k̂. Prove that triangle ABC is a right-angled triangle.",
+            "solution": "Compute displacement vectors for the three sides: AB→ = b→ - a→ = (2 - 3)î + (-1 - (-4))ĵ + (1 - (-4))k̂ = -î + 3ĵ + 5k̂. BC→ = c→ - b→ = (1 - 2)î + (-3 - (-1))ĵ + (-5 - 1)k̂ = -î - 2ĵ - 6k̂. CA→ = a→ - c→ = (3 - 1)î + (-4 - (-3))ĵ + (-4 - (-5))k̂ = 2î - ĵ + k̂. Compute the squared lengths: |AB→|² = (-1)² + 3² + 5² = 1 + 9 + 25 = 35. |BC→|² = (-1)² + (-2)² + (-6)² = 1 + 4 + 36 = 41. |CA→|² = 2² + (-1)² + 1² = 4 + 1 + 1 = 6. Observe that |AB→|² + |CA→|² = 35 + 6 = 41 = |BC→|². By the converse of Pythagoras theorem, triangle ABC is right-angled at vertex A."
+          }
+        ],
+        "commonMistakes": [
+          "Subtracting initial coordinates from terminal coordinates in the wrong order when calculating displacement vectors.",
+          "Accidentally using a positive sign in the denominator for external division (m - n)."
+        ],
+        "quickRevision": [
+          "P₁P₂→ = (x₂ - x₁)î + (y₂ - y₁)ĵ + (z₂ - z₁)k̂.",
+          "Internal section vector: r→ = (m b→ + n a→) / (m + n).",
+          "External section vector: r→ = (m b→ - n a→) / (m - n).",
+          "Centroid vector: G→ = (a→ + b→ + c→) / 3."
+        ]
+      }
+    },
+    {
+      "title": "Scalar (or Dot) Product of Two Vectors",
+      "explanation": "The scalar (or dot) product of two vectors a→ and b→ produces a real number equal to the product of their magnitudes and the cosine of the angle between them. It is commutative, distributes over addition, and serves as an algebraic tool for calculating angles, verifying perpendicularity, and finding the scalar projection of one vector along another.",
+      "definitions": [
+        {
+          "term": "Scalar (Dot) Product",
+          "meaning": "The algebraic product of the magnitudes of two vectors and the cosine of the included angle: a→ · b→ = |a→||b→| cos θ, where 0 ≤ θ ≤ π."
+        },
+        {
+          "term": "Projection of a Vector",
+          "meaning": "The scalar measure of the orthogonal shadow cast by a vector a→ onto the axis or direction of another vector b→, evaluated as (a→ · b→) / |b→|."
+        },
+        {
+          "term": "Orthogonal Vectors",
+          "meaning": "Two non-zero vectors whose scalar product equals zero (a→ · b→ = 0), indicating that the angle between their lines of action is π/2 radians (90°)."
+        }
+      ],
+      "formulas": [
+        "a→ · b→ = |a→||b→| cos θ",
+        "a→ · b→ = a₁b₁ + a₂b₂ + a₃b₃",
+        "cos θ = (a→ · b→) / (|a→||b→|) = (a₁b₁ + a₂b₂ + a₃b₃) / (√(a₁² + a₂² + a₃²) √(b₁² + b₂² + b₃²))",
+        "Projection of a→ on b→ = (a→ · b→) / |b→| = a→ · b̂",
+        "Projection vector of a→ on b→ = ((a→ · b→) / |b→|²) b→",
+        "|a→ + b→|² = |a→|² + |b→|² + 2(a→ · b→)",
+        "|a→ - b→|² = |a→|² + |b→|² - 2(a→ · b→)",
+        "a→ · a→ = |a→|²"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the projection of the vector a→ = 2î + 3ĵ + 2k̂ on the vector b→ = î + 2ĵ + k̂, and find the angle between them.",
+          "solution": "Evaluate the scalar product: a→ · b→ = (2)(1) + (3)(2) + (2)(1) = 2 + 6 + 2 = 10. Compute magnitudes: |a→| = √(2² + 3² + 2²) = √(4 + 9 + 4) = √17, and |b→| = √(1² + 2² + 1²) = √(1 + 4 + 1) = √6. Projection of a→ on b→ = (a→ · b→) / |b→| = 10 / √6 = (5√6) / 3. The cosine of the angle between them is cos θ = (a→ · b→) / (|a→||b→|) = 10 / (√17 × √6) = 10 / √102. Hence, θ = cos⁻¹(10 / √102)."
+        }
+      ],
+      "markingTips": [
+        "When calculating the projection of a→ on b→, divide by |b→| (the target vector), not |a→|.",
+        "The condition for two non-zero vectors to be perpendicular is strictly a→ · b→ = 0; explicitly write this step when solving for unknown parameters."
+      ],
+      "elaborate": {
+        "explanation": "Because cos(π/2) = 0, the scalar product of perpendicular vectors is zero. For standard orthonormal basis vectors: î · î = ĵ · ĵ = k̂ · k̂ = 1, while î · ĵ = ĵ · k̂ = k̂ · î = 0. The dot product satisfies the Cauchy-Schwarz inequality: |a→ · b→| ≤ |a→||b→|, and the triangle inequality: |a→ + b→| ≤ |a→| + |b→|. When expanded algebraically, |a→ + b→|² + |a→ - b→|² = 2(|a→|² + |b→|²), which represents the Parallelogram Identity.",
+        "steps": [
+          "1. Multiply corresponding components: a₁b₁, a₂b₂, a₃b₃.",
+          "2. Sum the products to calculate the scalar dot product: a→ · b→ = a₁b₁ + a₂b₂ + a₃b₃.",
+          "3. Calculate vector magnitudes using the square root of component sums of squares.",
+          "4. Apply the dot product formula to determine the angle θ = cos⁻¹((a→ · b→)/(|a→||b→|)) or projection (a→ · b→)/|b→|."
+        ],
+        "workedExamples": [
+          {
+            "question": "If a→, b→, and c→ are three unit vectors such that a→ + b→ + c→ = 0→, determine the scalar value of μ = a→ · b→ + b→ · c→ + c→ · a→.",
+            "solution": "We are given |a→| = 1, |b→| = 1, |c→| = 1, and a→ + b→ + c→ = 0→. Take the scalar product of the sum vector with itself: |a→ + b→ + c→|² = (a→ + b→ + c→) · (a→ + b→ + c→) = 0. Expanding this identity: |a→|² + |b→|² + |c→|² + 2(a→ · b→ + b→ · c→ + c→ · a→) = 0. Substitute the unit magnitudes into the expanded expression: 1² + 1² + 1² + 2μ = 0, which gives 3 + 2μ = 0. Solving for μ yields μ = -3/2."
+          }
+        ],
+        "commonMistakes": [
+          "Treating the dot product as a vector by writing î, ĵ, and k̂ in the product expression.",
+          "Attempting vector division such as (a→ · b→)/b→, which is mathematically invalid."
+        ],
+        "quickRevision": [
+          "a→ · b→ = a₁b₁ + a₂b₂ + a₃b₃ (scalar output).",
+          "Perpendicular vectors: a→ · b→ = 0.",
+          "Projection of a→ on b→: (a→ · b→) / |b→|.",
+          "a→ · a→ = |a→|²."
+        ]
+      }
+    },
+    {
+      "title": "Vector (or Cross) Product of Two Vectors",
+      "explanation": "The vector (or cross) product of two vectors a→ and b→ yields a third vector perpendicular to both, oriented via the right-hand rule, whose magnitude equals the area of the parallelogram formed by them. Evaluated practically through a 3 × 3 determinant, the cross product is indispensable for establishing vector perpendicularity, evaluating angular momentum or torque in mechanics, and calculating geometric areas of triangles and parallelograms.",
+      "definitions": [
+        {
+          "term": "Vector (Cross) Product",
+          "meaning": "A vector operation defined by a→ × b→ = |a→||b→| sin θ n̂, where θ is the angle between the vectors (0 ≤ θ ≤ π) and n̂ is a unit vector perpendicular to both a→ and b→ obeying the right-hand rule."
+        },
+        {
+          "term": "Anti-Commutative Property",
+          "meaning": "The property that switching the order of vectors reverses the direction of their cross product: a→ × b→ = -(b→ × a→)."
+        },
+        {
+          "term": "Collinear Vectors Condition (Cross Product)",
+          "meaning": "Two non-zero vectors a→ and b→ are parallel or collinear if and only if their cross product is the null vector: a→ × b→ = 0→."
+        }
+      ],
+      "formulas": [
+        "a→ × b→ = |a→||b→| sin θ n̂",
+        "a→ × b→ = |(î, ĵ, k̂), (a₁, a₂, a₃), (b₁, b₂, b₃)| = (a₂b₃ - a₃b₂)î - (a₁b₃ - a₃b₁)ĵ + (a₁b₂ - a₂b₁)k̂",
+        "sin θ = |a→ × b→| / (|a→||b→|)",
+        "Unit vector perpendicular to both a→ and b→: n̂ = ± (a→ × b→) / |a→ × b→|",
+        "Area of triangle with adjacent sides a→ and b→: Area = (1/2)|a→ × b→|",
+        "Area of parallelogram with adjacent sides a→ and b→: Area = |a→ × b→|",
+        "Area of parallelogram with diagonals d₁→ and d₂→: Area = (1/2)|d₁→ × d₂→|",
+        "Lagrange's Identity: |a→ × b→|² = |a→|²|b→|² - (a→ · b→)²"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find a unit vector perpendicular to both vectors a→ = 3î + ĵ - 2k̂ and b→ = 2î + 3ĵ + k̂, and find the area of the parallelogram formed by them as adjacent sides.",
+          "solution": "Compute the cross product using a determinant: a→ × b→ = |(î, ĵ, k̂), (3, 1, -2), (2, 3, 1)| = î((1)(1) - (-2)(3)) - ĵ((3)(1) - (-2)(2)) + k̂((3)(3) - (1)(2)) = î(1 + 6) - ĵ(3 + 4) + k̂(9 - 2) = 7î - 7ĵ + 7k̂. Find its magnitude: |a→ × b→| = √(7² + (-7)² + 7²) = √(49 + 49 + 49) = √147 = 7√3. The unit vector perpendicular to both a→ and b→ is n̂ = ± (a→ × b→) / |a→ × b→| = ± (7î - 7ĵ + 7k̂) / (7√3) = ± (1/√3)î ∓ (1/√3)ĵ ± (1/√3)k̂. The area of the parallelogram with adjacent sides a→ and b→ is |a→ × b→| = 7√3 square units."
+        }
+      ],
+      "markingTips": [
+        "Always prepend the ± sign when asked for a unit vector perpendicular to two given vectors, as both orientations are mathematically valid.",
+        "For the area of a parallelogram, do not multiply by 1/2 when adjacent side vectors are given; only multiply by 1/2 when the diagonal vectors are provided."
+      ],
+      "elaborate": {
+        "explanation": "For standard unit basis vectors, the cross product is cyclic: î × ĵ = k̂, ĵ × k̂ = î, k̂ × î = ĵ, while self-products vanish: î × î = ĵ × ĵ = k̂ × k̂ = 0→. The cross product is distributive over addition: a→ × (b→ + c→) = (a→ × b→) + (a→ × c→). Lagrange's identity connects the dot product and cross product algebraically: |a→ × b→|² + (a→ · b→)² = |a→|²|b→|², enabling rapid calculation of magnitudes without expanding full trigonometric relations.",
+        "steps": [
+          "1. Set up a 3 × 3 determinant with î, ĵ, k̂ in row 1, components of a→ in row 2, and components of b→ in row 3.",
+          "2. Expand along the first row, remembering to affix the negative sign to the ĵ component: -ĵ(a₁b₃ - a₃b₁).",
+          "3. Calculate the magnitude of the resulting cross-product vector using the square root of the sum of squared components.",
+          "4. Apply the geometric formula required: (1/2)|a→ × b→| for a triangle, |a→ × b→| for a parallelogram from adjacent sides, or (1/2)|d₁→ × d₂→| for a parallelogram from diagonals."
+        ],
+        "workedExamples": [
+          {
+            "question": "The diagonals of a parallelogram are given by d₁→ = 3î + ĵ - 2k̂ and d₂→ = î - 3ĵ + 4k̂. Calculate the area of the parallelogram and find the sine of the angle between the diagonals.",
+            "solution": "Compute the cross product of the diagonals: d₁→ × d₂→ = |(î, ĵ, k̂), (3, 1, -2), (1, -3, 4)| = î((1)(4) - (-2)(-3)) - ĵ((3)(4) - (-2)(1)) + k̂((3)(-3) - (1)(1)) = î(4 - 6) - ĵ(12 + 2) + k̂(-9 - 1) = -2î - 14ĵ - 10k̂. Compute its magnitude: |d₁→ × d₂→| = √((-2)² + (-14)² + (-10)²) = √(4 + 196 + 100) = √300 = 10√3. The area of the parallelogram using diagonals is Area = (1/2)|d₁→ × d₂→| = (1/2)(10√3) = 5√3 square units. To find sin θ, compute diagonal magnitudes: |d₁→| = √(3² + 1² + (-2)²) = √14, and |d₂→| = √(1² + (-3)² + 4²) = √26. Hence, sin θ = |d₁→ × d₂→| / (|d₁→||d₂→|) = (10√3) / (√14 × √26) = (10√3) / √364 = (5√3) / √91."
+          }
+        ],
+        "commonMistakes": [
+          "Dropping the negative sign when calculating the middle component of the determinant expansion: -ĵ(a₁b₃ - a₃b₁).",
+          "Using the side formula |a→ × b→| when given diagonal vectors d₁→ and d₂→ instead of (1/2)|d₁→ × d₂→|.",
+          "Forgetting to attach square units to the computed area values."
+        ],
+        "quickRevision": [
+          "a→ × b→ = -(b→ × a→) (anti-commutative).",
+          "Parallel vectors condition: a→ × b→ = 0→.",
+          "Area of triangle = (1/2)|AB→ × AC→|.",
+          "Area of parallelogram = |a→ × b→| (sides) or (1/2)|d₁→ × d₂→| (diagonals).",
+          "Lagrange identity: |a→ × b→|² + (a→ · b→)² = |a→|²|b→|²."
+        ]
+      }
+    }
+  ]
+}

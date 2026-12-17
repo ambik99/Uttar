@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "subjectId": "12-math",
+  "chapter": "Ch 11: Three Dimensional Geometry",
+  "language": "english",
+  "summary": "Chapter 11 covers the algebraic and geometric representations of lines in three-dimensional space using vector and Cartesian methods. It establishes foundational principles of direction cosines and direction ratios, formulates the equations of lines passing through points and parallel to vectors, and details analytical methods to determine the shortest distance between skew lines and parallel lines.",
+  "topics": [
+    {
+      "title": "Direction Cosines and Direction Ratios of a Line",
+      "explanation": "In three-dimensional coordinate geometry, the orientation of a directed line is determined by the angles it forms with the positive x, y, and z axes. These angles are called direction angles, and their cosines are known as direction cosines. Any set of three real numbers that are proportional to the direction cosines are referred to as direction ratios, which simplify vector algebra by eliminating radicals until unit normalization is needed.",
+      "definitions": [
+        {
+          "term": "Direction Angles",
+          "meaning": "The angles α, β, and γ made by a directed ray or line with the positive directions of the x, y, and z axes respectively, where 0 ≤ α, β, γ ≤ π."
+        },
+        {
+          "term": "Direction Cosines",
+          "meaning": "The values l = cos α, m = cos β, and n = cos γ representing the cosines of the direction angles of a line, satisfying l² + m² + n² = 1."
+        },
+        {
+          "term": "Direction Ratios",
+          "meaning": "Any three numbers a, b, and c proportional to the direction cosines l, m, and n of a line such that l/a = m/b = n/c."
+        }
+      ],
+      "formulas": [
+        "l² + m² + n² = 1",
+        "cos² α + cos² β + cos² γ = 1",
+        "sin² α + sin² β + sin² γ = 2",
+        "l = ± a / √(a² + b² + c²), m = ± b / √(a² + b² + c²), n = ± c / √(a² + b² + c²)",
+        "Direction ratios of line joining P(x₁, y₁, z₁) and Q(x₂, y₂, z₂): (x₂ - x₁, y₂ - y₁, z₂ - z₁)",
+        "Direction cosines of line segment PQ: l = (x₂ - x₁) / |PQ|, m = (y₂ - y₁) / |PQ|, n = (z₂ - z₁) / |PQ|"
+      ],
+      "workedExamples": [
+        {
+          "question": "A straight line makes angles 45° and 60° with the positive x and y axes respectively. If it makes an acute angle θ with the positive z-axis, determine the value of θ and the direction cosines of the line.",
+          "solution": "Let α = 45°, β = 60°, and γ = θ. Using the identity cos² α + cos² β + cos² γ = 1, we substitute the known values: cos² 45° + cos² 60° + cos² θ = 1 ⇒ (1/√2)² + (1/2)² + cos² θ = 1 ⇒ 1/2 + 1/4 + cos² θ = 1 ⇒ 3/4 + cos² θ = 1 ⇒ cos² θ = 1/4. Since θ is acute, cos θ > 0, so cos θ = √(1/4) = 1/2. Therefore, θ = 60°. The direction cosines are l = cos 45° = 1/√2, m = cos 60° = 1/2, and n = cos 60° = 1/2."
+        }
+      ],
+      "markingTips": [
+        "Always verify the condition l² + m² + n² = 1 for direction cosines; do not assume a² + b² + c² = 1 for direction ratios.",
+        "Direction cosines of a line have two sets of values differing by a sign: (l, m, n) and (-l, -m, -n). Include both sets or provide the ± sign unless a specific directed sense is stated."
+      ],
+      "elaborate": {
+        "explanation": "Direction cosines uniquely define the directional orientation of a line independent of any chosen point on it. When considering an undirected line, reversing the orientation changes the sign of each direction cosine, giving two opposite sets: (l, m, n) and (-l, -m, -n). Direction ratios are non-unique; multiplying them by any non-zero real scalar k produces an equivalent set of direction ratios (ka, kb, kc). Two lines with direction ratios (a₁, b₁, c₁) and (a₂, b₂, c₂) are parallel if and only if their ratios are proportional (a₁/a₂ = b₁/b₂ = c₁/c₂), and they are perpendicular if and only if their dot product vanishes (a₁a₂ + b₁b₂ + c₁c₂ = 0).",
+        "steps": [
+          "Identify the coordinates of two given points P(x₁, y₁, z₁) and Q(x₂, y₂, z₂), or given angles α, β, γ.",
+          "Calculate direction ratios by taking coordinate differences: a = x₂ - x₁, b = y₂ - y₁, c = z₂ - z₁.",
+          "Compute the distance |PQ| = √(a² + b² + c²).",
+          "Normalize to compute direction cosines: l = a / |PQ|, m = b / |PQ|, n = c / |PQ|.",
+          "Apply sign conventions depending on whether a directed vector or an undirected line is required."
+        ],
+        "workedExamples": [
+          {
+            "question": "Show that the points A(3, -2, 4), B(1, 1, 1), and C(-1, 4, -2) are collinear using the concept of direction ratios.",
+            "solution": "The direction ratios of line segment AB are given by (x₂ - x₁, y₂ - y₁, z₂ - z₁): a₁ = 1 - 3 = -2, b₁ = 1 - (-2) = 3, c₁ = 1 - 4 = -3. The direction ratios of line segment BC are: a₂ = -1 - 1 = -2, b₂ = 4 - 1 = 3, c₂ = -2 - 1 = -3. Comparing the direction ratios of AB and BC: a₁/a₂ = -2/(-2) = 1, b₁/b₂ = 3/3 = 1, c₁/c₂ = -3/(-3) = 1. Since the direction ratios are proportional and B is a common point to both segments AB and BC, the points A, B, and C must lie on the same straight line, proving collinearity."
+          }
+        ],
+        "commonMistakes": [
+          "Treating direction ratios as unit vectors and attempting to equate a² + b² + c² to 1.",
+          "Writing sin² α + sin² β + sin² γ = 1 instead of 2 in 1-mark objective questions.",
+          "Subtracting coordinates in inconsistent order when computing direction ratios between pairs of points."
+        ],
+        "quickRevision": [
+          "l = cos α, m = cos β, n = cos γ",
+          "l² + m² + n² = 1; sin² α + sin² β + sin² γ = 2",
+          "Parallel condition: a₁/a₂ = b₁/b₂ = c₁/c₂",
+          "Perpendicular condition: a₁a₂ + b₁b₂ + c₁c₂ = 0"
+        ]
+      }
+    },
+    {
+      "title": "Equation of a Line in Space",
+      "explanation": "A straight line in three-dimensional space is uniquely determined either by a single point on the line and a direction vector parallel to it, or by two distinct points lying on the line. The line can be expressed mathematically in vector form using position vectors, or in Cartesian symmetric form by eliminating the scalar parameter.",
+      "definitions": [
+        {
+          "term": "Vector Equation of a Line",
+          "meaning": "An equation expressing the position vector r→ of any general point on the line as r→ = a→ + λb→, where a→ is a known point, b→ is a parallel vector, and λ ∈ ℝ is a scalar."
+        },
+        {
+          "term": "Cartesian Form",
+          "meaning": "A system of two independent scalar equations written in symmetric form (x - x₁)/a = (y - y₁)/b = (z - z₁)/c, representing a straight line in Cartesian coordinates."
+        }
+      ],
+      "formulas": [
+        "Vector form through point a→ parallel to b→: r→ = a→ + λb→",
+        "Cartesian form through point (x₁, y₁, z₁) with d.r.s (a, b, c): (x - x₁) / a = (y - y₁) / b = (z - z₁) / c",
+        "Vector form through two points a→ and b→: r→ = a→ + λ(b→ - a→)",
+        "Cartesian form through two points (x₁, y₁, z₁) and (x₂, y₂, z₂): (x - x₁) / (x₂ - x₁) = (y - y₁) / (y₂ - y₁) = (z - z₁) / (z₂ - z₁)",
+        "General point on line: (x₁ + λa, y₁ + λb, z₁ + λc)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the vector and Cartesian equations of a line passing through the point P(2, -3, 5) and parallel to the vector b→ = 3î - 2ĵ + 6k̂.",
+          "solution": "The position vector of the given point is a→ = 2î - 3ĵ + 5k̂, and the parallel vector is b→ = 3î - 2ĵ + 6k̂. The vector equation of the line is r→ = a→ + λb→, which yields r→ = (2î - 3ĵ + 5k̂) + λ(3î - 2ĵ + 6k̂), where λ is a real scalar parameter. For the Cartesian form, we substitute (x₁, y₁, z₁) = (2, -3, 5) and direction ratios (a, b, c) = (3, -2, 6) into the standard symmetric equation: (x - 2) / 3 = (y - (-3)) / (-2) = (z - 5) / 6, which simplifies to (x - 2) / 3 = (y + 3) / (-2) = (z - 5) / 6."
+        }
+      ],
+      "markingTips": [
+        "Ensure the Cartesian equation is converted to standard form before reading direction ratios: the coefficients of x, y, and z must each be +1.",
+        "Always explicitly mention the scalar parameter λ ∈ ℝ in vector equations to secure full presentation marks."
+      ],
+      "elaborate": {
+        "explanation": "Every point on a 3D line can be represented in terms of a single scalar parameter λ. This parametric representation is crucial for solving boundary value problems such as finding the foot of a perpendicular from an external point to a line, reflecting a point across a line, or finding the intersection of two lines. When a line is given in non-standard Cartesian form, such as (3 - x)/2 = (2y + 1)/4 = (z - 5)/(-1), one must divide numerators and denominators to standardize the coefficients of x, y, and z to +1 before identifying the direction ratios.",
+        "steps": [
+          "Convert the given line into standard symmetric form: (x - x₁)/a = (y - y₁)/b = (z - z₁)/c.",
+          "Equate the symmetric fractions to a single parameter λ to express the general point as P(x₁ + aλ, y₁ + bλ, z₁ + cλ).",
+          "To find the foot of a perpendicular from an external point A(x₀, y₀, z₀), form the vector AP→ = (x₁ + aλ - x₀)î + (y₁ + bλ - y₀)ĵ + (z₁ + cλ - z₀)k̂.",
+          "Apply the perpendicularity condition AP→ · b→ = 0, where b→ = aî + bĵ + ck̂.",
+          "Solve the resulting linear equation for λ and substitute λ back into P to determine the exact coordinates."
+        ],
+        "workedExamples": [
+          {
+            "question": "Find the coordinates of the foot of the perpendicular drawn from the point A(1, 0, 3) to the line (x - 4) / 2 = (y + 1) / (-3) = (z + 3) / 4.",
+            "solution": "Let the line equation be (x - 4) / 2 = (y + 1) / (-3) = (z + 3) / 4 = λ. Any point P on this line has coordinates P(2λ + 4, -3λ - 1, 4λ - 3). The direction ratios of AP connecting A(1, 0, 3) and P are: (2λ + 4 - 1, -3λ - 1 - 0, 4λ - 3 - 3) = (2λ + 3, -3λ - 1, 4λ - 6). The direction ratios of the line are (2, -3, 4). Since AP is perpendicular to the line: 2(2λ + 3) + (-3)(-3λ - 1) + 4(4λ - 6) = 0 ⇒ 4λ + 6 + 9λ + 3 + 16λ - 24 = 0 ⇒ 29λ - 15 = 0 ⇒ λ = 15/29. Substitute λ = 15/29 into P: x = 2(15/29) + 4 = 30/29 + 116/29 = 146/29; y = -3(15/29) - 1 = -45/29 - 29/29 = -74/29; z = 4(15/29) - 3 = 60/29 - 87/29 = -27/29. Hence, the foot of the perpendicular is P(146/29, -74/29, -27/29)."
+          }
+        ],
+        "commonMistakes": [
+          "Failing to standardize non-standard fractions like (1 - x)/2, leading to incorrect direction ratio signs.",
+          "Using the same parameter λ for two distinct lines when testing for intersection; one must assign λ to the first line and μ to the second.",
+          "Forgetting that if a direction ratio is zero, say c = 0, the equation is written as (x - x₁)/a = (y - y₁)/b, z = z₁."
+        ],
+        "quickRevision": [
+          "Vector line: r→ = a→ + λb→",
+          "Cartesian line: (x - x₁)/a = (y - y₁)/b = (z - z₁)/c",
+          "General parametric point: (x₁ + aλ, y₁ + bλ, z₁ + cλ)",
+          "Standardization check: ensure coefficients of x, y, z are +1"
+        ]
+      }
+    },
+    {
+      "title": "Shortest Distance Between Two Lines",
+      "explanation": "In three-dimensional space, two lines may intersect, be parallel, or be skew. Skew lines are non-parallel, non-intersecting lines that lie in different planes. The shortest distance between any two lines is measured along the unique line segment that is mutually perpendicular to both lines.",
+      "definitions": [
+        {
+          "term": "Skew Lines",
+          "meaning": "Lines in three-dimensional space that are neither parallel nor intersecting and therefore cannot lie in the same plane."
+        },
+        {
+          "term": "Coplanar Lines",
+          "meaning": "Lines that lie within the same two-dimensional plane; coplanar lines must either intersect at a single point or be strictly parallel."
+        },
+        {
+          "term": "Shortest Distance",
+          "meaning": "The minimal geometric length between any point on the first line and any point on the second line, measured along their common perpendicular segment."
+        }
+      ],
+      "formulas": [
+        "Shortest distance between skew lines r→ = a₁→ + λb₁→ and r→ = a₂→ + μb₂→: d = |((a₂→ - a₁→) · (b₁→ × b₂→)) / |b₁→ × b₂→||",
+        "Cartesian distance between skew lines: d = |det([x₂ - x₁, y₂ - y₁, z₂ - z₁; a₁, b₁, c₁; a₂, b₂, c₂])| / √((b₁c₂ - b₂c₁)² + (c₁a₂ - c₂a₁)² + (a₁b₂ - a₂b₁)²)",
+        "Condition for coplanarity / intersection of lines: (a₂→ - a₁→) · (b₁→ × b₂→) = 0",
+        "Shortest distance between parallel lines r→ = a₁→ + λb→ and r→ = a₂→ + μb→: d = |(b→ × (a₂→ - a₁→)) / |b→||"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the shortest distance between the lines r→ = (î + ĵ) + λ(2î - ĵ + k̂) and r→ = (2î + ĵ - k̂) + μ(3î - 5ĵ + 2k̂).",
+          "solution": "From the given equations: a₁→ = î + ĵ, b₁→ = 2î - ĵ + k̂, a₂→ = 2î + ĵ - k̂, and b₂→ = 3î - 5ĵ + 2k̂. First, compute a₂→ - a₁→ = (2 - 1)î + (1 - 1)ĵ + (-1 - 0)k̂ = î + 0ĵ - k̂ = î - k̂. Next, compute b₁→ × b₂→: det([î, ĵ, k̂; 2, -1, 1; 3, -5, 2]) = î((-1)(2) - (1)(-5)) - ĵ((2)(2) - (1)(3)) + k̂((2)(-5) - (-1)(3)) = î(-2 + 5) - ĵ(4 - 3) + k̂(-10 + 3) = 3î - ĵ - 7k̂. Calculate the magnitude |b₁→ × b₂→| = √(3² + (-1)² + (-7)²) = √(9 + 1 + 49) = √59. Compute the scalar product (a₂→ - a₁→) · (b₁→ × b₂→) = (1)(3) + (0)(-1) + (-1)(-7) = 3 + 0 + 7 = 10. The shortest distance is d = |((a₂→ - a₁→) · (b₁→ × b₂→)) / |b₁→ × b₂→|| = |10 / √59| = 10/√59 units."
+        }
+      ],
+      "markingTips": [
+        "Always check whether the direction vectors b₁→ and b₂→ are proportional before choosing the formula; using the skew lines formula on parallel lines produces an indeterminate form (0/0).",
+        "Retain the modulus sign around the scalar triple product until the final step because distance cannot be negative."
+      ],
+      "elaborate": {
+        "explanation": "The direction of the common perpendicular to two skew lines r→ = a₁→ + λb₁→ and r→ = a₂→ + μb₂→ is given by b₁→ × b₂→, as this cross product is orthogonal to both lines. The shortest distance is simply the absolute value of the scalar projection of the displacement vector (a₂→ - a₁→) onto the unit vector along this common perpendicular. If the scalar triple product (a₂→ - a₁→) · (b₁→ × b₂→) equals zero, the displacement vector lies in the plane spanned by b₁→ and b₂→, proving that the two lines intersect and are coplanar (distance = 0). When lines are parallel, b₁→ × b₂→ = 0→, so we instead determine the altitude of the parallelogram formed by b→ and (a₂→ - a₁→), leading to d = |b→ × (a₂→ - a₁→)| / |b→|.",
+        "steps": [
+          "Identify whether the lines are skew or parallel by checking if b₂→ = k b₁→.",
+          "For skew lines, extract a₁→, a₂→, b₁→, and b₂→.",
+          "Calculate the difference vector: a₂→ - a₁→.",
+          "Evaluate the vector cross product b₁→ × b₂→ using determinant expansion.",
+          "Compute the magnitude |b₁→ × b₂→|.",
+          "Calculate the scalar triple product (a₂→ - a₁→) · (b₁→ × b₂→).",
+          "Compute distance d = |(a₂→ - a₁→) · (b₁→ × b₂→)| / |b₁→ × b₂→|.",
+          "For parallel lines, evaluate b→ × (a₂→ - a₁→) and divide its magnitude by |b→|."
+        ],
+        "workedExamples": [
+          {
+            "question": "Find the shortest distance between the parallel lines r→ = (2î - ĵ + 3k̂) + λ(î - 2ĵ + 2k̂) and r→ = (3î + 2ĵ + k̂) + μ(2î - 4ĵ + 4k̂).",
+            "solution": "Notice that b₂→ = 2î - 4ĵ + 4k̂ = 2(î - 2ĵ + 2k̂) = 2b₁→. Hence, the lines are parallel with common direction vector b→ = î - 2ĵ + 2k̂. Here a₁→ = 2î - ĵ + 3k̂ and a₂→ = 3î + 2ĵ + k̂. Compute the displacement vector: a₂→ - a₁→ = (3 - 2)î + (2 - (-1))ĵ + (1 - 3)k̂ = î + 3ĵ - 2k̂. Compute the cross product b→ × (a₂→ - a₁→): det([î, ĵ, k̂; 1, -2, 2; 1, 3, -2]) = î((-2)(-2) - (2)(3)) - ĵ((1)(-2) - (2)(1)) + k̂((1)(3) - (-2)(1)) = î(4 - 6) - ĵ(-2 - 2) + k̂(3 + 2) = -2î + 4ĵ + 5k̂. Calculate the magnitude |b→ × (a₂→ - a₁→)| = √((-2)² + 4² + 5²) = √(4 + 16 + 25) = √45 = 3√5. Calculate the magnitude |b→| = √(1² + (-2)² + 2²) = √(1 + 4 + 4) = √9 = 3. Therefore, the shortest distance is d = |b→ × (a₂→ - a₁→)| / |b→| = (3√5) / 3 = √5 units."
+          }
+        ],
+        "commonMistakes": [
+          "Applying the skew lines formula to parallel lines, which causes division by zero because |b₁→ × b₂→| = 0.",
+          "Leaving a negative sign in the final distance answer after computing a negative scalar triple product.",
+          "Incorrectly expanding 3x3 determinants when calculating cross products or coplanarity conditions."
+        ],
+        "quickRevision": [
+          "Skew lines distance: d = |((a₂→ - a₁→) · (b₁→ × b₂→)) / |b₁→ × b₂→||",
+          "Parallel lines distance: d = |(b→ × (a₂→ - a₁→)) / |b→||",
+          "Lines intersect (coplanar) if: (a₂→ - a₁→) · (b₁→ × b₂→) = 0",
+          "b₁→ × b₂→ provides the direction of the unique common perpendicular"
+        ]
+      }
+    }
+  ]
+}

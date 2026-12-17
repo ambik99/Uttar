@@ -1,0 +1,247 @@
+{
+  "version": 1,
+  "subjectId": "12-math",
+  "chapter": "Ch 13: Probability",
+  "language": "english",
+  "summary": "Chapter 13 explores advanced probability theory beginning with conditional probability and the multiplication rule for compound and independent events. It then covers the partition of sample spaces, the Theorem of Total Probability, and Bayes' Theorem for revising probabilities based on observed evidence. Finally, it introduces discrete random variables and the construction of their probability distributions for random experiments.",
+  "topics": [
+    {
+      "title": "Conditional Probability",
+      "explanation": "Conditional probability measures the probability of an event occurring given that another event has already occurred. If E and F are two events defined on the same sample space S of a random experiment, the conditional probability of E given F restricts the sample space to F.",
+      "definitions": [
+        {
+          "term": "Conditional Probability",
+          "meaning": "The probability of the occurrence of event E given that event F has already taken place, denoted by P(E|F)."
+        },
+        {
+          "term": "Sample Space Restriction",
+          "meaning": "The mathematical concept where the effective sample space reduces from S to the given condition F, so that F serves as the new universal set."
+        }
+      ],
+      "formulas": [
+        "P(E|F) = P(E ∩ F) / P(F), provided P(F) ≠ 0",
+        "P(E'|F) = 1 - P(E|F)",
+        "P((E ∪ F)|G) = P(E|G) + P(F|G) - P((E ∩ F)|G)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Two distinct integers are selected at random without replacement from the set {1, 2, 3, ..., 12}. Given that the sum of the selected numbers is even, find the probability that both numbers are odd.",
+          "solution": "Total pairs that can be selected from 12 numbers is ¹²C₂ = (12 × 11) / 2 = 66. In the set, there are 6 odd numbers {1, 3, 5, 7, 9, 11} and 6 even numbers {2, 4, 6, 8, 10, 12}. Let F be the event that the sum of the two numbers is even. The sum is even if both are odd or both are even. Number of ways both are odd = ⁶C₂ = 15. Number of ways both are even = ⁶C₂ = 15. Hence, n(F) = 15 + 15 = 30, so P(F) = 30/66. Let E be the event that both numbers are odd. The intersection (E ∩ F) represents both numbers being odd, so n(E ∩ F) = 15, which gives P(E ∩ F) = 15/66. By conditional probability formula: P(E|F) = P(E ∩ F) / P(F) = (15/66) / (30/66) = 15/30 = 1/2."
+        }
+      ],
+      "markingTips": [
+        "Always state the conditional probability formula P(E|F) = P(E ∩ F) / P(F) clearly before substituting values; omitting it loses 1/2 mark.",
+        "Ensure you state P(F) ≠ 0 when writing the standard definition in theory-based 1-mark questions."
+      ],
+      "elaborate": {
+        "explanation": "Conditional probability provides a systematic way to update beliefs when partial information is received. If event F is known to have occurred, all outcomes outside F become impossible. The probability of any event E occurring simultaneously with F is scaled relative to the probability of F. Properties of conditional probability include: P(S|F) = 1, P(F|F) = 1, and for any disjoint events A and B, P((A ∪ B)|F) = P(A|F) + P(B|F).",
+        "steps": [
+          "Identify and clearly label event E (event whose probability is sought) and event F (given condition).",
+          "Determine the total outcomes in sample space S, or compute P(F) directly.",
+          "Find the intersection event E ∩ F and calculate P(E ∩ F).",
+          "Apply the conditional probability formula P(E|F) = P(E ∩ F) / P(F) and simplify the fraction to lowest terms."
+        ],
+        "workedExamples": [
+          {
+            "question": "Let A and B be two events such that P(A) = 0.4, P(B) = 0.8, and P(B|A) = 0.6. Calculate: (i) P(A ∩ B), (ii) P(A|B), and (iii) P(A'|B').",
+            "solution": "(i) Using the multiplication relation: P(A ∩ B) = P(A) × P(B|A) = 0.4 × 0.6 = 0.24. (ii) Using conditional probability: P(A|B) = P(A ∩ B) / P(B) = 0.24 / 0.8 = 0.3. (iii) To find P(A'|B') = P(A' ∩ B') / P(B'): By De Morgan's Law, A' ∩ B' = (A ∪ B)'. We first calculate P(A ∪ B) = P(A) + P(B) - P(A ∩ B) = 0.4 + 0.8 - 0.24 = 0.96. Then P(A' ∩ B') = 1 - P(A ∪ B) = 1 - 0.96 = 0.04. Also, P(B') = 1 - P(B) = 1 - 0.8 = 0.2. Therefore, P(A'|B') = 0.04 / 0.2 = 0.2."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing P(E|F) with P(F|E); they are distinct and generally unequal unless P(E) = P(F).",
+          "Dividing by P(E) instead of P(F) in the denominator of P(E|F).",
+          "Assuming P(E ∩ F) = P(E) × P(F) without verifying whether events are independent."
+        ],
+        "quickRevision": [
+          "P(E|F) = P(E ∩ F) / P(F), with P(F) > 0.",
+          "P(E'|F) = 1 - P(E|F).",
+          "P(S|F) = 1 and P(F|F) = 1.",
+          "P(E ∩ F) = n(E ∩ F) / n(F) if outcomes are equally likely."
+        ]
+      }
+    },
+    {
+      "title": "Multiplication Theorem on Probability and Independent Events",
+      "explanation": "The Multiplication Theorem provides a method to compute the joint probability of two or more events occurring together. Two events are called independent when the occurrence or non-occurrence of one event does not alter the likelihood of the other event occurring.",
+      "definitions": [
+        {
+          "term": "Multiplication Rule of Probability",
+          "meaning": "A theorem stating that the probability of the simultaneous occurrence of two events E and F is given by P(E ∩ F) = P(E) × P(F|E)."
+        },
+        {
+          "term": "Independent Events",
+          "meaning": "Two events E and F such that P(E ∩ F) = P(E) × P(F); equivalently, P(E|F) = P(E) and P(F|E) = P(F)."
+        },
+        {
+          "term": "Mutually Exclusive Events",
+          "meaning": "Events that cannot happen at the same time, meaning E ∩ F = ∅ and P(E ∩ F) = 0."
+        }
+      ],
+      "formulas": [
+        "P(E ∩ F) = P(E) × P(F|E) = P(F) × P(E|F)",
+        "P(E ∩ F ∩ G) = P(E) × P(F|E) × P(G|(E ∩ F))",
+        "P(E ∩ F) = P(E) × P(F) (Condition for independence of E and F)",
+        "P(E ∪ F) = 1 - P(E') × P(F') (When E and F are independent)"
+      ],
+      "workedExamples": [
+        {
+          "question": "A mathematics problem is given to three students Anita, Bilal, and Charu, whose probabilities of solving it independently are 1/2, 1/3, and 1/4 respectively. Find the probability that: (i) the problem is solved, and (ii) exactly one of them solves the problem.",
+          "solution": "Let A, B, C denote the events that Anita, Bilal, and Charu solve the problem respectively. Given P(A) = 1/2, P(B) = 1/3, P(C) = 1/4. Their complement probabilities are P(A') = 1 - 1/2 = 1/2, P(B') = 1 - 1/3 = 2/3, P(C') = 1 - 1/4 = 3/4. Since they attempt independently, events A, B, C are mutually independent. (i) The problem is solved if at least one solves it: P(Problem is solved) = 1 - P(none solves) = 1 - [P(A') × P(B') × P(C')] = 1 - [(1/2) × (2/3) × (3/4)] = 1 - (6/24) = 1 - 1/4 = 3/4. (ii) Exactly one student solves it: P(Exactly one) = P(A ∩ B' ∩ C') + P(A' ∩ B ∩ C') + P(A' ∩ B' ∩ C) = [P(A)P(B')P(C')] + [P(A')P(B)P(C')] + [P(A')P(B')P(C)] = [(1/2) × (2/3) × (3/4)] + [(1/2) × (1/3) × (3/4)] + [(1/2) × (2/3) × (1/4)] = (6/24) + (3/24) + (2/24) = 11/24."
+        }
+      ],
+      "markingTips": [
+        "Never confuse independent events with mutually exclusive events: for non-empty events, mutually exclusive means P(E ∩ F) = 0, whereas independent means P(E ∩ F) = P(E) × P(F).",
+        "To prove two events are independent, show that P(E ∩ F) = P(E) × P(F) by evaluating Left Hand Side and Right Hand Side separately."
+      ],
+      "elaborate": {
+        "explanation": "When dealing with experiments performed in stages without replacement, events are dependent, requiring the multiplication theorem with conditional terms. When experiments involve replacement or disconnected trials, events become independent. For three events E, F, and G to be mutually independent, they must satisfy four conditions: pairwise independence P(E ∩ F) = P(E)P(F), P(F ∩ G) = P(F)P(G), P(E ∩ G) = P(E)P(G), and mutual joint independence P(E ∩ F ∩ G) = P(E)P(F)P(G). If only pairwise conditions hold, the three events are not necessarily mutually independent.",
+        "steps": [
+          "Define each event clearly with appropriate letters.",
+          "Decide whether the events are independent or dependent based on the experiment.",
+          "If independent, apply P(E ∩ F) = P(E) × P(F). If dependent, determine conditional probabilities sequentially.",
+          "For 'at least one' events, use the complement rule: P(At least one) = 1 - P(None)."
+        ],
+        "workedExamples": [
+          {
+            "question": "A pair of fair dice is thrown. Let E be the event 'the sum of numbers is 7', F be the event 'the first die shows an odd number', and G be the event 'the second die shows a number greater than 4'. Determine whether events E, F, and G are mutually independent.",
+            "solution": "Total outcomes n(S) = 36. Outcomes for E: {(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)}, so n(E) = 6, P(E) = 6/36 = 1/6. Outcomes for F: First die in {1, 3, 5}, second die in {1, 2, 3, 4, 5, 6}, so n(F) = 3 × 6 = 18, P(F) = 18/36 = 1/2. Outcomes for G: First die in {1, 2, 3, 4, 5, 6}, second die in {5, 6}, so n(G) = 6 × 2 = 12, P(G) = 12/36 = 1/3. Now find pairwise intersections: E ∩ F = {(1,6), (3,4), (5,2)}, so n(E ∩ F) = 3, P(E ∩ F) = 3/36 = 1/12. Check: P(E) × P(F) = (1/6) × (1/2) = 1/12 = P(E ∩ F) (E and F are independent). E ∩ G = {(2,5), (1,6)}, so n(E ∩ G) = 2, P(E ∩ G) = 2/36 = 1/18. Check: P(E) × P(G) = (1/6) × (1/3) = 1/18 = P(E ∩ G) (E and G are independent). F ∩ G: First die odd {1, 3, 5} and second die in {5, 6}, giving 3 × 2 = 6 outcomes, so P(F ∩ G) = 6/36 = 1/6. Check: P(F) × P(G) = (1/2) × (1/3) = 1/6 = P(F ∩ G) (F and G are independent). Joint intersection E ∩ F ∩ G: sum 7, first die odd, second die > 4. Outcomes must be in E ∩ F: {(1,6), (3,4), (5,2)}. Among these, second die > 4 holds only for (1,6). Thus E ∩ F ∩ G = {(1,6)}, so P(E ∩ F ∩ G) = 1/36. Check: P(E) × P(F) × P(G) = (1/6) × (1/2) × (1/3) = 1/36 = P(E ∩ F ∩ G). Since all four conditions hold, E, F, and G are mutually independent."
+          }
+        ],
+        "commonMistakes": [
+          "Writing P(E ∪ F) = P(E) + P(F) for independent events; this is only valid for mutually exclusive events.",
+          "Failing to verify the joint condition P(E ∩ F ∩ G) = P(E)P(F)P(G) when asked to prove mutual independence."
+        ],
+        "quickRevision": [
+          "E and F are independent if and only if P(E ∩ F) = P(E) × P(F).",
+          "If E and F are independent, then (E and F'), (E' and F), and (E' and F') are also independent.",
+          "P(At least one of E, F) = 1 - P(E')P(F') when E and F are independent.",
+          "Pairwise independence does not guarantee mutual independence."
+        ]
+      }
+    },
+    {
+      "title": "Partition of a Sample Space, Theorem of Total Probability, and Bayes' Theorem",
+      "explanation": "A set of events forms a partition of sample space S if they are pairwise mutually exclusive and collectively exhaustive. The Theorem of Total Probability computes the overall probability of an event using these partitions, while Bayes' Theorem reverses the conditioning to find the posterior probability of a particular partition event given that the outcome has been observed.",
+      "definitions": [
+        {
+          "term": "Partition of a Sample Space",
+          "meaning": "A collection of non-empty events E₁, E₂, ..., Eₙ such that Eᵢ ∩ Eⱼ = ∅ for all i ≠ j, and E₁ ∪ E₂ ∪ ... ∪ Eₙ = S, with P(Eᵢ) > 0 for all i."
+        },
+        {
+          "term": "Prior Probability",
+          "meaning": "The initial probability assigned to an event or hypothesis before any new evidence or experimental result is obtained, denoted P(Eᵢ)."
+        },
+        {
+          "term": "Posterior Probability",
+          "meaning": "The conditional probability of an event or hypothesis computed after new evidence has been observed, denoted P(Eᵢ|A)."
+        },
+        {
+          "term": "Theorem of Total Probability",
+          "meaning": "A rule expressing the probability of an arbitrary event A as the weighted sum: P(A) = ∑ᵢ₌₁ⁿ P(Eᵢ) × P(A|Eᵢ)."
+        },
+        {
+          "term": "Bayes' Theorem",
+          "meaning": "A formula that computes the posterior probability of a cause Eᵢ given observed event A: P(Eᵢ|A) = [P(Eᵢ) × P(A|Eᵢ)] / [∑ⱼ₌₁ⁿ P(Eⱼ) × P(A|Eⱼ)]."
+        }
+      ],
+      "formulas": [
+        "Theorem of Total Probability: P(A) = ∑ᵢ₌₁ⁿ [P(Eᵢ) × P(A|Eᵢ)]",
+        "Bayes' Theorem: P(Eᵢ|A) = [P(Eᵢ) × P(A|Eᵢ)] / [∑ⱼ₌₁ⁿ P(Eⱼ) × P(A|Eⱼ)]"
+      ],
+      "workedExamples": [
+        {
+          "question": "In a manufacturing plant, machine X produces 60% of the total output and machine Y produces 40%. Past records show that 2% of the items produced by machine X and 1% of the items produced by machine Y are defective. A randomly selected item is inspected and found to be defective. Find the probability that it was produced by machine X.",
+          "solution": "Let E₁ be the event that the item was produced by machine X, and E₂ be the event that the item was produced by machine Y. Then P(E₁) = 60/100 = 0.6, and P(E₂) = 40/100 = 0.4. Let A be the event that the selected item is defective. Given: P(A|E₁) = 2/100 = 0.02, and P(A|E₂) = 1/100 = 0.01. By Bayes' Theorem: P(E₁|A) = [P(E₁) × P(A|E₁)] / [P(E₁) × P(A|E₁) + P(E₂) × P(A|E₂)]. Substitute values: P(E₁|A) = [0.6 × 0.02] / [0.6 × 0.02 + 0.4 × 0.01] = 0.012 / [0.012 + 0.004] = 0.012 / 0.016 = 12/16 = 3/4 = 0.75."
+        }
+      ],
+      "markingTips": [
+        "Explicitly define events E₁, E₂, ... and event A in words at the start; CBSE marking schemes dedicate 1 full mark solely to correct event definition and prior/conditional probability listing.",
+        "Write the full algebraic statement of Bayes' Theorem before substituting numerical values."
+      ],
+      "elaborate": {
+        "explanation": "Bayes' Theorem is one of the most prominent topics in CBSE Class 12 board examinations, frequently asked as a 4-mark or 5-mark long question. It allows inductive reasoning from observed effect (event A) back to potential causes (partitions Eᵢ). The denominator represents the total probability P(A), ensuring that the sum of posterior probabilities over all causes equals 1: ∑ᵢ₌₁ⁿ P(Eᵢ|A) = 1.",
+        "steps": [
+          "Define the exhaustive and mutually disjoint partition events E₁, E₂, ..., Eₙ (the possible causes or sources).",
+          "Define event A (the observed evidence or result that has already occurred).",
+          "Write down prior probabilities P(Eᵢ) and verify that ∑ P(Eᵢ) = 1.",
+          "Identify and list all conditional probabilities P(A|Eᵢ).",
+          "Calculate the denominator using Total Probability: P(A) = ∑ P(Eᵢ) × P(A|Eᵢ).",
+          "Substitute into Bayes' formula P(Eᵢ|A) = [P(Eᵢ) × P(A|Eᵢ)] / P(A) and reduce to simplest fractional form."
+        ],
+        "workedExamples": [
+          {
+            "question": "A diagnostic test for a specific medical condition is 95% reliable in detecting the condition when it is present. However, it gives a false positive result for 2% of healthy persons tested. In a given community, 0.5% of people actually have the condition. If a randomly chosen resident tests positive, what is the probability that the person actually has the condition?",
+            "solution": "Let E₁ be the event that the selected person has the condition. Let E₂ be the event that the selected person does not have the condition. Given: P(E₁) = 0.5% = 0.005. Since E₁ and E₂ form a partition: P(E₂) = 1 - 0.005 = 0.995. Let A be the event that the diagnostic test result is positive. Given: P(A|E₁) = 95% = 0.95 (true positive rate). P(A|E₂) = 2% = 0.02 (false positive rate). First, find total probability P(A): P(A) = P(E₁)P(A|E₁) + P(E₂)P(A|E₂) = (0.005 × 0.95) + (0.995 × 0.02) = 0.00475 + 0.01990 = 0.02465. Now apply Bayes' Theorem to find P(E₁|A): P(E₁|A) = [P(E₁)P(A|E₁)] / P(A) = 0.00475 / 0.02465 = 475 / 2465 = 95 / 493. Therefore, the probability that the person actually has the condition given a positive test is 95/493 (approximately 0.1927 or 19.27%)."
+          }
+        ],
+        "commonMistakes": [
+          "Inverting conditional probabilities, such as confusing P(A|E₁) with P(E₁|A).",
+          "Omitting the denominator calculation or calculating parts of the denominator with incorrect weights.",
+          "Writing percentages directly without converting to fractions or consistent decimals, causing place-value errors."
+        ],
+        "quickRevision": [
+          "E₁, E₂, ..., Eₙ must be mutually exclusive and exhaustive: ∑ P(Eᵢ) = 1.",
+          "P(A) = ∑ᵢ₌₁ⁿ P(Eᵢ)P(A|Eᵢ) is the Theorem of Total Probability.",
+          "Bayes' Formula: P(Eᵢ|A) = [P(Eᵢ)P(A|Eᵢ)] / P(A).",
+          "The sum of all posterior probabilities ∑ᵢ₌₁ⁿ P(Eᵢ|A) is always 1."
+        ]
+      }
+    },
+    {
+      "title": "Random Variables and Probability Distributions",
+      "explanation": "A random variable is a real-valued function defined over the sample space of a random experiment. Its probability distribution assigns a probability to each possible value of the variable, satisfying non-negativity and total probability summation equal to one.",
+      "definitions": [
+        {
+          "term": "Random Variable",
+          "meaning": "A function X: S → ℝ whose domain is the sample space S of a random experiment and range is a subset of real numbers."
+        },
+        {
+          "term": "Probability Distribution",
+          "meaning": "A tabular or formulaic representation showing all possible values xᵢ of a discrete random variable X alongside their corresponding probabilities pᵢ = P(X = xᵢ)."
+        }
+      ],
+      "formulas": [
+        "pᵢ = P(X = xᵢ) ≥ 0 for all i",
+        "∑ᵢ₌₁ⁿ pᵢ = 1 (Sum of all probabilities in a distribution equals 1)",
+        "P(a ≤ X ≤ b) = ∑ xᵢ ∈ [a,b] P(X = xᵢ)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Two cards are drawn simultaneously without replacement from a well-shuffled pack of 52 cards. Find the probability distribution of the number of aces drawn.",
+          "solution": "Let X denote the random variable representing the number of aces drawn. When two cards are drawn, X can take values 0, 1, or 2. Total ways to choose 2 cards from 52 is ⁵²C₂ = (52 × 51) / 2 = 1326. The deck contains 4 aces and 48 non-ace cards. For X = 0 (no aces, 2 non-aces): P(X = 0) = ⁴⁸C₂ / 1326 = (48 × 47 / 2) / 1326 = 1128 / 1326 = 188 / 221. For X = 1 (1 ace and 1 non-ace): P(X = 1) = (⁴C₁ × ⁴⁸C₁) / 1326 = (4 × 48) / 1326 = 192 / 1326 = 32 / 221. For X = 2 (2 aces): P(X = 2) = ⁴C₂ / 1326 = 6 / 1326 = 1 / 221. The probability distribution of X is: X = 0 with P(X) = 188/221; X = 1 with P(X) = 32/221; X = 2 with P(X) = 1/221. Check: 188/221 + 32/221 + 1/221 = 221/221 = 1."
+        }
+      ],
+      "markingTips": [
+        "Always present the final probability distribution clearly in a tabular format with values of X in the first row and P(X) in the second row.",
+        "Always verify that ∑ pᵢ = 1; if the sum does not equal 1, check your combination calculations."
+      ],
+      "elaborate": {
+        "explanation": "In discrete random variables, each outcome in S maps to a numerical value. Questions in CBSE examinations typically involve drawing objects (balls, cards, bulbs) with or without replacement. Note that mean, variance, and standard deviation of random variables as well as Bernoulli trials have been rationalized out of the current CBSE syllabus; the core requirement is setting up the random variable values correctly and finding the probability distribution table.",
+        "steps": [
+          "Identify the random variable X from the question and list all its possible values x₁, x₂, ..., xₙ.",
+          "Determine whether the selection is with or without replacement.",
+          "Compute the probability P(X = xᵢ) for every value xᵢ using combinatorial counts or multiplication rules.",
+          "Tabulate the pairs (xᵢ, pᵢ).",
+          "Verify that each pᵢ ≥ 0 and ∑ pᵢ = 1."
+        ],
+        "workedExamples": [
+          {
+            "question": "A random variable X has the following probability distribution: for X = 0, P(X) = 0.1; for X = 1, P(X) = k; for X = 2, P(X) = 2k; for X = 3, P(X) = 2k²; for X = 4, P(X) = 8k² + 0.5. Determine: (i) the value of k, (ii) P(X ≥ 2), and (iii) P(0 < X < 4).",
+            "solution": "(i) Since the given distribution is a valid probability distribution, the sum of all probabilities must equal 1: ∑ P(X = xᵢ) = 1. Therefore: 0.1 + k + 2k + 2k² + (8k² + 0.5) = 1. Simplifying: 10k² + 3k + 0.6 = 1 => 10k² + 3k - 0.4 = 0. Multiply by 10 to clear decimals: 100k² + 30k - 4 = 0 => 50k² + 15k - 2 = 0. Factoring: 50k² + 20k - 5k - 2 = 0 => 10k(5k + 2) - 1(5k + 2) = 0 => (10k - 1)(5k + 2) = 0. This gives k = 1/10 = 0.1 or k = -2/5 = -0.4. Since probability cannot be negative, k ≥ 0, so we reject k = -0.4. Thus, k = 0.1. The distribution values are: P(0) = 0.1, P(1) = 0.1, P(2) = 0.2, P(3) = 2(0.1)² = 0.02, P(4) = 8(0.1)² + 0.5 = 0.58. (ii) P(X ≥ 2) = P(X = 2) + P(X = 3) + P(X = 4) = 0.2 + 0.02 + 0.58 = 0.80. (iii) P(0 < X < 4) = P(X = 1) + P(X = 2) + P(X = 3) = 0.1 + 0.2 + 0.02 = 0.32."
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting that X = 0 is a possible value when counting occurrences (e.g., zero defective items).",
+          "Retaining negative roots for k when solving quadratic equations; probabilities pᵢ must satisfy pᵢ ≥ 0.",
+          "Misinterpreting inequalities: strict inequality (X < 3) excludes 3, while non-strict (X ≤ 3) includes 3."
+        ],
+        "quickRevision": [
+          "A random variable X is a function from sample space S to real numbers ℝ.",
+          "For any valid distribution: pᵢ ≥ 0 for all i, and ∑ pᵢ = 1.",
+          "P(X < c) = ∑ xᵢ < c P(X = xᵢ); P(X ≥ c) = 1 - P(X < c).",
+          "Check sum ∑ pᵢ = 1 as an automatic error check in exams."
+        ]
+      }
+    }
+  ]
+}
