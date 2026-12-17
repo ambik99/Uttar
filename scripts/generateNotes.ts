@@ -79,10 +79,12 @@ export async function generateNotes(options: GenerateOptions): Promise<GenerateR
     }
 
     let problem = "";
+    let chapterCost = 0;
     let notes: ChapterNotes | undefined;
     for (let call = 1; call <= MAX_CALLS && !notes; call++) {
       try {
         const answer = await options.callModel(buildNotesPrompt(subject, chapter), notesResponseSchema());
+        chapterCost += answer.cost;
         result.cost += answer.cost;
         const read = readNotes(answer.text, answer.finishReason, subject, chapter);
         if (read.ok) notes = read.notes;
@@ -99,7 +101,7 @@ export async function generateNotes(options: GenerateOptions): Promise<GenerateR
     }
     await mkdir(join(options.notesDir, subject.id), { recursive: true });
     await writeFile(file, `${JSON.stringify(notes, null, 2)}\n`);
-    options.log(`Wrote ${chapter}.`);
+    options.log(`Wrote ${chapter} ($${chapterCost.toFixed(4)}, total $${result.cost.toFixed(4)}).`);
     result.written.push(chapter);
   }
 
@@ -129,6 +131,7 @@ export function buildNotesPrompt(subject: Subject, chapter: string): string {
   return [
     `You are a senior CBSE teacher. Write Chapter Notes for Class ${subject.schoolClass} ${subject.name} (CBSE code ${subject.code}), chapter "${chapter}", for a student preparing for the board exam.`,
     "Follow the NCERT textbook and the CBSE syllabus for 2026-27. Be exact: every fact, formula and worked example will be checked by a teacher before students see it.",
+    "Write explanations and worked examples in your own original words with fresh numbers and scenarios, never copying textbook wording or exercises verbatim.",
     `Write everything ${language}.`,
     'Write formulas, chemical formulas and equations everywhere with Unicode subscripts, superscripts and arrows (H₂O, x², →), never "H2O", "x^2" or "->".',
     kind,
@@ -136,7 +139,7 @@ export function buildNotesPrompt(subject: Subject, chapter: string): string {
     "Answer with one JSON object:",
     '- "summary": two or three sentences on what the chapter covers.',
     `- "topics": one topic for each main section of the NCERT chapter, in textbook order: at least ${MIN_TOPICS}, usually 4 to 8. Together they must cover everything in the chapter that the syllabus includes; leave nothing out. Each topic has every field; use "" or [] for a field it doesn't use:`,
-    '  - "title", and "explanation": a clear explanation in a short paragraph or two.',
+    `  - "title": an NCERT-style section heading at Class ${subject.schoolClass} level (never university jargon), and "explanation": a clear explanation in a short paragraph or two.`,
     '  - "definitions": the key terms, each with "term" and "meaning".',
     '  - "formulas": each formula as plain text with Unicode symbols (for example "V = I × R"), or [].',
     '  - "workedExamples": board-style questions, each with "question" and a step-by-step "solution", or [].',

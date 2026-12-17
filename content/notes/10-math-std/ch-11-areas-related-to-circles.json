@@ -1,0 +1,262 @@
+{
+  "version": 1,
+  "subjectId": "10-math-std",
+  "chapter": "Ch 11: Areas Related to Circles",
+  "language": "english",
+  "summary": "This chapter covers the quantitative measurement of circular regions and their boundary components, focusing on the formulas for circumference and area of circles. It extends these geometric concepts to the calculation of arc lengths and areas of sectors and segments of circles subtending central angles of 60°, 90°, and 120°, as well as their real-life applications.",
+  "topics": [
+    {
+      "title": "Perimeter and Area of a Circle: Review and Circular Tracks",
+      "explanation": "The perimeter of a circle is termed its circumference, representing the total linear distance travelled along its curved boundary in one complete rotation. The area measures the total planar surface enclosed within this circular boundary. These fundamental properties also form the basis for analyzing concentric circles, circular pathways, and rotation problems involving wheels.",
+      "definitions": [
+        {
+          "term": "Circumference",
+          "meaning": "The boundary distance or perimeter enclosing a circular region."
+        },
+        {
+          "term": "Concentric Circles",
+          "meaning": "Two or more coplanar circles that share the same common center but possess different radii."
+        },
+        {
+          "term": "Revolution",
+          "meaning": "One complete turn of a circular body where the distance traversed along a surface equals its circumference."
+        }
+      ],
+      "formulas": [
+        "Circumference (C) = 2πr = πd",
+        "Area of Circle (A) = πr²",
+        "Area of a Circular Ring / Path = π(R² - r²) = π(R + r)(R - r)",
+        "Perimeter of a Semicircle = πr + 2r = r(π + 2)",
+        "Area of a Semicircle = (1/2)πr²",
+        "Perimeter of a Quadrant = (1/2)πr + 2r",
+        "Number of Revolutions = Total Distance / Circumference"
+      ],
+      "workedExamples": [
+        {
+          "question": "A circular track of inner radius 56 m is surrounded by a road of uniform width 7 m. Calculate the area of the road. (Take π = 22/7)",
+          "solution": "Step 1: Identify the given radii. Inner radius (r) = 56 m. Width of the road (w) = 7 m. Outer radius (R) = r + w = 56 + 7 = 63 m. Step 2: Use the formula for the area of a circular ring: Area = π(R² - r²) = π(R + r)(R - r). Step 3: Substitute the values: Area = (22/7) × (63 + 56) × (63 - 56) = (22/7) × 119 × 7 = 22 × 119 = 2618 m². Therefore, the area of the road is 2618 m²."
+        }
+      ],
+      "markingTips": [
+        "Always state the formula explicitly before inserting numerical values; CBSE assigns separate method marks for the correct formula.",
+        "Check whether the problem asks for the perimeter of a semicircle or just the semicircular arc: perimeter includes the diameter (πr + 2r)."
+      ],
+      "elaborate": {
+        "explanation": "The ratio of the circumference of any circle to its diameter is universally constant and denoted by the Greek letter π (pi). Since π is an irrational number, rational approximations such as 22/7 or 3.14159 are used as specified by board questions. In motion mechanics, when a circular wheel rolls along a flat surface without slipping, the linear distance covered in one revolution equals the circumference 2πr. For concentric boundaries, calculating the enclosed annular area requires factoring R² - r² as (R + r)(R - r) to minimize computational errors.",
+        "steps": [
+          "Step 1: Identify given parameters such as diameter, radius, perimeter, or total distance covered, ensuring all units are converted into the same system (e.g., cm to m).",
+          "Step 2: If finding the area of an annular path, compute outer radius R = r + width.",
+          "Step 3: State the appropriate standard formula (e.g., C = 2πr or Area = π(R² - r²)).",
+          "Step 4: Substitute the assigned value of π (use 22/7 unless 3.14 is explicitly stated).",
+          "Step 5: Write the final answer along with the correct dimensional units (m, cm, m², or cm²)."
+        ],
+        "workedExamples": [
+          {
+            "question": "The wheels of a car are of diameter 80 cm each. How many complete revolutions does each wheel make in 10 minutes when the car is travelling at a speed of 66 km/h? (Take π = 22/7)",
+            "solution": "Step 1: Determine the radius of the wheel: r = 80 / 2 = 40 cm. Step 2: Find the distance covered in 1 revolution: Circumference = 2πr = 2 × (22/7) × 40 = 1760/7 cm. Step 3: Convert the speed of the car into cm per minute: Speed = 66 km/h = (66 × 1000 × 100) / 60 cm/min = 110,000 cm/min. Step 4: Calculate the total distance covered in 10 minutes: Total distance = 110,000 × 10 = 1,100,000 cm. Step 5: Compute the number of revolutions: Number of revolutions = Total distance / Circumference = 1,100,000 / (1760/7) = (1,100,000 × 7) / 1760 = 7,700,000 / 1760 = 4375. Thus, each wheel makes 4375 complete revolutions."
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting to convert units to a uniform standard before dividing distance by circumference (such as mixing km with cm).",
+          "Using the diameter directly in the formula πr² instead of halving it first to obtain the radius.",
+          "Neglecting the boundary line of diameter (2r) when computing the perimeter of a semicircle or quadrant."
+        ],
+        "quickRevision": [
+          "Circumference C = 2πr; Area A = πr².",
+          "Annular Ring Area = π(R + r)(R - r).",
+          "Distance in n rotations = n × (2πr).",
+          "Use π = 22/7 unless 3.14 is explicitly demanded by the question."
+        ]
+      }
+    },
+    {
+      "title": "Areas of Sector of a Circle and Arc Length",
+      "explanation": "A sector is a portion of a circular region enclosed by two radii and their intercepted arc. The size of the sector is directly proportional to its central angle θ measured in degrees. The arc length represents the corresponding fraction of the circumference, whereas the sector area represents that same fraction of the total area of the circle.",
+      "definitions": [
+        {
+          "term": "Sector",
+          "meaning": "The region of a circle enclosed by two radii and their intercepted arc."
+        },
+        {
+          "term": "Minor Sector",
+          "meaning": "The sector bounded by an arc subtending an angle θ where 0° < θ < 180°."
+        },
+        {
+          "term": "Major Sector",
+          "meaning": "The sector bounded by an arc subtending an angle greater than 180°, with central angle 360° - θ."
+        },
+        {
+          "term": "Length of Arc",
+          "meaning": "The curved boundary distance of a circular sector lying between the extremities of the two bounding radii."
+        }
+      ],
+      "formulas": [
+        "Length of an arc of a sector of angle θ: l = (θ / 360°) × 2πr",
+        "Area of a sector of angle θ: A = (θ / 360°) × πr²",
+        "Relation between Area and Arc Length: A = (1/2) × l × r",
+        "Area of Major Sector = πr² - Area of Minor Sector = ((360° - θ) / 360°) × πr²",
+        "Perimeter of a Sector = l + 2r = ((θ / 360°) × 2πr) + 2r"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the area of a sector of a circle with radius 6 cm if the angle of the sector is 60°. (Take π = 22/7)",
+          "solution": "Step 1: Identify given parameters: radius r = 6 cm, central angle θ = 60°. Step 2: Use the formula: Area = (θ / 360°) × πr². Step 3: Substitute the values: Area = (60° / 360°) × (22/7) × 6² = (1/6) × (22/7) × 36 = 6 × (22/7) = 132/7 cm² (or 18.86 cm²). Hence, the area of the sector is 132/7 cm²."
+        }
+      ],
+      "markingTips": [
+        "Mention the fraction (θ / 360°) clearly in both the formula and the substitution step.",
+        "If an answer cannot be simplified to a terminating decimal, leaving it in irreducible fractional form (e.g., 132/7 cm²) is fully acceptable and reduces calculation errors."
+      ],
+      "elaborate": {
+        "explanation": "The concept of sector area follows directly from the unitary method applied to angular measure. A full circle subtends 360° at its center and encompasses an area of πr². Thus, a unit degree central angle subtends an area of (πr² / 360°), and an angle of θ degrees subtends (θ / 360°) × πr². Similarly, the perimeter of a sector consists not only of the curved arc length l = (θ / 360°) × 2πr, but also the two straight radial segments 2r. In practical clock problems, the minute hand covers 360° in 60 minutes (6° per minute), while the hour hand rotates through 360° in 12 hours (0.5° per minute).",
+        "steps": [
+          "Step 1: Determine the central angle θ. For clock hands, compute θ by multiplying the minutes traversed by 6°.",
+          "Step 2: Confirm the radius r of the circle or sector.",
+          "Step 3: To find the arc length, apply l = (θ / 360°) × 2πr.",
+          "Step 4: To find the area of the minor sector, evaluate A = (θ / 360°) × πr².",
+          "Step 5: If the perimeter of the sector is required, calculate l + 2r.",
+          "Step 6: To obtain the major sector area, subtract the minor sector area from the total circle area πr², or directly evaluate ((360° - θ) / 360°) × πr²."
+        ],
+        "workedExamples": [
+          {
+            "question": "The length of the minute hand of a clock is 14 cm. Find the area swept by the minute hand in 5 minutes. (Take π = 22/7)",
+            "solution": "Step 1: Determine the angle swept in 1 minute: In 60 minutes, the minute hand sweeps 360°. Therefore, in 1 minute, angle swept = 360° / 60 = 6°. Step 2: Calculate the angle swept in 5 minutes: θ = 5 × 6° = 30°. Step 3: Identify the radius: r = 14 cm. Step 4: Calculate the area swept using the sector formula: Area = (θ / 360°) × πr² = (30° / 360°) × (22/7) × 14² = (1/12) × (22/7) × 196 = (1/12) × 22 × 28 = (1/12) × 616 = 154/3 cm² (or 51.33 cm²). Hence, the area swept by the minute hand in 5 minutes is 154/3 cm²."
+          }
+        ],
+        "commonMistakes": [
+          "Omitting the two radial boundaries when computing the perimeter of a sector, calculating only arc length l instead of l + 2r.",
+          "Using the total angle 360° instead of the sector angle θ in the numerator.",
+          "Incorrect calculation of angle swept by clock hands (e.g., assuming 1 minute equals 1° instead of 6°)."
+        ],
+        "quickRevision": [
+          "Arc length l = (θ / 360°) × 2πr.",
+          "Sector Area = (θ / 360°) × πr² = (1/2) × l × r.",
+          "Perimeter of sector = l + 2r.",
+          "Minute hand sweep rate = 6°/minute; Hour hand sweep rate = 0.5°/minute."
+        ]
+      }
+    },
+    {
+      "title": "Areas of Segment of a Circle",
+      "explanation": "A segment of a circle is the region bounded by a chord and its intercepted arc. The minor segment is obtained by removing the triangular area formed by the chord and the two bounding radii from the corresponding sector. The major segment is obtained by subtracting the minor segment's area from the total area of the circle.",
+      "definitions": [
+        {
+          "term": "Segment of a Circle",
+          "meaning": "The region enclosed between a chord and its corresponding intercepted arc."
+        },
+        {
+          "term": "Minor Segment",
+          "meaning": "The segment bounded by a chord and the minor arc subtended by it."
+        },
+        {
+          "term": "Major Segment",
+          "meaning": "The segment bounded by a chord and the major arc subtended by it, formed by subtracting the minor segment from the entire circle."
+        },
+        {
+          "term": "Chord",
+          "meaning": "A straight line segment whose endpoints both lie on the circular boundary."
+        }
+      ],
+      "formulas": [
+        "Area of Minor Segment = Area of Sector OAB - Area of ΔOAB",
+        "Area of Major Segment = Area of Circle - Area of Minor Segment",
+        "Area of ΔOAB when θ = 90°: Area = (1/2) × r²",
+        "Area of ΔOAB when θ = 60°: Area = (√3 / 4) × r²",
+        "Area of ΔOAB when θ = 120°: Area = (1/2) × r² × sin(120°) = (√3 / 4) × r²"
+      ],
+      "workedExamples": [
+        {
+          "question": "A chord of a circle of radius 10 cm subtends a right angle at the centre. Find the area of the corresponding minor segment. (Use π = 3.14)",
+          "solution": "Step 1: Note the given dimensions: radius r = 10 cm, central angle θ = 90°. Step 2: Calculate the area of the minor sector: Area of sector = (θ / 360°) × πr² = (90° / 360°) × 3.14 × 10² = (1/4) × 314 = 78.5 cm². Step 3: Calculate the area of the right-angled triangle ΔOAB: Since θ = 90°, OA ⊥ OB. Area of ΔOAB = (1/2) × base × height = (1/2) × r × r = (1/2) × 10 × 10 = 50 cm². Step 4: Calculate the area of the minor segment: Area of minor segment = Area of sector - Area of ΔOAB = 78.5 - 50 = 28.5 cm². Thus, the area of the minor segment is 28.5 cm²."
+        }
+      ],
+      "markingTips": [
+        "When θ = 120°, explicitly show the derivation of the area of the triangle using trigonometry or perpendicular bisector steps to secure full marks.",
+        "Check whether the problem asks for the minor segment or the major segment; students often leave the calculation at the minor segment stage."
+      ],
+      "elaborate": {
+        "explanation": "Finding the area of a circular segment involves decomposing the corresponding sector into two distinct geometric figures: the triangle ΔOAB formed by the radii and the chord, and the segment itself. Under the CBSE Class 10 syllabus, central angles are strictly restricted to 60°, 90°, and 120°. For θ = 60°, ΔOAB is isosceles with vertex angle 60°, making it an equilateral triangle with area (√3/4)r². For θ = 90°, ΔOAB is a right-angled isosceles triangle with area (1/2)r². For θ = 120°, drawing an altitude OM perpendicular to chord AB splits ΔOAB into two congruent right triangles with angles 60°, 30°, and 90°. Using trigonometry, altitude OM = r cos(60°) = r/2 and chord AB = 2 × r sin(60°) = r√3, giving Area = (1/2) × (r√3) × (r/2) = (√3/4)r².",
+        "steps": [
+          "Step 1: Calculate the area of the sector: A_sector = (θ / 360°) × πr².",
+          "Step 2: Identify the central angle θ to find the area of ΔOAB: If θ = 90°, Area = (1/2)r²; If θ = 60°, Area = (√3/4)r²; If θ = 120°, Area = (√3/4)r² or (1/2)r² sin(θ).",
+          "Step 3: Subtract the area of ΔOAB from the area of the sector to obtain the Area of the Minor Segment: A_minor_segment = A_sector - Area(ΔOAB).",
+          "Step 4: If required, obtain the Area of the Major Segment: A_major_segment = πr² - A_minor_segment."
+        ],
+        "workedExamples": [
+          {
+            "question": "A chord of a circle of radius 12 cm subtends an angle of 120° at the centre. Find the area of the corresponding segment of the circle. (Use π = 3.14 and √3 = 1.73)",
+            "solution": "Step 1: Calculate the area of the sector of central angle 120°: Area of sector = (120° / 360°) × πr² = (1/3) × 3.14 × 12² = (1/3) × 3.14 × 144 = 48 × 3.14 = 150.72 cm². Step 2: Calculate the area of ΔOAB with θ = 120°: Draw OM ⊥ AB. In right ΔOMA, ∠AOM = 60°. OM = OA cos(60°) = 12 × (1/2) = 6 cm. AM = OA sin(60°) = 12 × (√3/2) = 6√3 cm. Therefore, AB = 2 × AM = 12√3 cm. Area of ΔOAB = (1/2) × AB × OM = (1/2) × 12√3 × 6 = 36√3 cm². Step 3: Substitute √3 = 1.73: Area of ΔOAB = 36 × 1.73 = 62.28 cm². Step 4: Calculate the area of the minor segment: Area of segment = Area of sector - Area of ΔOAB = 150.72 - 62.28 = 88.44 cm². Hence, the area of the segment is 88.44 cm²."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing the segment with the sector and forgetting to subtract the triangle area.",
+          "Using (1/2) × base × height incorrectly for 120° without deriving the correct base and altitude.",
+          "Approximating √3 or π when the question asks to express the result in terms of π or leaves them unspecified."
+        ],
+        "quickRevision": [
+          "Minor Segment Area = Area of Sector - Area of ΔOAB.",
+          "Major Segment Area = πr² - Minor Segment Area.",
+          "ΔOAB Area for θ = 60°: (√3/4)r².",
+          "ΔOAB Area for θ = 90°: (1/2)r².",
+          "ΔOAB Area for θ = 120°: (√3/4)r² = (1/2)r² sin(120°)."
+        ]
+      }
+    },
+    {
+      "title": "Applications: Combinations and Geometric Designs",
+      "explanation": "Practical everyday objects and ornamental patterns frequently combine circles, sectors, and segments with standard rectilinear polygons such as triangles, squares, and regular hexagons. Calculating the shaded or functional areas of these figures requires breaking the composite shape down into familiar constituent components and systematically adding or subtracting their individual areas.",
+      "definitions": [
+        {
+          "term": "Composite Region",
+          "meaning": "A geometric planar figure constructed from two or more distinct basic geometric shapes."
+        },
+        {
+          "term": "Shaded Region",
+          "meaning": "The specific target sub-region whose area is evaluated by taking the difference or union of constituent geometric forms."
+        }
+      ],
+      "formulas": [
+        "Area of Regular Hexagon = 6 × ((√3 / 4) × a²)",
+        "Area of Equilateral Triangle = (√3 / 4) × a²",
+        "Area of Square = a²",
+        "Total Area of n Identical Sectors = n × ((θ / 360°) × πr²)"
+      ],
+      "workedExamples": [
+        {
+          "question": "A brooch is made with silver wire in the form of a circle with diameter 35 mm. The wire is also used in making 5 diameters which divide the circle into 10 equal sectors. Find: (i) the total length of the silver wire required, and (ii) the area of each sector of the brooch. (Take π = 22/7)",
+          "solution": "Step 1: Identify dimensions: Diameter d = 35 mm, so radius r = 35/2 mm. Step 2: (i) Find total wire length: The wire is used for the circular boundary plus 5 diameters. Total length = Circumference + 5 × d = πd + 5d = (22/7 × 35) + (5 × 35) = (22 × 5) + 175 = 110 + 175 = 285 mm. Step 3: (ii) Find the area of each sector: Since the circle is divided into 10 equal sectors, central angle θ = 360° / 10 = 36° (or simply 1/10 of the circle area). Area of each sector = (1/10) × πr² = (1/10) × (22/7) × (35/2) × (35/2) = (1/10) × 22 × 5 × (35/4) = (1/10) × 110 × (35/4) = 11 × (35/4) = 385/4 mm² = 96.25 mm². Hence, the wire length is 285 mm and the sector area is 96.25 mm²."
+        }
+      ],
+      "markingTips": [
+        "For multi-part real-world application questions, clearly label parts (i), (ii) and state the geometric decomposition used.",
+        "Double check if the question gives diameter or radius; missing this distinction is the most common reason students lose marks in practical problems."
+      ],
+      "elaborate": {
+        "explanation": "Real-world geometric design problems assess the student's ability to model practical systems using circles, sectors, and segments. Examples include umbrella ribs (dividing a hemisphere into sectors), car windshield wipers (sweeping overlapping or non-overlapping sectors), agricultural grazing models (a tethered horse sweeping quadrant sectors at the corners of a rectangular or square field), and decorative round table covers with hexagonal symmetry (leaving circular segments along the perimeter). Systematically outlining the strategy—such as 'Area of Shaded Region = Area of Square - Area of 4 Quadrants'—prevents structural errors during multistep algebra.",
+        "steps": [
+          "Step 1: Sketch or inspect the composite figure and identify all elementary shapes (sectors, squares, triangles, segments).",
+          "Step 2: Determine which components must be added (unions) and which must be subtracted (intersections/cut-outs).",
+          "Step 3: Extract relevant linear dimensions: radii, side lengths, diameters, and central angles.",
+          "Step 4: Compute individual component areas separately before combining them, maintaining high precision during intermediate steps.",
+          "Step 5: Perform final addition/subtraction and state the final result with appropriate squared units."
+        ],
+        "workedExamples": [
+          {
+            "question": "A round table cover has six equal designs as shown around a central regular hexagon. If the radius of the cover is 28 cm, find the cost of making the designs at the rate of ₹0.35 per cm². (Use √3 = 1.7)",
+            "solution": "Step 1: The six designs correspond to the 6 equal minor segments formed by the sides of a regular hexagon inscribed in a circle of radius r = 28 cm. Step 2: Determine the central angle for each design: θ = 360° / 6 = 60°. Step 3: Calculate the area of one sector: Area of one sector = (60° / 360°) × πr² = (1/6) × (22/7) × 28 × 28 = (1/6) × 22 × 4 × 28 = (1/6) × 2464 = 1232/3 cm². Step 4: Calculate the area of the corresponding equilateral triangle (since θ = 60°): Area of Δ = (√3 / 4) × r² = (1.7 / 4) × 28 × 28 = 1.7 × 7 × 28 = 333.2 cm². Step 5: Area of 1 design (segment) = Area of sector - Area of Δ = (1232/3) - 333.2 = 410.67 - 333.2 = 77.47 cm². Step 6: Total area of 6 designs = 6 × ((1232/3) - 333.2) = 2464 - (6 × 333.2) = 2464 - 1999.2 = 464.8 cm². Step 7: Calculate total cost: Cost = 464.8 × 0.35 = ₹162.68. Hence, the cost of making the designs is ₹162.68."
+          }
+        ],
+        "commonMistakes": [
+          "Multiplying intermediate rounded decimals prematurely, leading to unacceptable deviations in financial or physical answers.",
+          "In grazing animal problems, forgetting to take only a quadrant (90°/360° = 1/4) of the circle when the animal is tethered at the vertex of a square or rectangular field."
+        ],
+        "quickRevision": [
+          "Identify primary shapes: Area of shaded region = Total Area - Unshaded Area.",
+          "Regular hexagon inscribed in a circle divides it into 6 equilateral triangles of side r and central angle 60°.",
+          "For grazing problems at a corner of a polygon, θ equals the interior angle of the polygon at that vertex.",
+          "Keep intermediate fractions intact and only evaluate to decimals at the final step."
+        ]
+      }
+    }
+  ]
+}

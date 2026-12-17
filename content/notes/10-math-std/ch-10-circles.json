@@ -1,0 +1,234 @@
+{
+  "version": 1,
+  "subjectId": "10-math-std",
+  "chapter": "Ch 10: Circles",
+  "language": "english",
+  "summary": "Chapter 10 Circles introduces the fundamental geometric properties of tangents to a circle in a plane. It establishes two core theorems: the perpendicularity between a tangent and the radius at the point of contact, and the equality of lengths of tangents drawn from an external point. The chapter further explores algebraic and geometric applications involving circumscribed polygons, right triangles, and cyclic configurations for board examinations.",
+  "topics": [
+    {
+      "title": "Tangent to a Circle and Radius at Point of Contact",
+      "explanation": "A tangent to a circle is a straight line that touches the circle at exactly one point, known as the point of contact. Unlike a secant which intersects the circle at two distinct points, a tangent represents the limiting position of a secant when the two endpoints of its corresponding chord coincide. Theorem 10.1 establishes that the tangent at any point of a circle is perpendicular to the radius through the point of contact.",
+      "definitions": [
+        {
+          "term": "Tangent",
+          "meaning": "A straight line that touches a circle at exactly one point."
+        },
+        {
+          "term": "Secant",
+          "meaning": "A straight line that intersects a circle at two distinct points."
+        },
+        {
+          "term": "Point of Contact",
+          "meaning": "The single common point where a tangent touches the circle."
+        }
+      ],
+      "formulas": [
+        "OP ⊥ XY (where XY is the tangent and P is the point of contact on circle with centre O)",
+        "In right ΔOPQ: OQ² = OP² + PQ² (where Q is any point on tangent XY outside the circle)"
+      ],
+      "workedExamples": [
+        {
+          "question": "A tangent PQ at a point P of a circle of radius 5 cm meets a line through the centre O at a point Q so that OQ = 12 cm. Find the length of PQ.",
+          "solution": "Let O be the centre and P be the point of contact. The radius OP is perpendicular to the tangent PQ at P, so ∠OPQ = 90°. In right-angled triangle OPQ, by Pythagoras theorem: OQ² = OP² + PQ². Substituting the given values gives 12² = 5² + PQ², which means 144 = 25 + PQ². Thus, PQ² = 144 - 25 = 119, giving PQ = √119 cm."
+        }
+      ],
+      "markingTips": [
+        "Always state the theorem statement 'the tangent at any point of a circle is perpendicular to the radius through the point of contact' to secure the reason mark.",
+        "Clearly identify the right angle before applying Pythagoras theorem; do not assume the tangent is the hypotenuse."
+      ],
+      "elaborate": {
+        "explanation": "Theorem 10.1 is proved by contradiction or minimum distance logic. Take any point Q on the tangent line XY other than the point of contact P. Point Q must lie outside the circle; if Q were inside, the line XY would cut the circle at two points and become a secant. Because Q lies outside the circle, the distance OQ is strictly greater than the radius OP (OQ > OP). Since this holds for every point on XY except P, OP is the shortest distance from the centre O to the line XY. The shortest distance from a point to a line is always the perpendicular distance, thereby proving OP ⊥ XY.",
+        "steps": [
+          "Identify the circle centre O, tangent line, and point of contact P.",
+          "Join OP to form the radius and note that ∠OP(tangent) = 90°.",
+          "Join the centre to the external point on the tangent to form the hypotenuse.",
+          "Apply Pythagoras theorem: (Hypotenuse)² = (Radius)² + (Tangent Segment)².",
+          "Solve for the unknown side and attach the proper units."
+        ],
+        "workedExamples": [
+          {
+            "question": "From a point Q, the length of the tangent to a circle is 24 cm and the distance of Q from the centre is 25 cm. Determine the radius of the circle.",
+            "solution": "Let P be the point of contact and O be the centre of the circle. Since OP ⊥ PQ, ΔOPQ is a right-angled triangle at P. By Pythagoras theorem: OQ² = OP² + PQ². Substituting the given values: 25² = OP² + 24², so 625 = OP² + 576. This gives OP² = 625 - 576 = 49. Taking the positive square root: OP = √49 = 7 cm. Hence, the radius of the circle is 7 cm."
+          }
+        ],
+        "commonMistakes": [
+          "Treating the tangent segment as the hypotenuse instead of the distance from the centre to the external point.",
+          "Omitting the unit (cm, m) in the final calculated length."
+        ],
+        "quickRevision": [
+          "A tangent touches a circle at exactly 1 point.",
+          "At most two tangents can be parallel to each other on a circle.",
+          "Radius through point of contact is perpendicular to the tangent (OP ⊥ tangent)."
+        ]
+      }
+    },
+    {
+      "title": "Number of Tangents from a Point on a Circle and Theorem 10.2",
+      "explanation": "The number of tangents drawn to a circle depends on the position of the point with respect to the circle. From a point inside the circle, no tangent can be drawn. From a point lying on the circle, exactly one tangent can be drawn. From a point outside the circle, exactly two tangents can be drawn. Theorem 10.2 states that the lengths of tangents drawn from an external point to a circle are equal. Furthermore, these tangents subtend equal angles at the centre and are equally inclined to the line segment joining the external point to the centre.",
+      "definitions": [
+        {
+          "term": "Length of Tangent",
+          "meaning": "The length of the line segment of the tangent from the external point to the point of contact with the circle."
+        },
+        {
+          "term": "External Point",
+          "meaning": "A point whose distance from the centre of the circle is strictly greater than the radius."
+        }
+      ],
+      "formulas": [
+        "PA = PB (tangents drawn from external point P touching circle at A and B)",
+        "∠AOP = ∠BOP (tangents subtend equal angles at centre)",
+        "∠APO = ∠BPO (line joining centre to external point bisects angle between tangents)",
+        "∠APB + ∠AOB = 180° (angle between tangents and angle subtended by contact points at centre are supplementary)"
+      ],
+      "workedExamples": [
+        {
+          "question": "If tangents PA and PB from a point P to a circle with centre O are inclined to each other at an angle of 80°, find ∠POA.",
+          "solution": "In quadrilateral OAPB, OA ⊥ PA and OB ⊥ PB, so ∠OAP = 90° and ∠OBP = 90°. The sum of angles in quadrilateral OAPB is 360°, giving ∠AOB + ∠APB + 90° + 90° = 360°. Thus, ∠AOB + 80° = 180°, which gives ∠AOB = 100°. The line segment OP bisects ∠AOB because ΔOPA ≅ ΔOPB by RHS congruence. Therefore, ∠POA = ½ × ∠AOB = ½ × 100° = 50°."
+        }
+      ],
+      "markingTips": [
+        "When proving Theorem 10.2, state the RHS congruence criterion clearly: right angle (∠OAP = ∠OBP = 90°), hypotenuse (OP = OP common), side (OA = OB radii).",
+        "Mention PA = PB as a direct reason from Theorem 10.2 when solving multi-step geometric riders."
+      ],
+      "elaborate": {
+        "explanation": "Theorem 10.2 is proved by considering two right triangles ΔOPA and ΔOPB formed by connecting centre O to external point P and points of contact A and B. In these triangles: ∠OAP = ∠OBP = 90° (Theorem 10.1), OP = OP (common hypotenuse), and OA = OB (radii of the same circle). Hence, ΔOPA ≅ ΔOPB by RHS congruence criterion. By Corresponding Parts of Congruent Triangles (CPCT), we directly obtain three conclusions: PA = PB (tangent lengths are equal), ∠AOP = ∠BOP (centre angles are equal), and ∠OPA = ∠OPB (line OP bisects ∠APB).",
+        "steps": [
+          "Identify external point P and points of contact A and B.",
+          "Draw radii OA and OB, and join OP.",
+          "Apply RHS congruence: ΔOPA ≅ ΔOPB.",
+          "Conclude PA = PB, ∠AOP = ∠BOP, and ∠APO = ∠BPO by CPCT.",
+          "Use the supplementary angle property ∠APB + ∠AOB = 180° for angle calculations."
+        ],
+        "workedExamples": [
+          {
+            "question": "Two concentric circles have radii 5 cm and 3 cm. Find the length of the chord of the larger circle which touches the smaller circle.",
+            "solution": "Let O be the common centre of the concentric circles. Let AB be a chord of the larger circle that touches the smaller circle at point P. Because AB is tangent to the smaller circle at P, OP ⊥ AB. In the larger circle, the perpendicular from the centre to a chord bisects the chord, so AP = PB. In right triangle OPA: OA² = OP² + AP². Given OA = 5 cm and OP = 3 cm, we have 5² = 3² + AP², so 25 = 9 + AP². Thus, AP² = 16, which yields AP = 4 cm. Therefore, the total chord length AB = 2 × AP = 2 × 4 = 8 cm."
+          }
+        ],
+        "commonMistakes": [
+          "Using SAS instead of RHS to prove ΔOPA ≅ ΔOPB in board exams.",
+          "Assuming the angle between tangents is always 90° unless explicitly specified."
+        ],
+        "quickRevision": [
+          "From an external point, exactly two tangents can be drawn.",
+          "Lengths of tangents from an external point are equal (PA = PB).",
+          "The angle between two tangents and the angle subtended by the line segment joining the points of contact at the centre are supplementary: ∠APB + ∠AOB = 180°."
+        ]
+      }
+    },
+    {
+      "title": "Circumscribing Quadrilaterals and Polygons",
+      "explanation": "When a polygon circumscribes a circle, every side of the polygon acts as a tangent to the circle. Applying Theorem 10.2 repeatedly at each vertex yields equal tangent segment pairs. A fundamental property of any quadrilateral circumscribing a circle is that the sum of pairs of opposite sides is equal: AB + CD = AD + BC. Furthermore, if a circumscribing quadrilateral is a parallelogram, it must be a rhombus, and its opposite sides subtend supplementary angles at the circle centre.",
+      "definitions": [
+        {
+          "term": "Circumscribing Quadrilateral",
+          "meaning": "A quadrilateral whose sides all touch a circle internally as tangents."
+        },
+        {
+          "term": "Incircle",
+          "meaning": "The circle inscribed inside a polygon that touches all its sides."
+        }
+      ],
+      "formulas": [
+        "AB + CD = AD + BC (for quadrilateral ABCD circumscribing a circle)",
+        "∠AOB + ∠COD = 180° and ∠AOD + ∠BOC = 180° (opposite sides subtend supplementary angles at centre O)"
+      ],
+      "workedExamples": [
+        {
+          "question": "A quadrilateral ABCD is drawn to circumscribe a circle. Prove that AB + CD = AD + BC.",
+          "solution": "Let the circle touch the sides AB, BC, CD, and DA at points P, Q, R, and S respectively. Since lengths of tangents drawn from an external point to a circle are equal: AP = AS (tangents from A), BP = BQ (tangents from B), CR = CQ (tangents from C), and DR = DS (tangents from D). Adding these four equations: (AP + BP) + (CR + DR) = (AS + DS) + (BQ + CQ). Grouping terms: AP + BP = AB, CR + DR = CD, AS + DS = AD, and BQ + CQ = BC. Substituting these gives AB + CD = AD + BC."
+        }
+      ],
+      "markingTips": [
+        "Write all four tangent equality relations with the explicit reason 'tangents from an external point are equal' before adding them.",
+        "Ensure terms on the left side sum up to opposite sides AB and CD, and terms on the right side sum up to AD and BC."
+      ],
+      "elaborate": {
+        "explanation": "Circumscribing polygon problems rely on pairing tangent segments from common vertices. When quadrilateral ABCD circumscribes a circle, the vertices A, B, C, D act as four external points. Grouping segments belonging to opposite sides establishes AB + CD = AD + BC. This property has strong corollaries: if ABCD is a parallelogram, opposite sides are equal (AB = CD and AD = BC), which immediately forces adjacent sides to be equal (2AB = 2BC → AB = BC), proving that any circumscribed parallelogram is a rhombus. Additionally, connecting the centre O to the eight vertices and contact points produces eight congruent triangle pairs that prove opposite sides subtend supplementary angles at the centre.",
+        "steps": [
+          "Label points of contact on sides AB, BC, CD, DA as P, Q, R, S respectively.",
+          "Write tangent equations for each vertex: AP = AS, BP = BQ, CR = CQ, DR = DS.",
+          "Add the equations ensuring collinear segments align on the same side.",
+          "Combine segments: AP + BP = AB, CR + DR = CD, BQ + CQ = BC, AS + DS = AD.",
+          "Deduce corollaries (e.g. Rhombus proof or supplementary angle proof) as needed."
+        ],
+        "workedExamples": [
+          {
+            "question": "Prove that the parallelogram circumscribing a circle is a rhombus.",
+            "solution": "Let ABCD be a parallelogram circumscribing a circle. In a parallelogram, opposite sides are equal, so AB = CD and AD = BC. Since ABCD circumscribes a circle, the sum of opposite sides is equal: AB + CD = AD + BC. Substituting CD = AB and AD = BC into this relation gives AB + AB = BC + BC, which simplifies to 2AB = 2BC, meaning AB = BC. Since adjacent sides AB and BC are equal, all four sides of the parallelogram are equal: AB = BC = CD = DA. A parallelogram with all four sides equal is a rhombus. Hence, ABCD is a rhombus."
+          }
+        ],
+        "commonMistakes": [
+          "Incorrectly pairing tangent segments during addition (e.g. writing AP = BQ instead of AP = AS and BP = BQ).",
+          "Assuming a circumscribing quadrilateral is a cyclic quadrilateral; it is circumscribed, not cyclic."
+        ],
+        "quickRevision": [
+          "For any circumscribed quadrilateral: AB + CD = AD + BC.",
+          "A parallelogram circumscribing a circle is always a rhombus.",
+          "Opposite sides of a circumscribing quadrilateral subtend supplementary angles at the centre: ∠AOB + ∠COD = 180°."
+        ]
+      }
+    },
+    {
+      "title": "Triangles Circumscribing a Circle and Area Decomposition",
+      "explanation": "When a triangle circumscribes a circle, the incircle touches all three sides, dividing them into three pairs of equal tangent segments from vertices A, B, and C. The centre of the incircle is the incentre, and the perpendicular distance from the incentre to each side equals the inradius r. Connecting the incentre to the vertices divides the large triangle into three component triangles, establishing the fundamental relation Area(ΔABC) = r × s, where s is the semi-perimeter. This relation enables calculation of side lengths when combined with Heron's formula.",
+      "definitions": [
+        {
+          "term": "Incentre",
+          "meaning": "The point of concurrency of the angle bisectors of a triangle, which is equidistant from all three sides and serves as the centre of the incircle."
+        },
+        {
+          "term": "Inradius",
+          "meaning": "The radius of the incircle of a triangle, perpendicular to each of the three sides at the points of contact."
+        },
+        {
+          "term": "Semi-perimeter",
+          "meaning": "Half the sum of the lengths of the sides of a triangle: s = (a + b + c) / 2."
+        }
+      ],
+      "formulas": [
+        "Area(ΔABC) = Area(ΔOBC) + Area(ΔOCA) + Area(ΔOAB) = ½ × r × (a + b + c) = r × s",
+        "Heron's Formula: Area(ΔABC) = √[s(s - a)(s - b)(s - c)]",
+        "Sides in terms of tangent segments: a = y + z, b = x + z, c = x + y (where x, y, z are tangent lengths from A, B, C)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Prove that opposite sides of a quadrilateral circumscribing a circle subtend supplementary angles at the centre of the circle.",
+          "solution": "Let ABCD circumscribe a circle with centre O, touching sides AB, BC, CD, DA at P, Q, R, S respectively. Join OP, OQ, OR, OS and OA, OB, OC, OD. In ΔOAP and ΔOAS, AP = AS (tangents from A), OP = OS (radii), OA = OA (common). Thus ΔOAP ≅ ΔOAS by SSS criterion, giving ∠AOP = ∠AOS = ∠1. Similarly, ∠BOP = ∠BOQ = ∠2, ∠COQ = ∠COR = ∠3, and ∠DOR = ∠DOS = ∠4. The complete angle around centre O is 360°, so 2(∠1 + ∠2 + ∠3 + ∠4) = 360°, which means (∠1 + ∠2) + (∠3 + ∠4) = 180°. Since ∠AOB = ∠1 + ∠2 and ∠COD = ∠3 + ∠4, we have ∠AOB + ∠COD = 180°. Similarly, ∠AOD + ∠BOC = 180°. Hence, opposite sides subtend supplementary angles at the centre."
+        }
+      ],
+      "markingTips": [
+        "In standard 5-mark NCERT problems involving triangle side calculation, write both the decomposition area formula r × s and Heron's formula clearly before equating.",
+        "Factor out common terms before squaring both sides of the area equation to avoid large, unmanageable polynomials."
+      ],
+      "elaborate": {
+        "explanation": "The problem of finding triangle side lengths when circumscribing a circle of known radius is a benchmark 5-mark question in the CBSE Class 10 board exam. Let circle with centre O and radius r touch BC at D, AC at E, and AB at F. By Theorem 10.2, tangent segments from the same vertex are equal: BD = BF, CD = CE, and AF = AE = x. The sides of the triangle become linear expressions in x. The area of ΔABC can be computed in two independent ways: first by Heron's formula in terms of x, and second by decomposing ΔABC into ΔOBC, ΔOCA, and ΔOAB, whose sum equals r × s. Equating the two expressions produces an equation that simplifies into a linear or quadratic form, yielding the value of x.",
+        "steps": [
+          "Assign unknown tangent segment AF = AE = x.",
+          "Express the three sides a, b, c in terms of x and given numerical segments.",
+          "Calculate semi-perimeter s = (a + b + c) / 2.",
+          "Express area via Heron's formula: √[s(s - a)(s - b)(s - c)].",
+          "Express area via inradius: Area = r × s.",
+          "Equate the two area expressions, simplify, square both sides, and solve for x.",
+          "Add x to given segments to find the full side lengths."
+        ],
+        "workedExamples": [
+          {
+            "question": "A triangle ABC is drawn to circumscribe a circle of radius 4 cm such that the segments BD and DC into which BC is divided by the point of contact D are of lengths 8 cm and 6 cm respectively. Find the sides AB and AC.",
+            "solution": "Let the incircle touch AB at F and AC at E. Tangents from external points are equal: CF = CD = 6 cm, BF = BD = 8 cm. Let AF = AE = x cm. The sides are a = BC = 6 + 8 = 14 cm, b = AC = (x + 6) cm, c = AB = (x + 8) cm. The semi-perimeter is s = (14 + x + 6 + x + 8) / 2 = (2x + 28) / 2 = (x + 14) cm. Using Heron's formula: Area(ΔABC) = √[s(s - a)(s - b)(s - c)] = √[(x + 14)(x + 14 - 14)(x + 14 - (x + 6))(x + 14 - (x + 8))] = √[(x + 14)(x)(8)(6)] = √[48x(x + 14)] cm². Also, Area(ΔABC) = r × s = 4 × (x + 14) cm². Equating the two: √[48x(x + 14)] = 4(x + 14). Squaring both sides: 48x(x + 14) = 16(x + 14)². Since x + 14 ≠ 0, divide by 16(x + 14): 3x = x + 14, which gives 2x = 14, so x = 7 cm. Hence, AB = c = x + 8 = 7 + 8 = 15 cm, and AC = b = x + 6 = 7 + 6 = 13 cm."
+          }
+        ],
+        "commonMistakes": [
+          "Expanding (x + 14)² into quadratic form unnecessarily rather than canceling the non-zero common factor (x + 14).",
+          "Forgetting to add x back to the tangent segments to report final sides AB and AC."
+        ],
+        "quickRevision": [
+          "Incentre is equidistant from all three sides by distance r.",
+          "Area of triangle circumscribing circle = r × s.",
+          "Lengths of tangents from each triangle vertex are equal: AF = AE, BD = BF, CD = CE."
+        ]
+      }
+    }
+  ]
+}

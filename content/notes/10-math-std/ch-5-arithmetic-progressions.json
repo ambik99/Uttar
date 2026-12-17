@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "subjectId": "10-math-std",
+  "chapter": "Ch 5: Arithmetic Progressions",
+  "language": "english",
+  "summary": "Chapter 5 introduces Arithmetic Progressions (APs), which are sequences where consecutive terms differ by a constant value called the common difference. The chapter focuses on identifying APs, calculating the general or nᵗʰ term, and evaluating the sum of the first n terms. It also emphasizes applying these concepts to solve real-world mathematical situations and board exam word problems.",
+  "topics": [
+    {
+      "title": "Introduction to Arithmetic Progressions and Common Difference",
+      "explanation": "An Arithmetic Progression (AP) is a list of numbers in which each term is obtained by adding a fixed number to the preceding term, except the first term. This fixed number is known as the common difference, which can be positive, negative, or zero. An AP can be finite, having a countable number of terms and a terminating last term, or infinite, continuing indefinitely without a last term.",
+      "definitions": [
+        {
+          "term": "Arithmetic Progression (AP)",
+          "meaning": "A sequence of numbers in which each term is obtained by adding a fixed number to the preceding term, except the first term."
+        },
+        {
+          "term": "Common Difference (d)",
+          "meaning": "The fixed number added to each term to get the succeeding term in an AP, given by d = aₖ₊₁ - aₖ."
+        },
+        {
+          "term": "Finite AP",
+          "meaning": "An arithmetic progression that contains a finite number of terms and always has a last term."
+        },
+        {
+          "term": "Infinite AP",
+          "meaning": "An arithmetic progression that does not have a finite number of terms and has no last term."
+        }
+      ],
+      "formulas": [
+        "General form of an AP: a, a + d, a + 2d, a + 3d, ...",
+        "Common difference: d = aₖ₊₁ - aₖ = a₂ - a₁ = a₃ - a₂"
+      ],
+      "workedExamples": [
+        {
+          "question": "Write the first four terms of the AP when the first term a = -1.25 and the common difference d = -0.25.",
+          "solution": "The first term is a₁ = a = -1.25. The second term is a₂ = a₁ + d = -1.25 + (-0.25) = -1.50. The third term is a₃ = a₂ + d = -1.50 + (-0.25) = -1.75. The fourth term is a₄ = a₃ + d = -1.75 + (-0.25) = -2.00. Hence, the first four terms are -1.25, -1.50, -1.75, and -2.00."
+        },
+        {
+          "question": "Which of the following lists of numbers forms an AP? If it forms an AP, find the common difference d and write three more terms: 0, -4, -8, -12, ...",
+          "solution": "Here, a₁ = 0, a₂ = -4, a₃ = -8, and a₄ = -12. Calculating successive differences: a₂ - a₁ = -4 - 0 = -4; a₃ - a₂ = -8 - (-4) = -4; a₄ - a₃ = -12 - (-8) = -4. Since aₖ₊₁ - aₖ is the same every time (d = -4), the given list forms an AP. The next three terms are: a₅ = -12 + (-4) = -16, a₆ = -16 + (-4) = -20, and a₇ = -20 + (-4) = -24."
+        }
+      ],
+      "markingTips": [
+        "Always compute at least two differences (a₂ - a₁ and a₃ - a₂) before concluding whether a given sequence is an AP.",
+        "Remember that the common difference d can be negative, zero, or a fraction; write the negative sign carefully during calculations."
+      ],
+      "elaborate": {
+        "explanation": "To verify if a given sequence represents an AP, you must check whether the difference between any two consecutive terms remains strictly constant throughout the sequence. If the sequence is given algebraically via an expression for aₙ, an AP is formed if and only if the difference aₙ - aₙ₋₁ is a constant independent of n. In such cases, the coefficient of n in the linear expression of the nᵗʰ term represents the common difference d.",
+        "steps": [
+          "Identify the given terms or the formula for the general term aₙ.",
+          "Calculate consecutive differences: d₁ = a₂ - a₁, d₂ = a₃ - a₂, and d₃ = a₄ - a₃.",
+          "Check if d₁ = d₂ = d₃. If they are all equal, the sequence is an AP with common difference d = d₁; otherwise, it is not an AP.",
+          "If given an algebraic expression aₙ, compute aₙ - aₙ₋₁. If the resulting value is a constant containing no variable n, conclude that it forms an AP."
+        ],
+        "workedExamples": [
+          {
+            "question": "Justify whether the sequence defined by aₙ = 2n² + 1 forms an AP or not.",
+            "solution": "Given aₙ = 2n² + 1. Substituting values of n: for n = 1, a₁ = 2(1)² + 1 = 3; for n = 2, a₂ = 2(2)² + 1 = 9; for n = 3, a₃ = 2(3)² + 1 = 19. Calculating differences: a₂ - a₁ = 9 - 3 = 6; a₃ - a₂ = 19 - 9 = 10. Since a₂ - a₁ ≠ a₃ - a₂, the difference between consecutive terms is not constant. Therefore, the sequence does not form an AP."
+          }
+        ],
+        "commonMistakes": [
+          "Checking only one difference a₂ - a₁ and mistakenly assuming the sequence forms an AP.",
+          "Confusing the common difference d with the first term a or incorrectly subtracting a₂ from a₁ instead of a₂ - a₁."
+        ],
+        "quickRevision": [
+          "An AP is defined by the first term 'a' and common difference 'd'.",
+          "General form of an AP: a, a + d, a + 2d, a + 3d, ...",
+          "A sequence is an AP if and only if aₖ₊₁ - aₖ = constant for all k."
+        ]
+      }
+    },
+    {
+      "title": "The nᵗʰ Term of an Arithmetic Progression",
+      "explanation": "The nᵗʰ term (or general term) of an AP with first term a and common difference d is given by the formula aₙ = a + (n - 1)d. This formula enables us to determine any specific term of an AP without listing all preceding terms, find the total number of terms in a finite AP, and verify whether a given number belongs to the sequence.",
+      "definitions": [
+        {
+          "term": "nᵗʰ Term (General Term)",
+          "meaning": "The term denoted by aₙ that occupies the nᵗʰ position in an AP, given by aₙ = a + (n - 1)d."
+        },
+        {
+          "term": "Last Term (l)",
+          "meaning": "The final term of a finite AP having n terms, where l = aₙ = a + (n - 1)d."
+        }
+      ],
+      "formulas": [
+        "nᵗʰ term from the beginning: aₙ = a + (n - 1)d",
+        "Last term of a finite AP: l = a + (n - 1)d",
+        "nᵗʰ term from the end of a finite AP: aₙ' = l - (n - 1)d"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the 11ᵗʰ term from the last term (towards the first term) of the AP: 10, 7, 4, ..., -62.",
+          "solution": "Here, the first term is a = 10, common difference d = 7 - 10 = -3, and last term l = -62. Method: Using the formula for the nᵗʰ term from the end: aₙ' = l - (n - 1)d. For the 11ᵗʰ term from the end: a₁₁' = -62 - (11 - 1)(-3) = -62 - 10(-3) = -62 - (-30) = -62 + 30 = -32. Hence, the 11ᵗʰ term from the end is -32."
+        },
+        {
+          "question": "Check whether 301 is a term of the list of numbers: 5, 11, 17, 23, ...",
+          "solution": "Here, first term a = 5, common difference d = 11 - 5 = 6. Let 301 be the nᵗʰ term of this AP. Then, aₙ = a + (n - 1)d ⇒ 301 = 5 + (n - 1)6 ⇒ 301 - 5 = 6(n - 1) ⇒ 296 = 6(n - 1) ⇒ n - 1 = 296/6 = 148/3 ⇒ n = 148/3 + 1 = 151/3 = 50 1/3. But n must be a positive integer. Since n is not a natural number, 301 is not a term of the given AP."
+        }
+      ],
+      "markingTips": [
+        "Clearly state the values of a, d, and n before substituting into the formula aₙ = a + (n - 1)d.",
+        "Whenever testing if a number belongs to an AP, explicitly write the concluding statement: 'Since n must be a positive integer and here n ∉ ℕ, the given number is not a term.'"
+      ],
+      "elaborate": {
+        "explanation": "Many board questions require finding two unknown quantities, typically 'a' and 'd', from conditions given for two distinct terms. By applying the formula aₙ = a + (n - 1)d to both conditions, we obtain a pair of linear equations in two variables. Solving these simultaneous equations by elimination yields 'a' and 'd', which can then be used to find any desired term or relationship.",
+        "steps": [
+          "Write down the given terms symbolically (e.g., aₚ = x and aᵧ = y).",
+          "Express each term using the formula: a + (p - 1)d = x and a + (q - 1)d = y.",
+          "Subtract the first equation from the second equation to eliminate 'a' and solve for 'd'.",
+          "Substitute the value of 'd' back into either equation to calculate 'a'.",
+          "Use the calculated 'a' and 'd' values to find the requested term or prove the given condition."
+        ],
+        "workedExamples": [
+          {
+            "question": "If the 3ʳᵈ and the 9ᵗʰ terms of an AP are 4 and -8 respectively, which term of this AP is zero?",
+            "solution": "Let the first term be a and the common difference be d. Given a₃ = 4 ⇒ a + 2d = 4 ...(i). Also, a₉ = -8 ⇒ a + 8d = -8 ...(ii). Subtracting equation (i) from equation (ii): (a + 8d) - (a + 2d) = -8 - 4 ⇒ 6d = -12 ⇒ d = -2. Substituting d = -2 into equation (i): a + 2(-2) = 4 ⇒ a - 4 = 4 ⇒ a = 8. Now let the nᵗʰ term be 0: aₙ = 0 ⇒ a + (n - 1)d = 0 ⇒ 8 + (n - 1)(-2) = 0 ⇒ -2(n - 1) = -8 ⇒ n - 1 = 4 ⇒ n = 5. Therefore, the 5ᵗʰ term of this AP is zero."
+          }
+        ],
+        "commonMistakes": [
+          "Writing (n + 1) instead of (n - 1) in the general term formula.",
+          "Omitting brackets when d is negative, which leads to subtraction instead of multiplication, e.g., writing a + (n - 1) - 3 instead of a + (n - 1)(-3).",
+          "Forgetting that the position index n can never be a negative number or a fraction."
+        ],
+        "quickRevision": [
+          "General term formula: aₙ = a + (n - 1)d.",
+          "The index n must always belong to natural numbers (n ∈ ℕ).",
+          "nᵗʰ term from the end is given by l - (n - 1)d.",
+          "If three numbers a, b, c are in AP, then 2b = a + c, where b is called the arithmetic mean."
+        ]
+      }
+    },
+    {
+      "title": "Sum of the First n Terms of an Arithmetic Progression",
+      "explanation": "The sum Sₙ of the first n terms of an AP is obtained by pairing terms equidistant from the beginning and the end. If the first term a and common difference d are known, the sum is given by Sₙ = (n/2)[2a + (n - 1)d]. When the first term a and the last term l are known, the formula simplifies to Sₙ = (n/2)[a + l]. Furthermore, the nᵗʰ term can be directly recovered from the sum using aₙ = Sₙ - Sₙ₋₁ for n > 1.",
+      "definitions": [
+        {
+          "term": "Sum of first n terms (Sₙ)",
+          "meaning": "The total sum obtained by adding the first n terms of an arithmetic progression."
+        },
+        {
+          "term": "Sum of first n positive integers",
+          "meaning": "The sum of the consecutive natural numbers from 1 to n, given by Sₙ = n(n + 1)/2."
+        }
+      ],
+      "formulas": [
+        "Sₙ = (n/2)[2a + (n - 1)d]",
+        "Sₙ = (n/2)[a + l], where l = aₙ",
+        "aₙ = Sₙ - Sₙ₋₁ (for n > 1) and a₁ = S₁",
+        "Sum of first n natural numbers: Sₙ = n(n + 1)/2"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the sum of the first 24 terms of the AP whose nᵗʰ term is given by aₙ = 3 + 2n.",
+          "solution": "Given aₙ = 3 + 2n. For n = 1, a₁ = 3 + 2(1) = 5. For n = 2, a₂ = 3 + 2(2) = 7. For n = 24, the last term is a₂₄ = 3 + 2(24) = 3 + 48 = 51. The common difference is d = a₂ - a₁ = 7 - 5 = 2. Using the sum formula Sₙ = (n/2)[a + l] with n = 24, a = 5, and l = 51: S₂₄ = (24/2)[5 + 51] = 12 × 56 = 672. Hence, the sum of the first 24 terms is 672."
+        },
+        {
+          "question": "Find the sum of the AP: 34 + 32 + 30 + ... + 10.",
+          "solution": "Here, the first term is a = 34, common difference d = 32 - 34 = -2, and last term l = aₙ = 10. We first find the number of terms n using aₙ = a + (n - 1)d: 10 = 34 + (n - 1)(-2) ⇒ 10 - 34 = -2(n - 1) ⇒ -24 = -2(n - 1) ⇒ n - 1 = 12 ⇒ n = 13. Now, using Sₙ = (n/2)[a + l]: S₁₃ = (13/2)[34 + 10] = (13/2)[44] = 13 × 22 = 286. Thus, the sum is 286."
+        }
+      ],
+      "markingTips": [
+        "When using Sₙ to find aₙ, show the step aₙ = Sₙ - Sₙ₋₁ clearly and state that a₁ = S₁ to gain full method marks.",
+        "When solving for n from a given sum Sₙ, a quadratic equation will arise; show factorization clearly and explicitly reject any negative or fractional root with justification."
+      ],
+      "elaborate": {
+        "explanation": "Word problems in this topic model real-life situations such as loan repayments, construction delays, savings schemes, and competitions. Setting up the arithmetic progression correctly requires carefully identifying the initial value 'a', the increment or decrement 'd', and either the number of steps 'n' or the total sum 'Sₙ'. When solving for n gives two positive integer values, it indicates that the sum of the terms between the smaller n and the larger n is exactly zero due to the presence of negative terms.",
+        "steps": [
+          "Extract the values of a, d, and Sₙ from the problem statement.",
+          "Substitute the values into the formula Sₙ = (n/2)[2a + (n - 1)d].",
+          "Formulate and simplify the resulting quadratic equation in variable n.",
+          "Factorize the quadratic equation to determine the values of n.",
+          "Interpret the roots: accept positive integer values (n ∈ ℕ) and discard negative numbers or non-integers.",
+          "If two positive integer values are obtained, explain the physical meaning (i.e., intermediate terms add up to zero)."
+        ],
+        "workedExamples": [
+          {
+            "question": "How many terms of the AP: 24, 21, 18, ... must be taken so that their sum is 78? Explain the double answer.",
+            "solution": "Here, first term a = 24, common difference d = 21 - 24 = -3, and Sₙ = 78. Using Sₙ = (n/2)[2a + (n - 1)d]: 78 = (n/2)[2(24) + (n - 1)(-3)] ⇒ 78 = (n/2)[48 - 3n + 3] ⇒ 156 = n(51 - 3n) ⇒ 156 = 51n - 3n² ⇒ 3n² - 51n + 156 = 0. Dividing the equation by 3 gives: n² - 17n + 52 = 0. Factoring: (n - 4)(n - 13) = 0 ⇒ n = 4 or n = 13. Both values are natural numbers. Explanation of the double answer: The sum of the first 4 terms is 24 + 21 + 18 + 15 = 78. From the 5ᵗʰ to the 13ᵗʰ term, the terms are 12, 9, 6, 3, 0, -3, -6, -9, -12, and their sum is exactly 0. Consequently, the sum of 13 terms is also 78."
+          }
+        ],
+        "commonMistakes": [
+          "Writing Sₙ = (n/2)[a + (n - 1)d], erroneously omitting the multiplier 2 before 'a'.",
+          "Confusing aₙ (the value of the nᵗʰ item/term) with Sₙ (the total accumulated sum of all n items) in applied word problems.",
+          "Blindly discarding a valid second positive integer root of n instead of interpreting why both answers are mathematically sound."
+        ],
+        "quickRevision": [
+          "Sum formula: Sₙ = (n/2)[2a + (n - 1)d] = (n/2)[a + l].",
+          "Relation between nᵗʰ term and sum: aₙ = Sₙ - Sₙ₋₁ for n > 1, with a₁ = S₁.",
+          "Sum of first n natural numbers: Sₙ = n(n + 1)/2.",
+          "A quadratic in n with d < 0 can give two positive integer roots when subsequent terms add to zero."
+        ]
+      }
+    }
+  ]
+}

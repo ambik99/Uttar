@@ -1,0 +1,238 @@
+{
+  "version": 1,
+  "subjectId": "10-math-std",
+  "chapter": "Ch 2: Polynomials",
+  "language": "english",
+  "summary": "This chapter covers the geometric interpretation of zeroes of polynomials, the relationship between zeroes and coefficients of quadratic and cubic polynomials, and the algebraic construction of polynomials from given zeroes or conditions.",
+  "topics": [
+    {
+      "title": "Geometrical Meaning of the Zeroes of a Polynomial",
+      "explanation": "A polynomial is an algebraic expression consisting of variables and coefficients. For any polynomial y = p(x), the zeroes are the x-coordinates of the points where the graph of y = p(x) intersects or touches the x-axis. A linear polynomial has at most one zero and its graph is a straight line. A quadratic polynomial has at most two zeroes and its graph is a parabola that opens upwards when the leading coefficient is positive (a > 0) and downwards when it is negative (a < 0). A polynomial of degree n can intersect the x-axis at at most n points, meaning it possesses at most n real zeroes.",
+      "definitions": [
+        {
+          "term": "Zero of a Polynomial",
+          "meaning": "A real number k is called a zero of a polynomial p(x) if the value of the polynomial at x = k is zero, that is, p(k) = 0."
+        },
+        {
+          "term": "Degree of a Polynomial",
+          "meaning": "The highest exponent of the variable x in a non-zero polynomial p(x) is defined as its degree."
+        },
+        {
+          "term": "Parabola",
+          "meaning": "The symmetric, curved U-shaped graph representing a quadratic polynomial y = ax² + bx + c (where a ≠ 0)."
+        }
+      ],
+      "formulas": [
+        "Linear Polynomial: p(x) = ax + b, where a ≠ 0 (Degree = 1, at most 1 real zero)",
+        "Quadratic Polynomial: p(x) = ax² + bx + c, where a ≠ 0 (Degree = 2, at most 2 real zeroes)",
+        "Cubic Polynomial: p(x) = ax³ + bx² + cx + d, where a ≠ 0 (Degree = 3, at most 3 real zeroes)",
+        "Maximum number of real zeroes of a polynomial p(x) of degree n = n"
+      ],
+      "workedExamples": [
+        {
+          "question": "The graph of y = p(x) is given. The curve cuts the x-axis at points (-3, 0), (1, 0), and (4, 0), and crosses the y-axis at (0, -12). Find the number of zeroes of p(x) and state them.",
+          "solution": "Step 1: The zeroes of y = p(x) correspond strictly to the x-coordinates of the points where the graph intersects the x-axis. Step 2: The given curve intersects the x-axis at three distinct points: (-3, 0), (1, 0), and (4, 0). The intersection with the y-axis at (0, -12) does not represent a zero of p(x). Step 3: Therefore, the number of zeroes of p(x) is 3. Step 4: The zeroes are x = -3, x = 1, and x = 4."
+        }
+      ],
+      "markingTips": [
+        "In board exams, always count only the points where the curve cuts or touches the x-axis for y = p(x). Students often incorrectly count the y-axis intercept, which leads to loss of full marks.",
+        "If a question specifies x = p(y), the zeroes correspond to the points where the curve intersects the y-axis."
+      ],
+      "elaborate": {
+        "explanation": "The geometric behavior of a quadratic polynomial p(x) = ax² + bx + c depends completely on its discriminant D = b² - 4ac and leading coefficient a. Case 1: If D > 0, the parabola intersects the x-axis at two distinct points, giving two distinct real zeroes. Case 2: If D = 0, the vertex of the parabola touches the x-axis at exactly one point, yielding two coincident (equal) real zeroes. Case 3: If D < 0, the parabola lies entirely above the x-axis (if a > 0) or entirely below the x-axis (if a < 0), meaning it never touches or intersects the x-axis, and thus has no real zeroes.",
+        "steps": [
+          "Step 1: Check the variable of the polynomial. Confirm whether the function is y = p(x) or x = p(y).",
+          "Step 2: Inspect the horizontal x-axis (for y = p(x)) and count every point where the curve crosses or touches it.",
+          "Step 3: If a point is tangent to the axis (touches without crossing), count it as a point of intersection with coincident roots.",
+          "Step 4: Conclude the exact number of real zeroes by stating the total count of such x-intercepts."
+        ],
+        "workedExamples": [
+          {
+            "question": "A downward-opening parabola y = ax² + bx + c has its vertex at (2, -3) and does not intersect the x-axis. Determine the signs of 'a' and the discriminant D = b² - 4ac.",
+            "solution": "Step 1: The parabola opens downwards, which implies that the leading coefficient is negative, so a < 0. Step 2: The curve lies entirely below the x-axis and does not intersect or touch the x-axis at any real point. Step 3: When a quadratic curve has no real x-intercepts, the polynomial has no real zeroes, which implies that its discriminant is strictly negative. Step 4: Therefore, a < 0 and D = b² - 4ac < 0."
+          }
+        ],
+        "commonMistakes": [
+          "Counting the point where the curve crosses the vertical y-axis as a zero of p(x).",
+          "Assuming that a quadratic polynomial must always have two distinct real zeroes, ignoring cases where the graph does not meet the x-axis."
+        ],
+        "quickRevision": [
+          "Zeroes of y = p(x) are the x-intercepts of the graph.",
+          "Number of real zeroes ≤ Degree of the polynomial.",
+          "Parabola opens upwards if a > 0; opens downwards if a < 0.",
+          "Touches x-axis: D = 0 (coincident zeroes); cuts at two points: D > 0; misses x-axis: D < 0 (no real zeroes)."
+        ]
+      }
+    },
+    {
+      "title": "Relationship Between Zeroes and Coefficients of a Quadratic Polynomial",
+      "explanation": "If α and β are the zeroes of a quadratic polynomial p(x) = ax² + bx + c, where a ≠ 0, then by the Factor Theorem, (x - α) and (x - β) are the factors of p(x). Expanding k(x - α)(x - β) and comparing coefficients with ax² + bx + c establishes two fundamental relationships: the sum of the zeroes equals the negative of the coefficient of x divided by the coefficient of x² (α + β = -b/a), and the product of the zeroes equals the constant term divided by the coefficient of x² (αβ = c/a).",
+      "definitions": [
+        {
+          "term": "Coefficients of a Polynomial",
+          "meaning": "The real numbers multiplying each power of the variable in the standard form ax² + bx + c, where 'a' is the coefficient of x², 'b' is the coefficient of x, and 'c' is the constant term."
+        },
+        {
+          "term": "Splitting the Middle Term",
+          "meaning": "A factorisation technique where the linear term bx is split into two terms whose coefficients have a sum equal to 'b' and a product equal to 'ac'."
+        }
+      ],
+      "formulas": [
+        "Sum of zeroes: α + β = -b/a = -(coefficient of x) / (coefficient of x²)",
+        "Product of zeroes: αβ = c/a = (constant term) / (coefficient of x²)",
+        "Quadratic identity: ax² + bx + c = k(x - α)(x - β) = k[x² - (α + β)x + αβ]"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the zeroes of the quadratic polynomial p(x) = 6x² - 3 - 7x and verify the relationship between the zeroes and the coefficients.",
+          "solution": "Step 1: Rewrite the polynomial in standard descending order of powers: p(x) = 6x² - 7x - 3. Step 2: Compare with ax² + bx + c to identify coefficients: a = 6, b = -7, c = -3. Step 3: Find zeroes by splitting the middle term. Here, product ac = 6 × (-3) = -18 and sum b = -7. The factors are -9 and 2. Thus, 6x² - 9x + 2x - 3 = 3x(2x - 3) + 1(2x - 3) = (2x - 3)(3x + 1). Step 4: Set p(x) = 0 to get 2x - 3 = 0 or 3x + 1 = 0, giving zeroes α = 3/2 and β = -1/3. Step 5: Verify sum of zeroes: α + β = 3/2 + (-1/3) = (9 - 2)/6 = 7/6. From formula, -b/a = -(-7)/6 = 7/6. Thus, α + β = -b/a is verified. Step 6: Verify product of zeroes: αβ = (3/2) × (-1/3) = -3/6 = -1/2. From formula, c/a = -3/6 = -1/2. Thus, αβ = c/a is verified."
+        }
+      ],
+      "markingTips": [
+        "Always rearrange the polynomial in standard form ax² + bx + c before identifying 'a', 'b', and 'c'. Failing to reorder 6x² - 3 - 7x often causes students to take b = -3 and lose all verification marks.",
+        "Verification requires showing LHS (actual calculation of α + β and αβ) equals RHS (-b/a and c/a) separately with explicit substitutions."
+      ],
+      "elaborate": {
+        "explanation": "The relationship between zeroes and coefficients serves as an essential bridge between algebra and arithmetic. For quadratic polynomials involving radical coefficients, students must factorise by finding two numbers whose sum is the middle coefficient and whose product equals the product of the first and last coefficients. When zeroes α and β are known, direct algebraic verification tests the structural consistency of factorisation. This relation holds universally for all real and complex roots.",
+        "steps": [
+          "Step 1: Write the quadratic polynomial in standard form: ax² + bx + c = 0.",
+          "Step 2: Explicitly write down the values of a, b, and c including their algebraic signs.",
+          "Step 3: Factorise the quadratic expression by splitting the middle term or using identities, set each linear factor to zero, and find roots α and β.",
+          "Step 4: Compute the numerical sum (α + β) and compare with the value of (-b/a).",
+          "Step 5: Compute the numerical product (αβ) and compare with the value of (c/a).",
+          "Step 6: Write a concluding statement declaring that the relationships are verified."
+        ],
+        "workedExamples": [
+          {
+            "question": "Find the zeroes of the quadratic polynomial p(x) = 4√3x² + 5x - 2√3 and verify the relationship between the zeroes and coefficients.",
+            "solution": "Step 1: Given p(x) = 4√3x² + 5x - 2√3, we have a = 4√3, b = 5, and c = -2√3. Step 2: The product ac = (4√3) × (-2√3) = -24, and the middle coefficient sum is 5. Two numbers whose product is -24 and sum is 5 are 8 and -3. Step 3: Split the middle term: 4√3x² + 8x - 3x - 2√3 = 4x(√3x + 2) - √3(√3x + 2) = (√3x + 2)(4x - √3). Step 4: Setting p(x) = 0 gives √3x + 2 = 0 ⇒ x = -2/√3, and 4x - √3 = 0 ⇒ x = √3/4. Therefore, α = -2/√3 and β = √3/4. Step 5: Verification of Sum: α + β = -2/√3 + √3/4 = (-8 + 3)/(4√3) = -5/(4√3). From formula: -b/a = -(5)/(4√3) = -5/(4√3). Hence, α + β = -b/a. Step 6: Verification of Product: αβ = (-2/√3) × (√3/4) = -2/4 = -1/2. From formula: c/a = (-2√3)/(4√3) = -2/4 = -1/2. Hence, αβ = c/a. Both relations are fully verified."
+          }
+        ],
+        "commonMistakes": [
+          "Sign error in formula: forgetting that the sum has an inherent negative sign (-b/a), particularly when b is already negative.",
+          "Incorrect splitting of the middle term when square roots are present in the coefficients."
+        ],
+        "quickRevision": [
+          "Standard quadratic: p(x) = ax² + bx + c.",
+          "Sum of zeroes: α + β = -b/a.",
+          "Product of zeroes: αβ = c/a.",
+          "Never forget to rearrange terms in descending powers of x before writing a, b, and c."
+        ]
+      }
+    },
+    {
+      "title": "Formation of Quadratic Polynomials and Symmetric Expressions of Zeroes",
+      "explanation": "If the sum of zeroes S = α + β and the product of zeroes P = αβ are known, the family of quadratic polynomials having these zeroes is given by p(x) = k[x² - Sx + P] = k[x² - (α + β)x + αβ], where k is any non-zero real constant. In the board exam, problems frequently require evaluating symmetric expressions in α and β—such as α² + β², 1/α + 1/β, or (α - β)²—by rewriting them purely in terms of the basic elementary symmetric polynomials (α + β) and αβ without finding the individual roots.",
+      "definitions": [
+        {
+          "term": "Symmetric Expression",
+          "meaning": "An algebraic expression in variables α and β that remains completely unchanged in value when α and β are interchanged."
+        },
+        {
+          "term": "Family of Polynomials",
+          "meaning": "The infinite set of polynomials obtained by multiplying a base polynomial by an arbitrary non-zero scalar constant k, all of which share identical zeroes."
+        }
+      ],
+      "formulas": [
+        "Formation of quadratic polynomial: p(x) = k[x² - (α + β)x + αβ] = k[x² - Sx + P], where k ≠ 0",
+        "α² + β² = (α + β)² - 2αβ",
+        "1/α + 1/β = (α + β) / (αβ)",
+        "α/β + β/α = (α² + β²) / (αβ) = [(α + β)² - 2αβ] / (αβ)",
+        "(α - β)² = (α + β)² - 4αβ, so α - β = ±√[(α + β)² - 4αβ]",
+        "α³ + β³ = (α + β)³ - 3αβ(α + β)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find a quadratic polynomial whose sum and product of zeroes are -1/4 and 1/4 respectively.",
+          "solution": "Step 1: Let the zeroes of the required quadratic polynomial be α and β. Step 2: Given the sum of zeroes S = α + β = -1/4, and product of zeroes P = αβ = 1/4. Step 3: The general form of a quadratic polynomial is p(x) = k[x² - (α + β)x + αβ] = k[x² - (-1/4)x + 1/4] = k[x² + (1/4)x + 1/4]. Step 4: Choosing k = 4 to eliminate fractional coefficients, we get p(x) = 4(x² + 1/4x + 1/4) = 4x² + x + 1. Step 5: Therefore, a required polynomial is 4x² + x + 1."
+        }
+      ],
+      "markingTips": [
+        "Always write 'where k is any non-zero real number' when writing the quadratic polynomial formula k[x² - Sx + P]. Writing only x² - Sx + P without stating k can lead to a half-mark deduction in standard evaluation.",
+        "Check whether the question gives the 'zeroes' directly or gives the 'sum and product of zeroes'. Misreading the zeroes as the sum and product is a very common blunder."
+      ],
+      "elaborate": {
+        "explanation": "Many higher-order questions in Class 10 require constructing a new quadratic polynomial whose roots are modified transformations of the roots of a given polynomial (for example, zeroes 1/α and 1/β, or α + 2 and β + 2). The strategy is always uniform: first, find the fundamental sum (α + β) and product (αβ) from the original polynomial using -b/a and c/a. Second, compute the new sum S' and new product P' in terms of α and β. Third, substitute S' and P' into k[x² - S'x + P'].",
+        "steps": [
+          "Step 1: Read the problem carefully to distinguish whether given numbers are individual zeroes (α, β) or their sum and product (α + β, αβ).",
+          "Step 2: If an existing polynomial is given, extract α + β = -b/a and αβ = c/a.",
+          "Step 3: Express the required algebraic expression or new zeroes purely in terms of (α + β) and αβ using standard algebraic identities.",
+          "Step 4: Substitute the values of (α + β) and αβ and simplify completely.",
+          "Step 5: For forming a new polynomial, set New Sum = S' and New Product = P', then write p(x) = k[x² - S'x + P'] where k ≠ 0."
+        ],
+        "workedExamples": [
+          {
+            "question": "If α and β are the zeroes of the quadratic polynomial p(x) = 2x² - 5x + 2, form a quadratic polynomial whose zeroes are 1/α and 1/β.",
+            "solution": "Step 1: For the given polynomial p(x) = 2x² - 5x + 2, the coefficients are a = 2, b = -5, and c = 2. Step 2: Sum of zeroes α + β = -b/a = -(-5)/2 = 5/2. Product of zeroes αβ = c/a = 2/2 = 1. Step 3: The zeroes of the new polynomial are α' = 1/α and β' = 1/β. Step 4: Calculate the sum of new zeroes S' = 1/α + 1/β = (α + β) / (αβ) = (5/2) / 1 = 5/2. Step 5: Calculate the product of new zeroes P' = (1/α) × (1/β) = 1 / (αβ) = 1 / 1 = 1. Step 6: The required polynomial is p'(x) = k[x² - S'x + P'] = k[x² - (5/2)x + 1]. Taking k = 2 to clear denominators, we get p'(x) = 2x² - 5x + 2."
+          }
+        ],
+        "commonMistakes": [
+          "Using a plus sign in the polynomial formula: writing k[x² + Sx + P] instead of the correct k[x² - Sx + P].",
+          "Directly finding the decimal roots of the original equation instead of using symmetric identities, which wastes significant exam time and invites calculation errors."
+        ],
+        "quickRevision": [
+          "Quadratic polynomial formula: p(x) = k[x² - Sx + P], where S = sum of zeroes, P = product of zeroes, k ≠ 0.",
+          "α² + β² = (α + β)² - 2αβ.",
+          "(α - β)² = (α + β)² - 4αβ.",
+          "1/α + 1/β = (α + β) / (αβ)."
+        ]
+      }
+    },
+    {
+      "title": "Zeroes and Coefficients of a Cubic Polynomial",
+      "explanation": "A cubic polynomial is of the form p(x) = ax³ + bx² + cx + d, where a, b, c, d are real numbers and a ≠ 0. It has at most three real zeroes, conventionally denoted as α, β, and γ. Expanding k(x - α)(x - β)(x - γ) and equating coefficients gives three distinct relations: the sum of the zeroes is -b/a, the sum of products of zeroes taken two at a time is c/a, and the product of all three zeroes is -d/a.",
+      "definitions": [
+        {
+          "term": "Cubic Polynomial",
+          "meaning": "A polynomial of degree 3 having the general algebraic form ax³ + bx² + cx + d, where a ≠ 0."
+        },
+        {
+          "term": "Sum of Products Taken Two at a Time",
+          "meaning": "The pairwise combination sum of all roots of a cubic polynomial, denoted by αβ + βγ + γα."
+        }
+      ],
+      "formulas": [
+        "Sum of zeroes: α + β + γ = -b/a = -(coefficient of x²) / (coefficient of x³)",
+        "Sum of products taken two at a time: αβ + βγ + γα = c/a = (coefficient of x) / (coefficient of x³)",
+        "Product of zeroes: αβγ = -d/a = -(constant term) / (coefficient of x³)",
+        "Formation of cubic polynomial: p(x) = k[x³ - (α + β + γ)x² + (αβ + βγ + γα)x - αβγ], where k ≠ 0"
+      ],
+      "workedExamples": [
+        {
+          "question": "Verify that 3, -1, and -1/3 are the zeroes of the cubic polynomial p(x) = 3x³ - 5x² - 11x - 3, and then verify the relationship between the zeroes and coefficients.",
+          "solution": "Step 1: Check each value by substitution: p(3) = 3(3)³ - 5(3)² - 11(3) - 3 = 3(27) - 5(9) - 33 - 3 = 81 - 45 - 36 = 0. p(-1) = 3(-1)³ - 5(-1)² - 11(-1) - 3 = -3 - 5 + 11 - 3 = 0. p(-1/3) = 3(-1/3)³ - 5(-1/3)² - 11(-1/3) - 3 = 3(-1/27) - 5(1/9) + 11/3 - 3 = -1/9 - 5/9 + 33/9 - 27/9 = 0. Thus, 3, -1, and -1/3 are indeed zeroes. Step 2: Let α = 3, β = -1, γ = -1/3. For p(x) = 3x³ - 5x² - 11x - 3, coefficients are a = 3, b = -5, c = -11, d = -3. Step 3: Sum of zeroes: α + β + γ = 3 + (-1) + (-1/3) = 2 - 1/3 = 5/3. From formula: -b/a = -(-5)/3 = 5/3. Verified. Step 4: Sum of products taken two at a time: αβ + βγ + γα = 3(-1) + (-1)(-1/3) + (-1/3)(3) = -3 + 1/3 - 1 = -4 + 1/3 = -11/3. From formula: c/a = -11/3. Verified. Step 5: Product of zeroes: αβγ = 3 × (-1) × (-1/3) = 1. From formula: -d/a = -(-3)/3 = 3/3 = 1. Verified."
+        }
+      ],
+      "markingTips": [
+        "Remember the alternating sign rule for cubic relationships: α + β + γ is negative (-b/a), αβ + βγ + γα is positive (c/a), and αβγ is negative (-d/a). A common error is writing αβγ = d/a.",
+        "When asked to verify that numbers are zeroes, you must first show that p(x) evaluates to 0 for each number before verifying the coefficient relationships."
+      ],
+      "elaborate": {
+        "explanation": "Cubic polynomials represent curves that change concavity and possess at most two turning points. When zeroes are in an arithmetic progression (A.P.), they can be conveniently assumed as (a - d), a, and (a + d). Using the relation for the sum of zeroes gives the middle zero immediately because (a - d) + a + (a + d) = 3a = -b/a. Substituting the value of 'a' into the product of zeroes yields the common difference 'd'. This method bypasses complex simultaneous equations.",
+        "steps": [
+          "Step 1: Identify coefficients a, b, c, and d from the standard cubic polynomial ax³ + bx² + cx + d.",
+          "Step 2: If zeroes are given in terms of unknown parameters (like a - b, a, a + b), use the sum of zeroes relation α + β + γ = -b/a first to solve for one variable.",
+          "Step 3: Use the product of zeroes relation αβγ = -d/a or pairwise product relation αβ + βγ + γα = c/a to solve for the remaining parameters.",
+          "Step 4: Check that the solved values satisfy all three relations consistently."
+        ],
+        "workedExamples": [
+          {
+            "question": "If the zeroes of the polynomial p(x) = x³ - 3x² + x + 1 are a - b, a, and a + b, find the values of a and b.",
+            "solution": "Step 1: Given polynomial is p(x) = x³ - 3x² + x + 1. Comparing with standard form Ax³ + Bx² + Cx + D, we have A = 1, B = -3, C = 1, and D = 1. Step 2: The given zeroes are α = a - b, β = a, and γ = a + b. Step 3: Using the sum of zeroes relation: α + β + γ = -B/A ⇒ (a - b) + a + (a + b) = -(-3)/1 ⇒ 3a = 3 ⇒ a = 1. Step 4: Using the product of zeroes relation: αβγ = -D/A ⇒ (a - b)(a)(a + b) = -1/1 = -1. Step 5: Substitute a = 1 into the product relation: (1 - b)(1)(1 + b) = -1 ⇒ 1 - b² = -1 ⇒ b² = 2 ⇒ b = ±√2. Step 6: Therefore, the values are a = 1 and b = ±√2."
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting that the constant term relation has a negative sign: writing αβγ = d/a instead of αβγ = -d/a.",
+          "Confusing the coefficients of quadratic (ax² + bx + c) with cubic (ax³ + bx² + cx + d), especially confusing the role of 'c' (which is the constant term in a quadratic, but the coefficient of x in a cubic)."
+        ],
+        "quickRevision": [
+          "Cubic form: p(x) = ax³ + bx² + cx + d (a ≠ 0).",
+          "Sum: α + β + γ = -b/a.",
+          "Pairwise product: αβ + βγ + γα = c/a.",
+          "Product: αβγ = -d/a.",
+          "If zeroes are in A.P., choose them as a - d, a, a + d."
+        ]
+      }
+    }
+  ]
+}
