@@ -1,0 +1,292 @@
+{
+  "version": 1,
+  "subjectId": "10-sst",
+  "chapter": "Economics Ch 1: Development",
+  "language": "english",
+  "summary": "This chapter examines the concept of development, highlighting that different people hold diverse and often conflicting developmental goals. It contrasts the World Bank's income-centric criterion (Per Capita Income) with the UNDP's holistic Human Development Index, which incorporates health, education, and standard of living. Finally, it emphasizes the necessity of public facilities and sustainable development to preserve resources for future generations.",
+  "topics": [
+    {
+      "title": "What Development Promises: Different People, Different Goals",
+      "explanation": "Development is a multidimensional concept with different meanings for different individuals based on their life situations and aspirations. A developmental goal represents an aspiration or need that an individual seeks to fulfill to improve their well-being. Because individuals come from diverse socio-economic backgrounds, their developmental priorities vary. Furthermore, developmental goals can be conflicting; what serves as progress for one segment of society may prove detrimental to another.",
+      "definitions": [
+        {
+          "term": "Development",
+          "meaning": "A comprehensive process of growth, progress, and positive change in economic, social, and living conditions that improves people's quality of life."
+        },
+        {
+          "term": "Conflicting Goals",
+          "meaning": "Situations where the developmental aspirations of one individual or group clash with and cause harm or disadvantage to another group."
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Demonstrate with an example how developmental goals of one person can become destructive for another.",
+          "solution": "Step 1: Identify a developmental project and its beneficiary. An industrialist may want the construction of a large multipurpose dam on a river to generate more hydroelectricity for industrial expansion.\nStep 2: Identify the group adversely impacted. The construction of the dam submerges agricultural land, destroys local ecosystems, and displaces tribal communities and villagers living along the river basin.\nStep 3: Conclude the conflict. While the dam represents infrastructure development for the industrialist, it causes disruption of livelihood and homelessness for the indigenous population, making the goal destructive for them."
+        }
+      ],
+      "markingTips": [
+        "Always state both fundamental propositions together: 'Different persons can have different developmental goals' and 'What may be development for one may not be development for the other; it may even be destructive.'",
+        "Use textbook-based contrasts (e.g., landless rural labourer vs. prosperous farmer, or industrialist vs. displaced adivasi) to secure full marks in 3-mark questions."
+      ],
+      "elaborate": {
+        "explanation": "Every individual frames their aspirations according to their immediate material deficit. A landless rural labourer seeks more days of work, better daily wages, and quality education for their children in local government schools, along with social equality. In contrast, a prosperous farmer from Punjab seeks assured high family income through higher support prices for crops and cheap migrant labour. When these goals intersect, conflicts occur. For instance, urban residents may desire flyovers and highway expansions, but road widening displaces street vendors and slum dwellers. Hence, developmental planning requires democratic decision-making to balance conflicting interests.",
+        "steps": [
+          "Step 1: Identify the socio-economic status of the given category of person.",
+          "Step 2: Determine their primary deficiency (e.g., lack of income, lack of freedom, lack of security).",
+          "Step 3: State their positive developmental aspiration.",
+          "Step 4: Check if fulfilling this aspiration impinges on the rights or livelihoods of other groups."
+        ],
+        "workedExamples": [
+          {
+            "question": "Compare the developmental aspirations of a boy from a rich urban family with an urban unemployed youth.",
+            "solution": "1. Boy from a rich urban family: Aims for higher education at a reputed foreign university, economic independence, luxury goods, and autonomy to pursue entrepreneurship.\n2. Urban unemployed youth: Aims for immediate stable employment, a living wage, job security, and social dignity.\nConclusion: The urban wealthy youth seeks self-actualization and global exposure, whereas the unemployed youth focuses on basic economic survival and financial stability."
+          }
+        ],
+        "commonMistakes": [
+          "Assuming that development means the same thing as economic growth or more money for all individuals.",
+          "Failing to explain 'why' a goal is conflicting, only naming the parties without specifying the exact loss incurred."
+        ],
+        "quickRevision": [
+          "People have diverse goals because their life situations are different.",
+          "Developmental goals can be distinct as well as contradictory.",
+          "Two people or groups may seek things that are conflicting (e.g., higher wages demanded by workers vs. lower production costs desired by employers)."
+        ]
+      }
+    },
+    {
+      "title": "Income and Other Goals",
+      "explanation": "While higher income and material possessions are essential components of development, they are not the sole determinants of human well-being. People also seek non-material goals such as freedom, security, equal treatment, self-respect, and an environment free from discrimination. Quality of life depends significantly on these non-material attributes, which cannot be purchased directly with money. Therefore, people look at a mix of goals rather than income alone when making life and career choices.",
+      "definitions": [
+        {
+          "term": "Material Goods",
+          "meaning": "Physical items that can be bought with money, such as food, clothing, vehicles, and houses, to satisfy human wants."
+        },
+        {
+          "term": "Non-Material Goals",
+          "meaning": "Intangible elements of human existence such as dignity, respect, personal freedom, job security, health, and social equality that determine the quality of life."
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "A person is offered a job with a very high salary but in a distant location with no job security and high levels of harassment. Explain why this person might reject the offer.",
+          "solution": "Step 1: Analyze material vs. non-material attributes. The job provides high material gains (high salary) but severely lacks non-material parameters (security, personal safety, mental peace, and respect).\nStep 2: Evaluate the impact on well-being. A lack of job security creates continuous anxiety, while a hostile environment degrades self-respect and personal freedom.\nStep 3: Apply the core economic concept. Development and life satisfaction rely on a mix of goals. If non-material requirements are violated, monetary gains alone cannot compensate for the loss of personal well-being, leading the individual to decline the offer."
+        }
+      ],
+      "markingTips": [
+        "When explaining why income alone is inadequate, always use the phrase: 'Money, or material things that one can buy with it, is one factor on which our life depends. But the quality of our life also depends on non-material things.'",
+        "Give the example of women engaging in paid work: paid work enhances their dignity in the household and society, but safe working conditions and sharing of housework are equally necessary non-material goals."
+      ],
+      "elaborate": {
+        "explanation": "Total human fulfillment cannot be achieved solely through consumerism. Money can purchase medicines, but it cannot purchase health; it can buy books, but not education; it can buy comfort, but not peace of mind. Non-material attributes directly govern social cohesion and psychological security. For example, if women are engaged in paid work, their status in the household and society increases. However, if there is no respect for women and no safe and secure environment, fewer women will be able to take up a variety of jobs or run a business. Thus, the developmental goals that people pursue encompass both material security and social dignity.",
+        "steps": [
+          "Step 1: Distinguish between monetary rewards (salary, bonuses, profit) and non-monetary conditions (working hours, safety, leaves, respect).",
+          "Step 2: Identify how the non-material aspect directly impacts human capability and dignity.",
+          "Step 3: Establish that optimal development represents a holistic combination ('mix of goals') of both dimensions."
+        ],
+        "workedExamples": [
+          {
+            "question": "'For development, people look at a mix of goals.' Justify this statement with three arguments.",
+            "solution": "1. Working Conditions: Besides wages, individuals prioritize reasonable working hours, paid leave, clean drinking water, and safe equipment.\n2. Social Equality: Marginalized communities prioritize an end to discrimination and the availability of equal opportunities alongside economic advancement.\n3. Women's Empowerment: Increased participation of women in paid employment improves their domestic bargaining power and dignity, provided there is social acceptance, safety, and a shared division of domestic labor."
+          }
+        ],
+        "commonMistakes": [
+          "Treating non-material goals as secondary or negligible compared to material income.",
+          "Failing to mention specific non-material goals like 'freedom', 'security', 'respect', and 'equal treatment' as stated in NCERT."
+        ],
+        "quickRevision": [
+          "Income is a vital means, but not the ultimate end of development.",
+          "Non-material goals include security, freedom, respect, equal treatment, and peace.",
+          "Individuals evaluate career and lifestyle decisions based on a 'mix of goals'."
+        ]
+      }
+    },
+    {
+      "title": "National Development and Comparison of Countries",
+      "explanation": "National development refers to the capacity of a nation to improve the standard of living of its citizens through equitable economic growth and social welfare. When comparing the development of different countries or states, total national income is inadequate because populations vary widely. Therefore, economists calculate Average Income, also called Per Capita Income. The World Bank uses Per Capita Income in its World Development Reports to classify nations into High Income (Rich) and Low Income countries. However, average income has serious limitations because it conceals income disparities and tells nothing about how income is distributed among the population.",
+      "definitions": [
+        {
+          "term": "National Income",
+          "meaning": "The total monetary value of all final goods and services produced within a country along with net income from abroad in a given financial year."
+        },
+        {
+          "term": "Per Capita Income (Average Income)",
+          "meaning": "The average income earned per person in a given area (country or state) in a specified year, calculated by dividing total income by the total population."
+        },
+        {
+          "term": "World Development Report (WDR)",
+          "meaning": "An annual report published by the World Bank that classifies nations into high-income, middle-income, and low-income categories based on Per Capita Income criteria."
+        }
+      ],
+      "formulas": [
+        "Per Capita Income = Total National Income / Total Population",
+        "PCI = Y / P"
+      ],
+      "workedExamples": [
+        {
+          "question": "A hypothetical country has a total population of 5 citizens. The monthly incomes of four citizens are ₹9,500, ₹10,500, ₹9,800, and ₹10,200. If the average monthly income of the country is ₹10,000, calculate the income of the fifth citizen.",
+          "solution": "Step 1: State the formula for Average Income (PCI):\nAverage Income = Total Income / Total Population\n\nStep 2: Substitute the known values into the equation:\n10,000 = (9,500 + 10,500 + 9,800 + 10,200 + x) / 5\n\nStep 3: Sum the four known incomes:\n9,500 + 10,500 + 9,800 + 10,200 = 40,000\n\nStep 4: Solve for x:\n10,000 = (40,000 + x) / 5\n50,000 = 40,000 + x\nx = 50,000 - 40,000\nx = ₹10,000\n\nAnswer: The monthly income of the fifth citizen is ₹10,000."
+        }
+      ],
+      "markingTips": [
+        "State clearly that total income cannot be used to compare nations because countries have different populations; calculating total income does not reveal what an average citizen is likely to earn.",
+        "Always highlight the limitation of average income: 'Averages hide disparities.' Cite the textbook table of Country A (equitable) vs Country B (one rich person and four poor persons with identical average income)."
+      ],
+      "elaborate": {
+        "explanation": "To compare nations, the World Bank applies Per Capita Income benchmarks. Under World Bank classifications (per recent textbook editions), countries with per capita income of US$ 49,300 per annum and above are classified as high-income or rich countries, while those with US$ 2,500 or less are low-income countries. India falls into the low-middle-income category. However, using only Per Capita Income has critical drawbacks. Consider two countries, X and Y, each with five citizens. In Country X, incomes are ₹9,000, ₹10,000, ₹10,500, ₹10,000, and ₹10,500 (Average = ₹10,000). In Country Y, incomes are ₹500, ₹500, ₹500, ₹500, and ₹48,000 (Average = ₹10,000). While both have identical average incomes, citizens in Country X are equitable and content without extreme poverty, whereas Country Y consists of four destitute citizens and one ultra-wealthy citizen. Thus, Per Capita Income hides disparities completely.",
+        "steps": [
+          "Step 1: Write down the total income and total population values.",
+          "Step 2: Apply the formula PCI = Total Income / Total Population.",
+          "Step 3: Analyze whether the computed mean reflects equitable distribution or whether it is skewed by outliers (extreme high values).",
+          "Step 4: Note that while useful for macro-level comparison, average income fails to measure healthcare, literacy, or equitable distribution."
+        ],
+        "workedExamples": [
+          {
+            "question": "Examine the following data of two countries with 5 citizens each (incomes in ₹):\nCountry A: 10,000; 10,000; 10,000; 10,000; 10,000\nCountry B: 1,000; 1,000; 1,000; 1,000; 46,000\n(i) Calculate the average income of both countries.\n(ii) Which country would you prefer to live in and why?",
+            "solution": "(i) Calculation of Average Income:\nCountry A = (10,000 + 10,000 + 10,000 + 10,000 + 10,000) / 5 = 50,000 / 5 = ₹10,000\nCountry B = (1,000 + 1,000 + 1,000 + 1,000 + 46,000) / 5 = 50,000 / 5 = ₹10,000\nBoth countries have an identical average income of ₹10,000.\n\n(ii) Preference:\nOne would prefer to live in Country A unless there is an absolute guarantee of being the 5th citizen in Country B.\nReason: Country A has an equitable distribution of resources with neither extreme wealth nor extreme poverty. Country B displays extreme economic inequality where 80% of the population lives in deep poverty while one person monopolizes 92% of the total wealth."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing 'National Income' with 'Per Capita Income'.",
+          "Believing that a country with a higher Per Capita Income is automatically more developed in all areas than a country with a lower Per Capita Income.",
+          "Omitting the currency unit (e.g., US$ or ₹) when solving numerical questions."
+        ],
+        "quickRevision": [
+          "Average Income = Per Capita Income = Total Income / Population.",
+          "Used by the World Bank in its World Development Reports.",
+          "Major limitation: It hides wealth distribution and disparities.",
+          "Cannot reflect health, education, or environmental quality."
+        ]
+      }
+    },
+    {
+      "title": "Income and Other Criteria: Public Facilities and Human Development",
+      "explanation": "A comprehensive assessment of development requires social indicators such as health and education alongside economic metrics. When comparing Indian states, Haryana has a higher per capita income than Kerala, yet Kerala outperforms Haryana in health and education outcomes, having a significantly lower Infant Mortality Rate and a higher Literacy Rate. This proves that personal income alone cannot ensure access to a pollution-free environment, unadulterated medicine, or infectious disease prevention. Such necessities require Public Facilities—services provided collectively by the government. The United Nations Development Programme (UNDP) publishes the Human Development Report, measuring development holistically via the Human Development Index (HDI), which balances per capita income, life expectancy, and educational attainment.",
+      "definitions": [
+        {
+          "term": "Infant Mortality Rate (IMR)",
+          "meaning": "The number of children that die before completing one year of age as a proportion of 1,000 live children born in that particular year."
+        },
+        {
+          "term": "Literacy Rate",
+          "meaning": "The proportion of the literate population in the 7-and-above age group."
+        },
+        {
+          "term": "Net Attendance Ratio (NAR)",
+          "meaning": "The total number of children of age group 14 and 15 years attending school as a percentage of the total number of children in the same age group."
+        },
+        {
+          "term": "Public Facilities",
+          "meaning": "Essential goods and services (e.g., public health, sanitation, education, transport, PDS) provided by the government because collective provision is cheaper and more effective than individual purchases."
+        },
+        {
+          "term": "Human Development Index (HDI)",
+          "meaning": "A composite index compiled by UNDP that ranks countries based on three dimensions: living standards (Per Capita Income in PPP US$), health status (Life Expectancy at birth), and educational achievement (mean and expected years of schooling)."
+        },
+        {
+          "term": "Body Mass Index (BMI)",
+          "meaning": "An international standard index used by nutritionists to determine whether an adult individual is undernourished, normal, or overweight based on weight and height."
+        }
+      ],
+      "formulas": [
+        "BMI = Weight in kg / (Height in metres)²",
+        "Net Attendance Ratio (%) = (Children of age 14–15 attending school / Total children of age 14–15) × 100",
+        "Literacy Rate (%) = (Literate population aged 7 and above / Total population aged 7 and above) × 100"
+      ],
+      "workedExamples": [
+        {
+          "question": "A 25-year-old adult weighs 54 kg and has a height of 1.50 metres. Calculate their Body Mass Index (BMI) and determine their nutritional status according to standard health criteria.",
+          "solution": "Step 1: State the formula for BMI:\nBMI = Weight (kg) / [Height (m)]²\n\nStep 2: Substitute the given parameters:\nWeight = 54 kg\nHeight = 1.50 m\nHeight² = (1.50)² = 2.25 m²\n\nStep 3: Calculate BMI:\nBMI = 54 / 2.25 = 24 kg/m²\n\nStep 4: Interpret the nutritional status against standard criteria:\n- Underweight / Undernourished: BMI < 18.5 kg/m²\n- Normal weight: 18.5 ≤ BMI < 25.0 kg/m²\n- Overweight: BMI ≥ 25.0 kg/m²\n\nConclusion: The individual's BMI is 24 kg/m², which falls within the healthy, normal range."
+        },
+        {
+          "question": "Despite having lower per capita income than Haryana, Kerala has a much better human development ranking. Explain two reasons.",
+          "solution": "Step 1: Contrast the basic indicators. Haryana has higher per capita monetary income, but Kerala has lower Infant Mortality Rate and higher literacy.\nStep 2: Point 1 (Historical investment in human capital): Kerala has prioritized the adequate provision of basic healthcare and primary educational infrastructure across rural and urban areas.\nStep 3: Point 2 (Effective Public Distribution System): Kerala maintains a well-functioning Public Distribution System (PDS) ensuring subsidized food grains, leading to superior health, low child mortality, and better nutritional status of its population."
+        }
+      ],
+      "markingTips": [
+        "Ensure precision in the definition of Infant Mortality Rate: specify 'per 1,000 live births' and 'before completing one year of age'. Missing either phrase causes a mark deduction.",
+        "When comparing the World Bank and UNDP approaches, create a clear distinction: World Bank uses only Per Capita Income (economic dimension), whereas UNDP uses Income + Health (Life Expectancy) + Education (Literacy and Gross Enrollment / Schooling)."
+      ],
+      "elaborate": {
+        "explanation": "Money in your pocket cannot buy all the goods and services that you may need to live well. Money cannot buy a disease-free environment, protect you from infectious diseases (unless the whole community takes preventive steps), or ensure unadulterated medicines. This makes Public Facilities indispensable. The collective provision of community infrastructure is far more cost-effective than individual solutions: hiring a collective security guard for an entire neighborhood is cheaper than every household hiring its own. In Kerala, the low Infant Mortality Rate is due to extensive maternal and child healthcare networks, high female literacy, and an accessible PDS. Conversely, in Bihar, nearly half of the children aged 14–15 do not attend school beyond Class 8 due to poverty and lacking state facilities. To address these wide disparities, the UNDP's Human Development Index provides a rounded evaluation of national well-being.",
+        "steps": [
+          "Step 1: Check economic metrics (Per Capita Income).",
+          "Step 2: Check health metrics (Life expectancy at birth, Infant Mortality Rate).",
+          "Step 3: Check educational metrics (Literacy rate for age 7+, Net Attendance Ratio for secondary school).",
+          "Step 4: Assess institutional infrastructure (effectiveness of PDS, government schools, public health centers).",
+          "Step 5: Conclude that holistic human capability, not money alone, constitutes true development."
+        ],
+        "workedExamples": [
+          {
+            "question": "Compare the criterion used by the World Bank with that of the UNDP for measuring development.",
+            "solution": "1. Criterion Used:\n- World Bank: Uses a single economic metric, namely Per Capita Income (Average Income), calculated in US Dollars.\n- UNDP: Uses a comprehensive composite metric, the Human Development Index (HDI), combining education, health, and per capita income.\n\n2. Scope of Measurement:\n- World Bank: Narrow scope; overlooks health status, longevity, educational achievements, and income distribution.\n- UNDP: Broad scope; recognizes that human capabilities (living a long, healthy life and being knowledgeable) are the primary objectives of development.\n\n3. Classification Outcome:\n- World Bank: Categorizes nations mechanically into High-Income, Middle-Income, and Low-Income countries.\n- UNDP: Ranks nations globally based on an overall score from 0 to 1, providing a realistic reflection of living standards and human well-being."
+          }
+        ],
+        "commonMistakes": [
+          "Writing that BMI applies to growing children. Note: NCERT explicitly states that BMI standards do not apply to growing children, only to adults.",
+          "Mixing up Net Attendance Ratio (for age group 14–15) with Gross Enrolment Ratio.",
+          "Stating that Kerala has higher Per Capita Income than Haryana (Haryana has higher per capita income, but Kerala has higher human development)."
+        ],
+        "quickRevision": [
+          "Money cannot buy a pollution-free environment or protect from infectious diseases.",
+          "IMR: Deaths of children under 1 year per 1,000 live births.",
+          "Literacy Rate: Literate population aged 7 years and above.",
+          "Public facilities provide the cheapest and most effective community-wide welfare.",
+          "UNDP measures development through HDI = Income + Health + Education."
+        ]
+      }
+    },
+    {
+      "title": "Sustainability of Development",
+      "explanation": "Sustainable development is development that meets the needs of the present generation without compromising the ability of future generations to meet their own needs. During the latter half of the twentieth century, scientists increasingly warned that the present type and levels of development are unsustainable. Economic growth driven by reckless exploitation of nature causes rapid environmental degradation, depletion of water tables, and exhaustion of non-renewable fossil fuels. Development must therefore be ecologically viable, resource-efficient, and equitable over the long term.",
+      "definitions": [
+        {
+          "term": "Sustainable Development",
+          "meaning": "Development that fulfills current human needs while preserving natural capital and ecological balance for the survival and needs of future generations."
+        },
+        {
+          "term": "Renewable Resources",
+          "meaning": "Natural resources that are replenished by nature over time, such as groundwater, solar energy, and biomass, though they can still be degraded by over-extraction."
+        },
+        {
+          "term": "Non-Renewable Resources",
+          "meaning": "Exhaustible resources that have a fixed stock on Earth and take millions of years to form (e.g., crude oil, coal), which cannot be replenished once consumed."
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Groundwater is a renewable resource, yet it is facing a severe crisis in India. Explain why.",
+          "solution": "Step 1: Identify the underlying nature of the resource. Groundwater is replenished naturally through rainfall and surface water percolation.\nStep 2: Explain the mechanism of overuse. In agricultural regions of Punjab, Western UP, and hard-rock plateau areas of central and south India, excessive pumping via submersible tube-wells exceeds the annual recharge rate.\nStep 3: State the consequences. Over-extraction causes water tables to plummet, resulting in critical water distress for agriculture and drinking needs, turning a renewable asset into an exhausted supply."
+        }
+      ],
+      "markingTips": [
+        "Include the quotation or core philosophy in answers: 'We have not inherited the world from our forefathers; we have borrowed it from our children.'",
+        "Always cite the two NCERT case studies when illustrating sustainability: (1) Groundwater depletion in India (overuse of renewable resource) and (2) Exhaustion of global crude oil reserves (exhaustion of non-renewable resource)."
+      ],
+      "elaborate": {
+        "explanation": "The issue of sustainability is fundamental because economic growth achieved at the cost of irreversible ecological ruin is self-terminating. Non-renewable resources like crude oil possess limited reserves. If developed nations and emerging economies consume oil at the current rate, known global reserves will last only around 40 to 50 years. Countries like India, which imports over 80% of its crude oil, face severe economic vulnerabilities as prices surge. Similarly, renewable resources like groundwater are subjected to severe overuse: over 300 districts in India have reported a water-level decline of over 4 metres during the past two decades, with one-third of the country overusing its groundwater reserves. Sustainable development demands transitioning to renewable solar and wind energy, improving resource efficiency, rainwater harvesting, and instituting strict environmental controls.",
+        "steps": [
+          "Step 1: Identify whether the natural resource in question is renewable or non-renewable.",
+          "Step 2: Evaluate the current rate of consumption versus the natural rate of replenishment.",
+          "Step 3: Analyze the long-term ecological and socio-economic hazards of resource depletion.",
+          "Step 4: Formulate mitigation solutions: adoption of renewable energy, recycling, resource conservation, and policies ensuring inter-generational equity."
+        ],
+        "workedExamples": [
+          {
+            "question": "'Consequences of environmental degradation do not respect national or state boundaries.' Justify this statement with relevant examples.",
+            "solution": "1. Regional/Global Nature of Pollution: Environmental issues are transboundary. Air pollution generated in industrial clusters or agricultural fires forms regional brown clouds that affect neighboring states and nations.\n2. Global Climate Change: The excessive burning of fossil fuels releases greenhouse gases, accelerating global warming. The resulting rise in sea levels threatens coastal areas worldwide, regardless of which specific nation released the emissions.\n3. Shared Water Basins: Upstream diversion or industrial contamination of rivers impacts communities downstream across state and national borders.\nConclusion: Sustainability is not a state-specific or national issue; it requires international cooperation and collective responsibility."
+          }
+        ],
+        "commonMistakes": [
+          "Assuming renewable resources can never be exhausted (they can be severely depleted if rate of extraction > rate of replenishment).",
+          "Viewing sustainability purely as environmental protection rather than linking it to ongoing socio-economic survival and equity."
+        ],
+        "quickRevision": [
+          "Sustainable development ensures inter-generational equity.",
+          "Renewable resources (e.g., groundwater) can face crisis through overuse.",
+          "Non-renewable resources (e.g., crude oil, coal) exist in fixed stocks and face complete exhaustion.",
+          "Environmental degradation is transboundary; its impacts are shared across state and national borders."
+        ]
+      }
+    }
+  ]
+}
