@@ -1,0 +1,307 @@
+{
+  "version": 1,
+  "subjectId": "12-phy",
+  "chapter": "Ch 1: Electric Charges and Fields",
+  "language": "english",
+  "summary": "Chapter 1 covers the fundamental principles of electrostatics, establishing the concept, conservation, and quantisation of electric charge along with Coulomb's law for electrostatic interactions. It details electric field intensity, field line configurations, and the electrostatics of electric dipoles in uniform fields. The chapter culminates in Gauss's law and its direct applications to determine electric fields for symmetric charge distributions such as line charges, infinite plane sheets, and spherical shells.",
+  "topics": [
+    {
+      "title": "Electric Charge and Basic Properties",
+      "explanation": "Electric charge is the fundamental intrinsic property of matter that causes it to experience electrostatic force. Charges exist in two types, positive and negative, where like charges repel and unlike charges attract. All physical charge interactions obey three core principles: additivity of charges, conservation of total charge in an isolated system, and quantisation of electric charge.",
+      "definitions": [
+        {
+          "term": "Electric Charge",
+          "meaning": "An intrinsic property of elementary particles of matter which gives rise to electric and magnetic forces and interactions."
+        },
+        {
+          "term": "Quantisation of Charge",
+          "meaning": "The property by virtue of which all free electric charges are integral multiples of a basic fundamental unit of electric charge denoted by e (q = ±ne)."
+        },
+        {
+          "term": "Conservation of Charge",
+          "meaning": "The principle that the total electric charge of an isolated system remains constant regardless of the physical or chemical processes taking place within it."
+        }
+      ],
+      "formulas": [
+        "q = ±ne",
+        "q_total = q₁ + q₂ + q₃ + ... + q_n",
+        "e = 1.602 × 10⁻¹⁹ C"
+      ],
+      "workedExamples": [
+        {
+          "question": "A polythene piece rubbed with wool is found to have a negative charge of 3.2 × 10⁻⁷ C. Calculate the number of electrons transferred from wool to polythene.",
+          "solution": "Given: q = -3.2 × 10⁻⁷ C, magnitude of electronic charge e = 1.6 × 10⁻¹⁹ C. Using the quantisation equation q = ne: n = q / e = (3.2 × 10⁻⁷ C) / (1.6 × 10⁻¹⁹ C) = 2.0 × 10¹² electrons. Hence, 2.0 × 10¹² electrons are transferred from wool to polythene."
+        }
+      ],
+      "markingTips": [
+        "Always state the sign of the charge transferred; electrons carry negative charge, so wool becomes positively charged and polythene becomes negatively charged.",
+        "Never write n as a fraction in quantisation problems; n must strictly evaluate to an integer value."
+      ],
+      "elaborate": {
+        "explanation": "At a microscopic level, charging by friction, conduction, or induction involves the transfer of elementary particles (electrons). Protons are tightly bound inside the atomic nucleus by strong nuclear forces and do not transfer during normal electrostatic operations. When an object gains electrons, it acquires a net negative charge and its mass marginally increases by Δm = n · m_e. Conversely, losing electrons produces a net positive charge and a tiny decrease in mass. Although quantisation is fundamental, at macroscopic scales involving microcoulombs, the granularity of charge is so fine that charge can be treated as continuous.",
+        "steps": [
+          "Identify whether the net charge is positive (deficit of electrons) or negative (excess of electrons).",
+          "Substitute total charge q and elementary charge e = 1.6 × 10⁻¹⁹ C into n = q / e.",
+          "Calculate the mass transferred using Δm = n · m_e where m_e = 9.11 × 10⁻³¹ kg if required."
+        ],
+        "workedExamples": [
+          {
+            "question": "Can a body have a charge of 4.0 × 10⁻¹⁹ C? Justify your answer.",
+            "solution": "Using the quantisation relation q = ne: n = q / e = (4.0 × 10⁻¹⁹ C) / (1.6 × 10⁻¹⁹ C) = 2.5. Since the value of n is not an integer, such an amount of charge cannot exist freely in nature."
+          }
+        ],
+        "commonMistakes": [
+          "Assuming both protons and electrons are transferred during contact charging instead of solely electrons.",
+          "Ignoring the minute change in mass associated with electrostatic charging."
+        ],
+        "quickRevision": [
+          "Charge is a scalar quantity with SI unit Coulomb (C).",
+          "Fundamental charge value e = 1.602 × 10⁻¹⁹ C.",
+          "Quantisation is observable at microscopic scales but can be treated as continuous at macroscopic scales."
+        ]
+      }
+    },
+    {
+      "title": "Coulomb's Law and Superposition Principle",
+      "explanation": "Coulomb's law quantifies the electrostatic force between two stationary point charges in a vacuum, stating that force is directly proportional to the product of charges and inversely proportional to the square of the distance between them. For multiple discrete charges, the net electrostatic force acting on any chosen charge equals the vector sum of individual forces exerted by each of the other charges independently, known as the superposition principle.",
+      "definitions": [
+        {
+          "term": "Coulomb's Law",
+          "meaning": "The electrostatic force between two stationary point charges is directly proportional to the product of the magnitudes of the charges, inversely proportional to the square of the distance between them, and acts along the line joining them."
+        },
+        {
+          "term": "Permittivity of Free Space (ε₀)",
+          "meaning": "A fundamental physical constant that represents the absolute permittivity of a vacuum, having a value of 8.854 × 10⁻¹² C² N⁻¹ m⁻²."
+        },
+        {
+          "term": "Relative Permittivity (Dielectric Constant K)",
+          "meaning": "The ratio of the electrostatic force between two charges separated by a given distance in a vacuum to the electrostatic force between the same charges at the same distance in a specified medium."
+        },
+        {
+          "term": "Principle of Superposition",
+          "meaning": "The net electrostatic force acting on a given charge due to a group of charges is the vector sum of all the forces exerted on it by the other charges individually, with each individual pairwise force remaining unaffected by the presence of other charges."
+        }
+      ],
+      "formulas": [
+        "F = (1 / (4πε₀)) · (|q₁q₂| / r²)",
+        "1 / (4πε₀) = 8.98755 × 10⁹ N m² C⁻² ≈ 9 × 10⁹ N m² C⁻²",
+        "F₁₂→ = (1 / (4πε₀)) · ((q₁q₂) / r₁₂²) · r̂₁₂",
+        "F_medium = F_vacuum / K = F_vacuum / ε_r",
+        "F_net→ = F₁→ + F₂→ + F₃→ + ... + F_n→"
+      ],
+      "workedExamples": [
+        {
+          "question": "Two point charges q₁ = +2 μC and q₂ = -3 μC are separated by a distance of 30 cm in air. Find the magnitude and nature of the electrostatic force between them.",
+          "solution": "Given: q₁ = 2 × 10⁻⁶ C, q₂ = -3 × 10⁻⁶ C, r = 0.3 m, 1 / (4πε₀) = 9 × 10⁹ N m² C⁻². Using F = (1 / (4πε₀)) · (|q₁q₂| / r²): F = (9 × 10⁹ · 2 × 10⁻⁶ · 3 × 10⁻⁶) / (0.3)² = (54 × 10⁻³) / (0.09) = 0.6 N. Because the charges have opposite signs, the force is attractive in nature."
+        }
+      ],
+      "markingTips": [
+        "Always state whether the force is attractive or repulsive in final answers to secure complete marks.",
+        "In vector form, clearly specify unit vectors (r̂) and demonstrate that F₁₂→ = -F₂₁→ in accordance with Newton's third law."
+      ],
+      "elaborate": {
+        "explanation": "Coulomb's law is valid strictly for stationary point charges. The force vector points along the line segment connecting the two centers of charge. When immersed in a material medium with dielectric constant K (or ε_r), the permittivity becomes ε = Kε₀, which attenuates the effective electrostatic force between the charges by a factor of K. Vector superposition requires resolving pairwise forces along Cartesian axes and summing individual components algebraically before computing the resultant magnitude and direction.",
+        "steps": [
+          "Sketch a coordinate system and position the charges with appropriate signs.",
+          "Compute individual pairwise forces using Coulomb's law.",
+          "Resolve each force vector into orthogonal components (F_x and F_y).",
+          "Sum components algebraically: F_net,x = ΣF_x and F_net,y = ΣF_y.",
+          "Compute resultant magnitude F_net = √((F_net,x)² + (F_net,y)²) and direction tan θ = F_net,y / F_net,x."
+        ],
+        "workedExamples": [
+          {
+            "question": "Three equal charges, each of magnitude q = 2 μC, are placed at the vertices of an equilateral triangle of side a = 10 cm. Find the net electrostatic force on any one of the charges.",
+            "solution": "Let charges be at vertices A, B, and C. Consider the force on charge at C. Force due to A: F_CA = (1 / (4πε₀)) · (q² / a²) directed along AC produced. Force due to B: F_CB = (1 / (4πε₀)) · (q² / a²) directed along BC produced. The angle between F_CA→ and F_CB→ is 60°. Magnitude: F = (9 × 10⁹ · (2 × 10⁻⁶)²) / (0.1)² = (9 × 10⁹ · 4 × 10⁻¹²) / 0.01 = 3.6 N. Using vector addition: F_net = √(F² + F² + 2F·F·cos 60°) = √(F² + F² + F²) = F√3 = 3.6 · √3 N ≈ 6.24 N directed symmetrically along the bisector of the angle at C."
+          }
+        ],
+        "commonMistakes": [
+          "Adding forces as scalar quantities instead of computing vector sums.",
+          "Omitting the dielectric constant factor K when the medium is not vacuum or air."
+        ],
+        "quickRevision": [
+          "Coulomb's force is a central force and obeys Newton's third law.",
+          "Force decreases in a dielectric medium: F_m = F₀ / K.",
+          "Superposition principle applies strictly to vector addition of pairwise electrostatic forces."
+        ]
+      }
+    },
+    {
+      "title": "Electric Field, Electric Field Lines, and Electric Dipole",
+      "explanation": "The electric field is the electrostatic force per unit positive test charge exerted by a charge distribution in the surrounding space. Electric field lines visually map this vector field, exhibiting properties like continuous trajectories that never intersect. An electric dipole consists of two equal and opposite charges separated by a small distance; it experiences a torque when placed in a uniform electric field, tending to align its dipole moment with the field.",
+      "definitions": [
+        {
+          "term": "Electric Field Intensity (E→)",
+          "meaning": "The electrostatic force experienced per unit positive test charge placed at a given point in space, defined as E→ = lim(q₀→0) F→ / q₀."
+        },
+        {
+          "term": "Electric Field Line",
+          "meaning": "An imaginary continuous curve drawn in an electric field such that the tangent to it at any point gives the direction of the electric field intensity at that point."
+        },
+        {
+          "term": "Electric Dipole",
+          "meaning": "A pair of equal and opposite point charges (+q and -q) separated by a small fixed vector distance 2a→."
+        },
+        {
+          "term": "Electric Dipole Moment (p→)",
+          "meaning": "A vector quantity whose magnitude equals the product of either charge and the separation distance (p = q · 2a), directed from the negative charge to the positive charge."
+        }
+      ],
+      "formulas": [
+        "E→ = F→ / q₀",
+        "E = (1 / (4πε₀)) · (q / r²)",
+        "p→ = q · (2a→)",
+        "E_axial = (1 / (4πε₀)) · ((2pr) / (r² - a²)²) ≈ (1 / (4πε₀)) · (2p / r³) (for r >> a)",
+        "E_equatorial = (1 / (4πε₀)) · (p / (r² + a²)^(3/2)) ≈ (1 / (4πε₀)) · (p / r³) (for r >> a)",
+        "τ→ = p→ × E→",
+        "τ = pE sin θ"
+      ],
+      "workedExamples": [
+        {
+          "question": "An electric dipole with dipole moment 4 × 10⁻⁹ C m is aligned at 30° with the direction of a uniform electric field of magnitude 5 × 10⁴ N C⁻¹. Calculate the magnitude of the torque acting on the dipole.",
+          "solution": "Given: p = 4 × 10⁻⁹ C m, E = 5 × 10⁴ N C⁻¹, θ = 30°. Using τ = pE sin θ: τ = (4 × 10⁻⁹ C m) · (5 × 10⁴ N C⁻¹) · sin 30° = 20 × 10⁻⁵ · 0.5 = 1.0 × 10⁻⁴ N m. The torque acting on the dipole is 1.0 × 10⁻⁴ N m."
+        }
+      ],
+      "markingTips": [
+        "Electric field line diagrams must clearly show outward arrows for positive charges and inward arrows for negative charges.",
+        "In short dipole approximations (r >> a), explicitly prove that E_axial = 2 · E_equatorial to secure full credit in 3-mark derivations."
+      ],
+      "elaborate": {
+        "explanation": "Field lines originate from positive charges and terminate at negative charges without forming closed loops, confirming that the electrostatic field is conservative. Two field lines can never cross; if they did, two different tangents could be drawn at the intersection point, representing two distinct directions of the resultant electric field, which is physically impossible. In a uniform field, a dipole experiences zero net translational force (F_net = 0) because the opposite charges experience equal and opposite forces, but it experiences a couple generating a net torque τ = pE sin θ. When θ = 0°, the dipole is in stable equilibrium; at θ = 180°, it is in unstable equilibrium. In a non-uniform electric field, the dipole experiences both a net torque and a net force.",
+        "steps": [
+          "For axial field: Place dipole along x-axis from -a to +a. Write E_+ = q / (4πε₀(r - a)²) and E_- = q / (4πε₀(r + a)²). Subtract E_- from E_+, simplify, and substitute p = 2qa. Apply r >> a.",
+          "For equatorial field: Position observation point at distance r along perpendicular bisector. Individual fields have magnitudes E = q / (4πε₀(r² + a²)). Resolve into parallel and vertical components; vertical components cancel, horizontal components add up to 2E cos θ. Substitute cos θ = a / √(r² + a²). Apply r >> a."
+        ],
+        "workedExamples": [
+          {
+            "question": "Two charges ±10 μC are placed 5.0 mm apart. Determine the electric field at a point P on the axis of the dipole 15 cm away from its centre on the side of the positive charge.",
+            "solution": "Given: q = 10 μC = 10⁻⁵ C, 2a = 5.0 mm = 5 × 10⁻³ m, r = 15 cm = 0.15 m. Since r >> a, use the short dipole formula: E_axial = (1 / (4πε₀)) · (2p / r³). Dipole moment p = q · (2a) = 10⁻⁵ · (5 × 10⁻³) = 5 × 10⁻⁸ C m. Then E = (9 × 10⁹ · 2 · 5 × 10⁻⁸) / (0.15)³ = 900 / 0.003375 = 2.67 × 10⁵ N C⁻¹ directed along the dipole axis away from the dipole."
+          }
+        ],
+        "commonMistakes": [
+          "Defining the direction of the electric dipole moment vector from positive to negative instead of from negative to positive.",
+          "Drawing field lines that form closed loops or intersect one another."
+        ],
+        "quickRevision": [
+          "E_axial = 2 · E_equatorial for a short dipole (r >> a).",
+          "E ∝ 1/r³ for a short dipole, whereas E ∝ 1/r² for a single point charge.",
+          "In a uniform field: F_net = 0, τ = p × E.",
+          "Stable equilibrium occurs at θ = 0°; unstable equilibrium occurs at θ = 180°."
+        ]
+      }
+    },
+    {
+      "title": "Electric Flux and Gauss's Law",
+      "explanation": "Electric flux measures the total number of electric field lines passing perpendicularly through a specified surface area. Gauss's law establishes a fundamental relation connecting the total outward electric flux traversing an arbitrary closed Gaussian surface to the net enclosed charge divided by the permittivity of free space.",
+      "definitions": [
+        {
+          "term": "Electric Flux (Φ)",
+          "meaning": "A scalar physical quantity defined as the surface integral of the electric field intensity over a given surface: Φ = ∫ E→ · dA→."
+        },
+        {
+          "term": "Gaussian Surface",
+          "meaning": "An imaginary closed three-dimensional mathematical surface chosen to evaluate the electric flux and compute the electric field of symmetric charge distributions using Gauss's law."
+        },
+        {
+          "term": "Gauss's Law",
+          "meaning": "The total electric flux passing through any closed surface in vacuum is equal to 1 / ε₀ times the total net electric charge enclosed by that surface: ∮ E→ · dA→ = q_enclosed / ε₀."
+        }
+      ],
+      "formulas": [
+        "Φ = E→ · A→ = EA cos θ",
+        "Φ = ∮ E→ · dA→ = q_enclosed / ε₀",
+        "[Φ] = N m² C⁻¹ or V m"
+      ],
+      "workedExamples": [
+        {
+          "question": "A point charge of 2.0 μC is placed at the center of a cubic Gaussian surface of edge 9.0 cm. What is the net electric flux through the entire surface, and what is the flux through each face?",
+          "solution": "Given: q_enclosed = 2.0 μC = 2.0 × 10⁻⁶ C, ε₀ = 8.854 × 10⁻¹² C² N⁻¹ m⁻². Using Gauss's law: Φ_total = q_enclosed / ε₀ = (2.0 × 10⁻⁶) / (8.854 × 10⁻¹²) = 2.26 × 10⁵ N m² C⁻¹. Since the cube has 6 identical symmetrical faces, the flux through one face is Φ_face = Φ_total / 6 = (2.26 × 10⁵) / 6 = 3.77 × 10⁴ N m² C⁻¹."
+        }
+      ],
+      "markingTips": [
+        "The edge length of the Gaussian surface is irrelevant to the total flux calculation; explicitly state this to avoid losing conceptual marks.",
+        "Ensure area vector direction dA→ is chosen along the outward normal for closed surfaces."
+      ],
+      "elaborate": {
+        "explanation": "Gauss's law is valid for any arbitrary closed surface, irrespective of its shape or geometrical size. Charges located outside the Gaussian surface do not contribute to the net flux through the surface because every field line entering the surface also exits it, producing zero net flux contribution. However, the electric field E→ present in the integrand of Gauss's law represents the total resultant electric field produced by all charges, both inside and outside the Gaussian surface. Gauss's law is a direct consequence of the inverse-square dependence of Coulomb's law.",
+        "steps": [
+          "Examine the charge distribution and identify spatial symmetries (spherical, cylindrical, or planar).",
+          "Select a closed Gaussian surface over which the electric field magnitude is constant and everywhere parallel or perpendicular to the surface area vectors.",
+          "Evaluate the closed surface integral ∮ E→ · dA→ = E ∮ dA for non-zero flux sections.",
+          "Equate the integrated flux to q_enclosed / ε₀ and solve for the unknown electric field magnitude E."
+        ],
+        "workedExamples": [
+          {
+            "question": "A uniform electric field E→ = 5 × 10³ î N C⁻¹ exists in space. What is the flux of this field through a square of side 10 cm on a plane whose normal makes a 60° angle with the x-axis?",
+            "solution": "Given: E = 5 × 10³ N C⁻¹, area A = (0.10 m)² = 0.01 m², angle θ between normal and field = 60°. Using Φ = EA cos θ: Φ = (5 × 10³) · (0.01) · cos 60° = 50 · 0.5 = 25 N m² C⁻¹."
+          }
+        ],
+        "commonMistakes": [
+          "Including charges situated outside the closed surface when calculating q_enclosed.",
+          "Using the angle between the electric field and the plane of the surface instead of the angle between the field and the area normal vector."
+        ],
+        "quickRevision": [
+          "Total outward flux depends strictly on enclosed charge: Φ = q_enclosed / ε₀.",
+          "Flux through a closed surface containing zero net charge is zero.",
+          "If the net flux leaving a closed surface is positive, the enclosed charge is positive."
+        ]
+      }
+    },
+    {
+      "title": "Applications of Gauss's Law",
+      "explanation": "Gauss's law provides an elegant and powerful technique for deriving the electric field expressions for charge distributions possessing high degrees of geometrical symmetry. Three essential applications are: an infinitely long uniformly charged straight wire, an infinite uniformly charged thin plane sheet, and a uniformly charged thin spherical shell.",
+      "definitions": [
+        {
+          "term": "Linear Charge Density (λ)",
+          "meaning": "The charge per unit length of a continuous one-dimensional charge distribution, given by λ = dq / dl with SI unit C m⁻¹."
+        },
+        {
+          "term": "Surface Charge Density (σ)",
+          "meaning": "The charge per unit area of a continuous two-dimensional surface distribution, given by σ = dq / dA with SI unit C m⁻²."
+        },
+        {
+          "term": "Electrostatic Shielding",
+          "meaning": "The phenomenon of protecting a certain spatial region from external electric fields by enclosing it within a conducting enclosure, since E = 0 inside a conductor."
+        }
+      ],
+      "formulas": [
+        "E = λ / (2πε₀r) (Infinitely long straight charged wire)",
+        "E = σ / (2ε₀) (Uniformly charged infinite thin plane sheet)",
+        "E = (1 / (4πε₀)) · (q / r²) (Spherical shell, outside: r ≥ R)",
+        "E = 0 (Spherical shell, inside: r < R)"
+      ],
+      "workedExamples": [
+        {
+          "question": "An infinite line charge produces an electric field of 9 × 10⁴ N C⁻¹ at a distance of 2 cm. Calculate the linear charge density λ.",
+          "solution": "Given: E = 9 × 10⁴ N C⁻¹, r = 2 cm = 0.02 m, 1 / (4πε₀) = 9 × 10⁹ N m² C⁻². Using E = λ / (2πε₀r) = (2 / (4πε₀)) · (λ / r): 9 × 10⁴ = (2 · 9 × 10⁹ · λ) / 0.02. Simplifying: 9 × 10⁴ = 9 × 10¹¹ · λ. Therefore: λ = (9 × 10⁴) / (9 × 10¹¹) = 1.0 × 10⁻⁷ C m⁻¹ = 0.1 μC m⁻¹."
+        }
+      ],
+      "markingTips": [
+        "In the derivation for an infinite sheet, state that the electric field is independent of the distance r from the sheet.",
+        "Always include both conditions (r ≥ R and r < R) along with a graphical sketch of E versus r when asked for the spherical shell derivation."
+      ],
+      "elaborate": {
+        "explanation": "For an infinitely long charged wire, a coaxial cylindrical Gaussian surface of radius r and length L is constructed; flux through both circular flat ends is zero because E→ is perpendicular to dA→, leaving only the curved mantle to contribute flux Φ = E(2πrL) = λL / ε₀. For an infinite thin sheet, a cylindrical Gaussian pillbox of cross-sectional area A penetrating the sheet is used; the curved surface contributes zero flux, while the two flat faces contribute Φ = 2EA = σA / ε₀, giving E = σ / (2ε₀). For a uniformly charged thin spherical shell of radius R and charge q, taking a concentric spherical Gaussian surface of radius r gives: for r ≥ R, Φ = E(4πr²) = q / ε₀ yielding E = q / (4πε₀r²); for r < R, the enclosed charge is zero, resulting in E = 0 everywhere inside.",
+        "steps": [
+          "For thin plane sheet: Draw sheet with surface density σ and cylindrical Gaussian surface of area A. Write total flux Φ = ∫_left E·dA + ∫_right E·dA + ∫_curved E·dA = EA + EA + 0 = 2EA. Enclosed charge q = σA. Equate 2EA = σA / ε₀ to get E = σ / (2ε₀).",
+          "For spherical shell: Choose concentric sphere of radius r. Flux is ∮ E dA = E(4πr²). For r ≥ R, q_enclosed = q, so E = q / (4πε₀r²). For r < R, q_enclosed = 0, so E = 0."
+        ],
+        "workedExamples": [
+          {
+            "question": "A uniformly charged conducting sphere of 2.4 m diameter has a surface charge density of 80.0 μC m⁻². (a) Find the charge on the sphere. (b) What is the total electric flux leaving the surface of the sphere?",
+            "solution": "Given: diameter D = 2.4 m so radius R = 1.2 m, σ = 80.0 μC m⁻² = 80.0 × 10⁻⁶ C m⁻². (a) Surface area A = 4πR² = 4 · π · (1.2)² = 4 · π · 1.44 = 5.76π m² ≈ 18.1 m². Charge q = σA = (80.0 × 10⁻⁶) · 18.1 ≈ 1.45 × 10⁻³ C. (b) By Gauss's law, total flux Φ = q / ε₀ = (1.45 × 10⁻³ C) / (8.854 × 10⁻¹² C² N⁻¹ m⁻²) ≈ 1.63 × 10⁸ N m² C⁻¹."
+          }
+        ],
+        "commonMistakes": [
+          "Writing E = σ / ε₀ for a single thin non-conducting plane sheet instead of E = σ / (2ε₀).",
+          "Assuming the electric field inside a charged spherical shell varies linearly with radius rather than being identically zero."
+        ],
+        "quickRevision": [
+          "Line charge: E = λ / (2πε₀r) ∝ 1/r.",
+          "Infinite plane sheet: E = σ / (2ε₀) (independent of distance).",
+          "Charged spherical shell: E = 0 (r < R) and E = q / (4πε₀r²) ∝ 1/r² (r ≥ R).",
+          "At the surface of a charged spherical shell (r = R): E = σ / ε₀."
+        ]
+      }
+    }
+  ]
+}

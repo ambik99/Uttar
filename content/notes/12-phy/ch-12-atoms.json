@@ -1,0 +1,257 @@
+{
+  "version": 1,
+  "subjectId": "12-phy",
+  "chapter": "Ch 12: Atoms",
+  "language": "english",
+  "summary": "Chapter 12 covers the development of atomic models explaining the microscopic structure of matter, beginning with the Rutherford alpha-particle scattering experiment and the discovery of the atomic nucleus. It details Bohr's quantum postulates for the hydrogen atom, deriving quantized radii, velocities, and energy levels to interpret atomic line spectra. Finally, it presents de Broglie's matter-wave justification for Bohr's angular momentum quantization condition along with the fundamental limitations of the classical Bohr model.",
+  "topics": [
+    {
+      "title": "Alpha-Particle Scattering Experiment and Rutherford's Nuclear Model of Atom",
+      "explanation": "In 1911, Geiger and Marsden, on the suggestion of Ernest Rutherford, directed a collimated beam of 5.5 MeV α-particles from a ²¹⁴₈₃Bi radioactive source onto a thin gold foil of thickness approximately 2.1 × 10⁻⁷ m. The scattered particles produced scintillations on a zinc sulphide (ZnS) screen observed through a microscope. While most α-particles passed straight through with negligible deviation and only about 0.14% scattered by more than 1°, roughly 1 in 8000 turned back by more than 90°. To explain these findings, Rutherford proposed the nuclear model: an atom consists of a tiny, dense, positively charged core called the nucleus where almost the entire mass is concentrated, while electrons revolve around it at distances on the order of 10⁻¹⁰ m.",
+      "definitions": [
+        {
+          "term": "Distance of Closest Approach (r₀)",
+          "meaning": "The minimum distance between the center of the target nucleus and an incoming α-particle during a direct head-on collision, at which point the particle's initial kinetic energy is entirely converted into electrostatic potential energy before it momentarily comes to rest and reverses direction."
+        },
+        {
+          "term": "Impact Parameter (b)",
+          "meaning": "The perpendicular distance between the initial velocity vector of an incident projectile α-particle and the center of the target nucleus."
+        },
+        {
+          "term": "Scattering Angle (θ)",
+          "meaning": "The angle between the initial direction of approach of an incident α-particle and its final deflected trajectory after interaction with the target nucleus."
+        }
+      ],
+      "formulas": [
+        "r₀ = (1 / 4πε₀) × (2Ze² / K)",
+        "b = (1 / 4πε₀) × [Ze² cot(θ/2)] / K",
+        "N(θ) ∝ 1 / sin⁴(θ/2)"
+      ],
+      "workedExamples": [
+        {
+          "question": "In a head-on collision, an α-particle of kinetic energy 7.7 MeV approaches a gold nucleus (Z = 79). Calculate the distance of closest approach before it reverses its path. Take 1 / 4πε₀ = 9 × 10⁹ N m² C⁻² and e = 1.6 × 10⁻¹⁹ C.",
+          "solution": "Convert kinetic energy into Joules: K = 7.7 MeV = 7.7 × 10⁶ × 1.6 × 10⁻¹⁹ J = 1.232 × 10⁻¹² J. At distance of closest approach r₀, initial kinetic energy equals electrostatic potential energy: K = (1 / 4πε₀) × (2Ze² / r₀). Rearranging for r₀ gives r₀ = (9 × 10⁹ × 2 × 79 × (1.6 × 10⁻¹⁹)²) / (1.232 × 10⁻¹²) = (9 × 10⁹ × 158 × 2.56 × 10⁻³⁸) / (1.232 × 10⁻¹²) ≈ 2.95 × 10⁻¹⁴ m (or 29.5 fm)."
+        }
+      ],
+      "markingTips": [
+        "Always equate initial kinetic energy K in Joules (not MeV) to electrostatic potential energy U = (1 / 4πε₀)(2Ze² / r₀) when calculating distance of closest approach.",
+        "Remember that an α-particle carries a charge of +2e, not +e; failing to include factor 2 in the numerator loses full calculation marks."
+      ],
+      "elaborate": {
+        "explanation": "Rutherford's scattering results demonstrated that the volume occupied by positive charge inside an atom is exceptionally small compared to the total volume of the atom, establishing that matter is predominantly empty space. The angular distribution of scattered α-particles follows the relation N(θ) ∝ 1 / sin⁴(θ/2), verifying that Coulomb's inverse-square law holds down to nuclear dimensions (~10⁻¹⁴ m). However, classical electrodynamics posed two critical failures for Rutherford's planetary model: accelerated orbiting electrons must continuously radiate electromagnetic energy, causing them to spiral into the nucleus within ~10⁻⁸ seconds, and continuous inward spiraling would emit a continuous spectrum rather than the sharply defined, discrete line spectra observed experimentally.",
+        "steps": [
+          "Identify projectile parameters: charge q₁ = 2e, target charge q₂ = Ze, and kinetic energy K.",
+          "For head-on collision, set impact parameter b = 0 and scattering angle θ = 180°.",
+          "Apply conservation of mechanical energy: initial kinetic energy K equals final potential energy (1 / 4πε₀)(2Ze² / r₀).",
+          "Rearrange the expression algebraically and substitute standard constants in SI units to find r₀."
+        ],
+        "workedExamples": [
+          {
+            "question": "An α-particle of kinetic energy 5.0 MeV is deflected through an angle θ = 60° by a gold nucleus (Z = 79). Determine the impact parameter of the trajectory.",
+            "solution": "Kinetic energy K = 5.0 × 10⁶ × 1.6 × 10⁻¹⁹ J = 8.0 × 10⁻¹³ J. The scattering angle is θ = 60°, so θ/2 = 30° and cot(30°) = √3 ≈ 1.732. Using the impact parameter formula: b = (1 / 4πε₀) × [Ze² cot(θ/2)] / K = [9 × 10⁹ × 79 × (1.6 × 10⁻¹⁹)² × 1.732] / (8.0 × 10⁻¹³) = [9 × 10⁹ × 79 × 2.56 × 10⁻³⁸ × 1.732] / (8.0 × 10⁻¹³) = 3.94 × 10⁻¹⁴ m."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing distance of closest approach (r₀) with impact parameter (b); r₀ occurs specifically when b = 0.",
+          "Using wrong trigonometric ratios for cot(θ/2), such as confusing cot(θ/2) with cos(θ/2) or tan(θ)."
+        ],
+        "quickRevision": [
+          "Most α-particles pass undeviated; only ~1 in 8000 deflects beyond 90°.",
+          "Distance of closest approach r₀ provides an upper bound for the nuclear radius (~10⁻¹⁴ m).",
+          "Rutherford's planetary model cannot explain atomic stability or discrete line emission spectra."
+        ]
+      }
+    },
+    {
+      "title": "Bohr's Model of the Hydrogen Atom and Energy Levels",
+      "explanation": "In 1913, Niels Bohr resolved the stability crisis of Rutherford's model by combining classical mechanics with quantum concepts through three fundamental postulates for single-electron systems. First, electrons move in circular non-radiating orbits known as stationary states. Second, the electron can only occupy orbits where its orbital angular momentum is an integral multiple of h / 2π (L = mvr = nh / 2π). Third, radiation is emitted or absorbed only when an electron jumps from one stationary state to another, with photon energy equal to the energy difference between the states (hν = Eᵢ - E_f). By balancing the electrostatic Coulomb attraction with the centripetal force, Bohr derived expressions for the quantized radius, orbital velocity, and discrete energy levels of hydrogen and hydrogenic ions.",
+      "definitions": [
+        {
+          "term": "Stationary Orbit",
+          "meaning": "A specific permissible circular orbit in which an electron revolves without radiating electromagnetic energy."
+        },
+        {
+          "term": "Bohr Quantisation Condition",
+          "meaning": "The condition stipulating that the orbital angular momentum of an electron in a stable orbit is quantised as L = mvr = n(h / 2π), where n is the principal quantum number."
+        },
+        {
+          "term": "Bohr Radius (a₀)",
+          "meaning": "The radius of the lowest stationary orbit (n = 1) of the hydrogen atom, equal to approximately 0.529 × 10⁻¹⁰ m (0.529 Å)."
+        }
+      ],
+      "formulas": [
+        "m v r = n h / 2π",
+        "rₙ = (ε₀ n² h²) / (π m Z e²) = (n² / Z) × a₀",
+        "vₙ = (Z e²) / (2 ε₀ n h) = (c / 137) × (Z / n)",
+        "Eₙ = - (m Z² e⁴) / (8 ε₀² n² h²) = - 13.6 × (Z² / n²) eV",
+        "Kₙ = - Eₙ",
+        "Uₙ = 2 Eₙ = - 2 Kₙ"
+      ],
+      "workedExamples": [
+        {
+          "question": "Calculate the orbital radius and total energy of an electron in the third orbit (n = 3) of a singly ionised helium atom (He⁺, Z = 2). Given a₀ = 0.53 Å.",
+          "solution": "For He⁺, atomic number Z = 2 and principal quantum number n = 3. Radius formula: rₙ = (n² / Z) × a₀. Thus, r₃ = (3² / 2) × 0.53 Å = (9 / 2) × 0.53 Å = 2.385 Å = 2.385 × 10⁻¹⁰ m. Total energy formula: Eₙ = - 13.6 × (Z² / n²) eV. Thus, E₃ = - 13.6 × (2² / 3²) eV = - 13.6 × (4 / 9) eV ≈ - 6.04 eV."
+        }
+      ],
+      "markingTips": [
+        "Be vigilant with nomenclature: the 'second excited state' corresponds to n = 3, while the 'first excited state' corresponds to n = 2.",
+        "Always include the negative sign for total energy and potential energy; omitting it leads to deduction of marks."
+      ],
+      "elaborate": {
+        "explanation": "The dynamic stability of an electron in orbit is governed by the electrostatic pull of the nucleus providing the required centripetal acceleration: mv²/r = (1 / 4πε₀)(Ze² / r²). Combining this with the angular momentum condition mvr = nh / 2π allows one to solve for orbital speed vₙ = Ze² / (2ε₀nh) and orbit radius rₙ = ε₀n²h² / (πmZe²). Kinetic energy is Kₙ = (1/2)mv² = +mZ²e⁴ / (8ε₀²n²h²), while potential energy is Uₙ = - (1 / 4πε₀)(Ze² / r) = - mZ²e⁴ / (4ε₀²n²h²). Summing kinetic and potential energies yields the total mechanical energy Eₙ = - mZ²e⁴ / (8ε₀²n²h²) = - 13.6 × (Z² / n²) eV. The negative value signifies that the electron-nucleus system is bound. As n increases, Eₙ becomes less negative, converging to zero as n → ∞, where the electron becomes free.",
+        "steps": [
+          "Equate Coulomb force to centripetal force: (1 / 4πε₀)(Ze² / r²) = m v² / r.",
+          "Write the angular momentum quantisation relation: m v r = n h / 2π.",
+          "Express v in terms of r and substitute into the force equation to isolate rₙ.",
+          "Substitute rₙ into expressions for kinetic energy K = (1/2)mv² and potential energy U = - (1 / 4πε₀)(Ze² / r).",
+          "Sum kinetic and potential energies to establish Eₙ = Kₙ + Uₙ = - Kₙ = Uₙ / 2."
+        ],
+        "workedExamples": [
+          {
+            "question": "A hydrogen atom initially in its ground state absorbs a photon, transitioning the electron to an orbit where its orbital speed is one-third of its initial speed. Find the excitation energy and wavelength of the absorbed photon.",
+            "solution": "Orbital speed is inversely proportional to n (vₙ ∝ 1/n). Since v = v₁ / 3, the final orbit has principal quantum number n = 3. Ground state energy E₁ = -13.6 eV; energy of n = 3 state is E₃ = -13.6 / 3² = -1.51 eV. Excitation energy ΔE = E₃ - E₁ = -1.51 eV - (-13.6 eV) = 12.09 eV = 12.09 × 1.6 × 10⁻¹⁹ J = 1.934 × 10⁻¹⁸ J. Wavelength λ = hc / ΔE = (6.63 × 10⁻³⁴ × 3.0 × 10⁸) / (1.934 × 10⁻¹⁸) ≈ 1.028 × 10⁻⁷ m = 102.8 nm."
+          }
+        ],
+        "commonMistakes": [
+          "Writing kinetic energy as negative or total energy as positive.",
+          "Confusing the relation between energies: the correct sign and magnitude relations are K = -E and U = 2E.",
+          "Applying Bohr's model formulas to neutral helium or multi-electron atoms without realising it strictly holds for single-electron systems."
+        ],
+        "quickRevision": [
+          "Radius scales as rₙ ∝ n² / Z.",
+          "Orbital speed scales as vₙ ∝ Z / n.",
+          "Total energy is negative: Eₙ = -13.6 × (Z² / n²) eV.",
+          "Inter-relation of energies: K = -E, U = 2E = -2K."
+        ]
+      }
+    },
+    {
+      "title": "Atomic Spectra and the Line Spectra of Hydrogen",
+      "explanation": "Atomic hydrogen gas when energized in an electric discharge tube emits discrete electromagnetic wavelengths, producing an emission line spectrum that serves as an atomic fingerprint. Conversely, passing white light through atomic hydrogen gas produces dark absorption lines at precisely those wavelengths that the gas emits. In the hydrogen spectrum, lines are classified into distinct series named after their discoverers: Lyman (ultraviolet region), Balmer (visible region), Paschen (infrared region), Brackett (infrared region), and Pfund (far-infrared region). Rydberg generalised the wave numbers of these lines into a single empirical relation, which Bohr's theoretical energy differences E_n₂ - E_n₁ = hν successfully derived.",
+      "definitions": [
+        {
+          "term": "Wave Number (ν̄)",
+          "meaning": "The reciprocal of wavelength, representing the number of complete waves per unit length (ν̄ = 1 / λ)."
+        },
+        {
+          "term": "Ionisation Energy",
+          "meaning": "The minimum energy required to completely liberate an electron from the ground state of an isolated atom to infinity (equal to 13.6 eV for hydrogen)."
+        },
+        {
+          "term": "Excitation Energy",
+          "meaning": "The energy required to elevate an electron from its ground state to a specific higher quantum state."
+        },
+        {
+          "term": "Series Limit",
+          "meaning": "The shortest wavelength line in any spectral series, produced when an electron transitions from n₂ = ∞ to the series base level n₁."
+        }
+      ],
+      "formulas": [
+        "1 / λ = R × Z² × (1 / n₁² - 1 / n₂²)",
+        "R = (m e⁴) / (8 ε₀² c h³) ≈ 1.097 × 10⁷ m⁻¹",
+        "Lyman Series: n₁ = 1, n₂ = 2, 3, 4... (Ultraviolet)",
+        "Balmer Series: n₁ = 2, n₂ = 3, 4, 5... (Visible)",
+        "Paschen Series: n₁ = 3, n₂ = 4, 5, 6... (Infrared)",
+        "Brackett Series: n₁ = 4, n₂ = 5, 6, 7... (Infrared)",
+        "Pfund Series: n₁ = 5, n₂ = 6, 7, 8... (Far-infrared)",
+        "Total number of emission lines: N = n(n - 1) / 2"
+      ],
+      "workedExamples": [
+        {
+          "question": "Determine the ratio of the longest wavelength to the shortest wavelength of the Lyman series of hydrogen.",
+          "solution": "For the Lyman series, lower state n₁ = 1. The longest wavelength λ_max corresponds to the smallest energy step, from n₂ = 2: 1 / λ_max = R (1/1² - 1/2²) = R (1 - 1/4) = 3R / 4, so λ_max = 4 / (3R). The shortest wavelength λ_min corresponds to the transition from n₂ = ∞: 1 / λ_min = R (1/1² - 1/∞²) = R, so λ_min = 1 / R. Taking the ratio: λ_max / λ_min = [4 / (3R)] / [1 / R] = 4 / 3."
+        }
+      ],
+      "markingTips": [
+        "Remember that the Balmer series is the ONLY series having lines in the visible region of the electromagnetic spectrum.",
+        "For longest wavelength questions, set n₂ = n₁ + 1 (minimum energy transition). For shortest wavelength questions, set n₂ = ∞ (series limit)."
+      ],
+      "elaborate": {
+        "explanation": "When an electron in an excited state n₂ drops to a lower state n₁, it releases energy ΔE = E_n₂ - E_n₁ in the form of a single photon: hν = hc / λ = E_n₂ - E_n₁. Substituting Bohr's total energy expression yields the theoretical Rydberg formula: 1 / λ = [m e⁴ / (8 ε₀² c h³)] × Z² × (1 / n₁² - 1 / n₂²). Here, the bracketed collection of fundamental constants is the Rydberg constant R ≈ 1.09737 × 10⁷ m⁻¹. For a sample of hydrogen atoms excited to level n, various de-excitation paths exist, producing a total of N = n(n - 1) / 2 distinct spectral emission lines.",
+        "steps": [
+          "Identify the spectral series to establish the lower principal quantum number n₁.",
+          "Determine the upper level n₂ based on problem constraints: n₂ = n₁ + 1 for lowest energy / maximum wavelength, and n₂ = ∞ for maximum energy / shortest wavelength.",
+          "Apply the Rydberg formula: 1 / λ = R × Z² × (1 / n₁² - 1 / n₂²).",
+          "Compute the numerical fraction, invert to obtain λ, and express the final value with proper metric units (m, nm, or Å)."
+        ],
+        "workedExamples": [
+          {
+            "question": "Find the wavelength of the H_α line (first line) of the Balmer series for hydrogen in nanometres. Given R = 1.097 × 10⁷ m⁻¹.",
+            "solution": "For the H_α line of the Balmer series, n₁ = 2 and n₂ = 3. Using the Rydberg formula: 1 / λ = R (1/2² - 1/3²) = R (1/4 - 1/9) = 5R / 36. Substituting R: 1 / λ = 5 × (1.097 × 10⁷) / 36 = 5.485 × 10⁶ / 36 ≈ 1.5236 × 10⁶ m⁻¹. Inverting gives λ = 36 / (5 × 1.097 × 10⁷) ≈ 6.563 × 10⁻⁷ m = 656.3 nm."
+          }
+        ],
+        "commonMistakes": [
+          "Inverting the subtraction order inside the formula, leading to negative values for wavelength.",
+          "Confusing the H_α line (n = 3 → 2) with the series limit (n = ∞ → 2).",
+          "Forgetting to square n₁ and n₂ in the denominators."
+        ],
+        "quickRevision": [
+          "Lyman: n₁ = 1 (UV).",
+          "Balmer: n₁ = 2 (Visible).",
+          "Paschen: n₁ = 3 (IR).",
+          "Brackett: n₁ = 4 (IR).",
+          "Pfund: n₁ = 5 (Far IR).",
+          "Maximum wavelength implies minimum energy gap: n₂ = n₁ + 1.",
+          "Shortest wavelength implies series limit: n₂ = ∞."
+        ]
+      }
+    },
+    {
+      "title": "de Broglie's Explanation of Bohr's Quantisation Condition and Limitations of Bohr Model",
+      "explanation": "Bohr's second postulate regarding angular momentum quantisation (mvr = nh / 2π) remained an empirical hypothesis until 1923, when Louis de Broglie provided its theoretical explanation using matter waves. de Broglie proposed that an electron revolving in an orbit exhibits wave properties. For an orbit to be stable and avoid destructive interference upon repeated revolutions, the circular orbit must form a resonant standing matter wave. Hence, the circumference of the orbit must accommodate an integral number of de Broglie wavelengths: 2πr = nλ. Substituting de Broglie's wavelength equation λ = h / p = h / (mv) yields 2πr = n(h / mv), which rearranges directly to mvr = nh / 2π. Despite this triumph, the Bohr model possesses severe limitations: it is invalid for multi-electron atoms, fails to explain the fine structure of spectral lines, does not explain the relative intensities of lines, and cannot account for the Zeeman effect or Stark effect.",
+      "definitions": [
+        {
+          "term": "de Broglie Standing Wave Condition",
+          "meaning": "The condition that an electron wave forms a non-interfering stationary wave along its circular orbit, requiring 2πrₙ = nλ."
+        },
+        {
+          "term": "Zeeman Effect",
+          "meaning": "The splitting of an individual spectral emission line into several closely spaced components in the presence of an external static magnetic field."
+        },
+        {
+          "term": "Stark Effect",
+          "meaning": "The splitting of spectral lines into multiple distinct components under the influence of an external electrostatic field."
+        }
+      ],
+      "formulas": [
+        "λ = h / p = h / (m v)",
+        "2π rₙ = n λ",
+        "m v rₙ = n h / 2π"
+      ],
+      "workedExamples": [
+        {
+          "question": "Calculate the de Broglie wavelength of an electron revolving in the second orbit (n = 2) of a hydrogen atom, given that the radius of this orbit is 2.12 × 10⁻¹⁰ m.",
+          "solution": "According to de Broglie's standing wave condition, the orbit circumference contains an integral number of wavelengths: 2πr₂ = nλ, where n = 2. Therefore: λ = (2πr₂) / 2 = πr₂ = 3.1416 × 2.12 × 10⁻¹⁰ m ≈ 6.66 × 10⁻¹⁰ m = 0.666 nm."
+        }
+      ],
+      "markingTips": [
+        "In board exams, derive Bohr's quantisation rule by explicitly showing both steps: start with 2πr = nλ, then substitute λ = h / mv to reach mvr = nh / 2π.",
+        "When asked for limitations of Bohr's theory, list at least two explicit points: failure for multi-electron atoms, and inability to explain spectral line splitting (Zeeman and Stark effects)."
+      ],
+      "elaborate": {
+        "explanation": "If a fractional number of wavelengths existed around a circular path, successive wave cycles would fall out of phase and destructively interfere, dissipating the electron matter wave. Only standing wave patterns where 2πr = nλ allow constructive interference, producing stationary orbits. This dual wave-particle picture naturally explains why angular momentum is quantised. However, modern quantum mechanics reveals inherent limitations in Bohr's model: it treats orbits as classical planar circles with simultaneous definite positions and momenta, violating Heisenberg's uncertainty principle; it cannot predict transition probabilities or line intensities; and it cannot explain the splitting of spectral lines under magnetic fields (Zeeman effect) or electric fields (Stark effect), nor the hyperfine splitting arising from electron spin.",
+        "steps": [
+          "State the circular standing wave condition for constructive resonance: 2πr = nλ.",
+          "State the de Broglie matter wave relation for momentum: λ = h / p = h / (mv).",
+          "Substitute the expression for λ into the standing wave condition: 2πr = n(h / mv).",
+          "Rearrange the algebraic terms to isolate orbital angular momentum: mvr = nh / 2π."
+        ],
+        "workedExamples": [
+          {
+            "question": "Determine the de Broglie wavelength of an electron in the ground state of a hydrogen atom (radius r₁ = 0.53 Å) and calculate its orbital velocity. (Mass of electron m = 9.1 × 10⁻³¹ kg, h = 6.63 × 10⁻³⁴ J s).",
+            "solution": "For the ground state n = 1, standing wave condition gives 2πr₁ = 1 × λ. Hence, λ = 2 × 3.1416 × 0.53 × 10⁻¹⁰ m ≈ 3.33 × 10⁻¹⁰ m. Using de Broglie's formula λ = h / (mv), the velocity is v = h / (mλ) = (6.63 × 10⁻³⁴) / (9.1 × 10⁻³¹ × 3.33 × 10⁻¹⁰) = (6.63 × 10⁻³⁴) / (3.03 × 10⁻⁴⁰) ≈ 2.19 × 10⁶ m s⁻¹."
+          }
+        ],
+        "commonMistakes": [
+          "Equating circumference to just λ instead of nλ for higher orbits (for orbit n, 2πr = nλ).",
+          "Stating that Bohr's model is applicable to helium atoms without clarifying that it only applies to singly ionised helium (He⁺)."
+        ],
+        "quickRevision": [
+          "Stationary orbits correspond to standing matter waves: 2πrₙ = nλ.",
+          "Bohr's quantization mvr = nh / 2π is explained by de Broglie's hypothesis.",
+          "Limitations of Bohr's model: fails for multi-electron atoms, violates Heisenberg's uncertainty principle, cannot explain spectral intensities, fine structure, Zeeman effect, or Stark effect."
+        ]
+      }
+    }
+  ]
+}

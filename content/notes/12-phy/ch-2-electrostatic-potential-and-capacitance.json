@@ -1,0 +1,373 @@
+{
+  "version": 1,
+  "subjectId": "12-phy",
+  "chapter": "Ch 2: Electrostatic Potential and Capacitance",
+  "language": "english",
+  "summary": "This chapter establishes the concept of electrostatic potential as the work done per unit charge in an electrostatic field, and explores equipotential surfaces and potential energy of charge configurations and dipoles. It examines the electrostatic behavior of conductors, dielectrics, and electric polarization under external fields. Finally, it provides an in-depth treatment of capacitors, dielectric insertion, series-parallel combinations, and electrostatic energy storage.",
+  "topics": [
+    {
+      "title": "Electrostatic Potential and Potential Difference",
+      "explanation": "Electrostatic potential at any point in an electric field is defined as the work done by an external force in bringing a unit positive test charge from infinity to that point without acceleration. Because the electrostatic force is conservative, this work depends only on the initial and final positions and is independent of the path taken. Electrostatic potential difference between two points is the work done per unit test charge in moving it between those two points.",
+      "definitions": [
+        {
+          "term": "Electrostatic Potential (V)",
+          "meaning": "The amount of work done by an external agent in bringing a unit positive charge from infinity to a given point against electrostatic forces without acceleration."
+        },
+        {
+          "term": "Electrostatic Potential Difference (ΔV)",
+          "meaning": "The work done per unit positive charge in moving a small test charge from one point to another against electrostatic forces without acceleration."
+        },
+        {
+          "term": "Volt (V)",
+          "meaning": "The SI unit of electrostatic potential and potential difference, equal to one joule per coulomb (1 V = 1 J C⁻¹)."
+        }
+      ],
+      "formulas": [
+        "V = W_ext / q₀",
+        "ΔV = V_B - V_A = W_AB / q₀",
+        "V = (1 / (4πε₀)) × (q / r)",
+        "V = (1 / (4πε₀)) × Σ (qᵢ / rᵢ)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Calculate the electric potential at a point P situated 9 cm away from a point charge of 4 × 10⁻⁷ C. Also find the work done in bringing a charge of 2 × 10⁻⁹ C from infinity to point P.",
+          "solution": "Step 1: Write down the formula for the potential due to a point charge: V = (1 / (4πε₀)) × (q / r). Step 2: Substitute q = 4 × 10⁻⁷ C, r = 0.09 m, and 1 / (4πε₀) = 9 × 10⁹ N m² C⁻². V = (9 × 10⁹ × 4 × 10⁻⁷) / 0.09 = 4 × 10⁴ V. Step 3: Compute work done W = q₀ × V = (2 × 10⁻⁹ C) × (4 × 10⁴ V) = 8 × 10⁻⁵ J. This work is independent of the path taken."
+        }
+      ],
+      "markingTips": [
+        "Always state the algebraic sign of charges during potential calculation because potential is a scalar quantity.",
+        "Include the explicit units (V or J C⁻¹) in the final answer to avoid deduction of half a mark."
+      ],
+      "elaborate": {
+        "explanation": "To derive the potential due to a point charge +q at distance r, place a test charge q₀ at an intermediate distance r' from +q. The electrostatic force is F⃗ = (q q₀ / (4πε₀ r'²)) r̂. The work done by an external force F⃗_ext = -F⃗ in moving it by dr' is dW = -(q q₀ / (4πε₀ r'²)) dr'. Integrating from r' = ∞ to r' = r gives W = (q q₀ / (4πε₀ r)). Dividing by q₀ yields V = q / (4πε₀ r). For a continuous or multi-charge distribution, superposition applies as a direct scalar algebraic sum.",
+        "steps": [
+          "Step 1: Identify all point charges and their individual signed magnitudes (+ or -).",
+          "Step 2: Determine the Euclidean distance rᵢ from each charge qᵢ to the observation point.",
+          "Step 3: Calculate the individual potential Vᵢ = (1 / (4πε₀)) × (qᵢ / rᵢ).",
+          "Step 4: Sum all individual potentials algebraically: V_total = V₁ + V₂ + ... + V_n."
+        ],
+        "workedExamples": [
+          {
+            "question": "Two charges 3 × 10⁻⁸ C and -2 × 10⁻⁸ C are located 15 cm apart. At what points on the line joining the two charges is the electric potential zero? Take the potential at infinity to be zero.",
+            "solution": "Let the point P lie on the line joining the two charges at distance x from the positive charge 3 × 10⁻⁸ C. Case 1: Point P lies between the charges (0 < x < 0.15 m). V = V₁ + V₂ = 0 ⇒ (1 / (4πε₀)) × [ (3 × 10⁻⁸ / x) + (-2 × 10⁻⁸ / (0.15 - x)) ] = 0. Thus, 3 / x = 2 / (0.15 - x) ⇒ 3(0.15 - x) = 2x ⇒ 0.45 - 3x = 2x ⇒ 5x = 0.45 ⇒ x = 0.09 m = 9 cm. Case 2: Point P lies outside the segment on the side of the smaller charge magnitude (x > 0.15 m). 3 / x = 2 / (x - 0.15) ⇒ 3(x - 0.15) = 2x ⇒ 3x - 0.45 = 2x ⇒ x = 0.45 m = 45 cm. Hence, electric potential is zero at 9 cm and 45 cm away from the positive charge."
+          }
+        ],
+        "commonMistakes": [
+          "Adding potentials vectorially instead of algebraically.",
+          "Omitting the minus sign when dealing with negative source charges."
+        ],
+        "quickRevision": [
+          "V is a scalar quantity; its value can be positive, negative, or zero.",
+          "For a point charge, V ∝ 1/r, whereas E ∝ 1/r².",
+          "The work done in moving a test charge over a closed loop in an electrostatic field is strictly zero."
+        ]
+      }
+    },
+    {
+      "title": "Potential due to an Electric Dipole and Equipotential Surfaces",
+      "explanation": "An electric dipole consists of two equal and opposite charges ±q separated by a distance 2a. Unlike a single point charge, the potential of a dipole depends on both distance r and the angle θ between the position vector and the dipole moment vector p⃗, dropping off as 1/r² at large distances. An equipotential surface is a locus of points having the same potential throughout; electric field lines are everywhere perpendicular to equipotential surfaces.",
+      "definitions": [
+        {
+          "term": "Equipotential Surface",
+          "meaning": "Any surface that has the same value of electrostatic potential at all points on it."
+        },
+        {
+          "term": "Potential Gradient",
+          "meaning": "The rate of change of electrostatic potential with respect to distance along the normal to the equipotential surface, equal in magnitude to the electric field."
+        }
+      ],
+      "formulas": [
+        "V = (1 / (4πε₀)) × (p⃗ · r̂ / r²) = (1 / (4πε₀)) × (p cos θ / r²)",
+        "V_axial = ± (1 / (4πε₀)) × (p / r²)",
+        "V_equatorial = 0",
+        "E = -dV / dr",
+        "E⃗ = -(∂V/∂x î + ∂V/∂y ĵ + ∂V/∂z k̂)"
+      ],
+      "workedExamples": [
+        {
+          "question": "A short electric dipole has a dipole moment of 1.6 × 10⁻²⁹ C m. Determine the electric potential due to the dipole at a point 0.2 m away along: (a) the axial line, (b) the equatorial line.",
+          "solution": "Step 1: Axial line corresponds to θ = 0° or 180°. Using V_axial = (1 / (4πε₀)) × (p / r²): V = (9 × 10⁹ N m² C⁻²) × (1.6 × 10⁻²⁹ C m) / (0.2 m)² = (1.44 × 10⁻¹⁹) / 0.04 = 3.6 × 10⁻¹⁸ V. Step 2: Equatorial line corresponds to θ = 90°. V_equatorial = (1 / (4πε₀)) × (p cos 90° / r²) = 0 V."
+        }
+      ],
+      "markingTips": [
+        "In questions asking for the work done in moving a charge along an equatorial plane or equipotential surface, state W = 0 directly with the reasoning ΔV = 0.",
+        "Ensure drawn equipotential surfaces are shown closer together in regions of strong field and farther apart in weak field regions."
+      ],
+      "elaborate": {
+        "explanation": "The work done in moving a charge q between two points on an equipotential surface is W = q(V_B - V_A) = 0. Since W = ∫ F⃗ · dr⃗ = q ∫ E⃗ · dr⃗ = 0, the electric field E⃗ must be perpendicular to the surface displacement dr⃗ at every point. The differential relation E = -dV/dr reveals two fundamental principles: electric field points in the direction in which potential decreases steepest, and the magnitude of the field is given by the change in potential per unit displacement normal to the equipotential surface.",
+        "steps": [
+          "Step 1: Identify symmetry of the charge configuration (spherical for point charge, cylindrical for line charge, planar for uniform field).",
+          "Step 2: Draw field lines emerging from positive charges or heading into negative charges.",
+          "Step 3: Construct surfaces orthogonal to every field line at every intersection.",
+          "Step 4: Label potentials such that V decreases in the direction of the field lines."
+        ],
+        "workedExamples": [
+          {
+            "question": "The electric potential in a region is given by V(x, y, z) = 4x² - 3x y + 2z volts. Find the electric field vector E⃗ at the point (1, -2, 1) m.",
+            "solution": "Step 1: Differentiate V with respect to coordinates: E_x = -∂V/∂x = -(8x - 3y), E_y = -∂V/∂y = -(-3x) = 3x, E_z = -∂V/∂z = -(2) = -2. Step 2: Evaluate at point (1, -2, 1): E_x = -(8(1) - 3(-2)) = -(8 + 6) = -14 V m⁻¹, E_y = 3(1) = 3 V m⁻¹, E_z = -2 V m⁻¹. Step 3: Write the vector: E⃗ = -14 î + 3 ĵ - 2 k̂ V m⁻¹."
+          }
+        ],
+        "commonMistakes": [
+          "Stating that the electric field on the equatorial line of a dipole is zero because the potential is zero (V = 0, but E ≠ 0).",
+          "Drawing equipotential surfaces that intersect one another; this is impossible as it would imply two different potentials at the same point."
+        ],
+        "quickRevision": [
+          "No work is done in moving a test charge over an equipotential surface (W = 0).",
+          "Equipotential surfaces never intersect.",
+          "Electric field is always normal to equipotential surfaces at all points.",
+          "E = -dV/dr: E points in the direction of maximum rate of decrease of V."
+        ]
+      }
+    },
+    {
+      "title": "Potential Energy of a System of Charges and External Field",
+      "explanation": "The electrostatic potential energy of a system of stationary point charges is the work done by an external agent in assembling the charges from infinite separation to their given geometric configuration. When charges exist in an external electric field, their total potential energy includes both their mutual interaction energies and their interaction with the external field. An electric dipole placed in a uniform external field experiences torque and possesses orientation-dependent potential energy.",
+      "definitions": [
+        {
+          "term": "Electrostatic Potential Energy (U)",
+          "meaning": "The total work done by external forces in bringing charges from infinity to their present locations without acceleration."
+        },
+        {
+          "term": "Stable Equilibrium of Dipole",
+          "meaning": "The orientation where the dipole moment p⃗ is parallel to the electric field E⃗ (θ = 0°), corresponding to minimum potential energy U = -pE."
+        },
+        {
+          "term": "Unstable Equilibrium of Dipole",
+          "meaning": "The orientation where the dipole moment p⃗ is anti-parallel to the electric field E⃗ (θ = 180°), corresponding to maximum potential energy U = +pE."
+        }
+      ],
+      "formulas": [
+        "U = (1 / (4πε₀)) × (q₁ q₂ / r₁₂)",
+        "U_total = (1 / (4πε₀)) × Σ_{all pairs (i<j)} (qᵢ qⱼ / rᵢⱼ)",
+        "U(r⃗) = q V(r⃗) (Single charge in external field)",
+        "U = q₁ V(r⃗₁) + q₂ V(r⃗₂) + (1 / (4πε₀)) × (q₁ q₂ / r₁₂)",
+        "U = -p⃗ · E⃗ = -p E cos θ",
+        "W = p E (cos θ₁ - cos θ₂)"
+      ],
+      "workedExamples": [
+        {
+          "question": "An electric dipole of length 2 cm having charges ±3 × 10⁻⁶ C is placed in a uniform electric field of 2 × 10⁵ N C⁻¹ at an angle of 60°. Calculate: (a) the torque on the dipole, (b) the potential energy of the dipole.",
+          "solution": "Step 1: Calculate dipole moment p = q × 2a = (3 × 10⁻⁶ C) × (0.02 m) = 6 × 10⁻⁸ C m. Step 2: Torque τ = p E sin θ = (6 × 10⁻⁸ C m) × (2 × 10⁵ N C⁻¹) × sin 60° = 1.2 × 10⁻² × (√3 / 2) = 1.039 × 10⁻² N m. Step 3: Potential energy U = -p E cos θ = -(6 × 10⁻⁸ C m) × (2 × 10⁵ N C⁻¹) × cos 60° = -1.2 × 10⁻² × 0.5 = -6 × 10⁻³ J."
+        }
+      ],
+      "markingTips": [
+        "Count the number of interaction pairs accurately: for n charges, there are n(n - 1) / 2 unique pairs.",
+        "When calculating the work done in rotating a dipole from θ₁ to θ₂, clearly write W = U(θ₂) - U(θ₁) = p E (cos θ₁ - cos θ₂)."
+      ],
+      "elaborate": {
+        "explanation": "To build an n-charge system, the first charge q₁ is brought from infinity with zero work done because no field exists: W₁ = 0. Bringing q₂ requires work W₂ = q₂ V₁(r₂) = (q₁ q₂) / (4πε₀ r₁₂). Bringing q₃ requires work against fields of both q₁ and q₂: W₃ = (q₁ q₃) / (4πε₀ r₁₃) + (q₂ q₃) / (4πε₀ r₂₃). Summing gives the total potential energy. For a dipole in a uniform external field, torque τ = p E sin θ tends to align p⃗ with E⃗. The work done by an external agent against this torque in rotating the dipole from θ₀ to θ is W = ∫ τ dθ = -p E (cos θ - cos θ₀). Taking θ₀ = 90° as the reference configuration where U = 0 yields U(θ) = -p E cos θ.",
+        "steps": [
+          "Step 1: List all charges with their coordinates and signs.",
+          "Step 2: List every distinct pair (i, j) with i < j to avoid double counting.",
+          "Step 3: Compute U_ij = (1 / (4πε₀)) × (qᵢ qⱼ / rᵢⱼ) keeping signs.",
+          "Step 4: Sum all U_ij values to obtain the total configuration energy.",
+          "Step 5: If an external potential V(r⃗) is present, add the terms Σ qᵢ V(r⃗ᵢ)."
+        ],
+        "workedExamples": [
+          {
+            "question": "Three point charges +q, +2q and -4q are placed at the vertices of an equilateral triangle of side a. Find the total electrostatic potential energy of the system.",
+            "solution": "Step 1: Identify the three distinct pairs: (q₁, q₂) = (+q, +2q), (q₂, q₃) = (+2q, -4q), (q₁, q₃) = (+q, -4q). All distances r₁₂ = r₂₃ = r₁₃ = a. Step 2: Calculate pair energies: U₁₂ = (1 / 4πε₀) × (2q² / a), U₂₃ = (1 / 4πε₀) × (-8q² / a), U₁₃ = (1 / 4πε₀) × (-4q² / a). Step 3: Add the pair energies: U_total = (1 / 4πε₀ a) × [2q² - 8q² - 4q²] = (1 / 4πε₀ a) × (-10q²) = -10q² / (4πε₀ a) = -5q² / (2πε₀ a) J."
+          }
+        ],
+        "commonMistakes": [
+          "Double counting pairs by calculating both U₁₂ and U₂₁.",
+          "Assigning positive potential energy to stable equilibrium instead of negative (U_stable = -pE, not +pE)."
+        ],
+        "quickRevision": [
+          "Electrostatic potential energy is a scalar; retain signs of all charges.",
+          "Total pairs for n charges = n(n - 1) / 2.",
+          "Dipole at θ = 0°: τ = 0, U = -pE (Stable Equilibrium).",
+          "Dipole at θ = 180°: τ = 0, U = +pE (Unstable Equilibrium).",
+          "Work to rotate dipole from 0° to 180° is W = 2pE."
+        ]
+      }
+    },
+    {
+      "title": "Electrostatics of Conductors, Dielectrics and Electric Polarization",
+      "explanation": "Metallic conductors contain free electrons that redistribute instantaneously under an external electric field until the electrostatic field inside the bulk material becomes zero. All excess charge resides entirely on the outer surface, and the electric field just outside the surface is perpendicular to it. Dielectrics are non-conducting substances with bound charges. Under an external electric field, dielectrics develop an induced net dipole moment—a process termed electric polarization—which creates an internal opposing field and reduces the net field inside the material.",
+      "definitions": [
+        {
+          "term": "Electrostatic Shielding",
+          "meaning": "The phenomenon of making a specific region free from any external electric field by enclosing it within a hollow conducting cavity."
+        },
+        {
+          "term": "Dielectric Constant (K or εᵣ)",
+          "meaning": "The ratio of the applied external electric field to the reduced net electric field inside the dielectric material (K = E₀ / E)."
+        },
+        {
+          "term": "Electric Polarization (P⃗)",
+          "meaning": "The induced dipole moment per unit volume of a dielectric material placed in an external electric field."
+        },
+        {
+          "term": "Dielectric Strength",
+          "meaning": "The maximum electric field that a dielectric medium can tolerate without the breakdown of its insulating property."
+        }
+      ],
+      "formulas": [
+        "E_inside = 0 (Inside conductor)",
+        "E⃗_surface = (σ / ε₀) n̂",
+        "V_inside = V_surface = constant",
+        "E = E₀ - E_p = E₀ / K",
+        "P⃗ = χ_e ε₀ E⃗",
+        "K = 1 + χ_e"
+      ],
+      "workedExamples": [
+        {
+          "question": "A spherical conductor of radius 12 cm has a charge of 1.6 × 10⁻⁷ C distributed uniformly on its surface. What is the electric field: (a) inside the sphere, (b) just outside the sphere, (c) at a point 18 cm from the center of the sphere?",
+          "solution": "Step 1: Inside the conductor, the electric field is strictly zero: E = 0. Step 2: Just outside the surface (r = R = 0.12 m): E = (1 / (4πε₀)) × (q / R²) = (9 × 10⁹ × 1.6 × 10⁻⁷) / (0.12)² = 1440 / 0.0144 = 10⁵ N C⁻¹. Step 3: At r = 0.18 m: E = (1 / (4πε₀)) × (q / r²) = (9 × 10⁹ × 1.6 × 10⁻⁷) / (0.18)² = 1440 / 0.0324 = 4.44 × 10⁴ N C⁻¹."
+        }
+      ],
+      "markingTips": [
+        "Explicitly list the 4 key conductor properties when asked in theoretical 3-mark questions: E = 0 inside, surface E is normal, net charge resides on surface, V is constant throughout volume.",
+        "State that electrostatic shielding relies on E = 0 inside a cavity regardless of what charges or fields exist outside."
+      ],
+      "elaborate": {
+        "explanation": "In a conductor placed in an external field E₀, free electrons drift against the field, creating surface charges that generate an opposing internal field E_in. Drift continues until |E_in| = |E₀|, resulting in net field E = 0 inside. In dielectrics, electrons are bound. Polar dielectrics (e.g., H₂O, HCl) possess permanent dipoles randomly oriented by thermal agitation, which align with E₀. Non-polar dielectrics (e.g., O₂, N₂, CO₂) have coincident centers of positive and negative charges; an external field shifts them, inducing dipole moments. Both mechanisms produce induced surface charge densities ±σ_p, which set up a polarization field E_p opposing E₀, reducing the net field to E = E₀ - E_p = E₀ / K.",
+        "steps": [
+          "Step 1: Determine whether the substance is a conductor (E_net = 0) or dielectric (E_net = E₀ / K).",
+          "Step 2: If a dielectric, classify as polar (permanent dipoles) or non-polar (induced dipoles).",
+          "Step 3: Compute the induced polarization charge density: σ_p = P = χ_e ε₀ E.",
+          "Step 4: Use K = 1 + χ_e to find the net electric field inside: E = E₀ / K."
+        ],
+        "workedExamples": [
+          {
+            "question": "A dielectric slab of thickness 5 mm and dielectric constant K = 4 is placed in a uniform electric field of magnitude 8 × 10⁵ V m⁻¹. Calculate: (a) the net electric field inside the slab, (b) the polarization electric field E_p, (c) the electric susceptibility χ_e.",
+            "solution": "Step 1: Net electric field inside the dielectric: E = E₀ / K = (8 × 10⁵ V m⁻¹) / 4 = 2 × 10⁵ V m⁻¹. Step 2: Polarization field E_p satisfies E = E₀ - E_p ⇒ E_p = E₀ - E = 8 × 10⁵ - 2 × 10⁵ = 6 × 10⁵ V m⁻¹. Step 3: Susceptibility χ_e = K - 1 = 4 - 1 = 3 (dimensionless)."
+          }
+        ],
+        "commonMistakes": [
+          "Assuming electrostatic potential inside a conductor is zero; potential is constant and equal to the surface potential (V_inside = V_surface, while E_inside = 0).",
+          "Confusing polar molecules with non-polar molecules in terms of permanent dipole moments."
+        ],
+        "quickRevision": [
+          "Inside a static conductor: E = 0, charge density ρ = 0, V = constant.",
+          "At conductor surface: E⃗ = (σ / ε₀) n̂.",
+          "Cavity inside a conductor is completely shielded from external fields (Electrostatic Shielding).",
+          "Dielectric reduces electric field: E = E₀ / K, where K ≥ 1.",
+          "Relation between dielectric constant and susceptibility: K = 1 + χ_e."
+        ]
+      }
+    },
+    {
+      "title": "Capacitors and Capacitance of a Parallel Plate Capacitor",
+      "explanation": "A capacitor is an electrical component consisting of two conducting plates separated by an insulator or dielectric, designed to store electrical charge and energy. Capacitance C is the ratio of charge Q on either plate to the potential difference V between them. It depends purely on the geometry (plate area and separation) and the intervening medium, not on the applied charge or voltage. Introducing a dielectric increases the capacitance by the factor K.",
+      "definitions": [
+        {
+          "term": "Capacitance (C)",
+          "meaning": "The ratio of the magnitude of electric charge on either conductor of a capacitor to the potential difference between them (C = Q / V)."
+        },
+        {
+          "term": "Farad (F)",
+          "meaning": "The SI unit of capacitance; a capacitor has a capacitance of 1 farad when a charge of 1 coulomb produces a potential difference of 1 volt across its plates."
+        }
+      ],
+      "formulas": [
+        "C = Q / V",
+        "C₀ = ε₀ A / d (Parallel plate capacitor with vacuum)",
+        "C = K ε₀ A / d = K C₀ (Dielectric filling entire space)",
+        "C = ε₀ A / (d - t + t / K) (Dielectric slab of thickness t < d)",
+        "C = ε₀ A / (d - t) (Conducting slab of thickness t < d)"
+      ],
+      "workedExamples": [
+        {
+          "question": "A parallel plate capacitor with air between its plates has a capacitance of 8 pF. The separation between plates is d. What will be the capacitance if the distance between plates is reduced to half and the space between them is filled with a substance of dielectric constant K = 6?",
+          "solution": "Step 1: Write original capacitance C₀ = ε₀ A / d = 8 pF. Step 2: Write formula for new capacitance with d' = d / 2 and dielectric constant K: C' = K ε₀ A / d' = K ε₀ A / (d / 2) = 2 K (ε₀ A / d) = 2 K C₀. Step 3: Substitute K = 6 and C₀ = 8 pF: C' = 2 × 6 × 8 pF = 96 pF."
+        }
+      ],
+      "markingTips": [
+        "When analyzing changes upon inserting a dielectric, verify whether the battery remains connected (V = constant) or is disconnected (Q = constant).",
+        "Always convert capacitance units: 1 μF = 10⁻⁶ F, 1 nF = 10⁻⁹ F, 1 pF = 10⁻¹² F."
+      ],
+      "elaborate": {
+        "explanation": "For a parallel plate capacitor of area A and separation d carrying charges ±Q, the surface charge density is σ = Q / A. In the region between plates, electric fields due to both plates add constructively: E = σ / (2ε₀) + σ / (2ε₀) = σ / ε₀ = Q / (A ε₀). The potential difference is V = E d = Q d / (A ε₀). Therefore, C₀ = Q / V = ε₀ A / d. If a dielectric slab of thickness t is introduced, the field is E₀ in the region (d - t) and E = E₀ / K in the slab thickness t. The potential difference becomes V = E₀(d - t) + (E₀ / K)t = E₀ [d - t + t / K]. Since E₀ = Q / (A ε₀), C = Q / V = ε₀ A / [d - t + t / K]. If a conducting slab of thickness t is inserted, K = ∞, so C = ε₀ A / (d - t).",
+        "steps": [
+          "Step 1: Identify plate geometry: area A, separation distance d, and dielectric slab thickness t.",
+          "Step 2: Choose the appropriate formula: C₀ = ε₀ A / d for vacuum, or C = ε₀ A / (d - t + t/K) for partial dielectric.",
+          "Step 3: For battery-connected cases: keep V constant, calculate new Q = C V, E = V / d.",
+          "Step 4: For battery-disconnected cases: keep Q constant, calculate new V = Q / C, E = V / d."
+        ],
+        "workedExamples": [
+          {
+            "question": "A parallel plate capacitor has plate area A = 100 cm² and separation d = 2 mm. A dielectric slab of thickness t = 1 mm and dielectric constant K = 5 is placed between the plates. Calculate the capacitance of this arrangement. (Take ε₀ = 8.854 × 10⁻¹² F m⁻¹).",
+            "solution": "Step 1: Convert units to SI: A = 100 × 10⁻⁴ m² = 10⁻² m², d = 2 × 10⁻³ m, t = 1 × 10⁻³ m, K = 5. Step 2: Use the formula for partially filled capacitor: C = ε₀ A / [d - t + t / K]. Step 3: Compute denominator: d - t + t / K = (2 × 10⁻³) - (1 × 10⁻³) + (1 × 10⁻³ / 5) = 1 × 10⁻³ + 0.2 × 10⁻³ = 1.2 × 10⁻³ m. Step 4: Compute capacitance: C = (8.854 × 10⁻¹² × 10⁻²) / (1.2 × 10⁻³) = (8.854 × 10⁻¹⁴) / (1.2 × 10⁻³) = 7.378 × 10⁻¹¹ F = 73.8 pF."
+          }
+        ],
+        "commonMistakes": [
+          "Assuming capacitance changes when Q or V is altered; capacitance depends solely on dimensions and medium.",
+          "Mixing up the battery-connected and battery-disconnected cases during dielectric insertion."
+        ],
+        "quickRevision": [
+          "Capacitance C = ε₀ A / d depends only on geometry and dielectric medium.",
+          "Introducing dielectric with full thickness increases capacitance: C = K C₀.",
+          "Battery connected: V remains constant, Q increases (Q = K Q₀), C increases by K.",
+          "Battery disconnected: Q remains constant, V decreases (V = V₀ / K), C increases by K.",
+          "Conducting slab insertion of thickness t yields C = ε₀ A / (d - t)."
+        ]
+      }
+    },
+    {
+      "title": "Combination of Capacitors and Energy Stored in a Capacitor",
+      "explanation": "Capacitors are connected in series to increase the working voltage rating and in parallel to achieve higher total capacitance. The process of charging a capacitor involves transferring charge against an opposing potential difference, and this work is stored as electrostatic potential energy in the electric field between plates. When two charged capacitors are interconnected, charge redistributes until they achieve a common potential, accompanied by an inherent loss of electrostatic energy as heat and radiation.",
+      "definitions": [
+        {
+          "term": "Series Combination",
+          "meaning": "A circuit arrangement where capacitors are connected end-to-end such that each carries the same charge, and the total voltage across the combination is the sum of voltages across individual capacitors."
+        },
+        {
+          "term": "Parallel Combination",
+          "meaning": "A circuit arrangement where capacitors are connected across two common points such that each capacitor has the identical potential difference, and the total charge is the sum of individual charges."
+        },
+        {
+          "term": "Energy Density (u)",
+          "meaning": "The electrostatic potential energy stored per unit volume in the electric field of a capacitor (u = (1/2) ε₀ E²)."
+        }
+      ],
+      "formulas": [
+        "1 / C_s = 1 / C₁ + 1 / C₂ + ... + 1 / C_n",
+        "C_s = (C₁ C₂) / (C₁ + C₂) (For two capacitors in series)",
+        "C_p = C₁ + C₂ + ... + C_n",
+        "U = (1 / 2) Q V = (1 / 2) C V² = Q² / (2 C)",
+        "u = (1 / 2) ε₀ E²",
+        "V_common = (C₁ V₁ + C₂ V₂) / (C₁ + C₂)",
+        "ΔU_loss = (1 / 2) × [ (C₁ C₂) / (C₁ + C₂) ] × (V₁ - V₂)²"
+      ],
+      "workedExamples": [
+        {
+          "question": "A 12 pF capacitor is connected to a 50 V battery. How much electrostatic energy is stored in the capacitor? If it is subsequently disconnected from the battery and connected in parallel to an uncharged 6 pF capacitor, find the final total energy.",
+          "solution": "Step 1: Calculate initial energy U_i = (1 / 2) C₁ V₁² = (1 / 2) × (12 × 10⁻¹² F) × (50 V)² = 6 × 10⁻¹² × 2500 = 1.5 × 10⁻⁸ J. Step 2: Find common potential when connected to uncharged C₂ = 6 pF: V_common = (C₁ V₁ + 0) / (C₁ + C₂) = (12 pF × 50 V) / (12 pF + 6 pF) = 600 / 18 = 33.33 V. Step 3: Final total energy U_f = (1 / 2) (C₁ + C₂) V_common² = (1 / 2) × (18 × 10⁻¹² F) × (100 / 3)² = 9 × 10⁻¹² × (10000 / 9) = 1.0 × 10⁻⁸ J. Step 4: The energy lost as heat is ΔU = U_i - U_f = 0.5 × 10⁻⁸ J."
+        }
+      ],
+      "markingTips": [
+        "In series combination, clearly state Q₁ = Q₂ = Q_total; in parallel combination, clearly state V₁ = V₂ = V_total.",
+        "Derivation of energy stored must include the integration of dW = V' dq' = (q' / C) dq' from 0 to Q."
+      ],
+      "elaborate": {
+        "explanation": "To charge a capacitor to charge Q, consider an intermediate stage where charge on plates is q' and potential difference is V' = q' / C. The infinitesimal work done in adding extra charge dq' is dW = V' dq' = (q' / C) dq'. Total work done is W = ∫₀^Q (q' / C) dq' = [q'² / (2C)]₀^Q = Q² / (2C). Using Q = CV, this gives U = (1/2) Q V = (1/2) C V². To express energy in terms of the field, substitute C = ε₀ A / d and V = E d: U = (1/2) (ε₀ A / d)(E d)² = (1/2) ε₀ E² (A d). Since volume is Ad, the energy density is u = U / (A d) = (1/2) ε₀ E². When two charged capacitors are connected in parallel, charge is conserved (Q_total = Q₁ + Q₂), but electrostatic energy is lost because current flows through connecting wires, dissipating energy as heat and radiation until both reach V_common.",
+        "steps": [
+          "Step 1: Redraw complex circuits to identify purely series or purely parallel branches.",
+          "Step 2: Replace series branches using 1/C_s = Σ(1/Cᵢ) and parallel branches using C_p = ΣCᵢ.",
+          "Step 3: Calculate the total equivalent capacitance C_eq.",
+          "Step 4: Use Q = C_eq V to find total charge supplied by the source.",
+          "Step 5: Trace back through branches: series capacitors carry equal charge Q; parallel branches share equal voltage V."
+        ],
+        "workedExamples": [
+          {
+            "question": "Find the equivalent capacitance of the network between terminals A and B: four capacitors each of capacitance C = 4 μF are connected such that C₁, C₂, C₃ form three sides of a bridge, C₄ connects across, with a bridge topology where three identical capacitors C₁ = C₂ = C₃ = 4 μF are in series and in parallel with C₄ = 4 μF.",
+            "solution": "Step 1: Identify that C₁, C₂, and C₃ are connected in series: 1 / C_s = 1 / C₁ + 1 / C₂ + 1 / C₃ = 1/4 + 1/4 + 1/4 = 3/4 μF⁻¹ ⇒ C_s = 4 / 3 μF. Step 2: This series combination C_s is in parallel with C₄: C_eq = C_s + C₄ = (4 / 3) + 4 = (4 + 12) / 3 = 16 / 3 μF = 5.33 μF."
+          }
+        ],
+        "commonMistakes": [
+          "Applying parallel formula to series capacitors and vice versa (confusing capacitor rules with resistor rules).",
+          "Assuming total electrostatic energy is conserved when two capacitors are joined (energy is dissipated; only charge is conserved)."
+        ],
+        "quickRevision": [
+          "Series combination: 1 / C_s = Σ(1 / Cᵢ); Q is constant, V divides.",
+          "Parallel combination: C_p = Σ Cᵢ; V is constant, Q divides.",
+          "Energy stored: U = (1/2) C V² = Q² / (2C) = (1/2) Q V.",
+          "Energy density in electric field: u = (1/2) ε₀ E² (in J m⁻³).",
+          "Loss of energy during charge redistribution: ΔU = (1/2) [C₁ C₂ / (C₁ + C₂)] (V₁ - V₂)²."
+        ]
+      }
+    }
+  ]
+}

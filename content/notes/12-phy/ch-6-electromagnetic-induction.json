@@ -1,0 +1,298 @@
+{
+  "version": 1,
+  "subjectId": "12-phy",
+  "chapter": "Ch 6: Electromagnetic Induction",
+  "language": "english",
+  "summary": "Electromagnetic Induction deals with the generation of an electromotive force and electric current in a conductor due to a time-varying magnetic flux or relative motion between a conductor and a magnetic field. Governed fundamentally by Faraday's and Lenz's laws, the chapter establishes the operational principles of motional emf, self and mutual inductance, and alternating current generators.",
+  "topics": [
+    {
+      "title": "Magnetic Flux and Faraday's Experiments",
+      "explanation": "Magnetic flux quantifies the total number of magnetic field lines passing normally through a given surface area. Faraday and Henry showed through systematic experiments that an electric current is induced in a closed conducting loop whenever there is relative motion between a magnet and the loop, or when the current in an adjacent circuit varies with time.",
+      "definitions": [
+        {
+          "term": "Magnetic Flux (Φᵦ)",
+          "meaning": "The dot product of the magnetic field vector and the area vector, representing the total number of magnetic field lines crossing a given area."
+        },
+        {
+          "term": "Electromagnetic Induction",
+          "meaning": "The phenomenon of generating an induced electromotive force (emf) and an induced electric current in a circuit due to a change in the magnetic flux linked with the circuit."
+        }
+      ],
+      "formulas": [
+        "Φᵦ = B⃗ · A⃗ = B A cos θ",
+        "Φᵦ = ∫ B⃗ · dA⃗"
+      ],
+      "workedExamples": [
+        {
+          "question": "A square coil of side 10 cm consisting of 20 turns is placed in a uniform magnetic field of 0.5 T such that the plane of the coil makes an angle of 30° with the magnetic field lines. Calculate the total magnetic flux linked with the coil.",
+          "solution": "1. Area of one turn of the square coil: A = (0.10 m)² = 0.01 m². 2. The angle between the plane of the coil and the magnetic field is 30°, so the angle θ between the area vector (normal to the coil) and the magnetic field B⃗ is θ = 90° - 30° = 60°. 3. Total magnetic flux linked with N turns: Φᵦ = N B A cos θ = 20 × 0.5 T × 0.01 m² × cos 60° = 20 × 0.5 × 0.01 × 0.5 = 0.05 Wb (or 5.0 × 10⁻² Wb)."
+        }
+      ],
+      "markingTips": [
+        "Always compute the angle θ between the normal to the area (area vector) and the magnetic field vector; marks are deducted if the angle with the coil's surface is used directly.",
+        "Always state the correct SI unit of magnetic flux, Weber (Wb) or Tesla-metre squared (T·m²)."
+      ],
+      "elaborate": {
+        "explanation": "Faraday's experiments demonstrated three critical observations: moving a magnet towards or away from a coil induces a current; moving a current-carrying primary coil towards or away from a secondary coil induces a current; and changing current in a stationary primary coil induces a transient current in a secondary coil. The primary quantity governing all these observations is magnetic flux Φᵦ = B A cos θ. Magnetic flux can be altered by changing the magnetic field magnitude B, changing the surface area A within the field, or changing the orientation θ between B⃗ and the normal area vector A⃗.",
+        "steps": [
+          "1. Determine the magnitude of the magnetic field B and the effective surface area A.",
+          "2. Identify the angle θ between the area vector (perpendicular to the surface) and the magnetic field vector.",
+          "3. Calculate single-turn magnetic flux using Φᵦ = B A cos θ.",
+          "4. Multiply by the number of turns N to get the total linked flux: Φ_total = N Φᵦ."
+        ],
+        "workedExamples": [
+          {
+            "question": "A circular loop of radius 0.2 m is placed in a uniform magnetic field of 0.4 T perpendicular to the plane of the loop. If the loop is rotated by 180° about its diameter, calculate the change in magnetic flux linked with it.",
+            "solution": "1. Area of the circular loop: A = π r² = π (0.2 m)² = 0.04π m². 2. Initially, the area vector is parallel to the field, so θ₁ = 0° and Φ₁ = B A cos 0° = 0.4 × 0.04π × 1 = 0.016π Wb. 3. After rotation by 180°, θ₂ = 180° and Φ₂ = B A cos 180° = 0.4 × 0.04π × (-1) = -0.016π Wb. 4. Change in magnetic flux: ΔΦᵦ = Φ₂ - Φ₁ = -0.016π - 0.016π = -0.032π Wb ≈ -0.101 Wb."
+          }
+        ],
+        "commonMistakes": [
+          "Using the angle between the coil surface and the magnetic field instead of the angle between the area normal and the magnetic field.",
+          "Omitting the multiplication factor N when dealing with a closely wound coil of N turns."
+        ],
+        "quickRevision": [
+          "Magnetic flux is a scalar quantity with SI unit Weber (1 Wb = 1 T·m² = 1 V·s).",
+          "Flux is maximum when the magnetic field is perpendicular to the plane of the coil (θ = 0°).",
+          "Flux is zero when the magnetic field is parallel to the plane of the coil (θ = 90°)."
+        ]
+      }
+    },
+    {
+      "title": "Faraday's Laws of Induction and Lenz's Law",
+      "explanation": "Faraday's law states that the magnitude of induced emf in a circuit equals the time rate of change of magnetic flux through the circuit. Lenz's law specifies the polarity of the induced emf, dictating that the induced current always flows in such a direction that its magnetic effect opposes the change in magnetic flux that produces it, directly reflecting the conservation of energy.",
+      "definitions": [
+        {
+          "term": "Faraday's Law of Electromagnetic Induction",
+          "meaning": "The induced electromotive force in a closed circuit is directly proportional to the negative time rate of change of magnetic flux linked with the circuit."
+        },
+        {
+          "term": "Lenz's Law",
+          "meaning": "The polarity of induced emf is always such that it tends to produce an electric current whose magnetic field opposes the change in magnetic flux producing it."
+        }
+      ],
+      "formulas": [
+        "ε = -dΦᵦ/dt",
+        "ε = -N (dΦᵦ/dt)",
+        "I = ε / R = -(N / R) (dΦᵦ/dt)",
+        "ΔQ = |ΔΦᵦ| / R"
+      ],
+      "workedExamples": [
+        {
+          "question": "The magnetic flux linked with a coil of resistance 10 Ω varies with time according to the equation Φ = (6t² - 5t + 1) Wb. Calculate the magnitude of the induced current at t = 0.5 s.",
+          "solution": "1. The induced emf is given by Faraday's law: ε = -dΦ/dt = -(d/dt)(6t² - 5t + 1) = -(12t - 5) V. 2. At t = 0.5 s, ε = -(12(0.5) - 5) = -(6 - 5) = -1 V. 3. Magnitude of induced emf: |ε| = 1 V. 4. Magnitude of induced current: I = |ε| / R = 1 V / 10 Ω = 0.1 A."
+        }
+      ],
+      "markingTips": [
+        "Always include the negative sign in the mathematical statement ε = -dΦᵦ/dt and state explicitly that the negative sign signifies Lenz's law.",
+        "When asked to justify Lenz's law, clearly link the opposing magnetic force to the mechanical work that must be done, which transforms into electrical energy in accordance with the Law of Conservation of Energy."
+      ],
+      "elaborate": {
+        "explanation": "Lenz's law provides the physical polarity of the induced emf. If an approaching north pole of a bar magnet induces a south pole on the facing coil face, the magnet would be attracted and accelerated continuously without any external work, creating energy out of nothing and violating the First Law of Thermodynamics. Therefore, an approaching north pole must induce a north pole to repel the approaching magnet, requiring external mechanical work to overcome this repulsion. This mechanical work done is converted into electrical energy, dissipated as heat through Joule heating. Additionally, integrating the induced current I = -(1/R)(dΦᵦ/dt) over time yields the total induced charge ΔQ = |ΔΦᵦ| / R, demonstrating that the total induced charge depends strictly on the net change in flux and loop resistance, completely independent of the time taken for the change.",
+        "steps": [
+          "1. Identify the direction of the external magnetic field B⃗.",
+          "2. Determine whether the linked flux is increasing or decreasing with time.",
+          "3. If flux is increasing, the induced magnetic field B⃗_ind must oppose the external field (point opposite to B⃗).",
+          "4. If flux is decreasing, B⃗_ind must reinforce the external field (point in the same direction as B⃗).",
+          "5. Use the Right-Hand Thumb Rule (thumb pointing along B⃗_ind) to find the direction of the induced current."
+        ],
+        "workedExamples": [
+          {
+            "question": "A 100-turn closed circular coil of resistance 20 Ω is placed in a uniform magnetic field. The magnetic flux linked with each turn changes from 0.05 Wb to 0.01 Wb in 0.2 s. Calculate: (a) the induced emf in the coil, and (b) the total charge flowing through the coil during this time interval.",
+            "solution": "1. Total initial flux linked: Φ₁ = N Φ_single = 100 × 0.05 Wb = 5 Wb. 2. Total final flux linked: Φ₂ = 100 × 0.01 Wb = 1 Wb. 3. Change in total flux: ΔΦ = Φ₂ - Φ₁ = 1 Wb - 5 Wb = -4 Wb. 4. (a) Induced emf: ε = -ΔΦ / Δt = -(-4 Wb) / 0.2 s = 20 V. 5. (b) Total induced charge: ΔQ = |ΔΦ| / R = 4 Wb / 20 Ω = 0.2 C."
+          }
+        ],
+        "commonMistakes": [
+          "Assuming that the induced current always opposes the magnetic field; it opposes the *change* in magnetic flux, not the field itself.",
+          "Believing that induced charge depends on the speed of moving the magnet; total charge ΔQ depends solely on total flux change ΔΦ and resistance R, not time Δt."
+        ],
+        "quickRevision": [
+          "Faraday's formula: ε = -N (dΦᵦ/dt).",
+          "Lenz's law is a direct consequence of the Law of Conservation of Energy.",
+          "Induced charge ΔQ = |ΔΦᵦ| / R is independent of the rate of flux change."
+        ]
+      }
+    },
+    {
+      "title": "Motional Electromotive Force",
+      "explanation": "When a conducting rod moves with velocity across a magnetic field, free conduction electrons experience a magnetic Lorentz force directed along the rod. This charge separation sets up an electric field and produces a potential difference across the ends of the conductor known as motional emf. For a conductor of length l moving with velocity v perpendicular to a uniform magnetic field B, the motional emf is ε = Bvl.",
+      "definitions": [
+        {
+          "term": "Motional EMF",
+          "meaning": "The electromotive force induced across the ends of a conductor caused by the relative motion of the conductor through a magnetic field."
+        },
+        {
+          "term": "Lorentz Force",
+          "meaning": "The combined force exerted on a moving charge by electric and magnetic fields, given by F⃗ = q(E⃗ + v⃗ × B⃗)."
+        }
+      ],
+      "formulas": [
+        "ε = B v l",
+        "ε = ½ B ω l²",
+        "I = B v l / R",
+        "F = I l B = B² l² v / R",
+        "P = F v = I² R = B² l² v² / R"
+      ],
+      "workedExamples": [
+        {
+          "question": "A metallic rod of length 1.0 m is rotated with a frequency of 50 rev/s with one end hinged at the centre and the other end at the circumference of a circular metallic ring of radius 1.0 m, about an axis passing through the centre and perpendicular to the plane of the ring. A constant uniform magnetic field of 1.0 T parallel to the axis is present everywhere. What is the emf induced between the centre and the metallic ring?",
+          "solution": "1. Given parameters: rod length l = 1.0 m, rotational frequency ν = 50 s⁻¹, magnetic field B = 1.0 T. 2. Angular speed: ω = 2 π ν = 2 × π × 50 = 100π rad/s. 3. The motional emf for a rotating rod is: ε = ½ B ω l² = ½ × 1.0 T × (100π rad/s) × (1.0 m)² = 50π V ≈ 157.1 V."
+        }
+      ],
+      "markingTips": [
+        "In questions asking to derive the rotating rod emf, integrate the differential emf dε = B v dr = B (ω r) dr from r = 0 to r = l to earn full marks.",
+        "Highlight the energy equivalence: Mechanical power supplied P = F·v = (B²l²v²)/R is fully converted into electrical power dissipated as Joule heat P = I²R."
+      ],
+      "elaborate": {
+        "explanation": "Consider a conducting rod of length l sliding at constant speed v on frictionless parallel conducting rails connected across a resistor R in a uniform magnetic field B directed perpendicularly into the plane. Each free electron of charge -e experiences a magnetic Lorentz force F⃗_m = -e(v⃗ × B⃗) directed along the length of the rod. This separates charges, making one terminal positive and the other negative until the resulting electrostatic force F⃗_e = -eE⃗ balances F⃗_m. In dynamic equilibrium, eE = evB, meaning E = vB. The electric potential difference across length l is V = El = Bvl. If closed on rails, an induced current I = Bvl/R flows. The magnetic field then exerts a retarding magnetic force F = IlB = (B²l²v)/R on the rod. To sustain a steady velocity v, an equal external mechanical force must pull the rod. The mechanical power delivered is P_mech = F v = (B²l²v²)/R, which precisely equals the electrical power dissipated as thermal energy P_elec = I²R.",
+        "steps": [
+          "1. Verify that the velocity vector v⃗, magnetic field vector B⃗, and conductor length vector l⃗ are mutually orthogonal.",
+          "2. For translational motion, apply the formula ε = B v l.",
+          "3. If vectors are non-orthogonal, use the generalized scalar triple product formula: ε = (v⃗ × B⃗) · l⃗.",
+          "4. For rotation of a rod of length l about one end with angular velocity ω, use ε = ½ B ω l².",
+          "5. Compute induced current I = ε / R and mechanical force F = I l B."
+        ],
+        "workedExamples": [
+          {
+            "question": "A horizontal straight wire 10 m long extending from east to west is falling with a speed of 5.0 m/s at right angles to the horizontal component of Earth's magnetic field, 0.30 × 10⁻⁴ Wb/m². (a) What is the instantaneous value of the emf induced in the wire? (b) What is the direction of the emf? (c) Which end of the wire is at the higher electrical potential?",
+            "solution": "1. Given: length l = 10 m, velocity v = 5.0 m/s downward, B_H = 0.30 × 10⁻⁴ T directed south to north. 2. (a) Instantaneous induced emf: ε = B_H v l = (0.30 × 10⁻⁴ T) × (5.0 m/s) × (10 m) = 1.5 × 10⁻³ V = 1.5 mV. 3. (b) Applying Fleming's Right-Hand Rule (forefinger pointing North, thumb pointing Downwards): the middle finger points towards East. Thus, the direction of induced emf is from West to East. 4. (c) Since the induced current inside the conductor flows from West to East, positive charges accumulate at the eastern end, making the Eastern end at higher electrical potential."
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting the factor of ½ in the rotating rod formula ε = ½ B ω l².",
+          "Misidentifying the higher potential terminal: inside an active emf source, current flows from negative to positive, so the end where conventional current exits is at higher potential."
+        ],
+        "quickRevision": [
+          "Translational motional emf: ε = B v l.",
+          "Rotational motional emf: ε = ½ B ω l² = B A ν (where A = πl²).",
+          "Power equality: Mechanical input power equals Joule heat power: P = B² l² v² / R."
+        ]
+      }
+    },
+    {
+      "title": "Inductance: Self-Inductance and Mutual Inductance",
+      "explanation": "Inductance is the electrical property analogous to mechanical inertia that opposes any change in current flowing through a circuit. Self-inductance occurs when a changing current in a coil induces a back emf in the same coil. Mutual inductance occurs when a changing current in one coil induces an emf in a nearby secondary coil.",
+      "definitions": [
+        {
+          "term": "Self-Inductance (L)",
+          "meaning": "The ratio of total magnetic flux linkage in a coil to the current flowing through it, or the induced back emf per unit rate of change of current: L = -ε / (dI/dt)."
+        },
+        {
+          "term": "Mutual Inductance (M)",
+          "meaning": "The property of two coils whereby a time-varying current in the primary coil induces an electromotive force in the secondary coil: M = -ε₂ / (dI₁/dt)."
+        },
+        {
+          "term": "Henry (H)",
+          "meaning": "The SI unit of inductance; one Henry is the inductance of a circuit when a current changing at 1 A/s produces a back emf of 1 V."
+        }
+      ],
+      "formulas": [
+        "Φ = L I",
+        "ε = -L (dI/dt)",
+        "L = μ₀ n² A l = μ₀ N² A / l",
+        "Φ₂₁ = M₂₁ I₁",
+        "ε₂ = -M (dI₁/dt)",
+        "M = μ₀ n₁ n₂ A l = μ₀ N₁ N₂ A / l",
+        "U = ½ L I²",
+        "uᵦ = B² / (2μ₀)"
+      ],
+      "workedExamples": [
+        {
+          "question": "A long solenoid of length 50 cm and cross-sectional area 20 cm² has 500 turns. Calculate its self-inductance. If the current in the solenoid collapses from 5 A to 0 in 0.05 s, determine the average back emf induced.",
+          "solution": "1. Length l = 0.50 m, area A = 20 × 10⁻⁴ m² = 2.0 × 10⁻³ m², turns N = 500. 2. Self-inductance: L = μ₀ N² A / l = (4π × 10⁻⁷) × (500)² × (2.0 × 10⁻³) / 0.50 = (4π × 10⁻⁷ × 2.5 × 10⁵ × 2.0 × 10⁻³) / 0.50 = 4π × 10⁻⁴ H ≈ 1.26 × 10⁻³ H = 1.26 mH. 3. Rate of change of current: dI/dt = (0 - 5 A) / 0.05 s = -100 A/s. 4. Back emf induced: ε = -L (dI/dt) = -(1.26 × 10⁻³ H) × (-100 A/s) = +0.126 V."
+        }
+      ],
+      "markingTips": [
+        "State clearly that self-inductance L depends on N² (square of turns) while mutual inductance M depends on N₁N₂.",
+        "Define self-inductance as 'electrical inertia' because it resists any change in the growth or decay of electric current in the circuit."
+      ],
+      "elaborate": {
+        "explanation": "To establish a steady current I in an inductor, work must be done against the opposing back emf ε = -L(dI/dt). The rate of doing work is dW/dt = |ε| I = L I (dI/dt). Multiplying by dt and integrating from 0 to I gives the total magnetic potential energy stored in the magnetic field: U = ∫ L I dI = ½ L I². For a long solenoid of volume V = A l with magnetic field B = μ₀ n I, substituting I = B / (μ₀ n) and L = μ₀ n² A l yields U = ½ (μ₀ n² A l) (B² / (μ₀² n²)) = B² A l / (2μ₀). The magnetic energy density is uᵦ = U / (A l) = B² / (2μ₀), perfectly matching the electrostatic energy density u_e = ½ ε₀ E². For mutual induction between two concentric coaxial solenoids, the reciprocity theorem dictates that M₁₂ = M₂₁ = M regardless of the individual cross-sections or turn counts.",
+        "steps": [
+          "1. For a solenoid, write the core magnetic field: B = μ₀ (N/l) I.",
+          "2. Compute magnetic flux through one turn: Φ₁ = B A = μ₀ (N/l) I A.",
+          "3. Obtain total flux linkage: N Φ₁ = μ₀ (N²/l) A I.",
+          "4. Compare with total flux Φ = L I to identify L = μ₀ N² A / l.",
+          "5. For mutual inductance of concentric solenoids, use the cross-sectional area A₁ of the inner solenoid because the magnetic field is strictly confined within it."
+        ],
+        "workedExamples": [
+          {
+            "question": "Two coaxial solenoids of length 1.0 m are arranged such that the inner solenoid S₁ has radius 2.0 cm and 1000 turns, while the outer solenoid S₂ has radius 4.0 cm and 500 turns. Find the mutual inductance of the pair. If current in S₁ changes at a constant rate of 100 A/s, find the magnitude of induced emf in S₂.",
+            "solution": "1. Common length l = 1.0 m. Inner solenoid cross-sectional area: A₁ = π r₁² = π (0.02 m)² = 4π × 10⁻⁴ m². 2. Turns: N₁ = 1000, N₂ = 500. 3. Mutual inductance: M = μ₀ N₁ N₂ A₁ / l = (4π × 10⁻⁷) × 1000 × 500 × (4π × 10⁻⁴) / 1.0 = 16π² × 10⁻⁵ H ≈ 1.58 × 10⁻³ H = 1.58 mH. 4. Induced emf in S₂: |ε₂| = M (dI₁/dt) = (1.58 × 10⁻³ H) × (100 A/s) = 0.158 V."
+          }
+        ],
+        "commonMistakes": [
+          "Using the outer coil's area instead of the inner coil's area when calculating mutual inductance of coaxial solenoids.",
+          "Confusing the number of turns per unit length (n) with the total number of turns (N) in the formula L = μ₀ n² A l = μ₀ N² A / l."
+        ],
+        "quickRevision": [
+          "Self-inductance of solenoid: L = μ₀ n² A l = μ₀ N² A / l.",
+          "Mutual inductance of coaxial solenoids: M = μ₀ n₁ n₂ A_inner l.",
+          "Reciprocity relation: M₁₂ = M₂₁ = M.",
+          "Stored magnetic energy: U = ½ L I²; energy density uᵦ = B² / (2μ₀)."
+        ]
+      }
+    },
+    {
+      "title": "AC Generator",
+      "explanation": "An alternating current (AC) generator converts mechanical energy into alternating electrical energy based on Faraday's law of electromagnetic induction. When an armature coil is rotated mechanically at constant angular speed in a uniform magnetic field, the effective area exposed to the field changes periodically, generating a sinusoidally alternating electromotive force.",
+      "definitions": [
+        {
+          "term": "AC Generator",
+          "meaning": "A device that converts mechanical energy into electrical energy in the form of an alternating emf by rotating a coil in a uniform magnetic field."
+        },
+        {
+          "term": "Armature",
+          "meaning": "A coil of many turns of insulated copper wire wound over a soft iron core to maximize magnetic flux linkage in a generator or motor."
+        },
+        {
+          "term": "Slip Rings",
+          "meaning": "Metallic rings connected to the coil ends that rotate simultaneously with the coil, maintaining continuous sliding electrical contact with external carbon brushes."
+        }
+      ],
+      "formulas": [
+        "Φᵦ(t) = N B A cos(ωt)",
+        "ε(t) = -dΦᵦ/dt = N B A ω sin(ωt) = ε₀ sin(ωt)",
+        "ε₀ = N B A ω = 2 π ν N B A",
+        "I(t) = (ε₀ / R) sin(ωt) = I₀ sin(ωt)"
+      ],
+      "workedExamples": [
+        {
+          "question": "An AC generator consists of a rectangular coil of 100 turns and cross-sectional area 3.0 m², rotating at a constant angular speed of 60 rad/s in a uniform magnetic field of 0.04 T. If the total resistance of the coil is 500 Ω, calculate: (a) the maximum induced emf, and (b) the maximum induced current.",
+          "solution": "1. Given parameters: N = 100, A = 3.0 m², ω = 60 rad/s, B = 0.04 T, R = 500 Ω. 2. (a) Maximum (peak) emf: ε₀ = N B A ω = 100 × 0.04 T × 3.0 m² × 60 rad/s = 720 V. 3. (b) Maximum (peak) current: I₀ = ε₀ / R = 720 V / 500 Ω = 1.44 A."
+        }
+      ],
+      "markingTips": [
+        "Clearly identify and sketch the four primary components: Armature coil, Field magnets, Slip rings, and Carbon brushes.",
+        "State explicitly that emf is zero when the coil plane is perpendicular to the field (maximum flux, zero dΦ/dt) and emf is maximum when the coil plane is parallel to the field (zero flux, maximum dΦ/dt)."
+      ],
+      "elaborate": {
+        "explanation": "The working of an AC generator relies on rotating a coil of area A and N turns with constant angular frequency ω in a uniform magnetic field B. At time t = 0, let the normal to the coil be parallel to B⃗ (θ = 0). At time t, the normal has rotated to θ = ωt. The instantaneous flux is Φᵦ = N B A cos(ωt). By Faraday's law, the instantaneous induced emf is ε = -dΦᵦ/dt = -N B A (d/dt)(cos ωt) = N B A ω sin(ωt) = ε₀ sin(ωt), where ε₀ = N B A ω is the peak emf. Because sin(ωt) alternates between +1 and -1, the emf changes sign periodically after every half rotation (T/2 = π/ω). The slip rings maintain continuous electrical contact with stationary carbon brushes without twisting the connection leads, delivering a clean sinusoidal voltage output to the external load circuit.",
+        "steps": [
+          "1. Write the expression for flux linkage as a function of time: Φ(t) = N B A cos(ωt).",
+          "2. Take the negative time derivative: ε(t) = -dΦ/dt = N B A ω sin(ωt).",
+          "3. Identify the peak emf value: ε₀ = N B A ω = 2 π ν N B A.",
+          "4. Determine the peak current through external resistance R: I₀ = ε₀ / R.",
+          "5. Calculate average power dissipated over one full cycle using P_avg = ½ ε₀ I₀."
+        ],
+        "workedExamples": [
+          {
+            "question": "A circular coil of radius 8.0 cm and 20 turns is rotated about its vertical diameter with an angular speed of 50 rad/s in a uniform horizontal magnetic field of magnitude 3.0 × 10⁻² T. Obtain: (a) the peak emf induced in the coil, (b) the average emf induced over a complete cycle, and (c) the average power loss due to Joule heating if the coil circuit has a resistance of 10 Ω.",
+            "solution": "1. Area of circular coil: A = π r² = π (0.08 m)² = 6.4π × 10⁻³ m². 2. (a) Peak emf: ε₀ = N B A ω = 20 × (3.0 × 10⁻² T) × (6.4π × 10⁻³ m²) × 50 rad/s = 0.192π V ≈ 0.603 V. 3. (b) Average emf over a complete cycle is zero because the average value of sin(ωt) over a full period is 0: ε_avg = 0 V. 4. (c) Peak current: I₀ = ε₀ / R = 0.603 V / 10 Ω = 0.0603 A. 5. Average power dissipated: P_avg = ½ ε₀ I₀ = ½ × 0.603 V × 0.0603 A ≈ 0.0182 W (or 1.82 × 10⁻² W)."
+          }
+        ],
+        "commonMistakes": [
+          "Stating that the average emf over a full cycle has a non-zero value; the algebraic average over any complete cycle is strictly zero.",
+          "Confusing slip rings used in an AC generator with split-ring commutators used in a DC generator/motor.",
+          "Confusing rotational frequency ν (in rev/s or Hz) with angular velocity ω (in rad/s); always remember ω = 2 π ν."
+        ],
+        "quickRevision": [
+          "Principle: Electromagnetic induction (mechanical energy converted into sinusoidal electrical energy).",
+          "Peak emf: ε₀ = N B A ω = 2 π ν N B A.",
+          "When the coil plane is parallel to the field lines: flux is zero, induced emf is maximum.",
+          "When the coil plane is perpendicular to the field lines: flux is maximum, induced emf is zero.",
+          "Average emf and average current over a complete cycle equal zero."
+        ]
+      }
+    }
+  ]
+}
