@@ -1,0 +1,230 @@
+{
+  "version": 1,
+  "subjectId": "10-math-basic",
+  "chapter": "Ch 4: Quadratic Equations",
+  "language": "english",
+  "summary": "This chapter introduces quadratic equations in a single variable, representing second-degree polynomial equations in standard form ax² + bx + c = 0 where a ≠ 0. It covers methods for finding their real roots using factorisation by splitting the middle term and the quadratic formula. Students also learn how to determine the nature of roots using the discriminant D = b² - 4ac.",
+  "topics": [
+    {
+      "title": "Introduction and Standard Form of a Quadratic Equation",
+      "explanation": "A quadratic equation in the variable x is an equation of the form ax² + bx + c = 0, where a, b, and c are real numbers and a ≠ 0. The highest exponent of the variable x in a quadratic equation is 2, which makes it a second-degree polynomial equation. Any algebraic equation that can be reduced to this standard form after expansion and simplification is classified as a quadratic equation.",
+      "definitions": [
+        {
+          "term": "Quadratic Equation",
+          "meaning": "An equation of degree 2 containing a single variable x, which can be written in the form ax² + bx + c = 0 where a, b, c are real numbers and a ≠ 0."
+        },
+        {
+          "term": "Standard Form",
+          "meaning": "The standard arrangement of terms of a quadratic equation written in descending powers of the variable: ax² + bx + c = 0."
+        },
+        {
+          "term": "Root of a Quadratic Equation",
+          "meaning": "A real number α is called a root or solution of the quadratic equation ax² + bx + c = 0 if aα² + bα + c = 0."
+        }
+      ],
+      "formulas": [
+        "ax² + bx + c = 0 (where a, b, c ∈ ℝ and a ≠ 0)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Check whether (x - 2)² + 1 = 2x - 3 is a quadratic equation.",
+          "solution": "Step 1: Expand the left-hand side (LHS) using the identity (a - b)² = a² - 2ab + b²:\nLHS = x² - 4x + 4 + 1 = x² - 4x + 5.\n\nStep 2: Equate LHS to the right-hand side (RHS):\nx² - 4x + 5 = 2x - 3.\n\nStep 3: Transpose all terms to the LHS to set the RHS to 0:\nx² - 4x - 2x + 5 + 3 = 0\nx² - 6x + 8 = 0.\n\nStep 4: Compare with the standard form ax² + bx + c = 0:\nHere, a = 1, b = -6, and c = 8. Since a ≠ 0 and the highest power of x is 2, the given equation is a quadratic equation."
+        }
+      ],
+      "markingTips": [
+        "Always simplify both sides completely before deciding the degree of the equation. Terms like x² might cancel out, changing a second-degree equation into a linear equation, which loses marks if missed."
+      ],
+      "elaborate": {
+        "explanation": "To check whether a given equation is quadratic, never decide solely by looking at the unexpanded expressions. Expressions involving brackets, cubes, or fractions must first be cleared, multiplied out, and collected on one side. If the final simplified form matches ax² + bx + c = 0 with a non-zero coefficient for x² (a ≠ 0), then and only then is it a quadratic equation.",
+        "steps": [
+          "Step 1: Clear fractions and remove brackets by applying algebraic identities such as (a ± b)² or (a ± b)³.",
+          "Step 2: Collect all like terms onto the left-hand side so that the right-hand side equals 0.",
+          "Step 3: Combine coefficients of x², x, and the constant terms to obtain the form Ax² + Bx + C = 0.",
+          "Step 4: Check if the coefficient of x² is non-zero (A ≠ 0) and the degree of the equation is exactly 2."
+        ],
+        "workedExamples": [
+          {
+            "question": "Check whether x(2x + 3) = x² + 1 is a quadratic equation and find the values of a, b, and c.",
+            "solution": "Step 1: Expand the LHS:\n2x² + 3x = x² + 1.\n\nStep 2: Shift all terms to the LHS:\n2x² - x² + 3x - 1 = 0\nx² + 3x - 1 = 0.\n\nStep 3: It is in the standard form ax² + bx + c = 0 with a = 1, b = 3, c = -1.\nSince a ≠ 0 and the degree is 2, it is a quadratic equation."
+          }
+        ],
+        "commonMistakes": [
+          "Assuming an equation is quadratic without expanding, for example concluding (x + 1)² = x² + 3 is quadratic even though x² cancels out.",
+          "Forgetting to write '= 0' when converting to standard form."
+        ],
+        "quickRevision": [
+          "Standard form is ax² + bx + c = 0 with a ≠ 0.",
+          "Degree must be exactly 2; if a = 0, the equation becomes linear (bx + c = 0)."
+        ]
+      }
+    },
+    {
+      "title": "Solution of a Quadratic Equation by Factorisation",
+      "explanation": "Solving a quadratic equation by factorisation involves expressing the quadratic polynomial ax² + bx + c as the product of two linear factors: (px + q)(rx + s) = 0. According to the zero-product rule, if the product of two real numbers or expressions equals zero, at least one of the factors must be zero. Setting each linear factor to zero gives the roots of the equation.",
+      "definitions": [
+        {
+          "term": "Factorisation Method",
+          "meaning": "A technique of solving ax² + bx + c = 0 by splitting the middle term bx into two terms whose sum is b and product is ac, allowing the expression to be factored into two linear factors."
+        },
+        {
+          "term": "Zero-Product Rule",
+          "meaning": "If A × B = 0, then A = 0 or B = 0 (or both A = 0 and B = 0)."
+        }
+      ],
+      "formulas": [
+        "ax² + bx + c = ax² + p₁x + p₂x + c = 0, where p₁ + p₂ = b and p₁ × p₂ = ac"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the roots of the quadratic equation 2x² - 5x + 3 = 0 by factorisation.",
+          "solution": "Step 1: Identify coefficients: a = 2, b = -5, c = 3.\n\nStep 2: Find two numbers whose product is a × c = 2 × 3 = 6 and whose sum is b = -5.\nThe numbers are -2 and -3 (since (-2) × (-3) = 6 and (-2) + (-3) = -5).\n\nStep 3: Split the middle term:\n2x² - 2x - 3x + 3 = 0.\n\nStep 4: Factor by grouping:\n2x(x - 1) - 3(x - 1) = 0\n(2x - 3)(x - 1) = 0.\n\nStep 5: Apply the zero-product rule:\n2x - 3 = 0 ⇒ x = 3/2\nx - 1 = 0 ⇒ x = 1.\n\nHence, the roots of the equation are x = 1 and x = 3/2."
+        }
+      ],
+      "markingTips": [
+        "Always state both roots clearly at the conclusion. Leaving the solution at (2x - 3)(x - 1) = 0 without writing the final values of x loses the final answer mark."
+      ],
+      "elaborate": {
+        "explanation": "The factorisation method relies entirely on identifying the correct pair of factors for the product ac. When handling quadratic equations containing square root terms or fractional coefficients, simplify the equation first by multiplying through by the denominator, or express irrational terms by factoring radicals.",
+        "steps": [
+          "Step 1: Write the quadratic equation in standard form ax² + bx + c = 0.",
+          "Step 2: Compute the product of the leading coefficient and the constant term, P = a × c.",
+          "Step 3: Identify two factors p₁ and p₂ of P such that p₁ + p₂ = b.",
+          "Step 4: Replace bx with p₁x + p₂x in the equation.",
+          "Step 5: Group the terms in pairs (first two and last two) and factor out the greatest common factor from each pair.",
+          "Step 6: Factor out the common binomial factor to get two linear factors.",
+          "Step 7: Equate each linear factor to zero and solve the resulting simple linear equations for x."
+        ],
+        "workedExamples": [
+          {
+            "question": "Find the roots of the quadratic equation √2x² + 7x + 5√2 = 0 by factorisation.",
+            "solution": "Step 1: Here a = √2, b = 7, and c = 5√2.\nProduct ac = √2 × 5√2 = 5 × 2 = 10.\n\nStep 2: Find two numbers whose product is 10 and sum is 7. The numbers are 5 and 2.\n\nStep 3: Split the middle term 7x into 2x + 5x:\n√2x² + 2x + 5x + 5√2 = 0.\n\nStep 4: Since 2 = √2 × √2, group terms:\n√2x(x + √2) + 5(x + √2) = 0.\n\nStep 5: Take out the common binomial factor (x + √2):\n(√2x + 5)(x + √2) = 0.\n\nStep 6: Set each factor to zero:\n√2x + 5 = 0 ⇒ x = -5/√2\nx + √2 = 0 ⇒ x = -√2.\n\nHence, the roots are x = -√2 and x = -5/√2."
+          }
+        ],
+        "commonMistakes": [
+          "Sign errors when factoring out a negative sign from the second group of terms, such as writing -3(x + 1) instead of -3(x - 1).",
+          "Dividing by the variable x across the equation when a term lacks a constant (e.g., reducing x² - 4x = 0 to x - 4 = 0), which incorrectly deletes the root x = 0."
+        ],
+        "quickRevision": [
+          "Sum of factors = b, Product of factors = ac.",
+          "Never divide both sides by x; factor x out as x(ax + b) = 0 so that x = 0 is retained as a valid root.",
+          "A quadratic equation always has at most 2 roots."
+        ]
+      }
+    },
+    {
+      "title": "Solution of a Quadratic Equation by Quadratic Formula",
+      "explanation": "The quadratic formula provides a direct and universal method to find the roots of any quadratic equation ax² + bx + c = 0, especially when splitting the middle term is challenging. Derived from the standard form, the roots are given by x = (-b ± √(b² - 4ac)) / (2a), provided that the term under the square root, b² - 4ac, is greater than or equal to 0.",
+      "definitions": [
+        {
+          "term": "Quadratic Formula",
+          "meaning": "The algebraic formula x = (-b ± √(b² - 4ac)) / (2a) that gives the solutions of ax² + bx + c = 0 directly using its coefficients."
+        },
+        {
+          "term": "Discriminant (D)",
+          "meaning": "The expression D = b² - 4ac inside the square root of the quadratic formula which determines whether real roots exist."
+        }
+      ],
+      "formulas": [
+        "D = b² - 4ac",
+        "x = (-b ± √(b² - 4ac)) / (2a)",
+        "x = (-b ± √D) / (2a)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Solve the quadratic equation 2x² - 7x + 3 = 0 using the quadratic formula.",
+          "solution": "Step 1: Compare with ax² + bx + c = 0 to identify coefficients:\na = 2, b = -7, c = 3.\n\nStep 2: Calculate the discriminant D:\nD = b² - 4ac\nD = (-7)² - 4(2)(3) = 49 - 24 = 25.\n\nStep 3: Since D ≥ 0, real roots exist. Apply the quadratic formula:\nx = (-b ± √D) / (2a)\nx = (-(-7) ± √25) / (2 × 2)\nx = (7 ± 5) / 4.\n\nStep 4: Compute both values of x:\nx₁ = (7 + 5) / 4 = 12 / 4 = 3\nx₂ = (7 - 5) / 4 = 2 / 4 = 1/2.\n\nTherefore, the roots are x = 3 and x = 1/2."
+        }
+      ],
+      "markingTips": [
+        "Write out the full formula x = (-b ± √(b² - 4ac)) / (2a) explicitly before substituting values to secure formula marks.",
+        "Be careful with negative coefficients: if b = -7, -b becomes -(-7) = +7. A common error is writing -7."
+      ],
+      "elaborate": {
+        "explanation": "The quadratic formula works for all quadratic equations with real coefficients where D ≥ 0. Evaluating D = b² - 4ac first is recommended because it immediately tells whether real solutions exist (D ≥ 0) or whether the equation has no real roots (D < 0), preventing unnecessary square root computations of negative quantities.",
+        "steps": [
+          "Step 1: Rewrite the given quadratic equation into standard form ax² + bx + c = 0.",
+          "Step 2: List the exact values of coefficients a, b, and c with their respective positive or negative signs.",
+          "Step 3: Calculate the discriminant D = b² - 4ac.",
+          "Step 4: If D < 0, state that there are no real roots and stop. If D ≥ 0, continue.",
+          "Step 5: Substitute a, b, and D into the quadratic formula x = (-b ± √D) / (2a).",
+          "Step 6: Separate the '±' into two cases: x₁ = (-b + √D) / (2a) and x₂ = (-b - √D) / (2a), and simplify each fraction to its lowest terms."
+        ],
+        "workedExamples": [
+          {
+            "question": "Solve for x using the quadratic formula: x² + 4x - 5 = 0.",
+            "solution": "Step 1: Identify coefficients:\na = 1, b = 4, c = -5.\n\nStep 2: Compute D:\nD = b² - 4ac = (4)² - 4(1)(-5) = 16 + 20 = 36.\n\nStep 3: Since D = 36 > 0, real roots exist.\n\nStep 4: Use the quadratic formula:\nx = (-4 ± √36) / (2 × 1)\nx = (-4 ± 6) / 2.\n\nStep 5: Separate into two roots:\nx₁ = (-4 + 6) / 2 = 2 / 2 = 1\nx₂ = (-4 - 6) / 2 = -10 / 2 = -5.\n\nHence, the roots are x = 1 and x = -5."
+          }
+        ],
+        "commonMistakes": [
+          "Drawing the fraction division bar only beneath the radical √D instead of spanning across the entire numerator (-b ± √D).",
+          "Sign confusion during the computation of -4ac when c is negative (e.g., writing 16 - 20 instead of 16 + 20)."
+        ],
+        "quickRevision": [
+          "Quadratic formula: x = (-b ± √D) / (2a), where D = b² - 4ac.",
+          "If D ≥ 0, real roots exist.",
+          "If D < 0, no real roots exist."
+        ]
+      }
+    },
+    {
+      "title": "Nature of Roots and the Discriminant",
+      "explanation": "The nature of the roots of the quadratic equation ax² + bx + c = 0 is completely determined by the value of its discriminant D = b² - 4ac. Since the formula involves taking the square root of D, the sign of D indicates whether the roots are real and distinct (D > 0), real and equal (D = 0), or non-real (D < 0).",
+      "definitions": [
+        {
+          "term": "Two Distinct Real Roots",
+          "meaning": "Two different real number solutions occurring when the discriminant is strictly positive (D > 0)."
+        },
+        {
+          "term": "Two Equal Real Roots",
+          "meaning": "Two identical real solutions (also called coincident roots) occurring when the discriminant equals zero (D = 0), given by x = -b / (2a)."
+        },
+        {
+          "term": "No Real Roots",
+          "meaning": "The condition occurring when the discriminant is strictly negative (D < 0), meaning no real number satisfies the quadratic equation."
+        }
+      ],
+      "formulas": [
+        "D = b² - 4ac",
+        "If D > 0: two distinct real roots, x = (-b ± √D) / (2a)",
+        "If D = 0: two equal real roots (coincident roots), x = -b / (2a)",
+        "If D < 0: no real roots"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the discriminant of the quadratic equation 2x² - 4x + 3 = 0 and hence find the nature of its roots.",
+          "solution": "Step 1: Identify coefficients from the standard form ax² + bx + c = 0:\na = 2, b = -4, c = 3.\n\nStep 2: Calculate the discriminant D:\nD = b² - 4ac\nD = (-4)² - 4(2)(3)\nD = 16 - 24 = -8.\n\nStep 3: State the nature of the roots:\nSince D = -8 < 0, the given quadratic equation has no real roots."
+        }
+      ],
+      "markingTips": [
+        "When asked for the 'nature of roots', you must write the conclusion in standard NCERT words: 'two distinct real roots', 'two equal real roots', or 'no real roots'. Simply calculating D = -8 without stating the conclusion costs 1 mark."
+      ],
+      "elaborate": {
+        "explanation": "A very common board exam question requires finding an unknown constant k such that the given quadratic equation has two equal real roots. For equal roots, the condition D = b² - 4ac = 0 is set up and solved for k. Always ensure that the resulting values of k do not violate the basic condition of a quadratic equation (a ≠ 0).",
+        "steps": [
+          "Step 1: Ensure the equation is in standard form ax² + bx + c = 0.",
+          "Step 2: Express a, b, and c in terms of the given parameters.",
+          "Step 3: Compute the discriminant expression D = b² - 4ac.",
+          "Step 4: Apply the relevant condition:\n- For equal roots: Set D = 0.\n- For distinct real roots: Set D > 0.\n- For real roots to exist: Set D ≥ 0.",
+          "Step 5: Solve the equation or inequality for the unknown constant k.",
+          "Step 6: Reject any value of k that makes the leading coefficient a = 0."
+        ],
+        "workedExamples": [
+          {
+            "question": "Find the values of k for which the quadratic equation 2x² + kx + 3 = 0 has two equal real roots.",
+            "solution": "Step 1: Identify coefficients: a = 2, b = k, c = 3.\n\nStep 2: For two equal real roots, the discriminant must be zero:\nD = 0 ⇒ b² - 4ac = 0.\n\nStep 3: Substitute the coefficients:\nk² - 4(2)(3) = 0\nk² - 24 = 0\nk² = 24.\n\nStep 4: Take the square root on both sides:\nk = ±√24\nk = ±2√6.\n\nHence, the required values of k are 2√6 and -2√6."
+          }
+        ],
+        "commonMistakes": [
+          "Writing only the positive square root when solving k² = 24 (e.g., writing k = 2√6 and omitting k = -2√6).",
+          "Confusing the condition 'has real roots' (D ≥ 0) with 'has equal roots' (D = 0) or 'distinct real roots' (D > 0)."
+        ],
+        "quickRevision": [
+          "D > 0: Two distinct real roots.",
+          "D = 0: Two equal real roots (each root = -b / (2a)).",
+          "D < 0: No real roots.",
+          "Real roots exist if and only if D ≥ 0."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "subjectId": "10-math-basic",
+  "chapter": "Ch 8: Introduction to Trigonometry",
+  "language": "english",
+  "summary": "This chapter introduces trigonometry as the study of relationships between the sides and angles of right-angled triangles. It defines the six fundamental trigonometric ratios for acute angles, establishes their exact numerical values for standard angles (0°, 30°, 45°, 60°, and 90°), and develops the fundamental trigonometric identities used to simplify expressions and prove geometric equations.",
+  "topics": [
+    {
+      "title": "Trigonometric Ratios",
+      "explanation": "Trigonometric ratios quantify the relationship between an acute angle of a right-angled triangle and the ratio of any two of its side lengths. For a given acute angle, the sides are designated as the hypotenuse (opposite the 90° angle), the opposite side (perpendicular to the angle), and the adjacent side (base forming the angle). The six ratios comprise sine, cosine, tangent, and their respective reciprocals cosecant, secant, and cotangent.",
+      "definitions": [
+        {
+          "term": "Trigonometric Ratio",
+          "meaning": "A ratio of the lengths of two sides of a right-angled triangle evaluated with reference to one of its acute angles."
+        },
+        {
+          "term": "Hypotenuse",
+          "meaning": "The longest side of a right-angled triangle, situated directly opposite to the right angle."
+        },
+        {
+          "term": "Opposite Side",
+          "meaning": "The side facing directly across from the specified acute reference angle, also known as the perpendicular."
+        },
+        {
+          "term": "Adjacent Side",
+          "meaning": "The side that forms the specified acute reference angle together with the hypotenuse, also known as the base."
+        }
+      ],
+      "formulas": [
+        "sin θ = (Side opposite to angle θ) / Hypotenuse",
+        "cos θ = (Side adjacent to angle θ) / Hypotenuse",
+        "tan θ = (Side opposite to angle θ) / (Side adjacent to angle θ) = sin θ / cos θ",
+        "cosec θ = 1 / sin θ = Hypotenuse / (Side opposite to angle θ)",
+        "sec θ = 1 / cos θ = Hypotenuse / (Side adjacent to angle θ)",
+        "cot θ = 1 / tan θ = cos θ / sin θ = (Side adjacent to angle θ) / (Side opposite to angle θ)",
+        "(Hypotenuse)² = (Opposite side)² + (Adjacent side)²"
+      ],
+      "workedExamples": [
+        {
+          "question": "In a right triangle ABC, right-angled at B, if tan A = 4/3, find all the other trigonometric ratios of angle A.",
+          "solution": "Given tan A = Opposite side / Adjacent side = BC / AB = 4/3. Let BC = 4k and AB = 3k, where k is a positive constant. Applying Pythagoras theorem in ΔABC: AC² = AB² + BC² = (3k)² + (4k)² = 9k² + 16k² = 25k², which gives AC = 5k. Now calculate the ratios: sin A = BC / AC = 4k / 5k = 4/5; cos A = AB / AC = 3k / 5k = 3/5; cosec A = 1 / sin A = 5/4; sec A = 1 / cos A = 5/3; cot A = 1 / tan A = 3/4."
+        },
+        {
+          "question": "In ΔPQR, right-angled at Q, PR + QR = 25 cm and PQ = 5 cm. Determine the values of sin P, cos P, and tan P.",
+          "solution": "Let QR = x cm. Then PR = (25 - x) cm. In right ΔPQR, by Pythagoras theorem: PR² = PQ² + QR² ⇒ (25 - x)² = 5² + x² ⇒ 625 - 50x + x² = 25 + x² ⇒ 600 = 50x ⇒ x = 12 cm. Hence QR = 12 cm and PR = 25 - 12 = 13 cm. With reference to angle P: Opposite side = QR = 12 cm, Adjacent side = PQ = 5 cm, and Hypotenuse = PR = 13 cm. Thus: sin P = QR / PR = 12/13, cos P = PQ / PR = 5/13, tan P = QR / PQ = 12/5."
+        }
+      ],
+      "markingTips": [
+        "Always introduce a positive constant 'k' when side ratios are given as fractions; directly equating lengths without 'k' can lead to a half-mark deduction.",
+        "Always re-verify which side is 'opposite' and which is 'adjacent' when switching between acute angles (e.g., from angle A to angle C in ΔABC)."
+      ],
+      "elaborate": {
+        "explanation": "The trigonometric ratios are pure dimensionless numbers because they represent the division of two lengths measured in identical units. Importantly, trigonometric ratios depend solely on the measure of the reference angle and are completely independent of the actual physical sizes or side lengths of the triangle. If two right-angled triangles have an identical acute angle, they are similar by AA similarity, ensuring that the ratios of corresponding sides remain equal.",
+        "steps": [
+          "Step 1: Identify the given right-angled triangle and determine which acute angle serves as the reference angle θ.",
+          "Step 2: Correctly label the three sides relative to θ: Hypotenuse (opposite 90°), Opposite side (facing θ), and Adjacent side (touching θ).",
+          "Step 3: If one of the three side lengths is unknown, apply the Pythagoras theorem: (Hypotenuse)² = (Opposite)² + (Adjacent)² to solve for it.",
+          "Step 4: Formulate the required trigonometric ratio as a fraction of two side lengths.",
+          "Step 5: Substitute the side lengths and cancel common positive factors to express the ratio in simplest form."
+        ],
+        "workedExamples": [
+          {
+            "question": "If ∠B and ∠Q are acute angles such that sin B = sin Q, then prove that ∠B = ∠Q.",
+            "solution": "Consider two right-angled triangles ABC and PQR where right angles are at C and R respectively. We have sin B = AC / AB and sin Q = PR / PQ. Given sin B = sin Q, let AC / AB = PR / PQ = k. Then AC = k × PR and AB = k × PQ. By Pythagoras theorem, BC = √(AB² - AC²) = √((k × PQ)² - (k × PR)²) = k√(PQ² - PR²) and QR = √(PQ² - PR²). Dividing BC by QR gives: BC / QR = [k√(PQ² - PR²)] / √(PQ² - PR²) = k. Therefore, AC / PR = AB / PQ = BC / QR = k. By the SSS similarity criterion, ΔACB ~ ΔPRQ. Since corresponding angles of similar triangles are equal, ∠B = ∠Q."
+          }
+        ],
+        "commonMistakes": [
+          "Treating 'sin A' as the product of 'sin' and 'A'. The symbol 'sin' has no independent algebraic meaning without its angle.",
+          "Swapping the Opposite side and Adjacent side when evaluating ratios from different vertices in the same triangle."
+        ],
+        "quickRevision": [
+          "sin θ = Opp / Hyp, cos θ = Adj / Hyp, tan θ = Opp / Adj.",
+          "cosec θ = 1 / sin θ, sec θ = 1 / cos θ, cot θ = 1 / tan θ.",
+          "Values of ratios depend strictly on the angle, not on the triangle's scale."
+        ]
+      }
+    },
+    {
+      "title": "Trigonometric Ratios of Some Specific Angles",
+      "explanation": "The values of trigonometric ratios for the angles 0°, 30°, 45°, 60°, and 90° can be evaluated geometrically and are constant across all right-angled triangles. Geometrical derivations use an equilateral triangle divided by an altitude for 30° and 60°, an isosceles right triangle for 45°, and limiting geometric segments for 0° and 90°. Memorizing these specific values enables direct computation and algebraic evaluation of trigonometric expressions.",
+      "definitions": [
+        {
+          "term": "Standard Angles",
+          "meaning": "The specific angles 0°, 30°, 45°, 60°, and 90° whose trigonometric ratio values can be expressed exactly using rational numbers and simple surds."
+        },
+        {
+          "term": "Undefined Trigonometric Value",
+          "meaning": "A value occurring when the denominator of a ratio becomes zero, such as in tan 90° = 1/0 or cosec 0° = 1/0, indicating the ratio is not defined."
+        }
+      ],
+      "formulas": [
+        "sin 0° = 0, sin 30° = 1/2, sin 45° = 1/√2, sin 60° = √3/2, sin 90° = 1",
+        "cos 0° = 1, cos 30° = √3/2, cos 45° = 1/√2, cos 60° = 1/2, cos 90° = 0",
+        "tan 0° = 0, tan 30° = 1/√3, tan 45° = 1, tan 60° = √3, tan 90° is not defined",
+        "cosec 0° is not defined, cosec 30° = 2, cosec 45° = √2, cosec 60° = 2/√3, cosec 90° = 1",
+        "sec 0° = 1, sec 30° = 2/√3, sec 45° = √2, sec 60° = 2, sec 90° is not defined",
+        "cot 0° is not defined, cot 30° = √3, cot 45° = 1, cot 60° = 1/√3, cot 90° = 0"
+      ],
+      "workedExamples": [
+        {
+          "question": "Evaluate: 2 tan² 45° + cos² 30° - sin² 60°.",
+          "solution": "Substitute the values of the trigonometric ratios: tan 45° = 1, cos 30° = √3/2, and sin 60° = √3/2. Expression = 2(1)² + (√3/2)² - (√3/2)² = 2(1) + 3/4 - 3/4 = 2 + 0 = 2."
+        },
+        {
+          "question": "If tan (A + B) = √3 and tan (A - B) = 1/√3, where 0° < A + B ≤ 90° and A > B, find the values of A and B.",
+          "solution": "Since tan 60° = √3, we have A + B = 60° ... (Equation 1). Since tan 30° = 1/√3, we have A - B = 30° ... (Equation 2). Adding Equation 1 and Equation 2 gives: (A + B) + (A - B) = 60° + 30° ⇒ 2A = 90° ⇒ A = 45°. Substituting A = 45° into Equation 1: 45° + B = 60° ⇒ B = 60° - 45° = 15°. Thus, A = 45° and B = 15°."
+        }
+      ],
+      "markingTips": [
+        "Always write the line of explicit substitution before carrying out arithmetic calculations to earn method marks.",
+        "Leave final answers with rationalized denominators when required, ensuring surds are simplified completely."
+      ],
+      "elaborate": {
+        "explanation": "A clear pattern governs the trigonometric values from 0° to 90°. As the angle θ increases from 0° to 90°, the value of sin θ increases steadily from 0 to 1, while cos θ decreases from 1 to 0. Since tan θ = sin θ / cos θ, tan θ increases from 0 to unbounded large values as θ approaches 90°. One useful mnemonic to recall the sines of 0°, 30°, 45°, 60°, and 90° is the sequence √(0/4), √(1/4), √(2/4), √(3/4), and √(4/4), which simplifies to 0, 1/2, 1/√2, √3/2, and 1. Reversing this sequence provides the cosines.",
+        "steps": [
+          "Step 1: Check the expression to identify all specific angles involved.",
+          "Step 2: Substitute each trigonometric function with its exact numerical standard value.",
+          "Step 3: Apply exponents carefully (e.g., sin² 30° means (sin 30°)² = (1/2)² = 1/4).",
+          "Step 4: Simplify individual terms using standard arithmetic and order of operations.",
+          "Step 5: Rationalize the denominator if any radical remains in the denominator."
+        ],
+        "workedExamples": [
+          {
+            "question": "Evaluate: (5 cos² 60° + 4 sec² 30° - tan² 45°) / (sin² 30° + cos² 30°).",
+            "solution": "Substitute the values: cos 60° = 1/2, sec 30° = 2/√3, tan 45° = 1, sin 30° = 1/2, cos 30° = √3/2. Numerator = 5(1/2)² + 4(2/√3)² - (1)² = 5(1/4) + 4(4/3) - 1 = 5/4 + 16/3 - 1. Find LCM of 4 and 3, which is 12: Numerator = (15 + 64 - 12) / 12 = 67/12. Denominator = (1/2)² + (√3/2)² = 1/4 + 3/4 = 4/4 = 1. Therefore, the value of the complete expression is (67/12) / 1 = 67/12."
+          }
+        ],
+        "commonMistakes": [
+          "Squaring only the numerator or denominator in a fraction, such as writing (√3/2)² = 3/2 instead of 3/4.",
+          "Confusing reciprocal values, such as mistakenly taking sec 30° as √3/2 instead of 2/√3."
+        ],
+        "quickRevision": [
+          "sin θ increases from 0 to 1 as θ goes from 0° to 90°.",
+          "cos θ decreases from 1 to 0 as θ goes from 0° to 90°.",
+          "tan 45° = cot 45° = 1; sin 45° = cos 45° = 1/√2.",
+          "Values for cos are the exact reverse order of sin across 0°, 30°, 45°, 60°, 90°."
+        ]
+      }
+    },
+    {
+      "title": "Trigonometric Identities",
+      "explanation": "A trigonometric identity is an equation involving trigonometric ratios that remains true for all admissible values of the acute angle. These identities are established through the Pythagorean theorem applied to right triangles. In Class 10 Basic Mathematics, the fundamental identity is sin²θ + cos²θ = 1, along with the derived relations 1 + tan²θ = sec²θ and 1 + cot²θ = cosec²θ. They serve as essential algebraic tools to simplify expressions and prove equivalence between distinct trigonometric relations.",
+      "definitions": [
+        {
+          "term": "Trigonometric Identity",
+          "meaning": "An equation involving trigonometric functions that holds true for every value of the angle for which the functions are defined."
+        },
+        {
+          "term": "Pythagorean Identity",
+          "meaning": "A trigonometric identity that is a direct algebraic consequence of Pythagoras theorem relating the squares of trigonometric ratios."
+        }
+      ],
+      "formulas": [
+        "sin²θ + cos²θ = 1 (for 0° ≤ θ ≤ 90°)",
+        "sin²θ = 1 - cos²θ",
+        "cos²θ = 1 - sin²θ",
+        "1 + tan²θ = sec²θ (for 0° ≤ θ < 90°)",
+        "sec²θ - tan²θ = 1",
+        "1 + cot²θ = cosec²θ (for 0° < θ ≤ 90°)",
+        "cosec²θ - cot²θ = 1"
+      ],
+      "workedExamples": [
+        {
+          "question": "Prove that: (sin θ - 2 sin³ θ) / (2 cos³ θ - cos θ) = tan θ.",
+          "solution": "Taking LHS = (sin θ - 2 sin³ θ) / (2 cos³ θ - cos θ). Factor out sin θ in the numerator and cos θ in the denominator: LHS = [sin θ(1 - 2 sin² θ)] / [cos θ(2 cos² θ - 1)]. Express 1 as (sin² θ + cos² θ): Numerator term = 1 - 2 sin² θ = (sin² θ + cos² θ) - 2 sin² θ = cos² θ - sin² θ. Denominator term = 2 cos² θ - 1 = 2 cos² θ - (sin² θ + cos² θ) = cos² θ - sin² θ. Substituting these back: LHS = [sin θ(cos² θ - sin² θ)] / [cos θ(cos² θ - sin² θ)] = sin θ / cos θ = tan θ = RHS. Hence proved."
+        },
+        {
+          "question": "Prove that: (1 + tan² A) / (1 + cot² A) = tan² A.",
+          "solution": "Taking LHS = (1 + tan² A) / (1 + cot² A). Using the Pythagorean identities: 1 + tan² A = sec² A and 1 + cot² A = cosec² A. So LHS = sec² A / cosec² A. Rewriting in terms of sine and cosine: sec² A = 1 / cos² A and cosec² A = 1 / sin² A. LHS = (1 / cos² A) / (1 / sin² A) = (1 / cos² A) × (sin² A / 1) = sin² A / cos² A = tan² A = RHS. Hence proved."
+        }
+      ],
+      "markingTips": [
+        "Never work on both LHS and RHS simultaneously across an equals sign as if solving an equation; work strictly on LHS until it simplifies to RHS (or vice versa).",
+        "Cite the exact trigonometric identity applied alongside each step in parentheses to obtain full justification marks."
+      ],
+      "elaborate": {
+        "explanation": "Most identity proof problems can be solved systematically by converting every non-basic trigonometric ratio (tan, cot, sec, cosec) into its basic sine and cosine components. Once expressed in terms of sin and cos, algebraic operations such as taking a common denominator (LCM), factoring differences of squares, and applying the identity sin²θ + cos²θ = 1 will simplify the expression to the target form. When square root signs enclose expressions like √( (1 ± sin A) / (1 ∓ sin A) ), multiplying numerator and denominator by the conjugate clears the radical.",
+        "steps": [
+          "Step 1: Choose the more complex side (usually LHS) to begin the proof.",
+          "Step 2: Inspect if any standard identity like sin²θ + cos²θ = 1 or sec²θ - tan²θ = 1 applies directly.",
+          "Step 3: If no immediate identity is visible, express all terms in terms of sin θ and cos θ.",
+          "Step 4: Perform algebraic operations: find common denominators, factorize, or multiply by the conjugate where square roots exist.",
+          "Step 5: Replace combinations matching Pythagorean identities with their single-term equivalents.",
+          "Step 6: Cancel common numerator and denominator factors to arrive at RHS, and conclude with 'LHS = RHS'."
+        ],
+        "workedExamples": [
+          {
+            "question": "Prove that: √((1 + sin A) / (1 - sin A)) = sec A + tan A.",
+            "solution": "Taking LHS = √((1 + sin A) / (1 - sin A)). Multiply numerator and denominator under the square root by (1 + sin A): LHS = √[((1 + sin A)(1 + sin A)) / ((1 - sin A)(1 + sin A))] = √[(1 + sin A)² / (1 - sin² A)]. Since 1 - sin² A = cos² A, LHS = √[(1 + sin A)² / cos² A] = (1 + sin A) / cos A. Splitting the terms: LHS = (1 / cos A) + (sin A / cos A) = sec A + tan A = RHS. Hence proved."
+          }
+        ],
+        "commonMistakes": [
+          "Incorrect algebraic sign conversions, such as writing sin² A = cos² A - 1 instead of 1 - cos² A.",
+          "Distributing a square root across addition, such as mistakenly assuming √(1 - sin² A) = 1 - sin A instead of cos A.",
+          "Splitting denominators across addition, such as writing 1 / (sec A + tan A) as (1 / sec A) + (1 / tan A)."
+        ],
+        "quickRevision": [
+          "sin²θ + cos²θ = 1 ⇒ sin²θ = 1 - cos²θ and cos²θ = 1 - sin²θ.",
+          "sec²θ - tan²θ = 1 and cosec²θ - cot²θ = 1.",
+          "Converting all ratios into sin θ and cos θ is the most reliable strategy for Basic exam proofs."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "subjectId": "10-math-basic",
+  "chapter": "Ch 6: Triangles",
+  "language": "english",
+  "summary": "This chapter introduces the fundamental geometric concept of similarity, focusing on figures that possess the identical shape regardless of their sizes. It details the Basic Proportionality Theorem (Thales Theorem) and its converse, establishing critical ratio relationships in triangles cut by parallel lines. It also provides the three primary similarity criteria—AAA (or AA), SSS, and SAS—which serve as essential tools for solving unknown dimensions and proving geometric assertions.",
+  "topics": [
+    {
+      "title": "Similar Figures",
+      "explanation": "Two geometric figures are called similar if they have the same shape, even if their sizes are different. Congruent figures are always similar because they have both identical shape and identical size, but similar figures are not necessarily congruent. For any two polygons with the same number of sides to be similar, two conditions must be satisfied simultaneously: all corresponding angles must be equal, and all pairs of corresponding sides must be in the same ratio (proportional).",
+      "definitions": [
+        {
+          "term": "Similar Figures",
+          "meaning": "Geometric figures having the same shape but not necessarily the same size."
+        },
+        {
+          "term": "Congruent Figures",
+          "meaning": "Geometric figures that have both identical shape and identical size."
+        },
+        {
+          "term": "Scale Factor",
+          "meaning": "The constant ratio of the lengths of any corresponding sides of two similar geometric figures."
+        }
+      ],
+      "formulas": [
+        "Scale Factor (k) = (Length of side of image) / (Length of corresponding side of original)",
+        "For similar polygons: AB / PQ = BC / QR = CD / RS = DA / SP = k"
+      ],
+      "workedExamples": [
+        {
+          "question": "Fill in the blanks and state the mathematical reasons: (i) All circles are ______ (congruent / similar). (ii) All equilateral triangles are ______ (congruent / similar). (iii) Two polygons of the same number of sides are similar, if their corresponding angles are ______ and their corresponding sides are ______ (equal / proportional).",
+          "solution": "(i) All circles are similar because any two circles have the exact same circular shape, differing only in radius. (ii) All equilateral triangles are similar because every equilateral triangle has interior angles of 60° each and all three sides equal, ensuring identical shape and proportional sides. (iii) Two polygons of the same number of sides are similar, if their corresponding angles are equal and their corresponding sides are proportional."
+        }
+      ],
+      "markingTips": [
+        "Always state both conditions for similarity of polygons (equal angles AND proportional sides); mentioning only one condition results in deduction of marks."
+      ],
+      "elaborate": {
+        "explanation": "Understanding similarity begins by recognizing that shape is governed entirely by angles and relative side proportions. For example, consider a square and a rectangle: their corresponding angles are all 90° (equal), but their corresponding sides are not proportional, so they are not similar. Conversely, consider a square and a rhombus: their corresponding sides can be in equal ratio, but their corresponding angles are not equal, so they are not similar. Both conditions are mutually independent and indispensable for polygons having more than three sides.",
+        "steps": [
+          "Step 1: Verify that both polygons have the exact same number of sides.",
+          "Step 2: Compare each corresponding interior angle to confirm they are pairwise equal.",
+          "Step 3: Measure or compute the ratio of each pair of corresponding sides.",
+          "Step 4: Check if every side ratio equals the same constant scale factor k.",
+          "Step 5: Conclude similarity only if both conditions (Step 2 and Step 4) are met."
+        ],
+        "workedExamples": [
+          {
+            "question": "State whether a square of side 4 cm and a rhombus of side 4 cm with an interior angle of 60° are similar. Provide a complete justification.",
+            "solution": "Let the square be ABCD with AB = BC = CD = DA = 4 cm and ∠A = ∠B = ∠C = ∠D = 90°. Let the rhombus be PQRS with PQ = QR = RS = SP = 4 cm and ∠P = 60°, ∠Q = 120°. The ratio of corresponding sides is AB / PQ = BC / QR = CD / RS = DA / SP = 4 / 4 = 1, meaning the sides are proportional. However, the corresponding angles are not equal (∠A = 90° ≠ ∠P = 60°). Since similarity requires both equal corresponding angles and proportional corresponding sides, the square and the rhombus are not similar."
+          }
+        ],
+        "commonMistakes": [
+          "Assuming two figures are similar just because their corresponding sides are equal or proportional.",
+          "Thinking that all rectangles are similar to each other; rectangles have equal corresponding angles (90°) but their length-to-width ratios often differ."
+        ],
+        "quickRevision": [
+          "All circles, squares, and equilateral triangles are always similar.",
+          "Congruent figures are always similar with scale factor k = 1; similar figures are congruent only when k = 1.",
+          "For polygons of n sides: Similarity requires (1) corresponding angles equal and (2) corresponding sides proportional."
+        ]
+      }
+    },
+    {
+      "title": "Basic Proportionality Theorem (Thales Theorem)",
+      "explanation": "The Basic Proportionality Theorem (BPT), traditionally called Thales Theorem, states that if a line is drawn parallel to one side of a triangle intersecting the other two sides at distinct points, then it divides the other two sides in the exact same ratio. Its converse is also true: if a line divides any two sides of a triangle in the same ratio, then the line must be parallel to the third side.",
+      "definitions": [
+        {
+          "term": "Basic Proportionality Theorem (BPT)",
+          "meaning": "Theorem stating that a line parallel to one side of a triangle divides the other two sides in equal proportion."
+        },
+        {
+          "term": "Converse of BPT",
+          "meaning": "Theorem stating that if a line divides two sides of a triangle in the same ratio, the line is parallel to the third side."
+        }
+      ],
+      "formulas": [
+        "In ΔABC, if DE ∥ BC, then AD / DB = AE / EC",
+        "Alternative form 1: AB / AD = AC / AE",
+        "Alternative form 2: AB / DB = AC / EC"
+      ],
+      "workedExamples": [
+        {
+          "question": "In ΔABC, DE ∥ BC. If AD = 1.5 cm, DB = 3 cm, and AE = 1 cm, find the length of EC.",
+          "solution": "Given: In ΔABC, DE ∥ BC. By Basic Proportionality Theorem (BPT): AD / DB = AE / EC. Substitute the known values: 1.5 / 3 = 1 / EC. Simplify the fraction on the left: 1 / 2 = 1 / EC. Cross-multiplying yields: EC = 2 cm."
+        }
+      ],
+      "markingTips": [
+        "Always cite '(By BPT)' or '(By Basic Proportionality Theorem)' next to the ratio statement; omission leads to a deduction of 1/2 mark."
+      ],
+      "elaborate": {
+        "explanation": "The proof of Thales Theorem relies on the formula for the area of a triangle, Area = (1/2) × base × height. In ΔABC with DE ∥ BC, drop perpendiculars EN ⊥ AB and DM ⊥ AC, and join BE and CD. Since ΔBDE and ΔCDE share the same base DE and lie between the same parallel lines DE and BC, their areas are equal: Area(ΔBDE) = Area(ΔCDE). Taking the ratio of Area(ΔADE) to Area(ΔBDE) gives AD / DB. Similarly, the ratio of Area(ΔADE) to Area(ΔCDE) gives AE / EC. Equating the two yields AD / DB = AE / EC.",
+        "steps": [
+          "Step 1: Identify the triangle and determine which line is given parallel to a base.",
+          "Step 2: Apply BPT directly: equate the ratios of the upper to lower segments on both sides.",
+          "Step 3: Substitute the known values or algebraic expressions into the equation.",
+          "Step 4: Solve the equation (linear or quadratic) for the unknown variable.",
+          "Step 5: Check that the solved value yields positive lengths for all geometric segments."
+        ],
+        "workedExamples": [
+          {
+            "question": "In ΔABC, DE ∥ BC such that AD = (x + 3), DB = (3x + 19), AE = x, and EC = (3x + 4). Find the value of x.",
+            "solution": "Given that DE ∥ BC in ΔABC. By Basic Proportionality Theorem (BPT): AD / DB = AE / EC. Substituting the expressions: (x + 3) / (3x + 19) = x / (3x + 4). Cross-multiplying: (x + 3)(3x + 4) = x(3x + 19). Expanding both sides: 3x² + 4x + 9x + 12 = 3x² + 19x. Combine like terms: 3x² + 13x + 12 = 3x² + 19x. Subtract 3x² from both sides: 13x + 12 = 19x. Subtract 13x from both sides: 12 = 6x. Dividing by 6 gives: x = 2. Verifying lengths: AD = 5, DB = 25, AE = 2, EC = 10, giving 5/25 = 2/10 = 1/5, which is consistent."
+          }
+        ],
+        "commonMistakes": [
+          "Using DE / BC = AD / DB by incorrectly citing BPT. BPT only relates segments on the cut sides; relating the parallel base DE to BC requires similarity of triangles ΔADE and ΔABC.",
+          "Algebraic sign errors during cross-multiplication of binomials."
+        ],
+        "quickRevision": [
+          "If DE ∥ BC, then AD / DB = AE / EC.",
+          "Adding 1 to both sides gives the whole-side relations: AB / AD = AC / AE and AB / DB = AC / EC.",
+          "Converse of BPT: If AD / DB = AE / EC, then line DE must be parallel to side BC."
+        ]
+      }
+    },
+    {
+      "title": "Criteria for Similarity of Triangles",
+      "explanation": "To establish that two triangles are similar, it is not necessary to verify all six conditions (three pairs of equal angles and three pairs of proportional sides). Instead, specific criteria are sufficient: AAA (or AA) criterion, SSS criterion, and SAS criterion. Among these, the AA criterion is the most frequently tested in the Basic Mathematics board paper.",
+      "definitions": [
+        {
+          "term": "AAA Similarity Criterion",
+          "meaning": "If in two triangles, corresponding angles are equal, then their corresponding sides are in the same ratio and the two triangles are similar."
+        },
+        {
+          "term": "AA Similarity Criterion",
+          "meaning": "If two angles of one triangle are respectively equal to two angles of another triangle, the two triangles are similar."
+        },
+        {
+          "term": "SSS Similarity Criterion",
+          "meaning": "If in two triangles, sides of one triangle are proportional to the sides of the other triangle, their corresponding angles are equal and the triangles are similar."
+        },
+        {
+          "term": "SAS Similarity Criterion",
+          "meaning": "If one angle of a triangle is equal to one angle of another triangle and the sides including these angles are proportional, the two triangles are similar."
+        }
+      ],
+      "formulas": [
+        "If ΔABC ~ ΔPQR, then ∠A = ∠P, ∠B = ∠Q, ∠C = ∠R",
+        "If ΔABC ~ ΔPQR, then AB / PQ = BC / QR = AC / PR"
+      ],
+      "workedExamples": [
+        {
+          "question": "A vertical pole of length 6 m casts a shadow 4 m long on the ground, and at the same time a tower casts a shadow 28 m long on the ground. Find the height of the tower.",
+          "solution": "Let AB represent the vertical pole = 6 m, and BC represent its shadow = 4 m. Let PQ represent the vertical tower of height h, and QR represent its shadow = 28 m. In ΔABC and ΔPQR: (i) ∠B = ∠Q = 90° (both pole and tower stand vertically). (ii) ∠C = ∠R (sun's elevation angle is identical at the same time). Therefore, ΔABC ~ ΔPQR by AA similarity criterion. Consequently, corresponding sides are proportional: AB / PQ = BC / QR. Substituting the values: 6 / h = 4 / 28. Simplify: 6 / h = 1 / 7. Solving for h: h = 6 × 7 = 42 m. The height of the tower is 42 m."
+        }
+      ],
+      "markingTips": [
+        "Always state the symbolic similarity correspondence accurately (e.g., ΔABC ~ ΔPQR). Writing vertices out of order (such as ΔABC ~ ΔQPR when A corresponds to P) causes loss of marks for correct reasoning."
+      ],
+      "elaborate": {
+        "explanation": "Two triangles are similar if and only if their shapes match. By the angle sum property of a triangle (sum of interior angles is 180°), if two angles of one triangle are equal to two angles of another, the third angles must also be equal; thus, AA similarity is sufficient and fully equivalent to AAA similarity. In SAS similarity, the angle must strictly be the 'included angle' between the two proportional sides. When triangles are proven similar, CPST (Corresponding Parts of Similar Triangles) allows us to equate corresponding side ratios to calculate unknown dimensions.",
+        "steps": [
+          "Step 1: Identify the two triangles to compare from the given geometric figure.",
+          "Step 2: Look for equal angles: shared common angles, vertically opposite angles, or alternate interior angles created by parallel lines.",
+          "Step 3: If angles are not fully known, calculate ratios of pairs of given sides to check for SSS or SAS conditions.",
+          "Step 4: Explicitly state the similarity criterion used: AA, SSS, or SAS.",
+          "Step 5: Write the similarity relation with vertices strictly in corresponding order.",
+          "Step 6: Write down the proportional equations for sides (CPST) and solve for the required variable or unknown length."
+        ],
+        "workedExamples": [
+          {
+            "question": "Diagonals AC and BD of a trapezium ABCD with AB ∥ DC intersect each other at the point O. Using a triangle similarity criterion, prove that OA / OC = OB / OD.",
+            "solution": "Given: Trapezium ABCD in which AB ∥ DC, and diagonals AC and BD intersect at O. To prove: OA / OC = OB / OD. Proof: In ΔOAB and ΔOCD: (i) ∠OAB = ∠OCD (Alternate interior angles, since AB ∥ DC with AC as transversal). (ii) ∠OBA = ∠ODC (Alternate interior angles, since AB ∥ DC with BD as transversal). (iii) ∠AOB = ∠COD (Vertically opposite angles). By AAA (or AA) similarity criterion: ΔOAB ~ ΔOCD. Since corresponding sides of similar triangles are proportional: OA / OC = OB / OD. Hence proved."
+          }
+        ],
+        "commonMistakes": [
+          "Using the SAS criterion when the equal angle is not strictly included between the two proportional sides.",
+          "Setting up side proportions with wrong vertices, for example taking AB / CD instead of properly tracking the correspondence from the similarity statement."
+        ],
+        "quickRevision": [
+          "AA Criterion: Two pairs of equal corresponding angles guarantee triangle similarity.",
+          "SAS Criterion: Two pairs of proportional sides with the strictly included angle equal guarantees similarity.",
+          "SSS Criterion: All three pairs of sides in the same ratio guarantees similarity.",
+          "In similar triangles, ratio of sides = ratio of perimeters."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "subjectId": "10-math-basic",
+  "chapter": "Ch 2: Polynomials",
+  "language": "english",
+  "summary": "Chapter 2 Polynomials covers the geometrical meaning of the zeroes of a polynomial, highlighting how zeroes correspond to the x-intercepts of the graph. It explains the core algebraic relationships between the zeroes and the coefficients of a quadratic polynomial. Additionally, it teaches students how to construct quadratic polynomials given the sum and product of their zeroes.",
+  "topics": [
+    {
+      "title": "Geometrical Meaning of the Zeroes of a Polynomial",
+      "explanation": "A real number k is a zero of a polynomial p(x) if p(k) = 0. Geometrically, the zeroes of a polynomial p(x) are the x-coordinates of the points where the graph of y = p(x) intersects or touches the x-axis. For any polynomial p(x) of degree n, the graph intersects the x-axis at most at n points, meaning it can have at most n real zeroes. A linear polynomial has at most 1 zero, and a quadratic polynomial has at most 2 zeroes.",
+      "definitions": [
+        {
+          "term": "Zero of a Polynomial",
+          "meaning": "A real number k such that p(k) = 0 for a given polynomial p(x)."
+        },
+        {
+          "term": "Parabola",
+          "meaning": "The characteristic U-shaped curved graph of a quadratic polynomial y = ax² + bx + c, which opens upward when a > 0 and downward when a < 0."
+        },
+        {
+          "term": "Degree of a Polynomial",
+          "meaning": "The highest power of the variable x occurring in the polynomial expression."
+        }
+      ],
+      "formulas": [
+        "Number of zeroes of y = p(x) = Total number of points where the graph touches or crosses the x-axis",
+        "Maximum number of zeroes for a polynomial of degree n = n"
+      ],
+      "workedExamples": [
+        {
+          "question": "The graph of y = p(x) is shown on a coordinate plane. The curve intersects the x-axis at points (-3, 0), (-1, 0), and (2, 0), and it intersects the y-axis at (0, 6). Find the number of zeroes of p(x).",
+          "solution": "The zeroes of a polynomial p(x) correspond strictly to the x-coordinates of the points where the graph intersects or touches the x-axis. Here, the curve intersects the x-axis at 3 distinct points: (-3, 0), (-1, 0), and (2, 0). The intersection with the y-axis at (0, 6) is not a zero of p(x). Therefore, the number of zeroes of p(x) is 3."
+        }
+      ],
+      "markingTips": [
+        "Count only the intersections on the horizontal x-axis; intersecting the vertical y-axis does not represent a zero of p(x).",
+        "Always write a brief one-line reason such as 'The graph intersects the x-axis at 3 points, hence the number of zeroes is 3' to get full credit."
+      ],
+      "elaborate": {
+        "explanation": "For a quadratic polynomial p(x) = ax² + bx + c (a ≠ 0), the graph is a parabola. Three geometric cases arise: Case 1: The graph cuts the x-axis at two distinct points A and B, giving two distinct real zeroes. Case 2: The graph touches the x-axis at exactly one point (coincident points), giving two equal real zeroes. Case 3: The graph lies entirely above or below the x-axis without touching it, meaning the polynomial has no real zeroes. Hence, a quadratic polynomial can have either 2, 1, or 0 real zeroes.",
+        "steps": [
+          "Step 1: Check whether the given polynomial function is written as y = p(x) or x = p(y).",
+          "Step 2: For y = p(x), locate and count every point where the curve crosses or touches the x-axis.",
+          "Step 3: Disregard any point where the curve intersects the y-axis.",
+          "Step 4: State the total count as the number of zeroes of p(x)."
+        ],
+        "workedExamples": [
+          {
+            "question": "The graph of a quadratic polynomial p(x) = ax² + bx + c touches the x-axis at the point (4, 0) and opens downwards. State the sign of 'a' and determine the zeroes of p(x).",
+            "solution": "1. Since the parabola opens downwards, the leading coefficient a must be negative, so a < 0. 2. Because the graph touches the x-axis at only one point (4, 0), the polynomial has two coincident (equal) real zeroes. 3. Therefore, both zeroes are equal to 4 (i.e., α = 4, β = 4)."
+          }
+        ],
+        "commonMistakes": [
+          "Counting the intersection with the y-axis as a zero of p(x).",
+          "Confusing y = p(x) with x = p(y); if a question asks for x = p(y), the zeroes are the y-intercepts."
+        ],
+        "quickRevision": [
+          "Zeroes of y = p(x) are the x-coordinates where the curve meets the x-axis.",
+          "A degree n polynomial has at most n real zeroes.",
+          "The graph of a quadratic polynomial is a parabola; it opens upwards if a > 0 and downwards if a < 0."
+        ]
+      }
+    },
+    {
+      "title": "Relationship between Zeroes and Coefficients of a Quadratic Polynomial",
+      "explanation": "For a quadratic polynomial p(x) = ax² + bx + c, where a ≠ 0, there is a direct algebraic relationship between its zeroes (commonly denoted by the Greek letters α and β) and its coefficients a, b, and c. The sum of the zeroes is equal to -(coefficient of x)/(coefficient of x²), which is -b/a. The product of the zeroes is equal to (constant term)/(coefficient of x²), which is c/a. To find the zeroes algebraically, we equate p(x) to 0 and factorise the quadratic expression by splitting the middle term.",
+      "definitions": [
+        {
+          "term": "Quadratic Polynomial",
+          "meaning": "A polynomial of degree 2 whose standard form is ax² + bx + c, where a, b, c are real numbers and a ≠ 0."
+        },
+        {
+          "term": "Coefficients",
+          "meaning": "The real numerical factors of the variables in a polynomial; in ax² + bx + c, a is the coefficient of x², b is the coefficient of x, and c is the constant term."
+        }
+      ],
+      "formulas": [
+        "Sum of zeroes: α + β = -b/a = -(coefficient of x) / (coefficient of x²)",
+        "Product of zeroes: αβ = c/a = (constant term) / (coefficient of x²)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the zeroes of the quadratic polynomial p(x) = x² + 7x + 10, and verify the relationship between the zeroes and the coefficients.",
+          "solution": "Step 1: Set p(x) = 0 to find zeroes: x² + 7x + 10 = 0. Step 2: Split the middle term: x² + 5x + 2x + 10 = 0 → x(x + 5) + 2(x + 5) = 0 → (x + 2)(x + 5) = 0. Step 3: Solve for x: x + 2 = 0 or x + 5 = 0, so x = -2 or x = -5. Let α = -2 and β = -5. Step 4: Compare x² + 7x + 10 with ax² + bx + c: a = 1, b = 7, c = 10. Step 5: Verification of sum: α + β = (-2) + (-5) = -7, and -b/a = -(7)/1 = -7. Thus, α + β = -b/a. Step 6: Verification of product: αβ = (-2) × (-5) = 10, and c/a = 10/1 = 10. Thus, αβ = c/a. Both relationships are verified."
+        }
+      ],
+      "markingTips": [
+        "Always rearrange the given polynomial in standard form ax² + bx + c before identifying the values of a, b, and c.",
+        "Verification requires two clear separate checks: one for the sum (α + β = -b/a) and one for the product (αβ = c/a)."
+      ],
+      "elaborate": {
+        "explanation": "If α and β are the zeroes of the quadratic polynomial p(x) = ax² + bx + c, then by the Factor Theorem, (x - α) and (x - β) are factors of p(x). Therefore, ax² + bx + c = k(x - α)(x - β) = k[x² - (α + β)x + αβ] = kx² - k(α + β)x + kαβ, where k is a non-zero constant. Equating the coefficients of like powers of x on both sides yields a = k, b = -k(α + β), and c = kαβ. Substituting k = a into these equations gives α + β = -b/a and αβ = c/a.",
+        "steps": [
+          "Step 1: Arrange the terms in descending order of power: ax² + bx + c.",
+          "Step 2: List the coefficients a, b, and c with their appropriate signs.",
+          "Step 3: Factorise the quadratic expression by splitting the middle term to obtain factors (x - α)(x - β) = 0.",
+          "Step 4: Solve to get the zeroes α and β.",
+          "Step 5: Calculate the sum (α + β) and show that it equals -b/a.",
+          "Step 6: Calculate the product (αβ) and show that it equals c/a."
+        ],
+        "workedExamples": [
+          {
+            "question": "Find the zeroes of the polynomial p(x) = 6x² - 3 - 7x, and verify the relationship between its zeroes and coefficients.",
+            "solution": "Step 1: Write in standard form: p(x) = 6x² - 7x - 3. Step 2: Equate to 0: 6x² - 7x - 3 = 0. We need two numbers whose sum is -7 and product is 6 × (-3) = -18. The numbers are -9 and 2. Step 3: Split the middle term: 6x² - 9x + 2x - 3 = 0 → 3x(2x - 3) + 1(2x - 3) = 0 → (2x - 3)(3x + 1) = 0. Step 4: Find zeroes: 2x - 3 = 0 ⇒ x = 3/2; 3x + 1 = 0 ⇒ x = -1/3. Hence, α = 3/2 and β = -1/3. Step 5: Identify coefficients from 6x² - 7x - 3: a = 6, b = -7, c = -3. Step 6: Verify sum: α + β = 3/2 + (-1/3) = (9 - 2)/6 = 7/6. From coefficients: -b/a = -(-7)/6 = 7/6. Therefore, α + β = -b/a. Step 7: Verify product: αβ = (3/2) × (-1/3) = -3/6 = -1/2. From coefficients: c/a = -3/6 = -1/2. Therefore, αβ = c/a. Hence verified."
+          }
+        ],
+        "commonMistakes": [
+          "Failing to reorder terms before reading coefficients (e.g., taking b = -3 instead of -7 in 6x² - 3 - 7x).",
+          "Missing the negative sign in the sum formula, mistakenly writing α + β = b/a instead of -b/a."
+        ],
+        "quickRevision": [
+          "Standard form: p(x) = ax² + bx + c, a ≠ 0.",
+          "Sum of zeroes = α + β = -b/a.",
+          "Product of zeroes = αβ = c/a.",
+          "Zeroes are calculated by setting p(x) = 0 and factorising."
+        ]
+      }
+    },
+    {
+      "title": "Formation of a Quadratic Polynomial and Symmetric Relations of Zeroes",
+      "explanation": "A quadratic polynomial whose zeroes are α and β can be constructed using the formula p(x) = k[x² - (α + β)x + αβ], where k is any non-zero real number. In the board exam, students are either given the individual zeroes α and β, or directly given the sum (α + β) and product (αβ). In addition, symmetric expressions involving α and β (such as α² + β² or 1/α + 1/β) can be evaluated using standard algebraic identities without solving for the zeroes explicitly.",
+      "definitions": [
+        {
+          "term": "Sum of Zeroes",
+          "meaning": "The arithmetic sum of the roots or zeroes, represented by (α + β)."
+        },
+        {
+          "term": "Product of Zeroes",
+          "meaning": "The arithmetic multiplication of the roots or zeroes, represented by (αβ)."
+        }
+      ],
+      "formulas": [
+        "p(x) = k[x² - (Sum of zeroes)x + (Product of zeroes)] = k[x² - (α + β)x + αβ], where k ≠ 0",
+        "α² + β² = (α + β)² - 2αβ",
+        "1/α + 1/β = (α + β) / (αβ)",
+        "(α - β)² = (α + β)² - 4αβ"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find a quadratic polynomial whose sum and product of zeroes are -1/4 and 1/4 respectively.",
+          "solution": "Let α and β be the zeroes of the required quadratic polynomial. Given: Sum of zeroes (α + β) = -1/4, Product of zeroes (αβ) = 1/4. The general form of a quadratic polynomial is p(x) = k[x² - (α + β)x + αβ], where k ≠ 0. Substituting the given values: p(x) = k[x² - (-1/4)x + 1/4] = k[x² + (1/4)x + 1/4]. Choosing k = 4 to eliminate the fraction gives: p(x) = 4(x² + x/4 + 1/4) = 4x² + x + 1. Thus, a required quadratic polynomial is 4x² + x + 1."
+        }
+      ],
+      "markingTips": [
+        "Read carefully whether the problem gives the 'zeroes' or the 'sum and product of zeroes'. Treating sum and product as individual zeroes is a frequent major error.",
+        "Always include the non-zero constant k in the general formula before choosing a specific value to clear fractions."
+      ],
+      "elaborate": {
+        "explanation": "When forming a quadratic polynomial from given individual zeroes α and β, first compute their sum S = α + β and product P = αβ. Then, substitute S and P into p(x) = k(x² - Sx + P). When solving symmetric relations of zeroes, do not attempt to find α and β by solving the quadratic equation (especially when zeroes are irrational or complex). Instead, manipulate the given algebraic expression so that it depends only on (α + β) and (αβ), and directly substitute -b/a and c/a.",
+        "steps": [
+          "Step 1: Determine whether the values given are α and β, or (α + β) and αβ.",
+          "Step 2: If α and β are given individually, calculate the sum S = α + β and product P = αβ.",
+          "Step 3: Write down the polynomial identity p(x) = k(x² - Sx + P).",
+          "Step 4: Substitute S and P into the identity.",
+          "Step 5: Choose a non-zero real value for k (commonly the LCM of denominators) to express the polynomial with integer coefficients."
+        ],
+        "workedExamples": [
+          {
+            "question": "If α and β are the zeroes of the quadratic polynomial p(x) = 2x² - 5x + 7, find the values of: (i) α² + β², and (ii) 1/α + 1/β without finding the zeroes explicitly.",
+            "solution": "Given p(x) = 2x² - 5x + 7. Comparing with ax² + bx + c: a = 2, b = -5, c = 7. From the zeroes-coefficients relationship: α + β = -b/a = -(-5)/2 = 5/2, and αβ = c/a = 7/2. (i) To find α² + β²: Use the identity α² + β² = (α + β)² - 2αβ. Substitute values: α² + β² = (5/2)² - 2(7/2) = 25/4 - 7 = 25/4 - 28/4 = -3/4. (ii) To find 1/α + 1/β: 1/α + 1/β = (β + α) / (αβ) = (α + β) / (αβ). Substitute values: (5/2) / (7/2) = 5/7."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing the zeroes themselves with their sum and product (e.g., if sum = 2, product = -3, mistakenly setting α = 2, β = -3).",
+          "Writing a positive sign inside the formula: writing x² + (α + β)x + αβ instead of x² - (α + β)x + αβ."
+        ],
+        "quickRevision": [
+          "Polynomial formula: p(x) = k[x² - (α + β)x + αβ], where k ≠ 0.",
+          "α² + β² = (α + β)² - 2αβ.",
+          "1/α + 1/β = (α + β)/(αβ).",
+          "Distinguish whether given numbers are zeroes or the sum and product of zeroes."
+        ]
+      }
+    }
+  ]
+}

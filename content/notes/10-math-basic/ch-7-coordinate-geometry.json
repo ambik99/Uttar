@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "subjectId": "10-math-basic",
+  "chapter": "Ch 7: Coordinate Geometry",
+  "language": "english",
+  "summary": "Coordinate Geometry establishes an algebraic bridge to geometric concepts by locating points on a two-dimensional Cartesian plane using ordered pairs. In CBSE Class 10 Mathematics (Basic), this chapter focuses on finding the straight-line distance between two points using the Distance Formula and determining the coordinates of a dividing point on a line segment using the Section Formula and Mid-point Formula. Mastering these formulas enables students to verify geometric shapes, collinearity, and properties of polygons algebraically.",
+  "topics": [
+    {
+      "title": "Distance Formula",
+      "explanation": "The distance between any two points in the coordinate plane is the length of the line segment joining them. Derived using the Pythagorean theorem, the distance formula computes this straight-line length directly from the horizontal and vertical separations of the given coordinates.",
+      "definitions": [
+        {
+          "term": "Distance Formula",
+          "meaning": "An algebraic formula used to calculate the length of the straight-line segment connecting two given points P(x₁, y₁) and Q(x₂, y₂)."
+        },
+        {
+          "term": "Origin",
+          "meaning": "The reference point (0, 0) where the horizontal x-axis and the vertical y-axis intersect in a Cartesian plane."
+        }
+      ],
+      "formulas": [
+        "Distance PQ = √[(x₂ - x₁)² + (y₂ - y₁)²]",
+        "Distance from Origin O(0, 0) to P(x, y) = √(x² + y²)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the distance between the points A(2, 3) and B(4, 1).",
+          "solution": "Step 1: Identify the coordinates: (x₁, y₁) = (2, 3) and (x₂, y₂) = (4, 1). Step 2: Write the distance formula: AB = √[(x₂ - x₁)² + (y₂ - y₁)²]. Step 3: Substitute the coordinates: AB = √[(4 - 2)² + (1 - 3)²]. Step 4: Simplify inside the square root: AB = √[(2)² + (-2)²] = √[4 + 4] = √8. Step 5: Express in simplest radical form: AB = 2√2 units."
+        },
+        {
+          "question": "Find the distance of the point P(-6, 8) from the origin.",
+          "solution": "Step 1: Identify the coordinates of P: (x, y) = (-6, 8). Step 2: Use the formula for distance from the origin: OP = √(x² + y²). Step 3: Substitute values: OP = √[(-6)² + (8)²]. Step 4: Calculate squares: OP = √(36 + 64) = √100. Step 5: Evaluate the square root: OP = 10 units."
+        }
+      ],
+      "markingTips": [
+        "Always state the standard formula d = √[(x₂ - x₁)² + (y₂ - y₁)²] first to secure the initial method mark.",
+        "Always write 'units' after your final numerical value for distance, as omitting units can cost half a mark.",
+        "Remember that the square of any negative number is positive; writing (-3)² = -9 results in an immediate loss of accuracy marks."
+      ],
+      "elaborate": {
+        "explanation": "The distance formula measures Euclidean distance in a Cartesian plane. For any two points P(x₁, y₁) and Q(x₂, y₂), dropping perpendiculars to the coordinate axes forms a right-angled triangle where the horizontal leg has length |x₂ - x₁| and the vertical leg has length |y₂ - y₁|. By Pythagoras' Theorem, the hypotenuse PQ satisfies PQ² = (x₂ - x₁)² + (y₂ - y₁)². Since length cannot be negative, we take only the positive square root. Even if the order of subtraction is reversed to (x₁ - x₂)², the squared term produces the identical result.",
+        "steps": [
+          "Label the given points clearly as (x₁, y₁) and (x₂, y₂).",
+          "State the formula: d = √[(x₂ - x₁)² + (y₂ - y₁)²].",
+          "Substitute the coordinates into the formula, enclosing negative coordinates in parentheses to avoid sign mistakes.",
+          "Subtract the values within each set of parentheses first.",
+          "Square both differences (ensuring both results are positive).",
+          "Add the two squares together.",
+          "Simplify the square root to its lowest radical form and append the word 'units'."
+        ],
+        "workedExamples": [
+          {
+            "question": "Find the value of y for which the distance between the points P(2, -3) and Q(10, y) is 10 units.",
+            "solution": "Step 1: Write the distance equation: PQ = √[(10 - 2)² + (y - (-3))²] = 10. Step 2: Simplify inside the square root: √[(8)² + (y + 3)²] = 10. Step 3: Square both sides to eliminate the square root: 8² + (y + 3)² = 10², which gives 64 + (y + 3)² = 100. Step 4: Subtract 64 from both sides: (y + 3)² = 36. Step 5: Take square roots on both sides: y + 3 = ±6. Step 6: Solve the two cases: y + 3 = 6 gives y = 3; y + 3 = -6 gives y = -9. Therefore, the possible values of y are 3 or -9."
+          }
+        ],
+        "commonMistakes": [
+          "Writing √(a² + b²) = a + b, which is mathematically invalid.",
+          "Incorrectly handling signs when coordinates are negative, such as writing (y - (-3)) as (y - 3) instead of (y + 3).",
+          "Taking negative square roots for distance values; distance must always be strictly non-negative."
+        ],
+        "quickRevision": [
+          "Distance PQ = √[(x₂ - x₁)² + (y₂ - y₁)²].",
+          "Distance from origin = √(x² + y²).",
+          "Squaring both sides eliminates the radical when solving for an unknown coordinate.",
+          "Distance is always a non-negative scalar quantity."
+        ]
+      }
+    },
+    {
+      "title": "Geometric Applications of Distance Formula",
+      "explanation": "The distance formula serves as an effective tool to verify geometric properties of figures on the Cartesian plane. It enables students to test collinearity of three points, identify the specific types of triangles, classify quadrilaterals, and find coordinates of points equidistant from two or more given points.",
+      "definitions": [
+        {
+          "term": "Collinear Points",
+          "meaning": "Three or more points that lie on the exact same straight line."
+        },
+        {
+          "term": "Equidistant Point",
+          "meaning": "A point whose distance to one given point is equal to its distance to another given point."
+        }
+      ],
+      "formulas": [
+        "Condition for Collinearity of A, B, C: AB + BC = AC (where B lies between A and C)",
+        "Condition for Right-angled Triangle: AB² + BC² = AC²",
+        "Equidistant Condition: PA = PB, or equivalently PA² = PB²"
+      ],
+      "workedExamples": [
+        {
+          "question": "Check whether (5, -2), (6, 4) and (7, -2) are the vertices of an isosceles triangle.",
+          "solution": "Step 1: Let the vertices be A(5, -2), B(6, 4), and C(7, -2). Step 2: Compute AB² = (6 - 5)² + (4 - (-2))² = (1)² + (6)² = 1 + 36 = 37, so AB = √37 units. Step 3: Compute BC² = (7 - 6)² + (-2 - 4)² = (1)² + (-6)² = 1 + 36 = 37, so BC = √37 units. Step 4: Compute CA² = (7 - 5)² + (-2 - (-2))² = (2)² + (0)² = 4 + 0 = 4, so CA = √4 = 2 units. Step 5: Since AB = BC = √37 ≠ CA, triangle ABC has two equal sides. Hence, ABC is an isosceles triangle."
+        },
+        {
+          "question": "Find a point on the x-axis which is equidistant from A(2, -5) and B(-2, 9).",
+          "solution": "Step 1: Any point on the x-axis has coordinates P(x, 0). Step 2: Since P is equidistant from A and B, PA = PB, which means PA² = PB². Step 3: Write expressions using coordinates: PA² = (x - 2)² + (0 - (-5))² and PB² = (x - (-2))² + (0 - 9)². Step 4: Expand both sides: (x - 2)² + 25 = (x + 2)² + 81. Step 5: Expand the binomials: x² - 4x + 4 + 25 = x² + 4x + 4 + 81. Step 6: Cancel x² and 4 from both sides: -4x + 25 = 4x + 81. Step 7: Group terms: -4x - 4x = 81 - 25, which gives -8x = 56, so x = -7. Step 8: The required point on the x-axis is (-7, 0)."
+        }
+      ],
+      "markingTips": [
+        "When finding an equidistant point, always square both sides (PA² = PB²) right at the beginning to eliminate square roots and save calculation time.",
+        "To prove a quadrilateral is a square, you must prove all four sides are equal AND both diagonals are equal; proving sides equal only shows it is a rhombus.",
+        "To prove a quadrilateral is a rectangle, prove opposite sides are equal AND both diagonals are equal."
+      ],
+      "elaborate": {
+        "explanation": "Geometric proofs using coordinate geometry depend directly on comparing side lengths and diagonal lengths. To test collinearity of points A, B, and C, calculate the three segment lengths AB, BC, and CA; if the sum of the two smaller lengths equals the largest length, the points are collinear. For quadrilaterals: four equal sides with equal diagonals define a square; four equal sides with unequal diagonals define a rhombus; opposite sides equal with equal diagonals define a rectangle; opposite sides equal with unequal diagonals define a parallelogram.",
+        "steps": [
+          "For finding a point on the x-axis, let the point be (x, 0); for a point on the y-axis, let it be (0, y).",
+          "Set up the distance equality PA = PB.",
+          "Square both sides to write PA² = PB².",
+          "Expand the algebraic terms using (a - b)² = a² - 2ab + b² and (a + b)² = a² + 2ab + b².",
+          "Cancel quadratic terms (x² or y²) that appear on both sides.",
+          "Collect linear terms on one side and constant terms on the other.",
+          "Solve for the variable and write the full coordinates of the required point."
+        ],
+        "workedExamples": [
+          {
+            "question": "Show that the points A(1, 7), B(4, 2), C(-1, -1) and D(-4, 4) are the vertices of a square.",
+            "solution": "Step 1: Calculate the squares of all four sides: AB² = (4 - 1)² + (2 - 7)² = 3² + (-5)² = 9 + 25 = 34. BC² = (-1 - 4)² + (-1 - 2)² = (-5)² + (-3)² = 25 + 9 = 34. CD² = (-4 - (-1))² + (4 - (-1))² = (-3)² + (5)² = 9 + 25 = 34. DA² = (1 - (-4))² + (7 - 4)² = (5)² + (3)² = 25 + 9 = 34. Since AB = BC = CD = DA = √34, all four sides are equal. Step 2: Calculate the lengths of both diagonals: AC² = (-1 - 1)² + (-1 - 7)² = (-2)² + (-8)² = 4 + 64 = 68, so AC = √68. BD² = (-4 - 4)² + (4 - 2)² = (-8)² + (2)² = 64 + 4 = 68, so BD = √68. Since AC = BD, the diagonals are equal. Step 3: As all four sides are equal and both diagonals are equal, ABCD is a square."
+          }
+        ],
+        "commonMistakes": [
+          "Assuming a point on the x-axis is (0, x) instead of (x, 0).",
+          "Concluding a quadrilateral is a square or rectangle without calculating and verifying the diagonals.",
+          "Making algebraic errors when expanding terms like (x - (-2))², which must become (x + 2)²."
+        ],
+        "quickRevision": [
+          "Point on x-axis: (x, 0); Point on y-axis: (0, y).",
+          "Equidistant condition: PA² = PB².",
+          "Collinear check: Sum of two smaller distances equals the third distance.",
+          "Square: 4 sides equal and 2 diagonals equal.",
+          "Rhombus: 4 sides equal and 2 diagonals unequal.",
+          "Rectangle: Opposite sides equal and 2 diagonals equal."
+        ]
+      }
+    },
+    {
+      "title": "Section Formula and Mid-Point Formula",
+      "explanation": "The section formula determines the coordinates of a point that divides a line segment joining two given points in a specified ratio internally. The mid-point formula is a special and frequently used case of the section formula where the division ratio is exactly 1 : 1.",
+      "definitions": [
+        {
+          "term": "Section Formula",
+          "meaning": "A formula providing the coordinates of a point P that divides the segment AB joining A(x₁, y₁) and B(x₂, y₂) internally in the ratio m₁ : m₂."
+        },
+        {
+          "term": "Mid-Point",
+          "meaning": "The point on a line segment dividing it into two segments of equal length, corresponding to a 1 : 1 division ratio."
+        },
+        {
+          "term": "Centroid of a Triangle",
+          "meaning": "The point of intersection of the three medians of a triangle, which divides each median in the ratio 2 : 1."
+        }
+      ],
+      "formulas": [
+        "Section Formula: P(x, y) = ((m₁x₂ + m₂x₁) / (m₁ + m₂), (m₁y₂ + m₂y₁) / (m₁ + m₂))",
+        "Mid-Point Formula: M(x, y) = ((x₁ + x₂) / 2, (y₁ + y₂) / 2)",
+        "Centroid Formula: G(x, y) = ((x₁ + x₂ + x₃) / 3, (y₁ + y₂ + y₃) / 3)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the coordinates of the point which divides the line segment joining the points (-1, 7) and (4, -3) in the ratio 2 : 3 internally.",
+          "solution": "Step 1: Identify given values: (x₁, y₁) = (-1, 7), (x₂, y₂) = (4, -3), m₁ = 2, and m₂ = 3. Step 2: Apply the section formula: x = (m₁x₂ + m₂x₁) / (m₁ + m₂) and y = (m₁y₂ + m₂y₁) / (m₁ + m₂). Step 3: Compute x: x = (2(4) + 3(-1)) / (2 + 3) = (8 - 3) / 5 = 5 / 5 = 1. Step 4: Compute y: y = (2(-3) + 3(7)) / (2 + 3) = (-6 + 21) / 5 = 15 / 5 = 3. Step 5: The coordinates of the dividing point are (1, 3)."
+        },
+        {
+          "question": "If the mid-point of the line segment joining the points A(3, 4) and B(k, 6) is P(2, 5), find the value of k.",
+          "solution": "Step 1: Write the mid-point formula for the x-coordinate: x = (x₁ + x₂) / 2. Step 2: Substitute the known values: 2 = (3 + k) / 2. Step 3: Multiply both sides by 2: 4 = 3 + k. Step 4: Solve for k: k = 4 - 3 = 1."
+        }
+      ],
+      "markingTips": [
+        "When finding an unknown ratio, always assume the ratio to be k : 1 rather than m₁ : m₂ to reduce the problem to a single variable.",
+        "Ensure m₁ multiplies the second point's coordinates (x₂, y₂) and m₂ multiplies the first point's coordinates (x₁, y₁); crossing them incorrectly is a standard error.",
+        "In questions involving parallelograms, equate the mid-points of both diagonals rather than using distance formulas; this approach is much faster and less error-prone."
+      ],
+      "elaborate": {
+        "explanation": "The section formula finds internal division points on a line segment. When a problem asks for the ratio in which a coordinate axis divides a segment, identify the known coordinate on that axis: on the x-axis, y = 0; on the y-axis, x = 0. Equating that specific coordinate expression to zero yields the ratio k : 1. Another vital application is verifying or finding missing vertices of parallelograms, rectangles, rhombuses, and squares: since diagonals of a parallelogram bisect each other, the mid-point of diagonal AC must be identical to the mid-point of diagonal BD.",
+        "steps": [
+          "Draw a rough sketch of the segment AB and place the point P with ratio k : 1.",
+          "Write the coordinates of P in terms of k: P = ((k x₂ + x₁) / (k + 1), (k y₂ + y₁) / (k + 1)).",
+          "If division is by the x-axis, set the y-coordinate to 0; if by the y-axis, set the x-coordinate to 0.",
+          "Solve the resulting linear equation for k. The required ratio is k : 1.",
+          "Substitute the value of k back into the other coordinate expression to find the full point of intersection if requested."
+        ],
+        "workedExamples": [
+          {
+            "question": "Find the ratio in which the y-axis divides the line segment joining the points (5, -6) and (-1, -4). Also find the point of intersection.",
+            "solution": "Step 1: Let the y-axis divide the segment joining A(5, -6) and B(-1, -4) in the ratio k : 1 at point P. Step 2: Since P lies on the y-axis, its x-coordinate is 0. So, P has coordinates (0, y). Step 3: Using the section formula for x-coordinate: 0 = (k(-1) + 1(5)) / (k + 1). Step 4: Multiply by (k + 1): -k + 5 = 0, which gives k = 5. Therefore, the ratio is 5 : 1. Step 5: Find the y-coordinate using k = 5: y = (5(-4) + 1(-6)) / (5 + 1) = (-20 - 6) / 6 = -26 / 6 = -13 / 3. Step 6: The point of intersection is (0, -13 / 3)."
+          },
+          {
+            "question": "If (1, 2), (4, y), (x, 6) and (3, 5) are the vertices of a parallelogram taken in order, find x and y.",
+            "solution": "Step 1: Let the vertices be A(1, 2), B(4, y), C(x, 6), and D(3, 5). Step 2: In a parallelogram, diagonals AC and BD bisect each other, so their mid-points coincide. Step 3: Mid-point of AC = ((1 + x) / 2, (2 + 6) / 2) = ((1 + x) / 2, 4). Step 4: Mid-point of BD = ((4 + 3) / 2, (y + 5) / 2) = (7 / 2, (y + 5) / 2). Step 5: Equate corresponding coordinates: (1 + x) / 2 = 7 / 2 gives 1 + x = 7, so x = 6. Step 6: Equate y-coordinates: 4 = (y + 5) / 2 gives 8 = y + 5, so y = 3. Therefore, x = 6 and y = 3."
+          }
+        ],
+        "commonMistakes": [
+          "Multiplying m₁ by x₁ instead of x₂ (the cross-multiplication pattern must be respected).",
+          "Assuming division by the y-axis implies y = 0 instead of x = 0.",
+          "Using tedious distance equations instead of the mid-point property to find missing vertices of a parallelogram."
+        ],
+        "quickRevision": [
+          "Section formula: ((m₁x₂ + m₂x₁)/(m₁ + m₂), (m₁y₂ + m₂y₁)/(m₁ + m₂)).",
+          "Mid-point formula: ((x₁ + x₂)/2, (y₁ + y₂)/2).",
+          "Centroid of triangle: ((x₁ + x₂ + x₃)/3, (y₁ + y₂ + y₃)/3).",
+          "To find a ratio, let it be k : 1.",
+          "x-axis division point: (x, 0); y-axis division point: (0, y).",
+          "Parallelogram property: Mid-point of diagonal AC = Mid-point of diagonal BD."
+        ]
+      }
+    }
+  ]
+}
