@@ -110,8 +110,8 @@ test.describe("Coming Soon", () => {
   });
 
   test("a Subject with no notes yet lists every Chapter as coming soon and offers nothing to save", async ({ page }) => {
-    await openSubject(page, "Social Science");
-    await expect(chapterList(page).getByRole("listitem").filter({ hasText: /Coming soon$/ })).toHaveCount(21);
+    await openSubject(page, "Information Technology");
+    await expect(chapterList(page).getByRole("listitem").filter({ hasText: /Coming soon$/ })).toHaveCount(9);
     await expect(notesPanel(page).getByRole("button", { name: "Save this subject for offline" })).toHaveCount(0);
   });
 

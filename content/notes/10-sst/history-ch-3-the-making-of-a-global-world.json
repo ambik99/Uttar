@@ -1,0 +1,274 @@
+{
+  "version": 1,
+  "subjectId": "10-sst",
+  "chapter": "History Ch 3: The Making of a Global World",
+  "language": "english",
+  "summary": "This chapter traces the historical process of globalization from pre-modern trade networks, cultural exchanges, and disease migrations to the 19th-century transformation of global trade, capital, and colonial labour. It further examines the economic trauma caused by the First World War and the Great Depression, concluding with the establishment of the Bretton Woods institutions, post-war decolonization, and the emergence of contemporary multinational globalization.",
+  "topics": [
+    {
+      "title": "The Pre-modern World: Trade, Food Travels, and Conquest",
+      "explanation": "Human societies have been increasingly interconnected since ancient times through travellers, traders, priests, and pilgrims carrying goods, money, ideas, values, skills, and diseases. The Silk Routes functioned as vibrant commercial and cultural arteries linking Asia with Europe and North Africa. Along with goods, food crops such as potatoes, maize, tomatoes, and chillies travelled across oceans, dramatically transforming human diets. In the sixteenth century, European powers utilized biological agents like smallpox, to which native populations had no immunity, to decisively conquer the Americas.",
+      "definitions": [
+        {
+          "term": "Silk Routes",
+          "meaning": "Vibrant pre-modern trade networks across land and sea that connected vast regions of Asia with Europe and North Africa, carrying silk, pottery, spices, and precious metals alongside cultural and religious traditions."
+        },
+        {
+          "term": "Biological Warfare",
+          "meaning": "The intentional or incidental deployment of deadly pathogens such as smallpox against indigenous populations lacking natural immunity, causing mass depopulation that enabled territorial conquest without conventional military resistance."
+        },
+        {
+          "term": "El Dorado",
+          "meaning": "A fabled city of gold located in South America that spurred extensive European expeditions and colonial expeditions during the early modern period."
+        },
+        {
+          "term": "Irish Potato Famine",
+          "meaning": "A catastrophic famine occurring between 1845 and 1849 in Ireland when a devastating fungal blight destroyed the potato crop, on which Ireland's poorest peasants depended entirely, leading to hundreds of thousands of starvation deaths and mass emigration."
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Explain how the introduction of common food items changed the lives of people in the pre-modern world, citing the example of the potato.",
+          "solution": "Step 1: Point out that many common foods like potatoes, maize, tomatoes, chillies, and soya were unknown to people in Europe and Asia until Christopher Columbus discovered the Americas. Step 2: Highlight how the introduction of the humble potato significantly improved the basic nutrition and life expectancy of Europe's poorest populations. Step 3: Conclude with the Irish Potato Famine (1845-1849), which demonstrated extreme overdependence on a single crop, resulting in the death of nearly one million people when blight destroyed the harvest."
+        },
+        {
+          "question": "How did smallpox act as the most potent weapon of European colonizers in the Americas during the sixteenth century?",
+          "solution": "Step 1: Clarify that the conquest of the Americas was not solely accomplished by conventional military weaponry or gunpowder. Step 2: Explain that native Americans had remained isolated from the rest of the world for millennia and possessed no biological immunity against European infectious diseases. Step 3: Show that smallpox proved deadlier than firearms because it travelled ahead of troops, devastating entire indigenous communities and dismantling their political structures, making colonization relatively effortless."
+        }
+      ],
+      "markingTips": [
+        "Always cite specific examples of food items (potato, maize, chillies) and specify that they originated from the Americas.",
+        "Emphasize the biological concept of 'lack of immunity' when answering questions about the Spanish conquest of the Americas to secure full marks."
+      ],
+      "elaborate": {
+        "explanation": "Global interconnectedness in the pre-modern era operated along multiple dimensions: maritime trade networks in the Indian Ocean, overland caravan routes, ideological diffusion of Buddhism, Christianity, and Islam, and epidemiological exchanges. Long-distance trade of cowrie shells (currency) from the Maldives to China and West Africa demonstrates profound economic integration centuries before the Industrial Revolution. However, the sixteenth-century European discovery of maritime routes to the Americas completely transformed global dynamics. The Americas provided abundant land, precious metals like silver from mines in Peru and Mexico, and newly discovered crops that funded European expansion and reoriented the global centre of trade away from the Indian Ocean toward the Atlantic basin.",
+        "steps": [
+          "Identify the pre-modern mode of connectivity (trade, religion, migration, or disease).",
+          "Highlight the geographic points of origin and destination (e.g., Asia to Europe, Americas to Europe and Asia).",
+          "Evaluate the socio-economic impact on the recipient societies.",
+          "Cite concrete historical evidence, such as cowrie shells, silver mines of Potosi, or the Irish famine."
+        ],
+        "workedExamples": [
+          {
+            "question": "'The pre-modern world shrank greatly in the sixteenth century.' Justify this statement with three historical arguments.",
+            "solution": "Argument 1: European sailors discovered new sea routes to Asia and circumnavigated the globe, linking previously isolated continents directly through maritime trade. Argument 2: The discovery and exploitation of the vast agricultural lands and rich mineral deposits (especially silver) of the Americas stimulated European wealth and reorganized international commerce. Argument 3: The rapid transmission of European diseases like smallpox decimated indigenous populations of the Americas, erasing sovereign boundaries and integrating the American landmass into European colonial empires."
+          }
+        ],
+        "commonMistakes": [
+          "Assuming that globalization began exclusively with nineteenth-century European industrialization, ignoring ancient and medieval exchange routes.",
+          "Failing to mention that food crops like potatoes and tomatoes were completely foreign to Asia and Europe before Columbus reached the Americas."
+        ],
+        "quickRevision": [
+          "Silk routes connected Asia, Europe, and North Africa overland and across oceans.",
+          "Pre-modern exchanges involved goods, ideas, religions, food crops, and deadly germs.",
+          "Potatoes saved poor Europeans from starvation, but the 1845-1849 blight caused the Irish Famine.",
+          "Precious metals from American mines (Potosi) financed European commerce with Asia.",
+          "Smallpox acted as a deadly biological conqueror against non-immune Native Americans."
+        ]
+      }
+    },
+    {
+      "title": "The Nineteenth Century (1815–1914): World Economy, Technology, and Colonialism",
+      "explanation": "The nineteenth century witnessed unprecedented economic, political, and social transformations characterized by three primary flows: the flow of trade (chiefly agricultural and manufactured goods), the flow of labour (mass migration of workers), and the flow of capital (short- and long-term investments). The abolition of the British Corn Laws inaugurated an era of free agricultural trade, forcing Britain to rely on food imported from Eastern Europe, Russia, America, and Australia. Technological breakthroughs such as railways, steamships, and refrigerated vessels facilitated large-scale, long-distance trade in perishable commodities. However, this economic expansion had a darker side: coercive colonialism, the Rinderpest cattle plague in Africa, and indentured labour migration from India and China.",
+      "definitions": [
+        {
+          "term": "Corn Laws",
+          "meaning": "British trade laws enacted to protect domestic agriculture by imposing high import duties on foreign grain, whose abolition in the mid-19th century instituted free trade and cheaper food imports."
+        },
+        {
+          "term": "Three Flows",
+          "meaning": "The three international movements identified by economists in the nineteenth century: the flow of trade (goods like wheat and cloth), the flow of labour (migration of workers looking for employment), and the flow of capital (investments over long distances)."
+        },
+        {
+          "term": "Indentured Labour",
+          "meaning": "A bonded labour system wherein impoverished workers signed contractual agreements to work for a specific employer on overseas plantations or mines for a designated period (usually five years) under severe conditions."
+        },
+        {
+          "term": "Rinderpest",
+          "meaning": "A devastating, highly contagious cattle plague carried by infected imported cattle that killed roughly 90 percent of the cattle population in sub-Saharan Africa during the 1890s."
+        },
+        {
+          "term": "Hosay",
+          "meaning": "A vibrant carnival procession in Trinidad commemorating Muharram, transformed by Indian indentured labourers into a collective socio-cultural expression uniting workers of diverse faiths."
+        },
+        {
+          "term": "Chutney Music",
+          "meaning": "A distinct contemporary musical form created by the descendants of Indian indentured immigrants in Trinidad and Guyana, representing cultural hybridity."
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "Explain the three types of flows identified by economists within nineteenth-century international economic exchanges.",
+          "solution": "Step 1: Define the flow of trade: large-scale exchange of primary agricultural commodities (such as wheat, cotton) and manufactured goods (such as British textiles). Step 2: Define the flow of labour: mass migration of millions of people in search of livelihoods, such as Europeans moving to the Americas and Australia, and indentured labourers migrating from India and China. Step 3: Define the flow of capital: substantial financial investments flowing over vast distances from industrial centres to finance agricultural expansion, railways, and infrastructure."
+        },
+        {
+          "question": "How did the development of refrigerated ships revolutionize the transatlantic meat trade in the late nineteenth century?",
+          "solution": "Step 1: Point out that before the 1870s, live animals were shipped from America to Europe, which took up substantial ship space, and many died, fell ill, or lost weight during transit, making meat an expensive luxury. Step 2: Explain that the invention of refrigerated ships enabled animals to be slaughtered at the starting point (America, Australia, or New Zealand) and transported as frozen meat. Step 3: Conclude that this significantly reduced shipping costs, lowered meat prices in European markets, improved the working-class diet, and helped foster social peace."
+        }
+      ],
+      "markingTips": [
+        "List all three flows (trade, labour, capital) with exact corresponding examples to ensure maximum marks.",
+        "When explaining indentured labour, refer to it as the 'new system of slavery' as termed by nineteenth-century critics, noting destinations like Trinidad, Guyana, Suriname, and Fiji."
+      ],
+      "elaborate": {
+        "explanation": "The nineteenth-century global economy was structured to serve the needs of industrial Western nations. The abolition of the British Corn Laws demonstrated that food could be imported into Britain much more cheaply than it could be produced domestically. Consequently, millions of hectares of land were cleared in North America, Russia, and Australia to feed the British urban workforce. This required massive capital investment in railways, harbours, and settlements, triggering enormous global labour movements—nearly 50 million people emigrated from Europe to America and Australia. Concurrently, imperial powers established colonial dominion in Africa and Asia. In Africa, the catastrophic cattle plague known as Rinderpest wiped out 90 percent of the livestock, destroying native livelihoods and forcing Africans into the wage labour market on European-owned mines and plantations. In India, cottage textile industries were dismantled by tariff-free British machine-made cloth, turning the subcontinent into an exporter of raw materials (cotton, indigo, opium) and an importer of finished industrial goods.",
+        "steps": [
+          "State the economic policy or technological breakthrough (e.g., Corn Laws abolition, refrigerated transport).",
+          "Trace its cause-and-effect relationship with global land use and demographic migration.",
+          "Highlight the imperialist exploitation underpinning this system (e.g., Rinderpest, indentured servitude).",
+          "Summarize how the global division of labour was divided into industrial cores and primary-commodity peripheries."
+        ],
+        "workedExamples": [
+          {
+            "question": "Why was the nineteenth-century indentured labour migration described as a 'new system of slavery'? Give four reasons.",
+            "solution": "Reason 1: Deceptive recruitment practices: Agents provided false information about destinations, travel modes, living conditions, and the nature of the work. Reason 2: Coercive tactics: Vulnerable peasants facing severe rural distress, debt, and famine were sometimes forcibly abducted or trapped by agents. Reason 3: Harsh working conditions: Upon arrival at plantations in the Caribbean, Fiji, or Mauritius, labourers discovered living conditions were appalling and punishments for unfinished tasks were brutal. Reason 4: Deprivation of legal rights: Workers possessed no civil or legal rights, faced harsh penal sanctions for attempting to escape, and deductions from their nominal wages kept them perpetually indebted."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing the abolition of Corn Laws with the introduction of Corn Laws; remember that the repeal of Corn Laws led to free trade and food imports into Britain.",
+          "Assuming Rinderpest was an engineered biological weapon; it was an accidental infection brought by imported cattle from British Asia to feed Italian soldiers in Eritrea."
+        ],
+        "quickRevision": [
+          "Three global flows: trade, labour, and capital.",
+          "Repeal of Corn Laws opened Britain to cheap grain imports, reorganizing world agriculture.",
+          "Refrigerated ships reduced freight charges, transforming meat from a luxury into a daily food for European workers.",
+          "Rinderpest (1890s) wiped out 90% of African cattle, driving locals into wage labour for colonial masters.",
+          "Indentured labour was a bonded contract system used to supply workers to plantations, mines, and railways.",
+          "Indian indentured migrants established vibrant hybrid cultural forms such as Hosay and Chutney music."
+        ]
+      }
+    },
+    {
+      "title": "The Inter-war Economy: Wartime Transformations and the Great Depression",
+      "explanation": "The First World War (1914–1918) was the first modern industrial war, mobilizing millions of soldiers using machine guns, tanks, aircraft, and chemical weapons on an unprecedented scale. The conflict devastated European economies, transforming Britain from the world's leading creditor into a heavily indebted nation, while the United States transitioned into an international creditor. In the 1920s, the US economy boomed through mass production, pioneered by Henry Ford's assembly line system. However, structural imbalances triggered the catastrophic Great Depression (1929–mid 1930s), marked by plunging prices, bank collapses, massive unemployment, and the contraction of world trade, severely affecting colonial economies like India.",
+      "definitions": [
+        {
+          "term": "Mass Production",
+          "meaning": "A system of manufacturing large quantities of standardized products at lower costs and high speed using specialized machinery and assembly line techniques, pioneered by Henry Ford."
+        },
+        {
+          "term": "Assembly Line",
+          "meaning": "An industrial manufacturing method where a product moves mechanically along a conveyor belt while workers repeatedly perform a specific, specialized task at a set pace."
+        },
+        {
+          "term": "Great Depression",
+          "meaning": "A severe worldwide economic crisis lasting from 1929 to the mid-1930s, precipitated by agricultural overproduction, the Wall Street stock market crash, and the withdrawal of US foreign loans."
+        },
+        {
+          "term": "Speculation",
+          "meaning": "High-risk financial investment in stocks, commodities, or land with the expectation of making rapid profits from price fluctuations."
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "What were the primary causes of the Great Depression that began in 1929?",
+          "solution": "Step 1: Agricultural overproduction: Post-war agricultural recovery caused grain surpluses, causing prices to collapse; farmers responded by expanding production to maintain income, which flooded the market and lowered prices even more. Step 2: Withdrawal of US loans: Many European countries relied heavily on US credit; when US lenders panicked and withdrew capital, domestic economies collapsed. Step 3: Stock market crash and banking collapse: The October 1929 Wall Street crash triggered bank runs in the US; thousands of banks closed, businesses collapsed, and unemployment skyrocketed, spreading the depression worldwide."
+        },
+        {
+          "question": "Explain how Henry Ford used the assembly line method to revolutionize car manufacturing.",
+          "solution": "Step 1: Mention that Henry Ford adapted the conveyor belt system used in Chicago slaughterhouses to his car manufacturing plant in Detroit. Step 2: Explain that the assembly line forced workers to repeat a single specific task mechanically and continuously, drastically increasing output per worker. Step 3: Note that this made the Model T car the world's first mass-produced car, reduced production costs significantly, and enabled Ford to double worker wages while still increasing overall company profitability."
+        }
+      ],
+      "markingTips": [
+        "In questions regarding the Great Depression, clearly separate agricultural overproduction from the financial collapse of US loans.",
+        "Always explain the specific impact of the Great Depression on India: agricultural export prices halved, peasant indebtedness grew, and gold was exported from rural India to maintain British currency stability."
+      ],
+      "elaborate": {
+        "explanation": "The inter-war period was characterized by sharp economic instability. During World War I, production diverted entirely toward military equipment, drawing women into factory labour and altering social structures. European industries weakened, allowing Japanese and American industries to dominate global markets. In the United States, mass consumption was fueled by hire-purchase (installment credit) and mass production of automobiles, refrigerators, and washing machines. When the agricultural crisis compounded with the collapse of the US financial banking sector in 1929, the crisis quickly went global. The US raised import duties (Smoot-Hawley Tariff) to protect domestic industry, which crippled international trade. In colonial India, international trade halved between 1928 and 1934. Wheat prices dropped by 50 percent, and Bengal jute growers were ruined as raw jute prices plunged by over 60 percent. Despite this catastrophic price collapse, the colonial government refused to lower land revenue demands, forcing peasants to sell their ancestral land, cattle, and jewellery.",
+        "steps": [
+          "Detail the wartime economic distortions and the shift of global financial dominance to the US.",
+          "Explain the mechanisms of 1920s American prosperity (mass production, credit, consumerism).",
+          "Identify the triggers of the 1929 crash: farm overproduction, loan recalls, and bank failures.",
+          "Elaborate on the international transmission of the crisis, highlighting trade tariffs and colonial agrarian distress."
+        ],
+        "workedExamples": [
+          {
+            "question": "Analyze the impact of the Great Depression on Indian agriculture and peasantry.",
+            "solution": "Impact 1: Price collapse: Between 1928 and 1934, Indian agricultural export prices fell by nearly 50 percent; raw jute prices crashed by over 60 percent as international packaging demand collapsed. Impact 2: Unyielding colonial revenue: Despite the catastrophic drop in crop earnings, the British colonial administration refused to provide tax relief, keeping revenue demands intact. Impact 3: Debt and asset liquidation: Indian peasants mortgaged their lands, exhausted savings, and sold precious family assets, including gold ornaments, leading to widespread debt. Impact 4: Net exporter of precious metals: India became a massive exporter of precious metals, particularly gold ('distress gold'), which helped stabilize the British pound sterling but left Indian rural households deeply impoverished."
+          }
+        ],
+        "commonMistakes": [
+          "Claiming that urban salaried workers suffered the most in India; it was the rural agricultural peasantry and raw material exporters who were hit hardest.",
+          "Failing to recognize that mass production necessitated mass consumption, which collapsed once consumer credit and employment dried up."
+        ],
+        "quickRevision": [
+          "World War I shifted financial dominance from Britain to the United States.",
+          "Henry Ford introduced the assembly line, boosting industrial productivity and cutting costs.",
+          "Causes of Great Depression: agricultural overproduction, collapse of US credit, and bank failures.",
+          "The Depression led to mass unemployment, bank foreclosures, and a contraction of world trade.",
+          "In India, farm prices crashed by 50%, forcing peasants to sell 'distress gold' to pay British revenue."
+        ]
+      }
+    },
+    {
+      "title": "Rebuilding a World Economy: The Post-war Era, Bretton Woods, and Globalisation",
+      "explanation": "The end of the Second World War prompted world leaders to construct an international economic framework capable of preserving industrial employment and economic stability. In July 1944, the United Nations Monetary and Financial Conference held at Bretton Woods, New Hampshire, established the International Monetary Fund (IMF) and the International Bank for Reconstruction and Development (World Bank), collectively known as the Bretton Woods twins. This framework established fixed exchange rates anchored to the US dollar. During the 1950s and 1960s, Western industrial nations experienced rapid growth, while newly independent colonies organized themselves into the Group of 77 (G-77) to demand a New International Economic Order (NIEO). By the 1970s, the fixed exchange rate system collapsed, paving the way for multinational corporations to shift manufacturing to low-wage Asian countries like China.",
+      "definitions": [
+        {
+          "term": "Bretton Woods Twins",
+          "meaning": "The International Monetary Fund (IMF) and the International Bank for Reconstruction and Development (World Bank), established in 1944 to oversee international financial stability and finance post-war reconstruction."
+        },
+        {
+          "term": "Fixed Exchange Rates",
+          "meaning": "A currency system where national currencies are pegged to a single reserve currency (the US dollar), which in turn was convertible into gold at a fixed price of 35 dollars per ounce."
+        },
+        {
+          "term": "Floating Exchange Rates",
+          "meaning": "A monetary system introduced in the 1970s where currency values fluctuate freely according to foreign exchange market forces of supply and demand without official government pegging."
+        },
+        {
+          "term": "Group of 77 (G-77)",
+          "meaning": "A coalition of developing nations established to advocate for their collective economic interests, fair trade, and control over their natural resources against the dominance of Western-controlled financial institutions."
+        },
+        {
+          "term": "NIEO (New International Economic Order)",
+          "meaning": "A framework demanded by developing countries in the 1970s aimed at securing genuine control over their natural resources, fairer prices for raw materials, and equitable access to developed markets."
+        },
+        {
+          "term": "Multinational Corporations (MNCs)",
+          "meaning": "Large commercial enterprises that operate production facilities, distribute assets, and provide services across multiple sovereign nations to minimize costs and maximize profits."
+        }
+      ],
+      "workedExamples": [
+        {
+          "question": "What were the primary objectives behind the establishment of the Bretton Woods institutions?",
+          "solution": "Step 1: Point out that the main objective was to secure economic stability and full employment across industrial nations after the trauma of the inter-war years. Step 2: Identify the specific role of the International Monetary Fund (IMF): to manage external financial surpluses and deficits of member states and maintain currency stability. Step 3: Identify the specific role of the World Bank (IBRD): to finance post-war infrastructure reconstruction and long-term economic development."
+        },
+        {
+          "question": "Why did developing countries organize the Group of 77 (G-77) in the post-war era?",
+          "solution": "Step 1: Explain that most developing countries had recently escaped colonial rule and did not benefit from the rapid post-war growth enjoyed by Western industrial nations. Step 2: Note that the Bretton Woods twins (IMF and World Bank) were dominated by Western powers with US veto rights, ignoring developing world priorities. Step 3: State that developing nations formed the G-77 to demand a New International Economic Order (NIEO) that would give them real sovereignty over their natural resources, fairer trade terms, and market access."
+        }
+      ],
+      "markingTips": [
+        "Mention the exact date and location of the conference: July 1944 at Bretton Woods, New Hampshire, USA.",
+        "Ensure you distinguish between the original mandate of the IMF (balance of payments) and the World Bank (development and reconstruction loans)."
+      ],
+      "elaborate": {
+        "explanation": "The post-war monetary settlement rested on two key realizations: an industrial economy cannot sustain stability without mass consumption, which requires steady employment, and full employment requires governmental control over the flows of goods, capital, and labour. The Bretton Woods system linked national currencies to the US dollar, which was pegged to gold at 35 dollars per ounce. However, the system primarily served Western industrial powers. Most former colonies, having won political independence, remained economically vulnerable to neo-colonial exploitation. In response, they formed the G-77 to advocate for the NIEO. By the late 1960s, rising US spending abroad weakened the dollar's value relative to gold, precipitating the collapse of fixed exchange rates in the 1970s. As international private banks replaced international agencies for development loans, developing countries faced cyclical debt crises. Concurrently, multinational corporations began relocating production to low-wage Asian countries like China, where the 1978 economic reforms had reopened the market. This shift stimulated modern industrial globalization, rebalancing global manufacturing toward Asia.",
+        "steps": [
+          "State the historical backdrop of post-WWII reconstruction and the Bretton Woods conference.",
+          "Explain the functions of the IMF, World Bank, and the fixed exchange rate mechanism.",
+          "Describe the reaction of developing countries via the formation of the G-77 and NIEO demands.",
+          "Trace the breakdown of the fixed exchange rate system and the resulting relocation of manufacturing to low-wage countries like China."
+        ],
+        "workedExamples": [
+          {
+            "question": "Describe the economic factors that led to the relocation of multinational corporations to Asian economies from the late 1970s onwards.",
+            "solution": "Factor 1: Industrial unemployment and high production costs: From the 1970s, the Western industrialized world faced persistent inflation, rising wages, and rising unemployment, cutting corporate profit margins. Factor 2: Abundance of cheap labour: Asian economies, particularly China, India, and Southeast Asian countries, offered abundant, low-cost labour, drastically reducing assembly and manufacturing expenses. Factor 3: Market-oriented economic reforms: The Chinese economic reforms of 1978 and the open-door policy integrated low-cost manufacturing hubs with global markets. Factor 4: Transportation and communication advances: Drastic reductions in maritime container shipping costs and modern telecommunications allowed multinational corporations to coordinate globally dispersed production lines efficiently."
+          }
+        ],
+        "commonMistakes": [
+          "Assuming that the Bretton Woods twins gave equal decision-making voting power to all member nations; in reality, the US held an effective veto over major institutional choices.",
+          "Confusing the concept of Fixed Exchange Rates (pegged to the dollar/gold) with Floating Exchange Rates (determined by free market forces)."
+        ],
+        "quickRevision": [
+          "Bretton Woods Conference (1944) created the IMF and the World Bank (the Bretton Woods twins).",
+          "The system was based on fixed exchange rates pegged to the US dollar, which was linked to gold.",
+          "Developing nations formed the G-77 to demand a New International Economic Order (NIEO).",
+          "In the 1970s, the fixed exchange rate collapsed and was replaced by floating exchange rates.",
+          "MNCs relocated manufacturing to low-wage Asian countries, transforming China and India into major global production centres."
+        ]
+      }
+    }
+  ]
+}
