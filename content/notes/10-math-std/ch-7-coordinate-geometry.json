@@ -1,0 +1,230 @@
+{
+  "version": 1,
+  "subjectId": "10-math-std",
+  "chapter": "Ch 7: Coordinate Geometry",
+  "language": "english",
+  "summary": "Coordinate Geometry establishes an algebraic bridge to geometric figures by representing points as ordered pairs of real numbers on a Cartesian plane. This chapter focuses on finding the straight-line distance between two points using the Distance Formula and determining the coordinates of a point dividing a line segment in a given ratio using the Section Formula and Mid-point Formula. Mastering these concepts allows students to systematically analyse collinearity, properties of triangles, and classifications of quadrilaterals on the coordinate grid.",
+  "topics": [
+    {
+      "title": "Distance Formula",
+      "explanation": "The distance between any two points in a Cartesian plane is the length of the line segment connecting them. Derived directly from the Pythagorean theorem, the Distance Formula calculates this distance using the horizontal and vertical separations between the coordinates of the two points.",
+      "definitions": [
+        {
+          "term": "Cartesian Plane",
+          "meaning": "A two-dimensional plane formed by the perpendicular intersection of a horizontal line (x-axis) and a vertical line (y-axis) at a point called the origin (0, 0)."
+        },
+        {
+          "term": "Coordinates",
+          "meaning": "An ordered pair of numbers (x, y) denoting the location of a point, where x is the abscissa (distance from the y-axis) and y is the ordinate (distance from the x-axis)."
+        },
+        {
+          "term": "Distance Formula",
+          "meaning": "An algebraic formula stating that the distance d between two points P(x₁, y₁) and Q(x₂, y₂) is given by d = √[(x₂ - x₁)² + (y₂ - y₁)²]."
+        }
+      ],
+      "formulas": [
+        "d = √[(x₂ - x₁)² + (y₂ - y₁)²]",
+        "OP = √(x² + y²) (Distance of point P(x, y) from the origin O(0, 0))"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the distance between the points P(-5, 7) and Q(-1, 3).",
+          "solution": "Let the given points be P(x₁, y₁) = (-5, 7) and Q(x₂, y₂) = (-1, 3). Applying the distance formula: PQ = √[(x₂ - x₁)² + (y₂ - y₁)²]. Substituting the coordinates: PQ = √[(-1 - (-5))² + (3 - 7)²] = √[(-1 + 5)² + (-4)²] = √[(4)² + (-4)²] = √(16 + 16) = √32 = √(16 × 2) = 4√2 units. Therefore, the distance between P and Q is 4√2 units."
+        }
+      ],
+      "markingTips": [
+        "Always state the general formula d = √[(x₂ - x₁)² + (y₂ - y₁)²] before substituting values to secure method marks.",
+        "Always append the unit label 'units' to the final numerical answer since distance represents a geometric length.",
+        "Simplify radical answers to their simplest surd form (for example, write 4√2 instead of √32)."
+      ],
+      "elaborate": {
+        "explanation": "To derive the distance formula, construct a right-angled triangle PTQ where P(x₁, y₁) and Q(x₂, y₂) are the endpoints of the hypotenuse. The horizontal leg length is |x₂ - x₁| and the vertical leg length is |y₂ - y₁|. By the Pythagoras Theorem, PQ² = PT² + QT² = (x₂ - x₁)² + (y₂ - y₁)². Taking the principal square root yields PQ = √[(x₂ - x₁)² + (y₂ - y₁)²]. Because the terms are squared, (x₂ - x₁)² = (x₁ - x₂)², meaning the order of points chosen as (x₁, y₁) and (x₂, y₂) does not affect the final value.",
+        "steps": [
+          "Step 1: Identify and assign the coordinates of the two given points as (x₁, y₁) and (x₂, y₂).",
+          "Step 2: Write down the standard distance formula: d = √[(x₂ - x₁)² + (y₂ - y₁)²].",
+          "Step 3: Substitute the coordinates into the formula, enclosing negative coordinates in brackets to avoid sign errors.",
+          "Step 4: Compute the difference inside each set of parentheses.",
+          "Step 5: Square each difference, ensuring each squared value is positive, and compute their sum.",
+          "Step 6: Take the principal square root of the sum, simplify into simplest radical form, and append 'units'."
+        ],
+        "workedExamples": [
+          {
+            "question": "Find a point on the x-axis which is equidistant from A(2, -5) and B(-2, 9).",
+            "solution": "Any point on the x-axis has its y-coordinate equal to 0. Let the required point be P(x, 0). Since P is equidistant from A and B, PA = PB, which implies PA² = PB². Using the distance formula: PA² = (x - 2)² + (0 - (-5))² = (x - 2)² + 5² = x² - 4x + 4 + 25 = x² - 4x + 29. Similarly: PB² = (x - (-2))² + (0 - 9)² = (x + 2)² + (-9)² = x² + 4x + 4 + 81 = x² + 4x + 85. Equating PA² and PB²: x² - 4x + 29 = x² + 4x + 85. Subtracting x² from both sides: -4x + 29 = 4x + 85. Transposing terms: -4x - 4x = 85 - 29 ⇒ -8x = 56 ⇒ x = 56 / (-8) = -7. Thus, the required point on the x-axis is (-7, 0)."
+          }
+        ],
+        "commonMistakes": [
+          "Writing (-4)² = -16 instead of +16, which leads to subtraction rather than addition under the square root.",
+          "Mixing coordinates by subtracting an x-coordinate from a y-coordinate, such as writing (y₂ - x₁)².",
+          "Assuming a point on the x-axis is (0, x) instead of the correct form (x, 0)."
+        ],
+        "quickRevision": [
+          "Distance between P(x₁, y₁) and Q(x₂, y₂) is d = √[(x₂ - x₁)² + (y₂ - y₁)²].",
+          "Distance of P(x, y) from origin O(0, 0) is OP = √(x² + y²).",
+          "Any point on the x-axis is of the form (x, 0); any point on the y-axis is of the form (0, y).",
+          "To solve equidistant problems, use PA² = PB² to eliminate radicals early."
+        ]
+      }
+    },
+    {
+      "title": "Applications of Distance Formula: Collinearity and Geometrical Figures",
+      "explanation": "The distance formula is applied to test the collinearity of three points and to determine the geometric classification of triangles and quadrilaterals. By calculating the lengths of boundary sides and diagonals, geometric figures can be classified without plotting them on graph paper.",
+      "definitions": [
+        {
+          "term": "Collinear Points",
+          "meaning": "Three or more points that lie on the same straight line. Points A, B, and C are collinear if the sum of the lengths of any two segments equals the length of the third segment."
+        },
+        {
+          "term": "Isosceles Triangle",
+          "meaning": "A triangle in which at least two sides have equal lengths."
+        },
+        {
+          "term": "Equilateral Triangle",
+          "meaning": "A triangle in which all three sides have equal lengths."
+        },
+        {
+          "term": "Right-Angled Triangle",
+          "meaning": "A triangle where the square of the longest side equals the sum of the squares of the other two sides (Pythagoras Theorem: AC² = AB² + BC²)."
+        },
+        {
+          "term": "Parallelogram",
+          "meaning": "A quadrilateral in which opposite sides are equal in length."
+        },
+        {
+          "term": "Rectangle",
+          "meaning": "A parallelogram whose diagonals are equal in length."
+        },
+        {
+          "term": "Rhombus",
+          "meaning": "A quadrilateral in which all four sides are equal in length and diagonals are unequal."
+        },
+        {
+          "term": "Square",
+          "meaning": "A quadrilateral in which all four sides are equal in length and both diagonals are equal in length."
+        }
+      ],
+      "formulas": [
+        "Collinearity: AB + BC = AC (when point B lies on line segment AC)",
+        "Right triangle condition: AC² = AB² + BC²",
+        "Parallelogram conditions: AB = CD, BC = DA, and diagonals AC ≠ BD",
+        "Rectangle conditions: AB = CD, BC = DA, and diagonals AC = BD",
+        "Rhombus conditions: AB = BC = CD = DA, and diagonals AC ≠ BD",
+        "Square conditions: AB = BC = CD = DA, and diagonals AC = BD"
+      ],
+      "workedExamples": [
+        {
+          "question": "Check whether the points (5, -2), (6, 4) and (7, -2) are the vertices of an isosceles triangle.",
+          "solution": "Let the vertices be A(5, -2), B(6, 4), and C(7, -2). Compute side lengths using the distance formula: AB = √[(6 - 5)² + (4 - (-2))²] = √[1² + 6²] = √(1 + 36) = √37 units. BC = √[(7 - 6)² + (-2 - 4)²] = √[1² + (-6)²] = √(1 + 36) = √37 units. CA = √[(7 - 5)² + (-2 - (-2))²] = √[2² + 0²] = √4 = 2 units. Since AB = BC = √37 units and AB ≠ CA, two sides are of equal length. Therefore, ∆ABC is an isosceles triangle."
+        }
+      ],
+      "markingTips": [
+        "To prove a quadrilateral is a square, you must calculate all four sides and both diagonals (all 6 distances); proving four equal sides only proves a rhombus.",
+        "To prove collinearity, calculate all three distances AB, BC, and AC, and explicitly state which two shorter distances sum up to the longest distance."
+      ],
+      "elaborate": {
+        "explanation": "Coordinate geometry provides rigorous analytic proofs for planar geometric figures. For triangles, three distance calculations determine whether the figure is scalene, isosceles, or equilateral, while testing the Pythagorean equality identifies right-angled triangles. For quadrilaterals, calculating the four side lengths alone is insufficient to distinguish between a parallelogram and a rectangle, or between a rhombus and a square. The lengths of the two diagonals must be evaluated: equal diagonals confirm a rectangle or square, whereas unequal diagonals identify an oblique parallelogram or rhombus.",
+        "steps": [
+          "Step 1: Label the given vertices in cyclic order: A, B, C, and D.",
+          "Step 2: Apply the distance formula to compute the lengths of all boundary sides: AB, BC, CD, and DA.",
+          "Step 3: Apply the distance formula to compute the lengths of the two diagonals: AC and BD.",
+          "Step 4: Compare side lengths to check if opposite sides are equal or all four sides are equal.",
+          "Step 5: Compare diagonal lengths to classify the specific type of parallelogram or rhombus.",
+          "Step 6: Write a formal conclusion citing the verified geometric properties."
+        ],
+        "workedExamples": [
+          {
+            "question": "Show that the points A(1, 7), B(4, 2), C(-1, -1) and D(-4, 4) are the vertices of a square.",
+            "solution": "Calculate the lengths of the four boundary sides: AB = √[(4 - 1)² + (2 - 7)²] = √[3² + (-5)²] = √(9 + 25) = √34 units. BC = √[(-1 - 4)² + (-1 - 2)²] = √[(-5)² + (-3)²] = √(25 + 9) = √34 units. CD = √[(-4 - (-1))² + (4 - (-1))²] = √[(-3)² + 5²] = √(9 + 25) = √34 units. DA = √[(1 - (-4))² + (7 - 4)²] = √[5² + 3²] = √(25 + 9) = √34 units. Since AB = BC = CD = DA = √34 units, all four sides are equal. Now calculate the lengths of the diagonals: AC = √[(-1 - 1)² + (-1 - 7)²] = √[(-2)² + (-8)²] = √(4 + 64) = √68 units. BD = √[(-4 - 4)² + (4 - 2)²] = √[(-8)² + 2²] = √(64 + 4) = √68 units. Since all four sides are equal and the diagonals are equal (AC = BD = √68 units), ABCD is a square."
+          }
+        ],
+        "commonMistakes": [
+          "Concluding that a figure is a square after only verifying four equal sides, omitting the diagonal equality test.",
+          "Taking vertices out of order, which treats a diagonal as a side. Always follow the cyclic sequence ABCD.",
+          "Claiming points are non-collinear simply because AB + BC ≠ AC, without checking whether AB + AC = BC or BC + AC = AB."
+        ],
+        "quickRevision": [
+          "Three points are collinear if the sum of the two smaller segments equals the largest segment.",
+          "Equilateral: 3 equal sides; Isosceles: 2 equal sides; Scalene: no equal sides.",
+          "Square: 4 equal sides and 2 equal diagonals; Rhombus: 4 equal sides and unequal diagonals.",
+          "Rectangle: opposite sides equal and 2 equal diagonals; Parallelogram: opposite sides equal and unequal diagonals."
+        ]
+      }
+    },
+    {
+      "title": "Section Formula and Mid-point Formula",
+      "explanation": "The section formula determines the coordinates of a point that divides a line segment joining two given points internally in a specified ratio m₁ : m₂. The mid-point formula is a direct special case of the section formula where the division ratio is 1 : 1, providing the central coordinates of any line segment.",
+      "definitions": [
+        {
+          "term": "Section Formula",
+          "meaning": "A formula providing the coordinates of a point P dividing the line segment joining A(x₁, y₁) and B(x₂, y₂) internally in the ratio m₁ : m₂."
+        },
+        {
+          "term": "Internal Division",
+          "meaning": "A division where the dividing point P lies on the line segment AB between endpoints A and B such that AP : PB = m₁ : m₂."
+        },
+        {
+          "term": "Mid-point",
+          "meaning": "The point on a line segment that bisects it into two equal halves, corresponding to internal division in the ratio 1 : 1."
+        },
+        {
+          "term": "Trisection of a Segment",
+          "meaning": "The division of a line segment into three equal parts by two internal points, which divide the segment in ratios 1 : 2 and 2 : 1."
+        },
+        {
+          "term": "Centroid of a Triangle",
+          "meaning": "The point of concurrency of the three medians of a triangle, dividing each median internally in the ratio 2 : 1 from the vertex."
+        }
+      ],
+      "formulas": [
+        "P(x, y) = ((m₁x₂ + m₂x₁) / (m₁ + m₂), (m₁y₂ + m₂y₁) / (m₁ + m₂))",
+        "P(x, y) in ratio k : 1 = ((kx₂ + x₁) / (k + 1), (ky₂ + y₁) / (k + 1))",
+        "Mid-point Formula: M(x, y) = ((x₁ + x₂) / 2, (y₁ + y₂) / 2)",
+        "Centroid of a Triangle: G(x, y) = ((x₁ + x₂ + x₃) / 3, (y₁ + y₂ + y₃) / 3)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the coordinates of the point which divides the line segment joining (4, -3) and (8, 5) in the ratio 3 : 1 internally.",
+          "solution": "Let the given points be A(x₁, y₁) = (4, -3) and B(x₂, y₂) = (8, 5), and the given ratio be m₁ : m₂ = 3 : 1. Using the section formula: x = (m₁x₂ + m₂x₁) / (m₁ + m₂) and y = (m₁y₂ + m₂y₁) / (m₁ + m₂). Substituting the values: x = (3(8) + 1(4)) / (3 + 1) = (24 + 4) / 4 = 28 / 4 = 7. y = (3(5) + 1(-3)) / (3 + 1) = (15 - 3) / 4 = 12 / 4 = 3. Therefore, the required point is (7, 3)."
+        }
+      ],
+      "markingTips": [
+        "When an unknown ratio is required, always assume the ratio to be k : 1 rather than m₁ : m₂ to reduce the equation to a single variable.",
+        "If a line segment is divided by the x-axis, set the y-coordinate expression to 0; if divided by the y-axis, set the x-coordinate expression to 0.",
+        "To find an unknown vertex of a parallelogram, equate the mid-points of its two diagonals rather than using distance equations."
+      ],
+      "elaborate": {
+        "explanation": "The section formula is derived from the properties of similar right triangles created by dropping perpendiculars from endpoints A(x₁, y₁), dividing point P(x, y), and endpoint B(x₂, y₂) to the coordinate axes. The ratio of corresponding sides yields (x - x₁) / (x₂ - x) = m₁ / m₂ and (y - y₁) / (y₂ - y) = m₁ / m₂. Solving these linear relations independently for x and y gives the section formula. In problems involving unknown ratios, setting m₁ / m₂ = k / 1 transforms the formula into single-variable linear equations, which can be solved directly when one coordinate is known (such as on the axes). Moreover, because the diagonals of any parallelogram bisect each other, their mid-points coincide, providing a simple method to solve for unknown vertices.",
+        "steps": [
+          "Step 1: Identify the endpoints A(x₁, y₁) and B(x₂, y₂) and the ratio m₁ : m₂.",
+          "Step 2: If finding a ratio, let the ratio be k : 1, giving P = ((kx₂ + x₁) / (k + 1), (ky₂ + y₁) / (k + 1)).",
+          "Step 3: Set up an algebraic equation using the given condition: equate x to 0 for the y-axis, equate y to 0 for the x-axis, or substitute (x, y) into a given line equation.",
+          "Step 4: Solve the equation for k. The ratio is k : 1 (or p : q if k = p/q).",
+          "Step 5: Substitute k back into the coordinate expression to calculate the point of division if requested.",
+          "Step 6: For trisection problems, find the first point using ratio 1 : 2, then find the second point using the mid-point formula on the remaining segment."
+        ],
+        "workedExamples": [
+          {
+            "question": "Find the coordinates of the points of trisection of the line segment joining A(2, -2) and B(-7, 4).",
+            "solution": "Let P and Q be the points of trisection of AB such that AP = PQ = QB. Point P divides AB internally in the ratio 1 : 2. Applying the section formula with m₁ = 1, m₂ = 2, A(2, -2), and B(-7, 4): x = (1(-7) + 2(2)) / (1 + 2) = (-7 + 4) / 3 = -3 / 3 = -1. y = (1(4) + 2(-2)) / (1 + 2) = (4 - 4) / 3 = 0 / 3 = 0. Thus, P is (-1, 0). Point Q divides AB internally in the ratio 2 : 1, or is the mid-point of PB. Using the mid-point formula for P(-1, 0) and B(-7, 4): x = (-1 + (-7)) / 2 = -8 / 2 = -4. y = (0 + 4) / 2 = 4 / 2 = 2. Thus, Q is (-4, 2). The points of trisection are (-1, 0) and (-4, 2)."
+          },
+          {
+            "question": "If the points A(6, 1), B(8, 2), C(9, 4) and D(p, 3) are the vertices of a parallelogram, taken in order, find the value of p.",
+            "solution": "The diagonals of a parallelogram bisect each other, meaning the mid-point of diagonal AC coincides with the mid-point of diagonal BD. Mid-point of AC = ((6 + 9) / 2, (1 + 4) / 2) = (15 / 2, 5 / 2). Mid-point of BD = ((8 + p) / 2, (2 + 3) / 2) = ((8 + p) / 2, 5 / 2). Equating the x-coordinates of both mid-points: (8 + p) / 2 = 15 / 2. Multiplying both sides by 2 gives: 8 + p = 15 ⇒ p = 15 - 8 = 7. Therefore, the value of p is 7."
+          }
+        ],
+        "commonMistakes": [
+          "Multiplying m₁ by x₁ instead of x₂, which reverses the ratio of division.",
+          "Using the distance formula to find missing vertices of a parallelogram, which creates needlessly complex quadratic equations.",
+          "Confusing trisection with dividing into two halves; trisection creates two points dividing the segment in ratios 1 : 2 and 2 : 1."
+        ],
+        "quickRevision": [
+          "Section Formula: P(x, y) = ((m₁x₂ + m₂x₁) / (m₁ + m₂), (m₁y₂ + m₂y₁) / (m₁ + m₂)).",
+          "Mid-point Formula: M(x, y) = ((x₁ + x₂) / 2, (y₁ + y₂) / 2).",
+          "Always use the ratio k : 1 when the division ratio is unknown.",
+          "In a parallelogram ABCD, Mid-point of AC = Mid-point of BD.",
+          "Trisection points divide the segment in ratios 1 : 2 and 2 : 1."
+        ]
+      }
+    }
+  ]
+}

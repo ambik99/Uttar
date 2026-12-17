@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "subjectId": "10-math-std",
+  "chapter": "Ch 3: Pair of Linear Equations in Two Variables",
+  "language": "english",
+  "summary": "This chapter covers the algebraic and geometric representations of a pair of linear equations in two variables. It details the graphical method and algebraic methods (substitution and elimination) to solve linear systems, along with the criteria for consistency, inconsistency, and dependency based on coefficient ratios.",
+  "topics": [
+    {
+      "title": "Graphical Method of Solution of a Pair of Linear Equations",
+      "explanation": "A pair of linear equations in two variables x and y represents two straight lines in a Cartesian plane. The solution to the pair of equations corresponds to the point or points where these two lines intersect. If the lines intersect at a single point, the system has a unique solution; if they coincide, it has infinitely many solutions; and if they are parallel and never intersect, the system has no solution.",
+      "definitions": [
+        {
+          "term": "Linear Equation in Two Variables",
+          "meaning": "An equation that can be put in the form ax + by + c = 0, where a, b, and c are real numbers, and both a and b are not zero (a² + b² ≠ 0)."
+        },
+        {
+          "term": "Point of Intersection",
+          "meaning": "The coordinate point (x, y) that lies simultaneously on both lines, satisfying both equations at the same time."
+        }
+      ],
+      "formulas": [
+        "General form: a₁x + b₁y + c₁ = 0 and a₂x + b₂y + c₂ = 0, where a₁² + b₁² ≠ 0 and a₂² + b₂² ≠ 0",
+        "Coordinates format: (x, y)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Solve the following pair of linear equations graphically: x + y = 5 and 2x - y = 4.",
+          "solution": "Step 1: Find at least two solutions for the first line x + y = 5. When x = 0, y = 5; when x = 5, y = 0; when x = 3, y = 2. Step 2: Find at least two solutions for the second line 2x - y = 4 (or y = 2x - 4). When x = 0, y = -4; when x = 2, y = 0; when x = 3, y = 2. Step 3: Plot the points (0, 5), (5, 0), (3, 2) and draw line L₁. Plot (0, -4), (2, 0), (3, 2) and draw line L₂. Step 4: The two straight lines intersect at the point (3, 2). Hence, x = 3 and y = 2 is the unique solution."
+        }
+      ],
+      "markingTips": [
+        "Always plot at least three points for each line; this helps verify linearity and prevents plotting errors.",
+        "Clearly state the scale chosen on the axes (such as 1 cm = 1 unit) and write the equation of each line alongside its graph."
+      ],
+      "elaborate": {
+        "explanation": "The graphical method translates algebraic relations into visual geometry. Every point lying on a line satisfies the equation of that line. When two linear equations are plotted simultaneously on the same coordinate axes, their mutual relationship determines the nature of the solution: intersecting lines share exactly one common point, coincident lines share all points, and parallel lines share no points at all.",
+        "steps": [
+          "Express y in terms of x for each equation to facilitate point generation.",
+          "Prepare a coordinate table with at least three values of x and their corresponding y values for each equation.",
+          "Draw the Cartesian coordinate plane on graph paper, marking axes and choosing an appropriate uniform scale.",
+          "Plot the coordinates for both equations and join each set of points to form continuous straight lines with arrowheads at both ends.",
+          "Identify the coordinates of the intersection point, if present, and write down the final values of x and y."
+        ],
+        "workedExamples": [
+          {
+            "question": "Determine graphically the coordinates of the vertices of the triangle formed by the lines y = x, 3y = x, and x + y = 8.",
+            "solution": "Step 1: For the line L₁: y = x, solutions are (0, 0), (2, 2), and (4, 4). Step 2: For the line L₂: 3y = x (or y = x/3), solutions are (0, 0), (3, 1), and (6, 2). Step 3: For the line L₃: x + y = 8 (or y = 8 - x), solutions are (0, 8), (4, 4), and (6, 2). Step 4: Find the intersection points: L₁ and L₂ intersect at the origin (0, 0). L₁ and L₃ intersect where x = 8 - x ⇒ 2x = 8 ⇒ x = 4, giving y = 4, so point B is (4, 4). L₂ and L₃ intersect where x/3 = 8 - x ⇒ 4x/3 = 8 ⇒ x = 6, giving y = 2, so point C is (6, 2). Step 5: Plotting the lines confirms the triangle vertices are A(0, 0), B(4, 4), and C(6, 2)."
+          }
+        ],
+        "commonMistakes": [
+          "Drawing lines with only two plotted points, which makes calculation errors invisible.",
+          "Omitting the coordinates of intersection in the final written answer and only leaving them marked on the graph."
+        ],
+        "quickRevision": [
+          "Intersecting lines produce a unique solution.",
+          "Coincident lines produce infinitely many solutions.",
+          "Parallel lines produce no solution."
+        ]
+      }
+    },
+    {
+      "title": "Algebraic Conditions for Consistency and Number of Solutions",
+      "explanation": "Before solving a pair of linear equations, their coefficient ratios can be compared to determine whether the system has a unique solution, infinitely many solutions, or no solution. A pair of linear equations is consistent if it has at least one solution, and inconsistent if it has no solution. Dependent linear equations are consistent and have infinitely many solutions.",
+      "definitions": [
+        {
+          "term": "Consistent System",
+          "meaning": "A pair of linear equations in two variables that has at least one solution (either a unique solution or infinitely many solutions)."
+        },
+        {
+          "term": "Inconsistent System",
+          "meaning": "A pair of linear equations in two variables that has no solution because the lines are parallel."
+        },
+        {
+          "term": "Dependent Pair of Linear Equations",
+          "meaning": "A pair of coincident linear equations that has infinitely many common solutions."
+        }
+      ],
+      "formulas": [
+        "Unique solution (Intersecting lines): a₁/a₂ ≠ b₁/b₂",
+        "Infinitely many solutions (Coincident lines): a₁/a₂ = b₁/b₂ = c₁/c₂",
+        "No solution (Parallel lines): a₁/a₂ = b₁/b₂ ≠ c₁/c₂"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the value of k for which the pair of linear equations kx + 3y = k - 3 and 12x + ky = k has infinitely many solutions.",
+          "solution": "Step 1: Write the equations in standard form: kx + 3y - (k - 3) = 0 and 12x + ky - k = 0. Step 2: Identify the coefficients: a₁ = k, b₁ = 3, c₁ = -(k - 3); a₂ = 12, b₂ = k, c₂ = -k. Step 3: For infinitely many solutions, a₁/a₂ = b₁/b₂ = c₁/c₂. This gives k/12 = 3/k = -(k - 3)/(-k) = (k - 3)/k. Step 4: From k/12 = 3/k, we get k² = 36 ⇒ k = 6 or k = -6. Step 5: Test k = 6 in the third ratio: 3/6 = 1/2 and (6 - 3)/6 = 3/6 = 1/2 (Satisfied). Test k = -6: 3/(-6) = -1/2, but (-6 - 3)/(-6) = -9/(-6) = 3/2 ≠ -1/2. Hence, k = 6 is the only valid value."
+        }
+      ],
+      "markingTips": [
+        "Always bring both equations to the standard form a₁x + b₁y + c₁ = 0 before writing down the coefficients, especially noting the negative signs of c₁ and c₂.",
+        "When quadratic equations arise for parameter values (like k² = 36), check both values in all parts of the ratio equality to eliminate extraneous values."
+      ],
+      "elaborate": {
+        "explanation": "The ratio test directly correlates algebraic ratios with geometric behaviour. When a₁/a₂ ≠ b₁/b₂, the slopes of the two lines differ, ensuring they intersect at exactly one point. When a₁/a₂ = b₁/b₂, the lines share the same slope and are parallel in direction; checking c₁/c₂ confirms whether they are separated (c₁/c₂ is different) or identical (c₁/c₂ is identical).",
+        "steps": [
+          "Transform both equations into standard form: a₁x + b₁y + c₁ = 0 and a₂x + b₂y + c₂ = 0.",
+          "Extract coefficients a₁, b₁, c₁ and a₂, b₂, c₂ with their correct mathematical signs.",
+          "Form the ratios a₁/a₂, b₁/b₂, and c₁/c₂.",
+          "Compare a₁/a₂ with b₁/b₂: if not equal, conclude consistent with a unique solution.",
+          "If a₁/a₂ = b₁/b₂, compare them with c₁/c₂: if all three are equal, conclude consistent and dependent with infinitely many solutions; if the third ratio is different, conclude inconsistent with no solution."
+        ],
+        "workedExamples": [
+          {
+            "question": "For which values of a and b does the following pair of linear equations have an infinite number of solutions: 2x + 3y = 7 and (a - b)x + (a + b)y = 3a + b - 2?",
+            "solution": "Step 1: Write in standard form: 2x + 3y - 7 = 0 and (a - b)x + (a + b)y - (3a + b - 2) = 0. Here a₁ = 2, b₁ = 3, c₁ = -7; a₂ = a - b, b₂ = a + b, c₂ = -(3a + b - 2). Step 2: For infinite solutions, a₁/a₂ = b₁/b₂ = c₁/c₂ ⇒ 2/(a - b) = 3/(a + b) = 7/(3a + b - 2). Step 3: From 2/(a - b) = 3/(a + b), cross-multiply: 2(a + b) = 3(a - b) ⇒ 2a + 2b = 3a - 3b ⇒ a - 5b = 0 ... (1). Step 4: From 3/(a + b) = 7/(3a + b - 2), cross-multiply: 3(3a + b - 2) = 7(a + b) ⇒ 9a + 3b - 6 = 7a + 7b ⇒ 2a - 4b = 6 ⇒ a - 2b = 3 ... (2). Step 5: Subtract equation (1) from equation (2): (a - 2b) - (a - 5b) = 3 - 0 ⇒ 3b = 3 ⇒ b = 1. Substitute b = 1 into (1): a - 5(1) = 0 ⇒ a = 5. Therefore, a = 5 and b = 1."
+          }
+        ],
+        "commonMistakes": [
+          "Taking c₁ and c₂ with opposite signs by keeping one on the left-hand side and the other on the right-hand side.",
+          "Assuming a system is inconsistent whenever a₁/a₂ = b₁/b₂ without checking c₁/c₂."
+        ],
+        "quickRevision": [
+          "a₁/a₂ ≠ b₁/b₂ → Intersecting lines, unique solution, consistent.",
+          "a₁/a₂ = b₁/b₂ = c₁/c₂ → Coincident lines, infinitely many solutions, consistent (dependent).",
+          "a₁/a₂ = b₁/b₂ ≠ c₁/c₂ → Parallel lines, no solution, inconsistent."
+        ]
+      }
+    },
+    {
+      "title": "Algebraic Methods: Substitution Method",
+      "explanation": "The substitution method solves a system of two linear equations by expressing one variable in terms of the other from one equation and substituting that algebraic expression into the second equation. This reduces the two-variable system to a single linear equation in one variable, which is solved directly. The calculated value is then substituted back to determine the other variable.",
+      "definitions": [
+        {
+          "term": "Substitution Method",
+          "meaning": "A method of solving simultaneous equations where one variable is isolated in one equation and substituted into the other equation."
+        },
+        {
+          "term": "Back-Substitution",
+          "meaning": "The step of substituting the numerical value of the solved variable back into an expression to find the remaining variable."
+        }
+      ],
+      "formulas": [
+        "From ax + by + c = 0: x = (-by - c)/a or y = (-ax - c)/b"
+      ],
+      "workedExamples": [
+        {
+          "question": "Solve the following pair of linear equations by the substitution method: 7x - 15y = 2 and x + 2y = 3.",
+          "solution": "Step 1: Label the equations: 7x - 15y = 2 ... (1) and x + 2y = 3 ... (2). Step 2: From equation (2), express x in terms of y: x = 3 - 2y ... (3). Step 3: Substitute equation (3) into equation (1): 7(3 - 2y) - 15y = 2. Step 4: Expand and simplify: 21 - 14y - 15y = 2 ⇒ 21 - 29y = 2 ⇒ -29y = -19 ⇒ y = 19/29. Step 5: Substitute y = 19/29 into equation (3): x = 3 - 2(19/29) = 3 - 38/29 = (87 - 38)/29 = 49/29. Therefore, x = 49/29 and y = 19/29."
+        }
+      ],
+      "markingTips": [
+        "Always select the variable with coefficient 1 or -1 for expression in terms of the other to avoid difficult fractions early in the solution.",
+        "Clearly show the step where the expression is substituted into the other equation; substituting into the same equation creates a trivial loop (like 0 = 0)."
+      ],
+      "elaborate": {
+        "explanation": "The substitution method is useful when at least one variable has a unit coefficient. It is also an intuitive approach for solving real-world word problems where conditions directly define one variable in terms of another (for example, 'the length is 4 meters more than the breadth'). If substitution leads to an identity with no variable, such as 0 = 0, the system has infinitely many solutions. If it leads to a contradiction, such as 0 = 5, the system has no solution.",
+        "steps": [
+          "Choose one equation and isolate one variable (preferably one with coefficient 1 or -1) in terms of the other variable.",
+          "Substitute this isolated expression into the second equation to form an equation with only one variable.",
+          "Solve this linear equation for that single variable.",
+          "Substitute the obtained value back into the isolated expression from Step 1 to find the second variable.",
+          "Write down the solution pair (x, y) and verify by substituting into both original equations."
+        ],
+        "workedExamples": [
+          {
+            "question": "The larger of two supplementary angles exceeds the smaller by 18 degrees. Find them using the substitution method.",
+            "solution": "Step 1: Let the larger angle be x degrees and the smaller angle be y degrees. Step 2: Since the angles are supplementary, x + y = 180 ... (1). According to the problem, x - y = 18 ... (2). Step 3: From equation (2), express x in terms of y: x = y + 18 ... (3). Step 4: Substitute equation (3) into equation (1): (y + 18) + y = 180 ⇒ 2y + 18 = 180 ⇒ 2y = 162 ⇒ y = 81. Step 5: Substitute y = 81 into equation (3): x = 81 + 18 = 99. Step 6: Verify: 99° + 81° = 180° and 99° - 81° = 18°. Hence, the angles are 99° and 81°."
+          }
+        ],
+        "commonMistakes": [
+          "Substituting the expression back into the same equation from which it was isolated, which incorrectly yields an identity like 0 = 0.",
+          "Sign distribution errors when multiplying out terms with negative coefficients outside brackets."
+        ],
+        "quickRevision": [
+          "Isolate the variable with coefficient 1 or -1 first.",
+          "Substitute into the other equation to solve for one variable.",
+          "Back-substitute to find the second variable and verify in both original equations."
+        ]
+      }
+    },
+    {
+      "title": "Algebraic Methods: Elimination Method and Applied Word Problems",
+      "explanation": "The elimination method involves multiplying one or both equations by suitable non-zero constants so that the coefficients of one variable become numerically equal. Adding or subtracting the two equations then eliminates that variable, resulting in a single linear equation in the other variable. This method is practical for solving word problems concerning digits, ages, fixed charges, geometry, and uniform motion.",
+      "definitions": [
+        {
+          "term": "Elimination Method",
+          "meaning": "An algebraic method where one variable is eliminated by adding or subtracting the equations after equating the numerical coefficients of that variable."
+        },
+        {
+          "term": "Equating Coefficients",
+          "meaning": "Multiplying the equations by appropriate non-zero numbers to make the absolute values of the coefficients of one variable equal."
+        }
+      ],
+      "formulas": [
+        "For a₁x + b₁y + c₁ = 0 and a₂x + b₂y + c₂ = 0: multiply the first by a₂ and the second by a₁ to eliminate x",
+        "Two-digit number: Number = 10x + y (where x is tens digit, y is units digit); Reversed number = 10y + x",
+        "Speed = Distance / Time; Upstream speed = (u - v) km/h; Downstream speed = (u + v) km/h (where u is speed in still water, v is stream speed)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Solve the following pair of equations using the elimination method: 9x - 4y = 2000 and 7x - 3y = 2000.",
+          "solution": "Step 1: Label the equations: 9x - 4y = 2000 ... (1) and 7x - 3y = 2000 ... (2). Step 2: Multiply equation (1) by 3 and equation (2) by 4 to equate the coefficients of y: 3 × (9x - 4y = 2000) ⇒ 27x - 12y = 6000 ... (3); 4 × (7x - 3y = 2000) ⇒ 28x - 12y = 8000 ... (4). Step 3: Subtract equation (3) from equation (4): (28x - 12y) - (27x - 12y) = 8000 - 6000 ⇒ x = 2000. Step 4: Substitute x = 2000 into equation (1): 9(2000) - 4y = 2000 ⇒ 18000 - 4y = 2000 ⇒ 4y = 16000 ⇒ y = 4000. Step 5: The solution is x = 2000 and y = 4000."
+        }
+      ],
+      "markingTips": [
+        "Define variables with units at the start of any word problem (e.g., 'Let the speed of the boat in still water be x km/h'); missing units can lead to mark deductions.",
+        "When subtracting one equation from another, write down the sign changes beneath each term to prevent negative sign arithmetic errors."
+      ],
+      "elaborate": {
+        "explanation": "The elimination method is useful when coefficients are integers other than 1. In word problems, the algebraic formulation requires converting relationships into linear equations. For number problems, remember that a two-digit number with tens digit x and units digit y is written as 10x + y. For speed and stream problems, upstream movement opposes the water flow (reducing speed to u - v) while downstream movement moves with the water flow (increasing speed to u + v).",
+        "steps": [
+          "Read the problem carefully and assign variables x and y to the two unknown quantities, specifying units.",
+          "Formulate two independent linear equations according to the given statements.",
+          "Multiply one or both equations by suitable constants to make the coefficients of one variable numerically equal.",
+          "Add the equations if the equated coefficients have opposite signs, or subtract them if they have the same sign.",
+          "Solve the resulting single-variable linear equation.",
+          "Substitute the solution back into either original equation to find the value of the other variable.",
+          "State the final answer with appropriate units and check that it meets the physical constraints of the problem."
+        ],
+        "workedExamples": [
+          {
+            "question": "The sum of a two-digit number and the number obtained by reversing the digits is 66. If the digits of the number differ by 2, find the number. How many such numbers are there?",
+            "solution": "Step 1: Let the tens digit be x and the units digit be y. The original number is 10x + y, and the reversed number is 10y + x. Step 2: From the first condition: (10x + y) + (10y + x) = 66 ⇒ 11x + 11y = 66 ⇒ x + y = 6 ... (1). Step 3: From the second condition, the digits differ by 2, so either x - y = 2 or y - x = 2. Step 4: Case 1: When x - y = 2 ... (2). Add (1) and (2): (x + y) + (x - y) = 6 + 2 ⇒ 2x = 8 ⇒ x = 4. Substitute x = 4 into (1): 4 + y = 6 ⇒ y = 2. The number is 10(4) + 2 = 42. Step 5: Case 2: When y - x = 2 ... (3). Add (1) and (3): (x + y) + (y - x) = 6 + 2 ⇒ 2y = 8 ⇒ y = 4. Substitute y = 4 into (1): x + 4 = 6 ⇒ x = 2. The number is 10(2) + 4 = 24. Step 6: Both numbers satisfy the original conditions. Hence, there are two such numbers: 42 and 24."
+          }
+        ],
+        "commonMistakes": [
+          "Considering only x - y = 2 and forgetting y - x = 2 when a question states that 'digits differ by 2', missing half the solutions.",
+          "Multiplying only the left-hand side of an equation by a scalar and forgetting to multiply the right-hand side constant term.",
+          "Writing upstream speed as v - u instead of u - v, resulting in negative speeds."
+        ],
+        "quickRevision": [
+          "Multiply to match coefficients of one variable, then add (opposite signs) or subtract (same sign).",
+          "Original two-digit number = 10x + y; reversed number = 10y + x.",
+          "Upstream speed = (u - v) km/h; Downstream speed = (u + v) km/h, where u > v > 0."
+        ]
+      }
+    }
+  ]
+}

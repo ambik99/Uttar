@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "subjectId": "10-math-std",
+  "chapter": "Ch 13: Statistics",
+  "language": "english",
+  "summary": "Chapter 13 Statistics deals with the numerical measures of central tendency for grouped data, namely the Mean, Median, and Mode. It covers systematic tabular methods such as the Direct, Assumed Mean, and Step-Deviation methods for calculating the mean, formulaic interpolation for mode and median, and the empirical relationship connecting all three measures.",
+  "topics": [
+    {
+      "title": "Mean of Grouped Data",
+      "explanation": "The mean of grouped data provides the central arithmetic average of continuous or discrete frequency distributions. Because individual data points lose their specific identities within class intervals, each class is represented by its class mark (midpoint). Depending on the magnitude of the numerical values, the mean is computed using the Direct Method, the Assumed Mean Method, or the Step-Deviation Method to optimize computational efficiency.",
+      "definitions": [
+        {
+          "term": "Class Mark (xᵢ)",
+          "meaning": "The midpoint of a class interval, defined mathematically as (Upper Class Limit + Lower Class Limit) / 2."
+        },
+        {
+          "term": "Assumed Mean (a)",
+          "meaning": "An arbitrary class mark chosen typically near the center of the distribution to simplify deviation calculations."
+        },
+        {
+          "term": "Class Size (h)",
+          "meaning": "The positive numerical width of a continuous class interval, given by Upper Class Limit - Lower Class Limit."
+        }
+      ],
+      "formulas": [
+        "Direct Method: x̄ = (Σ fᵢxᵢ) / (Σ fᵢ)",
+        "Assumed Mean Method: x̄ = a + (Σ fᵢdᵢ) / (Σ fᵢ), where dᵢ = xᵢ - a",
+        "Step-Deviation Method: x̄ = a + [(Σ fᵢuᵢ) / (Σ fᵢ)] × h, where uᵢ = (xᵢ - a) / h"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the mean of the following distribution: Class: 10-25 (f=2), 25-40 (f=3), 40-55 (f=7), 55-70 (f=6), 70-85 (f=6), 85-100 (f=6).",
+          "solution": "Step 1: Compute class marks xᵢ: 17.5, 32.5, 47.5, 62.5, 77.5, 92.5. Step 2: Calculate products fᵢxᵢ: 2 × 17.5 = 35; 3 × 32.5 = 97.5; 7 × 47.5 = 332.5; 6 × 62.5 = 375; 6 × 77.5 = 465; 6 × 92.5 = 555. Step 3: Find Σ fᵢ = 2 + 3 + 7 + 6 + 6 + 6 = 30 and Σ fᵢxᵢ = 35 + 97.5 + 332.5 + 375 + 465 + 555 = 1860. Step 4: Apply formula x̄ = (Σ fᵢxᵢ) / (Σ fᵢ) = 1860 / 30 = 62. Thus, the mean is 62."
+        }
+      ],
+      "markingTips": [
+        "Always state the method name and write the algebraic formula before substituting numbers. Full credit requires showing the complete calculation table with properly labeled columns (xᵢ, dᵢ, uᵢ, fᵢxᵢ, etc.).",
+        "Check that Σ fᵢ equals the total frequency given in the question statement to avoid cumulative summation errors."
+      ],
+      "elaborate": {
+        "explanation": "For grouped data, the distribution of observations within an interval is assumed to be uniform, justifying the representation of each class by its class mark xᵢ. When values of xᵢ and fᵢ are large, direct multiplication is tedious and prone to arithmetic mistakes. The Assumed Mean Method translates the coordinates by subtracting a constant 'a', which shifts the origin. The Step-Deviation Method further scales the deviations by dividing by the uniform class width 'h'. Both transformations preserve algebraic equivalence while drastically reducing arithmetic complexity.",
+        "steps": [
+          "Step 1: Verify that class intervals are continuous; if not, convert discontinuous limits into continuous boundaries by subtracting 0.5 from lower limits and adding 0.5 to upper limits.",
+          "Step 2: Construct a table with columns for Class Interval, Frequency (fᵢ), and Class Mark (xᵢ = (Lower limit + Upper limit) / 2).",
+          "Step 3: Select an assumed mean 'a' from the middle of the xᵢ column. Compute deviations dᵢ = xᵢ - a.",
+          "Step 4: If all dᵢ share a common factor h, add a column for uᵢ = dᵢ / h.",
+          "Step 5: Multiply corresponding frequencies to find fᵢuᵢ (or fᵢdᵢ or fᵢxᵢ) and sum them up to get Σ fᵢuᵢ along with Σ fᵢ.",
+          "Step 6: Substitute these values into the appropriate formula and simplify accurately to find x̄."
+        ],
+        "workedExamples": [
+          {
+            "question": "The mean of the following distribution is 18. Find the missing frequency f: Class: 11-13 (f=7), 13-15 (f=6), 15-17 (f=9), 17-19 (f=13), 19-21 (f=f), 21-23 (f=5), 23-25 (f=4).",
+            "solution": "Step 1: Compute class marks xᵢ: 12, 14, 16, 18, 20, 22, 24. Step 2: Let assumed mean a = 18. Deviations dᵢ = xᵢ - 18 are -6, -4, -2, 0, 2, 4, 6. Step 3: Compute fᵢdᵢ: 7(-6) = -42; 6(-4) = -24; 9(-2) = -18; 13(0) = 0; f(2) = 2f; 5(4) = 20; 4(6) = 24. Step 4: Calculate total frequency: Σ fᵢ = 7 + 6 + 9 + 13 + f + 5 + 4 = 44 + f. Step 5: Calculate Σ fᵢdᵢ = (-42 - 24 - 18) + (2f + 20 + 24) = -84 + 44 + 2f = 2f - 40. Step 6: Use the assumed mean formula: x̄ = a + (Σ fᵢdᵢ / Σ fᵢ). Substitute given values: 18 = 18 + (2f - 40) / (44 + f). This gives (2f - 40) / (44 + f) = 0, leading to 2f - 40 = 0, so 2f = 40, which yields f = 20."
+          }
+        ],
+        "commonMistakes": [
+          "Incorrectly computing the class mark by subtracting instead of adding limits.",
+          "Using the Step-Deviation method when class widths (h) are unequal across different intervals without adjusting individual widths.",
+          "Arithmetic sign errors when adding negative and positive values in the Σ fᵢdᵢ or Σ fᵢuᵢ column."
+        ],
+        "quickRevision": [
+          "Class mark xᵢ = (Upper limit + Lower limit) / 2.",
+          "Direct: x̄ = Σ fᵢxᵢ / Σ fᵢ.",
+          "Assumed Mean: x̄ = a + Σ fᵢdᵢ / Σ fᵢ.",
+          "Step-Deviation: x̄ = a + [Σ fᵢuᵢ / Σ fᵢ] × h.",
+          "Choice of 'a' does not alter the final answer; choosing a centrally located xᵢ simplifies arithmetic best."
+        ]
+      }
+    },
+    {
+      "title": "Mode of Grouped Data",
+      "explanation": "The mode is the value that occurs with the greatest frequency in a dataset. In grouped data, individual values are not separated, so one first identifies the modal class—the class with the highest frequency. The precise mode within this class is then determined using an interpolation formula that accounts for the frequencies of the modal class, the preceding class, and the succeeding class.",
+      "definitions": [
+        {
+          "term": "Modal Class",
+          "meaning": "The class interval that corresponds to the highest frequency in a grouped frequency distribution."
+        },
+        {
+          "term": "f₁",
+          "meaning": "The frequency of the modal class."
+        },
+        {
+          "term": "f₀",
+          "meaning": "The frequency of the class immediately preceding the modal class."
+        },
+        {
+          "term": "f₂",
+          "meaning": "The frequency of the class immediately succeeding the modal class."
+        }
+      ],
+      "formulas": [
+        "Mode = l + [(f₁ - f₀) / (2f₁ - f₀ - f₂)] × h, where l is the lower limit of the modal class, h is the class size, f₁ is the modal frequency, f₀ is the preceding frequency, and f₂ is the succeeding frequency."
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the mode of the following distribution: Class: 1-3 (f=7), 3-5 (f=8), 5-7 (f=2), 7-9 (f=2), 9-11 (f=1).",
+          "solution": "Step 1: Identify the modal class. The maximum frequency is 8, which corresponds to the class interval 3-5. Step 2: Note the parameters: l = 3, h = 2, f₁ = 8, f₀ = 7, f₂ = 2. Step 3: Apply the mode formula: Mode = l + [(f₁ - f₀) / (2f₁ - f₀ - f₂)] × h. Step 4: Substitute values: Mode = 3 + [(8 - 7) / (2(8) - 7 - 2)] × 2 = 3 + [1 / (16 - 9)] × 2 = 3 + (2 / 7) = 3 + 0.286 = 3.286 (approximately 3.29)."
+        }
+      ],
+      "markingTips": [
+        "Clearly identify and state the modal class before applying the formula. Stating l, f₁, f₀, f₂, and h explicitly earns method marks.",
+        "Ensure that the calculated mode lies strictly within the boundaries of the identified modal class; if it does not, a calculation error has occurred."
+      ],
+      "elaborate": {
+        "explanation": "A distribution can theoretically be multimodal, but the CBSE Class 10 syllabus is strictly restricted to unimodal data (distributions with a single clear maximum frequency). The mode formula interpolates the peak density of observations inside the modal class by weighing how much the modal frequency f₁ exceeds the preceding frequency f₀ relative to how much it exceeds the succeeding frequency f₂. Class intervals must be continuous and have uniform width for this standard formula to apply directly.",
+        "steps": [
+          "Step 1: Check whether the class intervals are continuous. If not, make them continuous by modifying the boundaries.",
+          "Step 2: Scan the frequency column to find the highest frequency. The class interval with this frequency is the modal class.",
+          "Step 3: Extract the variables: l = lower limit of modal class, h = class size (Upper limit - Lower limit), f₁ = frequency of modal class, f₀ = frequency of preceding class, f₂ = frequency of succeeding class.",
+          "Step 4: Write down the formula: Mode = l + [(f₁ - f₀) / (2f₁ - f₀ - f₂)] × h.",
+          "Step 5: Perform the arithmetic carefully: compute (f₁ - f₀), then denominator (2f₁ - f₀ - f₂), divide, multiply by h, and finally add to l."
+        ],
+        "workedExamples": [
+          {
+            "question": "The following data gives the state-wise distribution of lifetime (in hours) of 225 electrical components: 0-20 (f=10), 20-40 (f=35), 40-60 (f=52), 60-80 (f=61), 80-100 (f=38), 100-120 (f=29). Determine the modal lifetime of the components.",
+            "solution": "Step 1: The maximum frequency is 61, corresponding to class interval 60-80. Therefore, modal class = 60-80. Step 2: Identify parameters: l = 60, h = 20, f₁ = 61, f₀ = 52, f₂ = 38. Step 3: Substitute into the formula: Mode = l + [(f₁ - f₀) / (2f₁ - f₀ - f₂)] × h = 60 + [(61 - 52) / (2(61) - 52 - 38)] × 20. Step 4: Simplify inside brackets: 61 - 52 = 9; denominator = 122 - 90 = 32. Mode = 60 + (9 / 32) × 20 = 60 + (180 / 32) = 60 + 5.625 = 65.625 hours. Hence, the modal lifetime is 65.625 hours."
+          }
+        ],
+        "commonMistakes": [
+          "Interchanging f₀ and f₂, or confusing f₁ with the frequency of the first class.",
+          "Adding l before multiplying the bracketed term by h, violating the order of operations.",
+          "Applying the formula directly onto inclusive/discontinuous class intervals without converting them into continuous intervals first."
+        ],
+        "quickRevision": [
+          "Modal class is the interval with maximum frequency.",
+          "Formula: Mode = l + [(f₁ - f₀) / (2f₁ - f₀ - f₂)] × h.",
+          "Subscripts follow serial order: f₀ (preceding), f₁ (modal), f₂ (succeeding).",
+          "Mode must lie strictly within the modal class [l, l + h]."
+        ]
+      }
+    },
+    {
+      "title": "Median of Grouped Data",
+      "explanation": "The median is the measure of central tendency representing the exact middle value of an ordered distribution, dividing the total frequency into two equal halves. In grouped data, the median class is identified by calculating cumulative frequencies and locating the class containing the (n / 2)th observation. The exact median is then calculated using linear interpolation within the median class.",
+      "definitions": [
+        {
+          "term": "Cumulative Frequency (cf)",
+          "meaning": "The running total of frequencies accumulated from the first class up to the current class interval."
+        },
+        {
+          "term": "Median Class",
+          "meaning": "The class interval whose cumulative frequency is greater than or equal to n / 2, where n = Σ fᵢ."
+        }
+      ],
+      "formulas": [
+        "Median = l + [((n / 2) - cf) / f] × h, where l is the lower limit of the median class, n is the total frequency, cf is the cumulative frequency of the class preceding the median class, f is the frequency of the median class, and h is the class size."
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the median of the following data: Marks: 0-10 (f=4), 10-20 (f=6), 20-30 (f=10), 30-40 (f=12), 40-50 (f=8), 50-60 (f=10).",
+          "solution": "Step 1: Construct cumulative frequency (cf) table: 0-10: 4; 10-20: 10; 20-30: 20; 30-40: 32; 40-50: 40; 50-60: 50. Total frequency n = 50. Step 2: Compute n / 2 = 50 / 2 = 25. Step 3: Find the class whose cf is just greater than or equal to 25. That cf is 32, which belongs to class 30-40. So median class = 30-40. Step 4: Identify values: l = 30, n / 2 = 25, cf = 20 (cumulative frequency of preceding class), f = 12 (frequency of median class), h = 10. Step 5: Substitute into formula: Median = 30 + [((25 - 20) / 12)] × 10 = 30 + (5 / 12) × 10 = 30 + (50 / 12) = 30 + 4.17 = 34.17."
+        }
+      ],
+      "markingTips": [
+        "In median problems, always write down the full cumulative frequency table clearly.",
+        "Remember that 'cf' in the formula is the cumulative frequency of the PRECEDING class, while 'f' is the simple frequency of the MEDIAN class itself. Mixing these up is the single most common deduction in board exams."
+      ],
+      "elaborate": {
+        "explanation": "The median splits an ordered data set such that 50% of values lie below it and 50% lie above it. Grouped frequency data represents intervals rather than individual values; hence, we assume observations within the median class are evenly distributed. When cumulative frequency reaches or exceeds n / 2, we have entered the median class. The fractional part of the formula, ((n/2) - cf) / f, identifies what fraction into the median class the (n / 2)th item lies, which is scaled by class size h and anchored at lower boundary l.",
+        "steps": [
+          "Step 1: Ensure class intervals are continuous; convert them if given in discontinuous format.",
+          "Step 2: Add a column for Cumulative Frequency (cf) by adding each class frequency to the running total.",
+          "Step 3: Calculate n / 2, where n = Σ fᵢ.",
+          "Step 4: Locate the median class: it is the class whose cf is just greater than or equal to n / 2.",
+          "Step 5: Identify: l = lower limit of median class, cf = cumulative frequency of the class preceding the median class, f = frequency of the median class itself, h = class size.",
+          "Step 6: Calculate using Median = l + [((n / 2) - cf) / f] × h."
+        ],
+        "workedExamples": [
+          {
+            "question": "The median of the distribution is 28.5. Find the values of missing frequencies x and y, given total frequency is 60: Class: 0-10 (f=5), 10-20 (f=x), 20-30 (f=20), 30-40 (f=15), 40-50 (f=y), 50-60 (f=5).",
+            "solution": "Step 1: Set up cumulative frequencies: 0-10: 5; 10-20: 5 + x; 20-30: 25 + x; 30-40: 40 + x; 40-50: 40 + x + y; 50-60: 45 + x + y. Step 2: Equate total frequency: 45 + x + y = 60, which gives x + y = 15 (Equation 1). Step 3: Given median = 28.5, which lies in the interval 20-30. Therefore, the median class is 20-30. Step 4: Identify parameters: l = 20, h = 10, f = 20, cf = 5 + x, n / 2 = 60 / 2 = 30. Step 5: Substitute into median formula: 28.5 = 20 + [((30 - (5 + x)) / 20)] × 10. Step 6: Simplify: 28.5 - 20 = [(25 - x) / 20] × 10 => 8.5 = (25 - x) / 2 => 17 = 25 - x => x = 8. Step 7: Substitute x = 8 into Equation 1: 8 + y = 15 => y = 7. Thus, x = 8 and y = 7."
+          }
+        ],
+        "commonMistakes": [
+          "Using the cumulative frequency of the median class instead of the preceding class for cf.",
+          "Selecting the median class by checking simple frequency f instead of cumulative frequency cf.",
+          "Writing 30 - 5 + x instead of 30 - (5 + x), resulting in a major algebraic sign error."
+        ],
+        "quickRevision": [
+          "Total frequency n = Σ fᵢ.",
+          "Find median class where cf ≥ n / 2.",
+          "Formula: Median = l + [((n / 2) - cf) / f] × h.",
+          "cf comes from the preceding class; f comes from the median class.",
+          "Resulting median value must fall inside the median class boundaries."
+        ]
+      }
+    },
+    {
+      "title": "Empirical Relationship Between the Measures of Central Tendency",
+      "explanation": "In statistics, the three measures of central tendency—Mean, Median, and Mode—do not always coincide. For symmetric distributions, Mean = Median = Mode. However, for moderately skewed (asymmetric) frequency distributions, Karl Pearson established an empirical relationship connecting the three measures: 3 Median = Mode + 2 Mean. This equation allows the determination of any one measure when the other two are known.",
+      "definitions": [
+        {
+          "term": "Empirical Relationship",
+          "meaning": "An experimentally observed mathematical formula connecting mean, median, and mode for moderately skewed unimodal frequency distributions."
+        },
+        {
+          "term": "Symmetric Distribution",
+          "meaning": "A distribution in which values at equal distances on either side of the center occur with equal frequency, resulting in Mean = Median = Mode."
+        }
+      ],
+      "formulas": [
+        "3 Median = Mode + 2 Mean",
+        "Mode = 3 Median - 2 Mean",
+        "Mean = (3 Median - Mode) / 2"
+      ],
+      "workedExamples": [
+        {
+          "question": "In a moderately skewed distribution, the mean is 24 and the median is 26. Find the value of the mode.",
+          "solution": "Step 1: Recall the empirical formula: Mode = 3 Median - 2 Mean. Step 2: Substitute the given values: Median = 26, Mean = 24. Step 3: Calculate Mode = 3(26) - 2(24) = 78 - 48 = 30. Therefore, the mode is 30."
+        }
+      ],
+      "markingTips": [
+        "Memorize the mnemonic '3 Median = Mode + 2 Mean'. A common student mistake is switching coefficients (e.g., writing 3 Mean = Mode + 2 Median).",
+        "When using this formula in 1-mark objective questions or 2-mark short questions, write the standard formula before substituting values."
+      ],
+      "elaborate": {
+        "explanation": "The choice of central tendency depends on the nature of the data and the purpose of analysis. Mean is the most widely used measure because it takes into account every single observation, but it is heavily sensitive to extreme outliers. Median is the preferred measure when dealing with open-ended classes or skewed data (like income levels), as it represents positional center unaffected by extreme values. Mode is most useful in commercial and manufacturing settings (such as determining the most popular shoe size or clothing item). For unimodal distributions that are moderately skewed, Pearson observed that the distance from mean to mode is approximately three times the distance from mean to median: (Mean - Mode) ≈ 3(Mean - Median), which rearranges directly to Mode = 3 Median - 2 Mean.",
+        "steps": [
+          "Step 1: Identify which two measures of central tendency are provided in the problem.",
+          "Step 2: Write down the primary empirical equation: 3 Median = Mode + 2 Mean.",
+          "Step 3: Rearrange the equation to make the unknown measure the subject.",
+          "Step 4: Substitute the numerical values carefully and perform arithmetic operations.",
+          "Step 5: Check the plausibility of the answer: in a positively skewed distribution, Mode < Median < Mean; in a negatively skewed distribution, Mean < Median < Mode."
+        ],
+        "workedExamples": [
+          {
+            "question": "For a certain frequency distribution, the difference between the mode and the median is 24. Calculate the difference between the median and the mean.",
+            "solution": "Step 1: Write the given relationship: Mode - Median = 24 => Mode = Median + 24. Step 2: Recall the empirical formula: Mode = 3 Median - 2 Mean. Step 3: Substitute the expression for Mode into the empirical formula: Median + 24 = 3 Median - 2 Mean. Step 4: Rearrange terms to isolate the mean and median terms: 2 Mean = 3 Median - Median - 24 => 2 Mean = 2 Median - 24. Step 5: Divide the entire equation by 2: Mean = Median - 12. Step 6: Rearrange to find the required difference: Median - Mean = 12."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing the coefficients: writing Mode = 2 Median - 3 Mean or 3 Mode = Median + 2 Mean.",
+          "Applying this empirical relationship to highly irregular, reverse J-shaped, or bimodal distributions where it does not hold."
+        ],
+        "quickRevision": [
+          "Empirical Formula: 3 Median = Mode + 2 Mean.",
+          "Alternative form: Mode = 3 Median - 2 Mean.",
+          "For symmetric distributions: Mean = Median = Mode.",
+          "Mean is sensitive to outliers; Median is positional; Mode reflects the most frequent item."
+        ]
+      }
+    }
+  ]
+}

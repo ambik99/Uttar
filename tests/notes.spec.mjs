@@ -31,12 +31,12 @@ test.describe("the checked Chapter Notes", () => {
     await expect(items.filter({ hasText: /Notes$/ })).toHaveCount(13);
   });
 
-  test("Mathematics (Standard) marks its Chapter with notes and every other Chapter as coming soon", async ({ page }) => {
+  test("Mathematics (Standard) has notes for all 14 Chapters", async ({ page }) => {
     await openSubject(page, "Mathematics (Standard)");
-    await expect(notesPanel(page)).toContainText("14 Chapters • 1 with notes");
+    await expect(notesPanel(page)).toContainText("14 Chapters • 14 with notes");
     const items = chapterList(page).getByRole("listitem");
-    await expect(items.filter({ hasText: /Notes$/ })).toHaveText(["Ch 8: Introduction to TrigonometryNotes"]);
-    await expect(items.filter({ hasText: /Coming soon$/ })).toHaveCount(13);
+    await expect(items).toHaveCount(14);
+    await expect(items.filter({ hasText: /Notes$/ })).toHaveCount(14);
   });
 
   test("Electricity shows its Topic with a definition, formulas, a worked example, a marking tip and its Diagram", async ({ page }) => {
@@ -74,7 +74,7 @@ test.describe("the checked Chapter Notes", () => {
 
   test("Mathematics (Standard) has Introduction to Trigonometry with its Diagram", async ({ page }) => {
     await openSubject(page, "Mathematics (Standard)");
-    await expect(notesPanel(page)).toContainText("14 Chapters • 1 with notes");
+    await expect(notesPanel(page)).toContainText("14 Chapters • 14 with notes");
     await openChapter(page, "Ch 8: Introduction to Trigonometry");
     await expect(topicHeading(page, "Trigonometric Ratios & Fundamental Identities")).toBeVisible();
     await expect(notesPanel(page).getByRole("img", { name: /Right Triangle Reference/ })).toBeVisible();
@@ -103,8 +103,8 @@ test.describe("the checked Chapter Notes", () => {
 
 test.describe("Coming Soon", () => {
   test("a Chapter without notes says its notes are coming soon", async ({ page }) => {
-    await openSubject(page, "Mathematics (Standard)");
-    await openChapter(page, "Ch 1: Real Numbers");
+    await openSubject(page, "English Language & Literature");
+    await openChapter(page, "First Flight: A Letter to God");
     await expect(notesPanel(page).getByText(COMING_SOON)).toBeVisible();
     await expect(notesPanel(page).getByRole("button", { name: "Elaborate" })).toHaveCount(0);
   });

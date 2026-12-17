@@ -1,0 +1,241 @@
+{
+  "version": 1,
+  "subjectId": "10-math-std",
+  "chapter": "Ch 9: Some Applications of Trigonometry",
+  "language": "english",
+  "summary": "Chapter 9: Some Applications of Trigonometry covers the practical use of trigonometric ratios to calculate heights of inaccessible objects and distances between remote points without direct measurement. It details the geometry of lines of sight, angles of elevation, and angles of depression formed relative to a horizontal reference line. The chapter focuses on setting up and solving problems restricted to at most two right-angled triangles using the standard board angles 30°, 45°, and 60°.",
+  "topics": [
+    {
+      "title": "Line of Sight, Angle of Elevation, and Angle of Depression",
+      "explanation": "Trigonometry provides powerful mathematical methods to measure heights and distances that cannot be determined directly with physical tools. When an observer looks at an object, the straight line extending from the observer's eye to the point on the object is defined as the line of sight. All angular measurements in heights and distances are taken with respect to a horizontal line passing through the eye of the observer. If the target point lies above this horizontal line, the angle formed is the angle of elevation. Conversely, if the target point lies below the horizontal line, the angle formed is the angle of depression.",
+      "definitions": [
+        {
+          "term": "Line of Sight",
+          "meaning": "The straight line drawn from the eye of an observer to the point being viewed on an object."
+        },
+        {
+          "term": "Angle of Elevation",
+          "meaning": "The angle formed by the line of sight with the horizontal line when the point being viewed is above the horizontal level."
+        },
+        {
+          "term": "Angle of Depression",
+          "meaning": "The angle formed by the line of sight with the horizontal line when the point being viewed is below the horizontal level."
+        },
+        {
+          "term": "Horizontal Level",
+          "meaning": "The reference line parallel to the ground plane that passes directly through the observer's eye."
+        }
+      ],
+      "formulas": [
+        "tan θ = Opposite Side / Adjacent Side",
+        "sin θ = Opposite Side / Hypotenuse",
+        "cos θ = Adjacent Side / Hypotenuse",
+        "Angle of depression from an elevated point = Angle of elevation from the viewed ground point (due to alternate interior angles between parallel horizontals)"
+      ],
+      "workedExamples": [
+        {
+          "question": "An observer standing on the edge of a 20 m high terrace looks down at a car parked on the ground. The angle of depression of the car is 45°. Determine the horizontal distance of the car from the base of the terrace.",
+          "solution": "Let AB represent the terrace of height 20 m, where A is the observation point at the top and B is the base on the ground. Let C be the location of the car on the ground. Draw a horizontal reference line AX from A, parallel to the ground BC. The angle of depression ∠XAC = 45°. Since AX is parallel to BC, the alternate interior angle ∠ACB = ∠XAC = 45°. In right-angled triangle ABC, ∠B = 90°. tan(∠ACB) = AB / BC. Substituting the known values: tan 45° = 20 / BC. Since tan 45° = 1, 1 = 20 / BC, which gives BC = 20 m. Therefore, the horizontal distance of the car from the base of the terrace is 20 m."
+        }
+      ],
+      "markingTips": [
+        "Always draw a neat, properly labeled diagram showing the right angle and the horizontal reference line; a correct diagram carries 0.5 to 1 mark in board marking schemes.",
+        "Never mark the angle of depression between the vertical wall and the line of sight; the angle must always be marked against the horizontal line of sight."
+      ],
+      "elaborate": {
+        "explanation": "In practical board examination problems, the height of the observer is taken as zero unless explicitly stated. When the height of the observer is specified, the horizontal reference line is elevated by that exact measure above the ground. By constructing a parallel horizontal segment, a rectangle is established at the bottom and a right-angled triangle at the top. Understanding that horizontal lines are parallel allows us to use alternate interior angles to transfer the angle of depression from outside the triangle to an internal angle of elevation at ground level.",
+        "steps": [
+          "Step 1: Read the problem carefully and sketch a geometric figure representing the vertical objects and the ground.",
+          "Step 2: Draw the horizontal reference line from the observer's eye before marking any angle.",
+          "Step 3: If an angle of depression is provided, use the property of alternate interior angles to label the corresponding angle inside the right triangle.",
+          "Step 4: Identify the given side and the required side, then choose the appropriate trigonometric ratio (tan, sin, or cos).",
+          "Step 5: Solve the equation algebraically and state the final answer with appropriate units."
+        ],
+        "workedExamples": [
+          {
+            "question": "A surveyor of height 1.5 m stands at a distance of 28.5 m from the base of a vertical transmission tower. The angle of elevation of the top of the tower from her eyes is 45°. Find the total height of the transmission tower.",
+            "solution": "Let AB be the vertical transmission tower and CD be the surveyor such that CD = 1.5 m. The distance between the surveyor and the tower on the ground is BD = 28.5 m. Draw a horizontal line CE perpendicular to AB at E. Then CEDB is a rectangle, which implies EB = CD = 1.5 m and CE = BD = 28.5 m. The angle of elevation of the top of the tower from the surveyor's eyes is ∠ACE = 45°. In right-angled triangle AEC, tan 45° = AE / CE. Since tan 45° = 1, 1 = AE / 28.5, which gives AE = 28.5 m. The total height of the transmission tower AB = AE + EB = 28.5 m + 1.5 m = 30 m. Hence, the height of the tower is 30 m."
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting to add the observer's height to the calculated vertical side to obtain the full height of the structure.",
+          "Confusing the angle of depression with the angle made with the vertical line of the tower."
+        ],
+        "quickRevision": [
+          "The line of sight connects the observer's eye directly to the object.",
+          "The angle of elevation is measured looking upward from the horizontal baseline.",
+          "The angle of depression is measured looking downward from the horizontal baseline.",
+          "Angle of depression equals the angle of elevation for the reciprocal line of sight."
+        ]
+      }
+    },
+    {
+      "title": "Heights and Distances with a Single Right-Angled Triangle",
+      "explanation": "Single right-angled triangle problems form the foundation of heights and distances. These scenarios involve one vertical structure (a wall, pole, tree, or tower), a horizontal ground segment (shadow length or distance from the base), and a slant line of sight (a ladder, rope, kite string, or direct ray of sunlight). By applying standard trigonometric ratios for 30°, 45°, and 60°, any missing linear dimension can be directly computed when one side and one acute angle are known.",
+      "definitions": [
+        {
+          "term": "Shadow Length",
+          "meaning": "The horizontal distance measured along the ground from the base of a vertical object to the tip of the shadow cast by sunlight."
+        },
+        {
+          "term": "Angle of Elevation of the Sun",
+          "meaning": "The acute angle that the sun's rays make with the horizontal ground plane at a given time."
+        }
+      ],
+      "formulas": [
+        "tan 30° = 1 / √3, tan 45° = 1, tan 60° = √3",
+        "sin 30° = 1 / 2, sin 45° = 1 / √2, sin 60° = √3 / 2",
+        "cos 30° = √3 / 2, cos 45° = 1 / √2, cos 60° = 1 / 2",
+        "Height of object = Base distance × tan θ",
+        "Slant length (Hypotenuse) = Height / sin θ"
+      ],
+      "workedExamples": [
+        {
+          "question": "A kite is flying attached to a string of length 100 m. The string makes an angle of 60° with the horizontal ground. Assuming that there is no slack in the string, calculate the height of the kite above the ground. (Take √3 = 1.732).",
+          "solution": "Let K be the position of the kite in the sky and O be the point on the ground where the string is anchored. Let L be the point on the ground vertically below K, so KL = h is the height. The length of the string is the hypotenuse OK = 100 m. The angle of inclination is ∠KOL = 60°. In right-angled triangle KLO, sin(∠KOL) = Opposite / Hypotenuse = KL / OK. Therefore, sin 60° = h / 100. Since sin 60° = √3 / 2, √3 / 2 = h / 100. Cross-multiplying gives 2h = 100√3, so h = 50√3 m. Substituting √3 = 1.732 yields h = 50 × 1.732 = 86.6 m. The kite is flying at a height of 86.6 m above the ground."
+        }
+      ],
+      "markingTips": [
+        "Always explicitly state the trigonometric formula used (such as sin θ = Opposite / Hypotenuse) before substituting numerical values to secure method marks.",
+        "Substitute numerical decimal approximations for square roots (like √3 = 1.732) only at the very final computational step to maintain precision."
+      ],
+      "elaborate": {
+        "explanation": "Selecting the correct trigonometric ratio is the most vital step in single-triangle problems. When the problem relates the vertical height and the horizontal ground distance, the tangent ratio is used. When the problem involves the hypotenuse (such as the length of a ladder leaning against a wall, a taut tethering rope, or a kite string) along with the vertical height, the sine ratio is used. If the hypotenuse and the horizontal base distance are involved, the cosine ratio is used. Rationalizing the denominator is mandatory whenever radicals appear in intermediate divisions.",
+        "steps": [
+          "Step 1: Identify which two sides of the right-angled triangle are involved (Perpendicular and Base, Perpendicular and Hypotenuse, or Base and Hypotenuse).",
+          "Step 2: Match the involved sides to the appropriate trigonometric ratio: tan θ, sin θ, or cos θ.",
+          "Step 3: Substitute the exact standard value for the given angle (30°, 45°, or 60°).",
+          "Step 4: Solve the algebraic equation for the unknown side.",
+          "Step 5: If a radical appears in the denominator, multiply the numerator and denominator by that radical to rationalize it."
+        ],
+        "workedExamples": [
+          {
+            "question": "A vertical lamp post stands on horizontal ground. At a particular instant, the shadow of the post is 18 m long when the angle of elevation of the sun is 30°. Find the height of the lamp post. If at a later hour the sun's elevation increases to 60°, find the new length of the shadow.",
+            "solution": "Let h be the height of the lamp post. In the first instance, the shadow length is 18 m and the angle of elevation θ₁ = 30°. In the right-angled triangle formed, tan 30° = Height / Shadow = h / 18. Since tan 30° = 1 / √3, 1 / √3 = h / 18, which gives h = 18 / √3. Rationalizing the denominator: h = (18 × √3) / (√3 × √3) = 18√3 / 3 = 6√3 m. In the second instance, let the new shadow length be s meters when the angle of elevation θ₂ = 60°. In the corresponding right-angled triangle, tan 60° = h / s. Since tan 60° = √3 and h = 6√3 m, √3 = 6√3 / s. Solving for s: s = 6√3 / √3 = 6 m. Therefore, the height of the lamp post is 6√3 m and the new length of the shadow is 6 m."
+          }
+        ],
+        "commonMistakes": [
+          "Using the tangent ratio by default when the problem explicitly gives or asks for the hypotenuse (e.g., ladder length).",
+          "Leaving radical terms un-rationalized in the denominator (e.g., leaving an answer as 18 / √3 instead of 6√3)."
+        ],
+        "quickRevision": [
+          "tan θ connects height and horizontal distance/shadow.",
+          "sin θ connects height and hypotenuse/string/ladder.",
+          "cos θ connects base distance and hypotenuse.",
+          "As the sun's angle of elevation increases from 30° to 60°, the length of the shadow decreases."
+        ]
+      }
+    },
+    {
+      "title": "Two Right-Triangle Problems with Coplanar Ground Observations",
+      "explanation": "More complex problems involve two right-angled triangles sharing a common perpendicular side or aligned along the same horizontal ground line. These problems typically arise when an observer changes position while looking at the top of a vertical tower, when two observers view the same monument from different positions, or when a single observer views both the top and base of an object mounted on a support (such as a flagstaff or statue atop a pedestal). These scenarios are modeled by setting up two independent trigonometric equations sharing a common variable.",
+      "definitions": [
+        {
+          "term": "Collinear Observation Points",
+          "meaning": "Observation stations that lie along the same straight line on the ground, aligned with the foot of the vertical structure."
+        },
+        {
+          "term": "Pedestal",
+          "meaning": "A raised vertical base or architectural foundation upon which a statue, pillar, or antenna is mounted."
+        }
+      ],
+      "formulas": [
+        "In ΔABC (inner triangle): tan θ₁ = h / x",
+        "In ΔABD (outer triangle): tan θ₂ = h / (x + d)",
+        "Relation for points on the same side: d = h(cot θ₂ - cot θ₁)",
+        "For complementary angles of elevation (θ and 90° - θ) at distances a and b from the base: h² = a × b, which gives h = √(a × b)"
+      ],
+      "workedExamples": [
+        {
+          "question": "A statue stands on top of a 14 m high pedestal. From a point on the ground, the angle of elevation of the top of the statue is 60° and from the same point, the angle of elevation of the top of the pedestal is 45°. Find the height of the statue. (Take √3 = 1.732).",
+          "solution": "Let BC represent the pedestal of height 14 m, and CD represent the statue of height h meters. The total height from the ground to the top of the statue is BD = BC + CD = (14 + h) m. Let A be the observation point on the ground at a distance x from the base B of the pedestal. In right-angled triangle ABC, ∠B = 90° and the angle of elevation of the top of the pedestal is ∠BAC = 45°. tan 45° = BC / AB, so 1 = 14 / x, which gives x = 14 m. In right-angled triangle ABD, the angle of elevation of the top of the statue is ∠BAD = 60°. tan 60° = BD / AB. Since tan 60° = √3, √3 = (14 + h) / x. Substituting x = 14 gives √3 = (14 + h) / 14. 14√3 = 14 + h, which yields h = 14√3 - 14 = 14(√3 - 1) m. Using √3 = 1.732: h = 14(1.732 - 1) = 14 × 0.732 = 10.248 m. Therefore, the height of the statue is approximately 10.25 m."
+        }
+      ],
+      "markingTips": [
+        "Always state clearly which right triangle is being used before writing down each trigonometric ratio (e.g., 'In right-angled triangle ABC...').",
+        "Isolate the common variable (usually the ground distance x) from the simpler equation first, and substitute it systematically into the second equation."
+      ],
+      "elaborate": {
+        "explanation": "Dual-triangle ground observation problems test a student's ability to manipulate systems of algebraic equations derived from geometric configurations. It is crucial to remember that trigonometric ratios cannot be applied directly to non-right triangles (such as the triangle formed between two observers and the peak). The problem must always be partitioned into two distinct right-angled triangles that share either a common altitude or a common horizontal base segment. By eliminating the shared unknown, the required dimension is obtained.",
+        "steps": [
+          "Step 1: Sketch the complete vertical cross-section, ensuring both right angles at the vertical axis are clearly marked.",
+          "Step 2: Identify the two right-angled triangles. Verify that each contains one known or unknown standard angle (30°, 45°, or 60°).",
+          "Step 3: Write the expression for tan θ for the first right-angled triangle and express the common side (often x) in terms of the other variables.",
+          "Step 4: Write the expression for tan θ for the second right-angled triangle and substitute the expression obtained in Step 3.",
+          "Step 5: Solve for the unknown height or distance, factor out common numerical terms, and rationalize if necessary."
+        ],
+        "workedExamples": [
+          {
+            "question": "Two points P and Q are located on level ground on the same side of a vertical transmission tower, in a straight line with its foot. The angles of elevation of the top of the tower from P and Q are 30° and 60° respectively. If the distance between P and Q is 40 m, calculate the height of the tower.",
+            "solution": "Let AB be the vertical transmission tower of height h meters, with B being its foot on the ground. Let Q and P be the two points on the ground such that B, Q, and P are collinear, with Q lying closer to the tower than P. The angle of elevation from the closer point Q is ∠AQB = 60°, and from the farther point P is ∠APB = 30°. The distance between the points is PQ = 40 m. Let the distance BQ be x meters; then BP = BQ + QP = (x + 40) m. In right-angled triangle ABQ, tan 60° = AB / BQ, which gives √3 = h / x, so x = h / √3. In right-angled triangle ABP, tan 30° = AB / BP, which gives 1 / √3 = h / (x + 40). Cross-multiplying yields x + 40 = h√3. Substitute x = h / √3 into this equation: (h / √3) + 40 = h√3. Multiply the entire equation by √3: h + 40√3 = 3h. Rearranging gives 3h - h = 40√3, so 2h = 40√3, which results in h = 20√3 m. If expressed in decimals using √3 = 1.732: h = 20 × 1.732 = 34.64 m. Hence, the height of the tower is 20√3 m (or 34.64 m)."
+          }
+        ],
+        "commonMistakes": [
+          "Attempting to apply trigonometric ratios directly to the oblique triangle ΔAPQ, which is not right-angled.",
+          "Assigning the smaller angle to the closer observation point; the angle of elevation always becomes larger as one approaches the base."
+        ],
+        "quickRevision": [
+          "As an observer moves closer to a vertical object, the angle of elevation increases.",
+          "Always identify the shared perpendicular height or common baseline between the two right-angled triangles.",
+          "Eliminate the intermediate distance variable to solve directly for the target height."
+        ]
+      }
+    },
+    {
+      "title": "Observations Involving Elevation and Depression from an Elevated Platform",
+      "explanation": "In advanced heights and distances problems, the observer is situated on top of a raised structure—such as a hill, cliff, building, or lighthouse—rather than on the ground. From this elevated platform, the observer may look downward at objects on the ground or water surface (producing angles of depression), or simultaneously observe the top (angle of elevation) and base (angle of depression) of another taller vertical structure. Solving these problems requires drawing a horizontal reference line from the observer's elevated position parallel to the ground, which partitions the scenario into a lower rectangle and two right-angled triangles.",
+      "definitions": [
+        {
+          "term": "Elevated Platform",
+          "meaning": "An observation station located at a non-zero vertical height above the surrounding ground or sea level."
+        },
+        {
+          "term": "Auxiliary Horizontal Sightline",
+          "meaning": "A construction line drawn parallel to the ground from the elevated observation post to establish proper reference angles."
+        }
+      ],
+      "formulas": [
+        "From height h, observing the top of a taller structure of height H: tan θ₁ = (H - h) / d",
+        "Observing the base of the same structure from height h: tan θ₂ = h / d",
+        "Horizontal distance between structures: d = h / tan θ₂ = h cot θ₂",
+        "Total Height of opposing structure: H = h + d tan θ₁ = h(1 + tan θ₁ cot θ₂)"
+      ],
+      "workedExamples": [
+        {
+          "question": "From the top of a 10 m high building, the angle of elevation of the top of a vertical mobile tower is 60° and the angle of depression of its foot is 45°. Determine the total height of the mobile tower. (Take √3 = 1.732).",
+          "solution": "Let AB be the building of height 10 m and CD be the mobile tower of height H meters. Both stand vertically on the ground BD. From the top of the building A, draw a horizontal line AE perpendicular to CD at E. Then ABDE forms a rectangle, which means ED = AB = 10 m, and AE = BD = d. The upper segment of the tower is CE = CD - ED = (H - 10) m. The angle of elevation of the top C from A is ∠CAE = 60°. The angle of depression of the foot D from A is ∠EAD = 45°. Since AE is parallel to BD, the alternate interior angle ∠ADB = ∠EAD = 45°. In right-angled triangle ABD, tan 45° = AB / BD, which gives 1 = 10 / d, so d = 10 m. Thus AE = 10 m. In right-angled triangle CEA, tan 60° = CE / AE. Substituting the known values: √3 = (H - 10) / 10. Therefore, H - 10 = 10√3, which gives H = 10√3 + 10 = 10(√3 + 1) m. Using √3 = 1.732: H = 10(1.732 + 1) = 10 × 2.732 = 27.32 m. The total height of the mobile tower is 27.32 m."
+        }
+      ],
+      "markingTips": [
+        "Drawing the horizontal sightline from the top of the shorter platform is essential; omitting this line leads to deduction of diagram marks.",
+        "Clearly state the geometric equality of opposite sides in the rectangle (e.g., 'AE = BD' and 'ED = AB') before setting up the triangle ratios."
+      ],
+      "elaborate": {
+        "explanation": "These multi-level scenarios represent the most common 4-mark and 5-mark long-answer and case-study questions in the CBSE Class 10 board exam. The core concept is geometric decomposition: the space between two vertical structures is resolved into a rectangle of height equal to the shorter building, capped by a right-angled triangle whose vertical side represents the difference in heights. When an observer watches two moving objects (like two ships approaching a cliff) along the same line, the angles of depression translate directly into angles of elevation from the objects to the summit using parallel line properties.",
+        "steps": [
+          "Step 1: Sketch both vertical structures perpendicular to the horizontal ground line.",
+          "Step 2: Draw the horizontal line from the top of the shorter structure across to the taller structure to form a rectangle at the base.",
+          "Step 3: Mark the angle of elevation above this horizontal line and the angle of depression below it.",
+          "Step 4: Use the lower right-angled triangle (or ground triangle) to calculate the horizontal distance d between the two structures.",
+          "Step 5: Apply this horizontal distance d to the upper right-angled triangle to compute the upper vertical segment.",
+          "Step 6: Add the height of the shorter structure to the upper segment to determine the total height of the taller structure."
+        ],
+        "workedExamples": [
+          {
+            "question": "An observer standing on the top of a 60 m high cliff observes two ships sailing directly toward the base of the cliff along the same line. The angles of depression of the two ships are observed to be 30° and 60°. Find the distance between the two ships. (Take √3 = 1.732).",
+            "solution": "Let AB represent the vertical cliff of height 60 m, where A is the observation post at the top and B is at sea level. Let S₁ and S₂ be the positions of the two ships along the horizontal line through B, with S₁ being closer to the cliff. The horizontal line AX is drawn at A parallel to the sea surface. The angle of depression of S₁ is ∠XAS₁ = 60°, and the angle of depression of S₂ is ∠XAS₂ = 30°. By alternate interior angles, ∠AS₁B = 60° and ∠AS₂B = 30°. In right-angled triangle ABS₁, tan 60° = AB / BS₁, which gives √3 = 60 / BS₁. Therefore, BS₁ = 60 / √3 = (60√3) / 3 = 20√3 m. In right-angled triangle ABS₂, tan 30° = AB / BS₂, which gives 1 / √3 = 60 / BS₂. Therefore, BS₂ = 60√3 m. The distance between the two ships is S₁S₂ = BS₂ - BS₁ = 60√3 - 20√3 = 40√3 m. Substituting √3 = 1.732 gives S₁S₂ = 40 × 1.732 = 69.28 m. Hence, the distance between the two ships is 69.28 m."
+          }
+        ],
+        "commonMistakes": [
+          "Incorrectly assigning the 60° angle of depression to the farther object instead of the closer one.",
+          "Measuring the angle of depression from the vertical cliff rather than from the horizontal reference line."
+        ],
+        "quickRevision": [
+          "The object closer to the base of the observation platform always exhibits the larger angle of depression.",
+          "The horizontal separation distance is identical for both the upper and lower right-angled triangles.",
+          "Total height of the taller structure = height of observer platform + upper vertical segment (h + d tan θ)."
+        ]
+      }
+    }
+  ]
+}

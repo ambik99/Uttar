@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "subjectId": "10-math-std",
+  "chapter": "Ch 14: Probability",
+  "language": "english",
+  "summary": "Chapter 14 covers theoretical (classical) probability, defining it as the ratio of favourable outcomes to total equally likely outcomes of a random experiment. It explores elementary, compound, complementary, impossible, and sure events along with the fundamental probability bounds 0 ≤ P(E) ≤ 1. The chapter applies these principles to solve board-exam problems involving coins, dice, playing cards, and random selection experiments.",
+  "topics": [
+    {
+      "title": "Theoretical Probability and Equally Likely Outcomes",
+      "explanation": "Theoretical probability, also known as classical probability, predicts the likelihood of an event by analyzing the sample space without needing to perform repeated physical trials. This model assumes that all elementary outcomes of the random experiment are equally likely, meaning no single outcome has a greater preference or chance of occurring over any other.",
+      "definitions": [
+        {
+          "term": "Theoretical (Classical) Probability",
+          "meaning": "The ratio of the number of outcomes favourable to an event E to the total number of all possible outcomes of the experiment, assuming all outcomes are equally likely."
+        },
+        {
+          "term": "Equally Likely Outcomes",
+          "meaning": "Outcomes of an experiment where each outcome has an equal chance of occurring and none is favoured over others."
+        },
+        {
+          "term": "Elementary Event",
+          "meaning": "An event of an experiment that contains only one single outcome."
+        }
+      ],
+      "formulas": [
+        "P(E) = (Number of outcomes favourable to E) / (Number of all possible outcomes of the experiment) = n(E) / n(S)",
+        "P(e₁) + P(e₂) + P(e₃) + ... + P(eₙ) = 1 (The sum of probabilities of all elementary events is 1)"
+      ],
+      "workedExamples": [
+        {
+          "question": "A bag contains 1 red ball, 1 blue ball, and 1 yellow ball, all balls being of identical size and shape. Kritika takes out a ball from the bag without looking into it. What is the probability that she takes out: (i) a yellow ball? (ii) a red ball?",
+          "solution": "Total number of balls in the bag = 1 + 1 + 1 = 3. Total possible outcomes n(S) = 3. Since the balls are identical in size and shape, all outcomes are equally likely. (i) Let Y be the event 'taking out a yellow ball'. Number of favourable outcomes n(Y) = 1. Therefore, P(Y) = n(Y) / n(S) = 1/3. (ii) Let R be the event 'taking out a red ball'. Number of favourable outcomes n(R) = 1. Therefore, P(R) = n(R) / n(S) = 1/3."
+        }
+      ],
+      "markingTips": [
+        "Always state the general formula P(E) = n(E) / n(S) before substituting numerical values to secure the method mark.",
+        "Express final probabilities as fractions in lowest terms or as decimals, but avoid leaving unsimplified expressions like 2/6 without reducing to 1/3."
+      ],
+      "elaborate": {
+        "explanation": "In experimental probability, probability is estimated from actual trial frequencies. In theoretical probability (Class 10 syllabus), we deduce probabilities from the symmetry of the experiment. An experiment is partitioned into elementary events. If an experiment produces 'n' mutually exclusive and equally likely elementary outcomes, each has a probability of 1/n. A compound event contains more than one elementary outcome, and its probability is obtained by summing the probabilities of its constituent elementary events.",
+        "steps": [
+          "Step 1: Identify the random experiment and write down the total number of all possible outcomes n(S).",
+          "Step 2: Verify that each outcome is equally likely under the conditions given.",
+          "Step 3: State the event E clearly using proper mathematical notation.",
+          "Step 4: Count the number of elementary outcomes favourable to E, denoted as n(E).",
+          "Step 5: Substitute into P(E) = n(E) / n(S) and simplify the fraction to its lowest terms."
+        ],
+        "workedExamples": [
+          {
+            "question": "A child has a die whose six faces show the letters: [A, B, C, D, E, A]. The die is thrown once. What is the probability of getting: (i) A? (ii) D?",
+            "solution": "Total number of faces on the die n(S) = 6. (i) Let E₁ be the event of getting the letter 'A'. The letter 'A' appears on 2 faces, so n(E₁) = 2. Therefore, P(E₁) = n(E₁) / n(S) = 2/6 = 1/3. (ii) Let E₂ be the event of getting the letter 'D'. The letter 'D' appears on 1 face, so n(E₂) = 1. Therefore, P(E₂) = n(E₂) / n(S) = 1/6."
+          }
+        ],
+        "commonMistakes": [
+          "Applying theoretical probability formulas to non-equally likely situations (such as a driver trying to start a car, where starting or not starting are not equally likely).",
+          "Confusing the number of favourable outcomes n(E) with the actual numerical values written on the faces of a die or card."
+        ],
+        "quickRevision": [
+          "Theoretical probability P(E) = n(E) / n(S).",
+          "An elementary event has only one outcome.",
+          "The sum of probabilities of all elementary events of an experiment equals 1."
+        ]
+      }
+    },
+    {
+      "title": "Impossible, Sure, and Complementary Events",
+      "explanation": "Probability is strictly confined to values from 0 to 1, inclusive. An event that cannot happen under any circumstance is called an impossible event and has a probability of 0. An event that is guaranteed to occur is called a sure or certain event and has a probability of 1. The complement of an event E, denoted as Ē or 'not E', consists of all outcomes that are not favourable to E.",
+      "definitions": [
+        {
+          "term": "Impossible Event",
+          "meaning": "An event that has no favourable outcomes in the sample space; its probability is always 0."
+        },
+        {
+          "term": "Sure (Certain) Event",
+          "meaning": "An event that is certain to occur because it contains all possible outcomes of the sample space; its probability is always 1."
+        },
+        {
+          "term": "Complementary Event",
+          "meaning": "The event representing the non-occurrence of event E, denoted by Ē ('not E'), such that E and Ē together cover the entire sample space."
+        }
+      ],
+      "formulas": [
+        "0 ≤ P(E) ≤ 1 (The probability of any event E always lies between 0 and 1 inclusive)",
+        "P(Impossible Event) = 0",
+        "P(Sure Event) = 1",
+        "P(E) + P(Ē) = 1  ⇒  P(Ē) = 1 − P(E)  ⇒  P(E) = 1 − P(Ē)"
+      ],
+      "workedExamples": [
+        {
+          "question": "If P(E) = 0.05, what is the probability of 'not E'?",
+          "solution": "We know that for any event E, the sum of probabilities of E and its complementary event Ē is 1: P(E) + P(Ē) = 1. Given P(E) = 0.05. Therefore, P(not E) = P(Ē) = 1 − P(E) = 1 − 0.05 = 0.95."
+        }
+      ],
+      "markingTips": [
+        "Probability can never be negative and can never exceed 1. Any computed value such as −1.5, 1.2, or 5/3 will instantly lose marks.",
+        "When finding the probability of non-occurrence, explicitly quote the relation P(Ē) = 1 − P(E) for formula marks."
+      ],
+      "elaborate": {
+        "explanation": "The complementary rule P(Ē) = 1 − P(E) is one of the most powerful problem-solving tools in probability. In problems asking for probabilities of phrases like 'at least one', calculating the direct cases can be tedious. Instead, finding the probability of the opposite event ('none') and subtracting it from 1 simplifies the solution significantly. Furthermore, 0 ≤ P(E) ≤ 1 serves as an essential sanity check for every probability calculation.",
+        "steps": [
+          "Step 1: Read the problem carefully to check if calculating the complement ('not E') is simpler than calculating E directly.",
+          "Step 2: Find the probability of event E using standard outcome counting.",
+          "Step 3: Subtract P(E) from 1 to obtain P(Ē): P(Ē) = 1 − P(E).",
+          "Step 4: Check that the final answer is non-negative and does not exceed 1."
+        ],
+        "workedExamples": [
+          {
+            "question": "Two players, Sangeeta and Reshma, play a tennis match. The probability of Sangeeta winning the match is 0.62. What is the probability of Reshma winning the match, assuming no tie can occur?",
+            "solution": "Let S be the event that Sangeeta wins and R be the event that Reshma wins. Since a tennis match must produce a winner, winning by Reshma is the complementary event to winning by Sangeeta (i.e., R = S̄). Given P(S) = 0.62. P(R) = 1 − P(S) = 1 − 0.62 = 0.38. Therefore, the probability of Reshma winning the match is 0.38."
+          }
+        ],
+        "commonMistakes": [
+          "Making arithmetic errors during decimal subtraction from 1, such as writing 1 − 0.05 = 0.05 or 0.9 instead of 0.95.",
+          "Writing a probability as a percentage greater than 100% or as a negative fraction."
+        ],
+        "quickRevision": [
+          "P(Impossible Event) = 0.",
+          "P(Sure Event) = 1.",
+          "0 ≤ P(E) ≤ 1 for any event E.",
+          "P(E) + P(not E) = 1."
+        ]
+      }
+    },
+    {
+      "title": "Coin and Dice Experiments",
+      "explanation": "Coins and standard six-sided dice are foundational chance devices in probability. For an unbiased coin, each toss gives 2 possible outcomes (Head or Tail). For a fair standard die, each roll yields 6 possible outcomes (1, 2, 3, 4, 5, or 6). When multiple coins are tossed or multiple dice are thrown, calculating the total outcomes relies on the multiplication rule of counting.",
+      "definitions": [
+        {
+          "term": "Sample Space",
+          "meaning": "The complete set of all possible outcomes of a random experiment, denoted by S."
+        },
+        {
+          "term": "Compound Event",
+          "meaning": "An event that is formed by the union of two or more elementary outcomes."
+        },
+        {
+          "term": "Doublet",
+          "meaning": "A pair of identical numbers appearing simultaneously on the upper faces of two rolled dice, such as (1, 1), (2, 2), ..., (6, 6)."
+        }
+      ],
+      "formulas": [
+        "Total outcomes for tossing n fair coins = 2ⁿ",
+        "Total outcomes for rolling n standard dice = 6ⁿ",
+        "For 2 coins: n(S) = 2² = 4; S = {HH, HT, TH, TT}",
+        "For 3 coins: n(S) = 2³ = 8; S = {HHH, HHT, HTH, THH, HTT, THT, TTH, TTT}",
+        "For 2 dice: n(S) = 6² = 36; outcomes are pairs (x, y) where x, y ∈ {1, 2, 3, 4, 5, 6}"
+      ],
+      "workedExamples": [
+        {
+          "question": "Two fair dice are rolled simultaneously. Find the probability of getting: (i) a doublet, (ii) a sum of 8 on the two dice.",
+          "solution": "When two dice are rolled simultaneously, total possible outcomes n(S) = 6 × 6 = 36. (i) Let A be the event of getting a doublet. Favourable outcomes = {(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6)}. Number of favourable outcomes n(A) = 6. P(A) = n(A) / n(S) = 6/36 = 1/6. (ii) Let B be the event of getting a sum of 8. Favourable outcomes = {(2, 6), (3, 5), (4, 4), (5, 3), (6, 2)}. Number of favourable outcomes n(B) = 5. P(B) = n(B) / n(S) = 5/36."
+        }
+      ],
+      "markingTips": [
+        "In two-dice problems, always write n(S) = 36 and list all favourable ordered pairs explicitly (e.g., (2, 6), (3, 5)...); doing so guarantees partial credit even if a final fraction simplification is incorrect.",
+        "Remember that (2, 6) and (6, 2) are two distinct outcomes on two distinguishable dice; never count them as one."
+      ],
+      "elaborate": {
+        "explanation": "Mastering coin and dice experiments requires a systematic approach to listing sample spaces. When two dice are rolled, the outcomes can be arranged in a 6 × 6 coordinate grid. The minimum sum is 2 (from (1, 1)) and the maximum sum is 12 (from (6, 6)). In coin tosses, terms like 'at least' (≥) and 'at most' (≤) must be carefully interpreted: 'at least 2 heads' in 3 tosses means 2 or 3 heads, while 'at most 2 heads' means 0, 1, or 2 heads.",
+        "steps": [
+          "Step 1: Determine the total number of outcomes using n(S) = 2ⁿ for n coins or n(S) = 6ⁿ for n dice.",
+          "Step 2: List the full sample space S systematically (or identify the row/column in a 36-outcome dice table).",
+          "Step 3: Filter the outcomes that meet the specific condition given in the question (e.g., sum = 9, at most 1 tail).",
+          "Step 4: Count the favourable outcomes n(E).",
+          "Step 5: Compute P(E) = n(E) / n(S) and simplify."
+        ],
+        "workedExamples": [
+          {
+            "question": "A game consists of tossing a one-rupee coin 3 times and noting its outcome each time. Hanif wins if all the tosses give the same result, i.e., three heads or three tails, and loses otherwise. Calculate the probability that Hanif will lose the game.",
+            "solution": "When a coin is tossed 3 times, the sample space S is: S = {HHH, HHT, HTH, THH, HTT, THT, TTH, TTT}. Total number of possible outcomes n(S) = 2³ = 8. Hanif wins if the outcome is in W = {HHH, TTT}, so n(W) = 2. Hanif loses for all other outcomes: L = {HHT, HTH, THH, HTT, THT, TTH}. Number of favourable outcomes for losing n(L) = 8 − 2 = 6. Therefore, P(Hanif loses) = n(L) / n(S) = 6/8 = 3/4. (Alternatively, using complement: P(L) = 1 − P(W) = 1 − 2/8 = 6/8 = 3/4)."
+          }
+        ],
+        "commonMistakes": [
+          "Assuming tossing 2 coins gives 3 outcomes (2 heads, 2 tails, 1 of each) and concluding each has probability 1/3; in reality, HT and TH are distinct, so n(S) = 4 and P(one head, one tail) = 2/4 = 1/2.",
+          "Confusing 'at least' with 'at most'. 'At least 1' means ≥ 1, whereas 'at most 1' means ≤ 1."
+        ],
+        "quickRevision": [
+          "Two coins: n(S) = 4; Three coins: n(S) = 8.",
+          "Two dice: n(S) = 36; Doublets: 6 outcomes, P(Doublet) = 6/36 = 1/6.",
+          "Sum of numbers on two dice ranges from 2 to 12.",
+          "'At least k' means ≥ k; 'At most k' means ≤ k."
+        ]
+      }
+    },
+    {
+      "title": "Playing Cards and Random Selection Experiments",
+      "explanation": "A standard deck of 52 playing cards provides an ideal framework for multi-category probability problems based on suits, card values, and colours. Similar theoretical principles apply to containers holding numbered discs, defective and good articles, or coloured marbles, where items are drawn at random without looking.",
+      "definitions": [
+        {
+          "term": "Deck of Cards",
+          "meaning": "A standard pack of 52 playing cards divided into 4 suits of 13 cards each: Spades (♠), Hearts (♥), Diamonds (♦), and Clubs (♣)."
+        },
+        {
+          "term": "Face Cards",
+          "meaning": "Cards bearing pictures of faces, namely Kings, Queens, and Jacks. There are 12 face cards in total (3 in each of the 4 suits)."
+        },
+        {
+          "term": "Honour Cards",
+          "meaning": "The Aces, Kings, Queens, and Jacks of all suits, totalling 16 cards in a 52-card pack. Aces are not face cards."
+        }
+      ],
+      "formulas": [
+        "Total Cards = 52 = 26 Red (13 Hearts + 13 Diamonds) + 26 Black (13 Spades + 13 Clubs)",
+        "Total Face Cards = 4 Kings + 4 Queens + 4 Jacks = 12 (6 Red face cards + 6 Black face cards)",
+        "Total Aces = 4 (2 Red + 2 Black)",
+        "P(Card Event) = (Number of favourable cards) / 52",
+        "Number of integers from a to b inclusive = b − a + 1"
+      ],
+      "workedExamples": [
+        {
+          "question": "One card is drawn from a well-shuffled deck of 52 cards. Find the probability of getting: (i) a king of red colour, (ii) a face card, (iii) a spade, (iv) the queen of diamonds.",
+          "solution": "Total number of possible outcomes n(S) = 52. (i) Red kings are King of Hearts and King of Diamonds, so n(E₁) = 2. P(King of red colour) = 2/52 = 1/26. (ii) Face cards are 4 Kings, 4 Queens, 4 Jacks, so n(E₂) = 12. P(Face card) = 12/52 = 3/13. (iii) There are 13 spades, so n(E₃) = 13. P(Spade) = 13/52 = 1/4. (iv) There is only 1 queen of diamonds in the deck, so n(E₄) = 1. P(Queen of diamonds) = 1/52."
+        }
+      ],
+      "markingTips": [
+        "Do not count the Ace as a face card; an Ace is an honour card. Counting 16 face cards instead of 12 is a frequent error that loses marks.",
+        "In selection problems where an item is drawn and kept aside (without replacement), remember to decrease the total denominator by 1 for subsequent draws."
+      ],
+      "elaborate": {
+        "explanation": "A complete understanding of the 52-card deck structure is vital for board exams: 2 colours (Red, Black) of 26 cards each; 4 suits (Spades, Clubs are Black; Hearts, Diamonds are Red) of 13 cards each; and each suit has 1 Ace, 9 number cards (2 to 10), and 3 face cards (Jack, Queen, King). In numbered card or disc problems (such as discs numbered 1 to 90), counting the number of elements requires careful handling of endpoints: the total count is 90 − 1 + 1 = 90. Two-digit numbers run from 10 to 90, giving 90 − 10 + 1 = 81 numbers.",
+        "steps": [
+          "Step 1: Find the total number of items in the container or pack, n(S). Account for any cards or items removed prior to the draw.",
+          "Step 2: Clearly identify the criteria for favourable items (suit, colour, face card, divisibility, perfect square).",
+          "Step 3: Count the favourable items n(E) using systematic listing or arithmetic formulas.",
+          "Step 4: Calculate P(E) = n(E) / n(S) and reduce the fraction to its lowest terms."
+        ],
+        "workedExamples": [
+          {
+            "question": "A box contains 90 discs numbered from 1 to 90. If one disc is drawn at random from the box, find the probability that it bears: (i) a two-digit number, (ii) a perfect square number, (iii) a number divisible by 5.",
+            "solution": "Total number of discs n(S) = 90. (i) Two-digit numbers are 10, 11, 12, ..., 90. Number of two-digit numbers n(E₁) = 90 − 9 = 81. P(Two-digit number) = 81/90 = 9/10. (ii) Perfect square numbers from 1 to 90 are 1, 4, 9, 16, 25, 36, 49, 64, 81. Total favourable outcomes n(E₂) = 9. P(Perfect square number) = 9/90 = 1/10. (iii) Numbers divisible by 5 are 5, 10, 15, ..., 90. Total favourable outcomes n(E₃) = 90 / 5 = 18. P(Number divisible by 5) = 18/90 = 1/5."
+          },
+          {
+            "question": "Five cards—the ten, jack, queen, king and ace of diamonds—are well-shuffled with their faces downward. One card is then picked up at random. (i) What is the probability that the card is the queen? (ii) If the queen is drawn and put aside, what is the probability that the second card picked up is: (a) an ace? (b) a queen?",
+            "solution": "(i) Total number of cards n(S) = 5. Favourable outcome for queen = 1. P(Queen) = 1/5. (ii) When the queen is drawn and put aside, the remaining cards are {ten, jack, king, ace}. The new total number of outcomes n(S') = 4. (a) Number of aces remaining = 1. P(Ace) = 1/4. (b) Number of queens remaining = 0 (since the queen was put aside). P(Queen) = 0/4 = 0."
+          }
+        ],
+        "commonMistakes": [
+          "Counting 1 as a prime number in selection problems; 1 is neither prime nor composite. The smallest prime number is 2.",
+          "Calculating the count of two-digit numbers from 1 to 90 as 90 − 10 = 80 instead of 81 (forgetting to include the endpoint 10).",
+          "Failing to update the denominator after a card or marble is drawn and not replaced."
+        ],
+        "quickRevision": [
+          "Total cards = 52 (26 Red, 26 Black).",
+          "4 Suits: Hearts (13), Diamonds (13), Spades (13), Clubs (13).",
+          "12 Face cards (6 Red, 6 Black); Aces are not face cards.",
+          "For items drawn without replacement, decrease the denominator for subsequent picks.",
+          "Discs 1 to 90: two-digit numbers = 81, single-digit numbers = 9, perfect squares ≤ 90 = 9."
+        ]
+      }
+    }
+  ]
+}

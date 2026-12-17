@@ -142,6 +142,7 @@ describe("generateNotes", () => {
     await run(model.call, { subjectId: "10-hindi-a", chapterSlug: "क्षितिज-पाठ-1-सूरदास-के-पद" });
 
     expect(model.calls[0]).toContain("in Hindi, in Devanagari script");
+    expect(model.calls[0]).toContain("NCERT-style section heading at Class 10 level");
     const notes = readNotes("10-hindi-a", "क्षितिज-पाठ-1-सूरदास-के-पद");
     expect(notes).toMatchObject({ chapter: "क्षितिज पाठ 1: सूरदास के पद", language: "hindi" });
     expect(notes.topics[0]).not.toHaveProperty("formulas");

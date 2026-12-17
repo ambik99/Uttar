@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "subjectId": "10-math-std",
+  "chapter": "Ch 1: Real Numbers",
+  "language": "english",
+  "summary": "Chapter 1 Real Numbers establishes fundamental arithmetic properties of positive integers and real numbers essential for Class 10 Mathematics. It focuses on the Fundamental Theorem of Arithmetic to obtain unique prime factorisations, calculate Highest Common Factor (HCF) and Least Common Multiple (LCM), and solve related real-life word problems. Additionally, it provides rigorous algebraic proofs by contradiction to establish the irrationality of square roots of prime numbers and their linear combinations.",
+  "topics": [
+    {
+      "title": "The Fundamental Theorem of Arithmetic",
+      "explanation": "The Fundamental Theorem of Arithmetic establishes that every composite number can be uniquely decomposed into a product of prime numbers, independent of the order in which the prime factors are listed. This property forms the bedrock of integer arithmetic and divisibility analysis in Class 10.",
+      "definitions": [
+        {
+          "term": "Prime Number",
+          "meaning": "A natural number greater than 1 that has exactly two distinct positive divisors: 1 and itself."
+        },
+        {
+          "term": "Composite Number",
+          "meaning": "A natural number greater than 1 that has more than two positive divisors."
+        },
+        {
+          "term": "Fundamental Theorem of Arithmetic",
+          "meaning": "Every composite number can be expressed (factorised) as a product of primes, and this factorisation is unique, apart from the order in which the prime factors occur."
+        }
+      ],
+      "formulas": [
+        "Composite number = p₁ᵃ¹ × p₂ᵃ² × p₃ᵃ³ × ... × pₖᵃᵏ, where p₁ < p₂ < ... < pₖ are distinct primes and aᵢ are positive integers."
+      ],
+      "workedExamples": [
+        {
+          "question": "Express 3825 as a product of its prime factors.",
+          "solution": "Step 1: Divide 3825 by the smallest prime divisor 3 to get 1275. Step 2: Divide 1275 by 3 to get 425. Step 3: Divide 425 by 5 to get 85. Step 4: Divide 85 by 5 to get 17. Step 5: Since 17 is a prime number, factorisation terminates. Therefore, 3825 = 3 × 3 × 5 × 5 × 17 = 3² × 5² × 17."
+        },
+        {
+          "question": "Check whether 6ⁿ can end with the digit 0 for any natural number n.",
+          "solution": "Step 1: If a number ends with digit 0, its prime factorisation must contain the prime factors 2 and 5 (since 10 = 2 × 5). Step 2: The prime factorisation of 6 is 2 × 3, so 6ⁿ = (2 × 3)ⁿ = 2ⁿ × 3ⁿ. Step 3: The only prime factors of 6ⁿ are 2 and 3. Step 4: By the uniqueness guaranteed by the Fundamental Theorem of Arithmetic, there are no other prime factors in the factorisation of 6ⁿ, meaning 5 is not a factor. Step 5: Hence, 6ⁿ cannot end with the digit 0 for any natural number n."
+        }
+      ],
+      "markingTips": [
+        "Always express the final prime factorisation in ascending order of primes with exponents (e.g., 2³ × 3² × 5) to score full marks.",
+        "For questions testing whether aⁿ ends in 0, explicitly invoke the 'Uniqueness of the Fundamental Theorem of Arithmetic' to gain the mandatory 1 mark for reasoning."
+      ],
+      "elaborate": {
+        "explanation": "The Fundamental Theorem of Arithmetic (also called the Unique Prime Factorisation Theorem) guarantees that prime numbers are the elementary building blocks of all composite integers. Any composite integer decomposes into a unique signature of prime powers. This theorem is crucial for explaining the properties of numbers, checking whether a power of an integer terminates in zero, and verifying why specific expressions yield composite values.",
+        "steps": [
+          "Inspect the given integer and identify divisibility using basic prime tests (2, 3, 5, 7, etc.).",
+          "Divide successively by the smallest possible prime factors until the quotient reduces to 1.",
+          "Group identical prime factors together in exponential format pᵃ.",
+          "Ensure all base numbers in the product are strictly prime and written in ascending numerical order."
+        ],
+        "workedExamples": [
+          {
+            "question": "Explain why 7 × 11 × 13 + 13 and 7 × 6 × 5 × 4 × 3 × 2 × 1 + 5 are composite numbers.",
+            "solution": "For the first expression: 7 × 11 × 13 + 13 = 13 × (7 × 11 + 1) = 13 × (77 + 1) = 13 × 78 = 13 × (2 × 3 × 13) = 2 × 3 × 13². Since this number has prime factors 2, 3, and 13, it has factors other than 1 and itself, making it composite. For the second expression: 7 × 6 × 5 × 4 × 3 × 2 × 1 + 5 = 5 × (7 × 6 × 4 × 3 × 2 × 1 + 1) = 5 × (1008 + 1) = 5 × 1009. Since 5 and 1009 are factors, the number has factors other than 1 and itself. By the Fundamental Theorem of Arithmetic, it is a composite number."
+          }
+        ],
+        "commonMistakes": [
+          "Leaving composite factors in the final expression (e.g., writing 360 = 4 × 9 × 10 instead of 2³ × 3² × 5).",
+          "Assuming an algebraic expression is composite without factoring out the common integer and demonstrating divisors other than 1 and itself."
+        ],
+        "quickRevision": [
+          "Every composite number has a unique prime factorisation up to the order of factors.",
+          "A number aⁿ ends with zero if and only if both 2 and 5 appear in the prime factorisation of a."
+        ]
+      }
+    },
+    {
+      "title": "HCF and LCM by Prime Factorisation",
+      "explanation": "The prime factorisation method provides a direct mechanism to determine the Highest Common Factor (HCF) and the Lowest Common Multiple (LCM) of two or more positive integers. For any two positive integers, the product of their HCF and LCM is strictly equal to the product of the integers themselves.",
+      "definitions": [
+        {
+          "term": "Highest Common Factor (HCF)",
+          "meaning": "The product of the smallest power of each common prime factor involved in the numbers."
+        },
+        {
+          "term": "Lowest Common Multiple (LCM)",
+          "meaning": "The product of the greatest power of each prime factor involved in the numbers."
+        },
+        {
+          "term": "Co-prime Numbers",
+          "meaning": "Two positive integers a and b whose Highest Common Factor is 1, denoted HCF(a, b) = 1."
+        }
+      ],
+      "formulas": [
+        "HCF(a, b) = Product of the smallest power of each common prime factor",
+        "LCM(a, b) = Product of the greatest power of each prime factor involved",
+        "HCF(a, b) × LCM(a, b) = a × b"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the HCF and LCM of 12, 15 and 21 using the prime factorisation method.",
+          "solution": "Step 1: Write each number as a product of prime factors: 12 = 2² × 3¹, 15 = 3¹ × 5¹, 21 = 3¹ × 7¹. Step 2: Identify common prime factors and take the smallest exponent: Common factor is 3, smallest power is 3¹ = 3. Therefore, HCF(12, 15, 21) = 3. Step 3: Identify all distinct prime factors (2, 3, 5, 7) and take the greatest exponent for each: LCM = 2² × 3¹ × 5¹ × 7¹ = 4 × 3 × 5 × 7 = 420. Hence, HCF = 3 and LCM = 420."
+        },
+        {
+          "question": "Given that HCF(306, 657) = 9, find LCM(306, 657).",
+          "solution": "Step 1: Use the relation HCF(a, b) × LCM(a, b) = a × b. Step 2: Substitute given values: 9 × LCM(306, 657) = 306 × 657. Step 3: Solve for LCM: LCM(306, 657) = (306 × 657) ÷ 9 = 34 × 657 = 22338."
+        }
+      ],
+      "markingTips": [
+        "Never apply HCF(a, b, c) × LCM(a, b, c) = a × b × c for three numbers; this relationship holds exclusively for two numbers.",
+        "In word problems, write a concluding statement linking the numerical answer back to the physical context (e.g., 'maximum capacity is 8 litres')."
+      ],
+      "elaborate": {
+        "explanation": "Finding HCF and LCM through prime factorisation translates real-world optimization problems into mathematics. HCF is used when dividing quantities into maximum identical groupings or equal parts without remainder. LCM is used when determining when repeating events with different periodic cycles will coincide again in time or space.",
+        "steps": [
+          "Determine the canonical prime factorisation of each given integer in exponential notation.",
+          "For HCF, locate only primes common to all sets and multiply their lowest powers.",
+          "For LCM, list every unique prime present across all sets and multiply their highest powers.",
+          "For two integers a and b, verify or calculate unknowns via HCF(a, b) × LCM(a, b) = a × b."
+        ],
+        "workedExamples": [
+          {
+            "question": "An army contingent of 616 members is to march behind an army band of 32 members in a parade. The two groups are to march in the same number of columns. What is the maximum number of columns in which they can march?",
+            "solution": "Step 1: The maximum number of columns is the HCF of 616 and 32. Step 2: Express both as prime factorisations: 616 = 2³ × 7 × 11 and 32 = 2⁵. Step 3: The only common prime factor is 2, with the smallest power being 2³ = 8. Step 4: Therefore, HCF(616, 32) = 8. Step 5: The maximum number of columns in which they can march is 8."
+          }
+        ],
+        "commonMistakes": [
+          "Multiplying all prime factors together when calculating HCF instead of only taking common prime factors.",
+          "Applying the two-number product rule HCF × LCM = product of numbers to three or more numbers."
+        ],
+        "quickRevision": [
+          "HCF uses the smallest exponent of common prime factors.",
+          "LCM uses the largest exponent of all prime factors appearing in any of the numbers.",
+          "For any two numbers a and b: HCF(a, b) × LCM(a, b) = a × b.",
+          "If HCF(a, b) = 1, then a and b are co-prime."
+        ]
+      }
+    },
+    {
+      "title": "Revisiting Irrational Numbers",
+      "explanation": "Real numbers consist of rational and irrational numbers. An irrational number cannot be expressed as a ratio of two integers. The irrationality of square roots of prime numbers like √2, √3, and √5 is established through proof by contradiction, utilizing the theorem that if a prime number p divides a², then p divides a.",
+      "definitions": [
+        {
+          "term": "Irrational Number",
+          "meaning": "A real number that cannot be written in the form p/q, where p and q are integers and q ≠ 0."
+        },
+        {
+          "term": "Proof by Contradiction",
+          "meaning": "A method of proof whereby an assumption is made that the given proposition is false, and this assumption is shown to lead to a logical impossibility or contradiction."
+        },
+        {
+          "term": "Theorem on Divisibility of Squares",
+          "meaning": "Let p be a prime number. If p divides a², then p divides a, where a is a positive integer."
+        }
+      ],
+      "formulas": [
+        "If p is a prime and p divides a², then p divides a (where a ∈ ℤ⁺)",
+        "Rational ± Irrational = Irrational",
+        "Non-zero Rational × Irrational = Irrational"
+      ],
+      "workedExamples": [
+        {
+          "question": "Prove that √5 is irrational.",
+          "solution": "Step 1: Assume to the contrary that √5 is rational. Then √5 = a/b, where a and b are co-prime integers and b ≠ 0. Step 2: Squaring both sides gives 5 = a²/b², which implies 5b² = a². Step 3: This shows that 5 divides a². Since 5 is a prime number, by theorem, 5 also divides a. Step 4: Let a = 5c for some integer c. Substituting into 5b² = a² gives 5b² = (5c)² = 25c², which simplifies to b² = 5c². Step 5: This implies that 5 divides b², and therefore 5 divides b. Step 6: From Step 3 and Step 5, both a and b share at least 5 as a common factor, which contradicts the fact that a and b are co-prime. Step 7: Hence, our assumption that √5 is rational is false. Therefore, √5 is irrational."
+        },
+        {
+          "question": "Prove that 3 + 2√5 is irrational, given that √5 is irrational.",
+          "solution": "Step 1: Assume to the contrary that 3 + 2√5 is rational. Step 2: Then there exist co-prime integers a and b (b ≠ 0) such that 3 + 2√5 = a/b. Step 3: Rearrange to isolate the radical: 2√5 = a/b - 3 = (a - 3b)/b, which yields √5 = (a - 3b)/(2b). Step 4: Since a and b are integers, (a - 3b)/(2b) is a rational number. Step 5: This implies that √5 is rational, which contradicts the given fact that √5 is irrational. Step 6: This contradiction arises from our incorrect assumption that 3 + 2√5 is rational. Hence, 3 + 2√5 is irrational."
+        }
+      ],
+      "markingTips": [
+        "You must state that 'a and b are co-prime integers and b ≠ 0' at the start of the proof; skipping 'co-prime' loses marks.",
+        "Explicitly quote: 'Since p is prime and p divides a², p divides a' to gain the theoretical justification step mark."
+      ],
+      "elaborate": {
+        "explanation": "Irrational numbers feature non-terminating and non-recurring decimal expansions. In CBSE examinations, constructing formal contradiction proofs is a core requirement. The proof rests on Euclid's lemma variant: a prime divisor of a square of an integer must divide the integer itself. This algebraic contradiction demonstrates that no co-prime fraction can represent √p, affirming its irrationality.",
+        "steps": [
+          "Assume the given number is rational and equate it to a/b, specifying that a and b are co-prime integers and b ≠ 0.",
+          "Rearrange and square both sides to establish divisibility of a² by the prime p.",
+          "Apply the theorem: if prime p divides a², then p divides a, and substitute a = pc.",
+          "Show that p also divides b² and consequently divides b.",
+          "State the contradiction regarding co-primality of a and b, and conclude irrationality."
+        ],
+        "workedExamples": [
+          {
+            "question": "Prove that √2 + √3 is irrational.",
+            "solution": "Step 1: Assume to the contrary that √2 + √3 is rational. Let √2 + √3 = r, where r is rational and r ≠ 0. Step 2: Rearrange to get √3 = r - √2. Step 3: Square both sides: (√3)² = (r - √2)² → 3 = r² - 2r√2 + 2. Step 4: Rearrange to isolate √2: 2r√2 = r² - 1 → √2 = (r² - 1)/(2r). Step 5: Since r is a non-zero rational number, (r² - 1)/(2r) is rational. This implies that √2 is rational. Step 6: But this contradicts the established fact that √2 is irrational. Step 7: Hence, our initial assumption is false, and √2 + √3 is irrational."
+          }
+        ],
+        "commonMistakes": [
+          "Omitting the condition that p must be a prime number when stating 'p divides a² implies p divides a'.",
+          "Trying to square linear combinations like 3 + 2√5 when the question already gives that √5 is irrational, which leads to unnecessary complications."
+        ],
+        "quickRevision": [
+          "A real number is irrational if its decimal expansion is non-terminating and non-repeating.",
+          "For any prime p, √p is irrational.",
+          "If p is prime and p divides a², then p divides a.",
+          "The sum, difference, product, and quotient of a non-zero rational and an irrational number is always irrational."
+        ]
+      }
+    }
+  ]
+}
