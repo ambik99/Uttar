@@ -1,0 +1,251 @@
+{
+  "version": 1,
+  "subjectId": "12-phy",
+  "chapter": "Ch 13: Nuclei",
+  "language": "english",
+  "summary": "Chapter 13 Nuclei explores the microscopic structure, properties, and energetics of the atomic nucleus. It covers nuclear composition, dimensions, density, mass defect, binding energy per nucleon, and the characteristics of the strong nuclear force. The chapter also details the principles of nuclear reactions, focusing on nuclear fission and fusion as potent sources of energy.",
+  "topics": [
+    {
+      "title": "Composition and Size of the Nucleus",
+      "explanation": "An atomic nucleus consists of positively charged protons and electrically neutral neutrons, collectively called nucleons. An atom is represented as ᴬ_Z X, where Z is the atomic number indicating proton count and A is the mass number denoting the total nucleon count. Nuclear size is determined through electron scattering and alpha particle scattering experiments, showing that nuclear volume is directly proportional to mass number A.",
+      "definitions": [
+        {
+          "term": "Atomic Mass Unit (u)",
+          "meaning": "Standard unit of mass defined as exactly one-twelfth of the mass of an unbound carbon-12 atom at rest, equal to 1.660539 × 10⁻²⁷ kg."
+        },
+        {
+          "term": "Isotopes",
+          "meaning": "Nuclei of the same element having the same atomic number Z but different mass numbers A, such as ¹₁H, ²₁H, and ³₁H."
+        },
+        {
+          "term": "Isobars",
+          "meaning": "Nuclei having the same mass number A but different atomic numbers Z, such as ³₁H and ³₂He."
+        },
+        {
+          "term": "Isotones",
+          "meaning": "Nuclei having the identical neutron number N = A - Z but different atomic numbers Z, such as ¹⁹₉F and ²⁰₁₀Ne."
+        }
+      ],
+      "formulas": [
+        "R = R₀ A¹ᐟ³ (where R₀ ≈ 1.2 × 10⁻¹⁵ m = 1.2 fm)",
+        "ρ = (Mass of nucleus) / (Volume of nucleus) = (m_nucleon × A) / [(4/3) π R₀³ A] = 3 m_nucleon / (4 π R₀³) ≈ 2.3 × 10¹⁷ kg m⁻³"
+      ],
+      "workedExamples": [
+        {
+          "question": "Calculate the nuclear radius of the gold isotope ¹⁹⁷₇₉Au. Take R₀ = 1.2 × 10⁻¹⁵ m.",
+          "solution": "Step 1: Identify given parameters: A = 197 and R₀ = 1.2 × 10⁻¹⁵ m. Step 2: Use the nuclear radius formula R = R₀ A¹ᐟ³. Step 3: Compute R = 1.2 × 10⁻¹⁵ × (197)¹ᐟ³ ≈ 1.2 × 10⁻¹⁵ × 5.8186 ≈ 6.98 × 10⁻¹⁵ m = 6.98 fm."
+        },
+        {
+          "question": "Show that the density of nuclear matter is independent of its mass number A.",
+          "solution": "Step 1: Nuclear mass can be approximated as M = A × m_nucleon, where m_nucleon is the average mass of a nucleon. Step 2: Nuclear volume is V = (4/3) π R³ = (4/3) π (R₀ A¹ᐟ³)³ = (4/3) π R₀³ A. Step 3: Nuclear density ρ = M / V = (A × m_nucleon) / [(4/3) π R₀³ A] = 3 m_nucleon / (4 π R₀³). Step 4: Since m_nucleon and R₀ are constants, the mass number A cancels out completely, demonstrating that nuclear density is constant across all nuclei (approximately 2.3 × 10¹⁷ kg m⁻³)."
+        }
+      ],
+      "markingTips": [
+        "Always state R₀ explicitly when solving radius problems; use 1.2 fm unless a different value is specified in the question.",
+        "In density questions, clearly show that A cancels out from the numerator and denominator to secure full derivation marks."
+      ],
+      "elaborate": {
+        "explanation": "Nuclear dimensions are extraordinarily small compared to atomic dimensions, with radii typically ranging from 1 to 10 fm (10⁻¹⁵ m), while atomic radii are on the scale of angstroms (10⁻¹⁰ m). This indicates that the nucleus occupies only about 10⁻¹⁵ of the total atomic volume, yet it accounts for over 99.9% of the atom's total mass. The constancy of nuclear density implies that nucleons pack like incompressible liquid drops, forming the basis for the liquid drop model of the nucleus.",
+        "steps": [
+          "Step 1: Identify the mass number A of the given isotope.",
+          "Step 2: Apply the formula R = R₀ A¹ᐟ³ to determine nuclear radius.",
+          "Step 3: If comparing two nuclei, form the ratio R₁ / R₂ = (A₁ / A₂)¹ᐟ³.",
+          "Step 4: Keep powers and prefixes consistent (1 fm = 10⁻¹⁵ m)."
+        ],
+        "workedExamples": [
+          {
+            "question": "The radius of a ²⁷₁₃Al nucleus is 3.6 fm. Find the radius of a ⁶⁴₂₉Cu nucleus.",
+            "solution": "Step 1: Write the radius relationship for both nuclei: R_Al = R₀ (A_Al)¹ᐟ³ and R_Cu = R₀ (A_Cu)¹ᐟ³. Step 2: Divide the two expressions: R_Cu / R_Al = (A_Cu / A_Al)¹ᐟ³. Step 3: Substitute the known values: R_Cu / 3.6 = (64 / 27)¹ᐟ³ = 4 / 3. Step 4: Solve for R_Cu: R_Cu = 3.6 × (4 / 3) = 4.8 fm."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing the atomic radius (~10⁻¹⁰ m) with the nuclear radius (~10⁻¹⁵ m).",
+          "Assuming nuclear density increases with mass number A, failing to recognize that mass and volume scale proportionally with A."
+        ],
+        "quickRevision": [
+          "Nuclear radius formula: R = R₀ A¹ᐟ³ where R₀ ≈ 1.2 fm.",
+          "Nuclear density is invariant across all elements and equals approximately 2.3 × 10¹⁷ kg m⁻³.",
+          "Nuclides with identical Z are isotopes, identical A are isobars, and identical N = A - Z are isotones."
+        ]
+      }
+    },
+    {
+      "title": "Mass-Energy Equivalence and Nuclear Binding Energy",
+      "explanation": "Einstein's special theory of relativity established that mass is another form of energy, interrelated by E = mc². The total mass of any stable nucleus is always less than the sum of the individual masses of its constituent protons and neutrons in a free state. This mass deficit is known as the mass defect, and the energy equivalent to this mass defect represents the binding energy required to hold the nucleons together.",
+      "definitions": [
+        {
+          "term": "Mass Defect (Δm)",
+          "meaning": "The difference between the total mass of the individual, separated nucleons and the actual resting mass of the assembled nucleus."
+        },
+        {
+          "term": "Nuclear Binding Energy (E_b)",
+          "meaning": "The minimum energy required to completely separate the nucleons of a nucleus to infinite distances, given by Δm × c²."
+        },
+        {
+          "term": "Binding Energy per Nucleon (E_bn)",
+          "meaning": "The ratio of total nuclear binding energy to the mass number (E_bn = E_b / A), representing the average stability of a nucleon within that nucleus."
+        }
+      ],
+      "formulas": [
+        "E = m c²",
+        "1 u ≈ 931.5 MeV/c² (Energy equivalent to 1 u = 931.5 MeV)",
+        "Δm = [Z m_p + (A - Z) m_n] - M_nucleus",
+        "E_b = Δm × c² = Δm (in u) × 931.5 MeV",
+        "E_bn = E_b / A"
+      ],
+      "workedExamples": [
+        {
+          "question": "Calculate the binding energy per nucleon of an alpha particle ⁴₂He. Given: mass of proton m_p = 1.007276 u, mass of neutron m_n = 1.008665 u, and mass of ⁴₂He nucleus = 4.001506 u.",
+          "solution": "Step 1: Determine the number of protons and neutrons: Z = 2, N = A - Z = 2. Step 2: Calculate the mass of the individual nucleons: Mass = 2(1.007276 u) + 2(1.008665 u) = 2.014552 u + 2.017330 u = 4.031882 u. Step 3: Compute the mass defect Δm = 4.031882 u - 4.001506 u = 0.030376 u. Step 4: Convert Δm to energy: E_b = 0.030376 × 931.5 MeV = 28.295 MeV. Step 5: Calculate binding energy per nucleon: E_bn = E_b / A = 28.295 MeV / 4 ≈ 7.07 MeV/nucleon."
+        }
+      ],
+      "markingTips": [
+        "Retain mass values up to 5 or 6 decimal places during intermediate steps; premature rounding causes significant errors in MeV conversions.",
+        "If given atomic masses rather than nuclear masses, ensure the mass of Z orbital electrons is consistently handled or cancelled out."
+      ],
+      "elaborate": {
+        "explanation": "The plot of binding energy per nucleon (E_bn) against mass number A illustrates key nuclear properties. For very light nuclei (A < 30), E_bn is relatively small, with distinctive local peaks at ⁴₂He, ¹²₆C, and ¹⁶₈O denoting heightened local stability. The curve remains nearly flat at approximately 8.5 MeV/nucleon in the intermediate mass range (30 < A < 170), peaking at ⁵⁶₂₆Fe with E_bn ≈ 8.75 MeV/nucleon. For heavy nuclei (A > 170), E_bn drops steadily, falling to about 7.6 MeV/nucleon for ²³⁸₉₂U due to growing electrostatic repulsion among protons.",
+        "steps": [
+          "Step 1: Write down given masses of free protons, free neutrons, and the bound nucleus/atom.",
+          "Step 2: Compute total nucleon mass: M_constituent = Z m_p + (A - Z) m_n.",
+          "Step 3: Subtract actual nuclear mass to obtain mass defect: Δm = M_constituent - M_actual.",
+          "Step 4: Multiply Δm in u by 931.5 MeV to obtain E_b.",
+          "Step 5: Divide E_b by mass number A to compute E_bn."
+        ],
+        "workedExamples": [
+          {
+            "question": "A nucleus with A = 240 has a binding energy per nucleon of 7.6 MeV. It breaks into two equal fragments of A = 120, each having a binding energy per nucleon of 8.5 MeV. Calculate the total energy released in this reaction.",
+            "solution": "Step 1: Calculate the total binding energy of the parent nucleus: E_initial = 240 × 7.6 MeV = 1824 MeV. Step 2: Calculate the total binding energy of the two daughter fragments: E_final = 2 × (120 × 8.5 MeV) = 2040 MeV. Step 3: Determine energy released: Q = E_final - E_initial = 2040 MeV - 1824 MeV = 216 MeV."
+          }
+        ],
+        "commonMistakes": [
+          "Using atomic mass instead of nuclear mass without subtracting electron masses when required by precision problems.",
+          "Confusing formula for Q-value: Q = E_bn(products) × A_products - E_bn(reactants) × A_reactants when using binding energy, versus Q = [m(reactants) - m(products)] × c² when using masses."
+        ],
+        "quickRevision": [
+          "1 u equivalent energy = 931.5 MeV.",
+          "E_bn is nearly constant (~8.5 MeV/nucleon) for 30 < A < 170.",
+          "Peak of the binding energy curve is ⁵⁶Fe (~8.75 MeV/nucleon).",
+          "Decreasing E_bn at heavy and light ends explains energy release in nuclear fission and fusion."
+        ]
+      }
+    },
+    {
+      "title": "Nuclear Force and Potential Energy",
+      "explanation": "The stability of a nucleus despite the repulsive Coulomb forces between protons is due to the nuclear force. The nuclear force is an attractive, short-range fundamental interaction acting indiscriminately between protons and neutrons. It is roughly 100 times stronger than the electromagnetic force within its active range, but drops sharply to zero beyond distances of a few femtometers.",
+      "definitions": [
+        {
+          "term": "Nuclear Force",
+          "meaning": "The strongest fundamental force in nature, acting between nucleons over short distances to hold the atomic nucleus together."
+        },
+        {
+          "term": "Saturation Property",
+          "meaning": "The property that a nucleon interacts only with its immediate neighboring nucleons, leading to a constant binding energy per nucleon in medium to heavy nuclei."
+        }
+      ],
+      "formulas": [
+        "Potential energy minimum at r₀ ≈ 0.8 fm",
+        "F_nuclear >> F_Coulomb >> F_gravitational (at separations r ≈ 1 fm)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Explain why the binding energy per nucleon is practically constant over a broad range of medium nuclei (30 < A < 170).",
+          "solution": "Step 1: State the short-range nature of the nuclear force: each nucleon interacts only with its immediate neighbors within a sphere of influence of radius r ≈ 1-2 fm. Step 2: Explain saturation: adding more nucleons to a medium or large nucleus increases its volume but does not increase the number of neighbors a given nucleon interacts with. Step 3: Conclude that the binding energy added per nucleon remains constant, causing the E_bn curve to plateau around 8.5 MeV/nucleon."
+        }
+      ],
+      "markingTips": [
+        "When sketching the potential energy vs separation graph, clearly mark the equilibrium distance r₀ ≈ 0.8 fm where potential energy is minimum.",
+        "State explicitly that for r < 0.8 fm the nuclear force is repulsive, and for r > 0.8 fm it is attractive."
+      ],
+      "elaborate": {
+        "explanation": "The interaction between two nucleons is described through a potential energy curve plotted as a function of separation distance r. At distances greater than 0.8 fm, the potential energy is negative and the force is strongly attractive, drawing nucleons together. At separations below r₀ ≈ 0.8 fm, the potential energy increases sharply to large positive values, representing an extremely strong repulsive core that prevents nucleons from collapsing into each other. Nuclear forces are non-central, charge-independent (F_pp ≈ F_pn ≈ F_nn), and spin-dependent.",
+        "steps": [
+          "Step 1: Note the interaction distance r between two nucleons.",
+          "Step 2: If r < 0.8 fm, identify the force as strongly repulsive.",
+          "Step 3: If 0.8 fm < r < 4 fm, identify the force as strongly attractive.",
+          "Step 4: If r > 4 fm, the nuclear force becomes negligibly small compared to Coulomb forces."
+        ],
+        "workedExamples": [
+          {
+            "question": "State how the nuclear force between two protons compares with the nuclear force between two neutrons, and explain what happens to the force if the distance between them is reduced to 0.5 fm.",
+            "solution": "Step 1: Nuclear forces are charge-independent, meaning the strong nuclear force between two protons is identical in magnitude to that between two neutrons at equal separations. Step 2: At a separation distance of 0.5 fm (which is less than r₀ = 0.8 fm), the nuclear force becomes intensely repulsive, preventing nucleon overlap."
+          }
+        ],
+        "commonMistakes": [
+          "Believing nuclear forces obey the inverse square law like gravitational and electrostatic forces; they drop exponentially with distance.",
+          "Assuming the nuclear force is always attractive, overlooking the strong repulsive core at separations below 0.8 fm."
+        ],
+        "quickRevision": [
+          "Nuclear force is short-range (effective up to ~3 to 4 fm).",
+          "It is charge-independent: F_nn = F_pn = F_pp (excluding Coulomb repulsion between protons).",
+          "At r = 0.8 fm, potential energy reaches a minimum; repulsive for r < 0.8 fm and attractive for r > 0.8 fm.",
+          "Saturation of the nuclear force explains the constancy of E_bn in medium nuclei."
+        ]
+      }
+    },
+    {
+      "title": "Nuclear Energy: Fission and Fusion",
+      "explanation": "Nuclear energy is released when a nuclear reaction results in products with higher binding energy per nucleon than the reactants, producing a mass deficit that converts to kinetic energy and radiation. In nuclear fission, a massive unstable nucleus splits into two medium-sized fragments. In nuclear fusion, two light nuclei combine to form a heavier, more tightly bound nucleus under extreme thermal conditions.",
+      "definitions": [
+        {
+          "term": "Nuclear Fission",
+          "meaning": "A nuclear reaction in which a heavy nucleus (such as ²³⁵U) absorbs a neutron and splits into two lighter fragments along with secondary neutrons and significant energy."
+        },
+        {
+          "term": "Nuclear Fusion",
+          "meaning": "A reaction in which two light atomic nuclei combine to form a single heavier nucleus with the release of large amounts of energy."
+        },
+        {
+          "term": "Q-value of a Reaction",
+          "meaning": "The net amount of energy released or absorbed during a nuclear reaction, given by Q = (Mass_reactants - Mass_products) × c²."
+        },
+        {
+          "term": "Thermonuclear Reaction",
+          "meaning": "A nuclear fusion reaction that occurs at extremely elevated temperatures (~10⁷ to 10⁸ K), allowing nuclei to overcome mutual electrostatic repulsion."
+        }
+      ],
+      "formulas": [
+        "Q = [Σ m_reactants - Σ m_products] × c² = [Σ m_reactants - Σ m_products] (in u) × 931.5 MeV",
+        "²³⁵₉₂U + ¹₀n → ²³⁶₉₂U → ¹⁴⁴₅₆Ba + ⁸⁹₃₆Kr + 3 ¹₀n + Q (where Q ≈ 200 MeV)",
+        "²₁H + ²₁H → ³₁H + ¹₁H + 4.03 MeV",
+        "²₁H + ³₁H → ⁴₂He + ¹₀n + 17.59 MeV"
+      ],
+      "workedExamples": [
+        {
+          "question": "Calculate the energy released in kilowatt-hours (kWh) by the complete fission of 1.0 kg of ²³⁵₉₂U, assuming 200 MeV is released per fission event.",
+          "solution": "Step 1: Calculate the number of nuclei in 1.0 kg (1000 g) of ²³⁵U: N = (1000 / 235) × 6.023 × 10²³ ≈ 2.563 × 10²⁴ nuclei. Step 2: Calculate total energy in MeV: E_total = 2.563 × 10²⁴ × 200 MeV = 5.126 × 10²⁶ MeV. Step 3: Convert energy to Joules: E_Joules = 5.126 × 10²⁶ × 1.602 × 10⁻¹³ J ≈ 8.212 × 10¹³ J. Step 4: Convert Joules to kWh (1 kWh = 3.6 × 10⁶ J): E_kWh = (8.212 × 10¹³ J) / (3.6 × 10⁶ J/kWh) ≈ 2.28 × 10⁷ kWh."
+        }
+      ],
+      "markingTips": [
+        "Ensure both atomic numbers (Z) and mass numbers (A) are balanced on both sides of any written nuclear equation.",
+        "Remember to state energy units explicitly as MeV or Joules to avoid losing marks on final numerical answers."
+      ],
+      "elaborate": {
+        "explanation": "Nuclear fission of ²³⁵U is initiated by thermal (slow) neutrons because their low kinetic energy allows sufficient interaction time for capture. The fission reaction releases an average of 2.5 fast neutrons, enabling a self-sustaining chain reaction. Nuclear fusion powers stellar bodies via the proton-proton cycle and carbon-nitrogen-oxygen cycle. Fusion releases substantially more energy per unit mass of fuel than fission and produces non-radioactive byproducts, making thermonuclear fusion a primary target for clean energy research.",
+        "steps": [
+          "Step 1: Write down the balanced nuclear reaction equation.",
+          "Step 2: Sum the resting masses of all initial reactants: Σ m_initial.",
+          "Step 3: Sum the resting masses of all final products: Σ m_final.",
+          "Step 4: Compute mass defect Δm = Σ m_initial - Σ m_final.",
+          "Step 5: Multiply Δm in u by 931.5 MeV to obtain the reaction Q-value. If Q > 0, the reaction is exoergic; if Q < 0, it is endoergic."
+        ],
+        "workedExamples": [
+          {
+            "question": "Consider the fusion reaction: ²₁H + ²₁H → ³₂He + ¹₀n. Given m(²₁H) = 2.014102 u, m(³₂He) = 3.016029 u, and m(¹₀n) = 1.008665 u. Determine whether the reaction releases or absorbs energy and find the magnitude of this energy.",
+            "solution": "Step 1: Find total mass of reactants: m_reactants = 2 × 2.014102 u = 4.028204 u. Step 2: Find total mass of products: m_products = 3.016029 u + 1.008665 u = 4.024694 u. Step 3: Calculate mass defect: Δm = 4.028204 u - 4.024694 u = 0.003510 u. Step 4: Calculate Q-value: Q = 0.003510 × 931.5 MeV ≈ 3.27 MeV. Step 5: Since Q > 0, energy is released (exoergic reaction) of magnitude 3.27 MeV."
+          }
+        ],
+        "commonMistakes": [
+          "Omitting emitted neutrons in the fission reaction equation, which leads to unbalanced mass numbers.",
+          "Assuming nuclear fusion easily occurs at room temperature, failing to mention the requirement of high temperature and density to overcome Coulomb repulsion."
+        ],
+        "quickRevision": [
+          "Fission involves heavy nuclei splitting; typical ²³⁵U fission releases ~200 MeV.",
+          "Fusion involves light nuclei fusing at high temperatures (~10⁷ K) to overcome Coulomb barrier.",
+          "Fusion yields higher energy per unit mass compared to fission.",
+          "A reaction is exoergic when Σ m_reactants > Σ m_products, yielding positive Q."
+        ]
+      }
+    }
+  ]
+}

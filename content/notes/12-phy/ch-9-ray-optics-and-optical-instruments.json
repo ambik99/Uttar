@@ -1,0 +1,326 @@
+{
+  "version": 1,
+  "subjectId": "12-phy",
+  "chapter": "Ch 9: Ray Optics and Optical Instruments",
+  "language": "english",
+  "summary": "Ray Optics and Optical Instruments investigates the rectilinear propagation of light, explaining reflection by spherical mirrors, refraction through planar and curved interfaces, and total internal reflection. The chapter details the principles and derivations of the lens maker formula, refraction through prisms, and the assembly of thin lenses. Furthermore, it analyzes the working, ray diagrams, and magnifying power of optical instruments, including compound microscopes and refracting as well as reflecting astronomical telescopes.",
+  "topics": [
+    {
+      "title": "Reflection of Light by Spherical Mirrors",
+      "explanation": "Reflection of light is the bouncing back of light into the same medium upon striking a polished surface. For spherical mirrors—both concave and convex—rays close to the principal axis (paraxial rays) converge to or appear to diverge from a focal point situated halfway between the pole and the centre of curvature. Optical distances are quantified using the Cartesian sign convention, leading to the mirror equation and linear magnification relation.",
+      "definitions": [
+        {
+          "term": "Pole (P)",
+          "meaning": "The geometric centre of the reflecting spherical surface of a mirror."
+        },
+        {
+          "term": "Centre of Curvature (C)",
+          "meaning": "The centre of the hollow sphere of glass of which the spherical mirror forms a part."
+        },
+        {
+          "term": "Principal Focus (F)",
+          "meaning": "The point on the principal axis where rays incident parallel to the axis converge (concave mirror) or appear to diverge from (convex mirror) after reflection."
+        },
+        {
+          "term": "Linear Magnification (m)",
+          "meaning": "The ratio of the height of the image (h′) to the height of the object (h)."
+        }
+      ],
+      "formulas": [
+        "f = R / 2",
+        "1/v + 1/u = 1/f",
+        "m = h′ / h = −v / u = (f − v) / f = f / (f − u)"
+      ],
+      "workedExamples": [
+        {
+          "question": "An object of height 5.0 cm is placed at a distance of 30.0 cm in front of a concave mirror of focal length 20.0 cm. Determine the position, nature, and size of the image formed.",
+          "solution": "Given: u = −30.0 cm, f = −20.0 cm, h = +5.0 cm. Using the mirror formula: 1/v + 1/u = 1/f → 1/v = 1/f − 1/u = 1/(−20.0) − 1/(−30.0) = −1/20.0 + 1/30.0 = (−3 + 2)/60.0 = −1/60.0 cm⁻¹. Thus, v = −60.0 cm. The negative sign signifies that the image is real, inverted, and formed 60.0 cm in front of the mirror. Magnification: m = −v / u = −(−60.0) / (−30.0) = −2. Size of image: h′ = m × h = −2 × 5.0 cm = −10.0 cm (inverted)."
+        }
+      ],
+      "markingTips": [
+        "Always state and apply the Cartesian sign convention explicitly before substituting values into mirror equations.",
+        "Draw mirror ray diagrams with unambiguous arrowheads denoting the direction of ray propagation; omitting arrows leads to mark deductions."
+      ],
+      "elaborate": {
+        "explanation": "For paraxial rays incident on a spherical mirror of small aperture, the relation f = R / 2 holds strictly. When deriving the mirror formula 1/v + 1/u = 1/f, two pairs of similar right-angled triangles formed by the object, image, and principal axis are analyzed. The Cartesian sign convention assigns the pole as the origin; distances measured in the direction of incident light are positive, while those opposite to the direction of incident light are negative. Heights measured upwards perpendicular to the principal axis are positive, and downwards are negative.",
+        "steps": [
+          "Step 1: Identify the type of mirror and write down the given parameters with their appropriate signs (f is negative for concave, positive for convex; u is universally negative for real objects).",
+          "Step 2: Apply 1/v + 1/u = 1/f to solve for the unknown distance v or u.",
+          "Step 3: Calculate magnification using m = −v / u to evaluate the orientation (real/inverted if m < 0, virtual/erect if m > 0) and height of the image h′ = m × h.",
+          "Step 4: Sketch a ray diagram using at least two standard rays (parallel ray through focus, ray through centre of curvature, or ray incident at the pole) to verify the result."
+        ],
+        "workedExamples": [
+          {
+            "question": "A convex mirror used as a rearview mirror on an automobile has a radius of curvature of 3.00 m. If a bus is located at 5.00 m from this mirror, find the position, nature, and magnification of the image.",
+            "solution": "Given: R = +3.00 m → f = R / 2 = +1.50 m; u = −5.00 m. Using the mirror formula: 1/v = 1/f − 1/u = 1/(+1.50) − 1/(−5.00) = (1 / 1.50) + (1 / 5.00) = (10 / 15) + (1 / 5) = (10 + 3)/15 = 13/15 m⁻¹. Thus, v = +15/13 m = +1.15 m. The image is formed 1.15 m behind the mirror. Nature: Virtual and erect. Magnification: m = −v / u = −(+1.15) / (−5.00) = +0.23. The image is virtual, erect, and diminished by a factor of 0.23."
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting the minus sign in the linear magnification formula m = −v / u for mirrors (confusing it with the lens magnification m = v / u).",
+          "Assigning a positive focal length to a concave mirror or negative focal length to a convex mirror."
+        ],
+        "quickRevision": [
+          "Concave mirror: f < 0; forms real, inverted images for u > f, and a virtual, erect, magnified image when u < f.",
+          "Convex mirror: f > 0; always forms a virtual, erect, and diminished image for all real object positions.",
+          "Mirror formula: 1/v + 1/u = 1/f; linear magnification: m = −v / u."
+        ]
+      }
+    },
+    {
+      "title": "Refraction of Light and Total Internal Reflection",
+      "explanation": "Refraction is the deviation in the path of light as it crosses the interface between two optically different media due to a change in propagation speed. It satisfies Snell's law: n₁ sin i = n₂ sin r. When light travels from a denser to a rarer medium, the refracted ray bends away from the normal. At a specific angle called the critical angle (i_c), the refracted ray skims the boundary (r = 90°). For angles of incidence exceeding i_c, total internal reflection occurs, reflecting the entire energy back into the denser medium.",
+      "definitions": [
+        {
+          "term": "Refractive Index (n)",
+          "meaning": "The factor by which the speed of light is reduced in an optical medium relative to vacuum, defined as n = c / v."
+        },
+        {
+          "term": "Critical Angle (i_c)",
+          "meaning": "The angle of incidence in the optically denser medium for which the angle of refraction in the rarer medium equals 90°."
+        },
+        {
+          "term": "Total Internal Reflection (TIR)",
+          "meaning": "The complete reflection of a ray of light into the denser medium when incident at the interface with a rarer medium at an angle greater than the critical angle."
+        },
+        {
+          "term": "Optical Fibre",
+          "meaning": "A thin, flexible dielectric strand consisting of a central core of higher refractive index surrounded by a cladding of lower refractive index, transmitting optical data by successive total internal reflections."
+        }
+      ],
+      "formulas": [
+        "n₂₁ = n₂ / n₁ = sin i / sin r = v₁ / v₂ = λ₁ / λ₂",
+        "n = Real Depth / Apparent Depth",
+        "sin i_c = n₂ / n₁ (for n₁ > n₂); for medium to air: sin i_c = 1 / n"
+      ],
+      "workedExamples": [
+        {
+          "question": "A ray of light traveling in a glass medium of refractive index 1.50 strikes a glass-water interface. The refractive index of water is 1.33. Calculate the critical angle for this interface.",
+          "solution": "Given: n₁ (denser, glass) = 1.50; n₂ (rarer, water) = 1.33. By the condition of total internal reflection: sin i_c = n₂ / n₁ = 1.33 / 1.50 = 133 / 150 ≈ 0.8867. Therefore, i_c = sin⁻¹(0.8867) ≈ 62.46°. The critical angle for the glass-water boundary is approximately 62.5°."
+        }
+      ],
+      "markingTips": [
+        "Always state both conditions for total internal reflection: light must travel from a denser to a rarer medium, and the angle of incidence must exceed the critical angle.",
+        "Specify that the frequency of light remains unaltered during refraction, whereas wavelength and speed change proportionally."
+      ],
+      "elaborate": {
+        "explanation": "During refraction, the wavefront changes orientation because the speed of the wave differs across the boundary. The absolute refractive index n = c / v is inversely proportional to phase speed. Apparent depth arises due to the upward shift of rays refracting into air, resulting in apparent depth h′ = h / n. Total internal reflection involves zero transmission loss, making it superior to conventional mirrors in optical communication (fibres) and reflecting prisms (porro prisms). Optical fibres use core-cladding designs where n_core > n_cladding, ensuring low-loss signal propagation over immense distances.",
+        "steps": [
+          "Step 1: Determine which medium is optically denser (higher refractive index) and which is rarer.",
+          "Step 2: Set up Snell's law n₁ sin θ₁ = n₂ sin θ₂ with correct index-angle pairings.",
+          "Step 3: To find the critical angle, set the refraction angle in the rarer medium to 90°, yielding sin i_c = n_rarer / n_denser.",
+          "Step 4: Check if the angle of incidence i exceeds i_c; if i > i_c, treat the boundary as an ideal plane mirror following the laws of reflection."
+        ],
+        "workedExamples": [
+          {
+            "question": "A small bulb is placed at the bottom of a water tank of depth 80.0 cm. What is the area of the surface of water through which light from the bulb can emerge out? Refractive index of water is 4/3.",
+            "solution": "Given: depth d = 80.0 cm = 0.80 m; n = 4/3. Light emerges through a circular cone of semi-vertical angle equal to critical angle i_c. For the water-air interface: sin i_c = 1 / n = 3/4. Then, tan i_c = sin i_c / cos i_c = sin i_c / √(1 − sin² i_c) = (3/4) / √(1 − 9/16) = (3/4) / (√7/4) = 3 / √7. The radius of the circular illuminated area at the surface is r = d × tan i_c = 0.80 × (3 / √7) = 2.40 / √7 m ≈ 0.907 m. The area through which light emerges: A = π r² = π × (2.40 / √7)² = π × (5.76 / 7) ≈ (22 / 7) × (5.76 / 7) ≈ 2.58 m²."
+          }
+        ],
+        "commonMistakes": [
+          "Inverting the Snell ratio, writing sin r / sin i instead of sin i / sin r = n₂ / n₁.",
+          "Assuming TIR can occur when light travels from air into glass; it occurs only from optically denser to rarer media."
+        ],
+        "quickRevision": [
+          "Snell's law: n₁ sin i = n₂ sin r; frequency ν remains constant across interfaces.",
+          "Critical angle formula: sin i_c = 1 / n (for rarer medium air).",
+          "Conditions for TIR: 1. Denser to rarer medium propagation; 2. Angle of incidence i > i_c.",
+          "Applications of TIR: Optical fibres, totally reflecting prisms (periscopes/binoculars), and mirages."
+        ]
+      }
+    },
+    {
+      "title": "Refraction at Spherical Surfaces and Thin Lenses",
+      "explanation": "When light refracts at a curved boundary separating two media of refractive indices n₁ and n₂, the position of the image is determined by the curvature of the surface. Combining two such refracting boundaries yields a thin lens. The Lens Maker's formula relates the lens focal length to its refractive index and the radii of curvature of its surfaces. When two thin lenses are kept in coaxial contact, their equivalent focal length and power are obtained by algebraic summation of their optical powers.",
+      "definitions": [
+        {
+          "term": "Lens",
+          "meaning": "A transparent optical medium bounded by two surfaces, at least one of which is curved."
+        },
+        {
+          "term": "Lens Maker's Formula",
+          "meaning": "The relation connecting the focal length of a lens to the refractive index of its material and the radii of curvature of its refracting surfaces."
+        },
+        {
+          "term": "Power of a Lens (P)",
+          "meaning": "The measure of the degree of convergence or divergence introduced by a lens, defined as P = 1 / f where f is in metres, measured in dioptres (D)."
+        },
+        {
+          "term": "Achromatic Combination",
+          "meaning": "A combination of two or more lenses arranged to minimize chromatic aberration by focusing multiple wavelengths at the same point."
+        }
+      ],
+      "formulas": [
+        "n₂ / v − n₁ / u = (n₂ − n₁) / R (Refraction at a single spherical surface)",
+        "1 / f = (n₂₁ − 1) × (1 / R₁ − 1 / R₂) (Lens Maker's Formula)",
+        "1 / v − 1 / u = 1 / f (Thin Lens Formula)",
+        "m = h′ / h = v / u",
+        "P = 1 / f (in metres); 1 Dioptre (D) = 1 m⁻¹",
+        "1 / f_eq = 1 / f₁ + 1 / f₂ and P_eq = P₁ + P₂ (Lenses in contact)"
+      ],
+      "workedExamples": [
+        {
+          "question": "A biconvex lens has radii of curvature of magnitude 20.0 cm each. If the refractive index of the material of the lens is 1.50, calculate its focal length in air. What will be its focal length when immersed in water of refractive index 1.33?",
+          "solution": "Given: R₁ = +20.0 cm, R₂ = −20.0 cm, n_g = 1.50. In air: 1/f_a = (n_g − 1)(1/R₁ − 1/R₂) = (1.50 − 1)[1/20.0 − 1/(−20.0)] = 0.50 × (2/20.0) = 0.50 / 10.0 = 1/20.0 cm⁻¹. Hence, f_a = +20.0 cm. In water (n_w = 1.33 = 4/3): n_gw = n_g / n_w = 1.50 / (4/3) = (3/2) / (4/3) = 9/8. 1/f_w = (9/8 − 1)[1/20.0 − (−1/20.0)] = (1/8) × (2/20.0) = 1/80.0 cm⁻¹. Hence, f_w = +80.0 cm. The focal length increases by a factor of 4 in water."
+        }
+      ],
+      "markingTips": [
+        "Pay strict attention to sign conventions for radii: for a convex lens, R₁ is positive and R₂ is negative; for a concave lens, R₁ is negative and R₂ is positive.",
+        "Ensure focal length is converted to metres before computing optical power in dioptres (D)."
+      ],
+      "elaborate": {
+        "explanation": "Derivation of the single spherical surface formula involves considering the curvature centre and normals from the boundary. Applying Snell's law in the small-angle paraxial approximation gives n₂/v − n₁/u = (n₂ − n₁)/R. Applying this relation sequentially to the front and back surfaces of a thin lens (where thickness t → 0), with the first image acting as a virtual object for the second surface, yields the Lens Maker's formula. If the surrounding medium changes, the relative refractive index n₂₁ = n_lens / n_medium alters the power, explaining why glass lenses become significantly less powerful when immersed in water.",
+        "steps": [
+          "Step 1: Write down the given values of R₁ and R₂ applying sign convention (biconvex: R₁ > 0, R₂ < 0; biconcave: R₁ < 0, R₂ > 0).",
+          "Step 2: Identify the relative refractive index n₂₁ = n_lens / n_medium.",
+          "Step 3: Use 1 / f = (n₂₁ − 1)(1 / R₁ − 1 / R₂) to compute the focal length f.",
+          "Step 4: Use the thin lens equation 1/v − 1/u = 1/f to determine image distance or object distance, and compute magnification m = v / u.",
+          "Step 5: For combination of lenses in contact, add their individual powers algebraically: P_total = P₁ + P₂ + ..."
+        ],
+        "workedExamples": [
+          {
+            "question": "A converging lens of focal length 20.0 cm is placed coaxially in contact with a diverging lens of focal length 30.0 cm. Find the focal length and power of the combination. What is the nature of the combination?",
+            "solution": "Given: f₁ = +20.0 cm = +0.20 m, f₂ = −30.0 cm = −0.30 m. Powers of individual lenses: P₁ = 1 / f₁ = 1 / (+0.20) = +5.0 D; P₂ = 1 / f₂ = 1 / (−0.30) = −3.33 D. Total power of combination: P = P₁ + P₂ = +5.0 D + (−3.33 D) = +1.67 D. Equivalent focal length: 1 / f = 1 / f₁ + 1 / f₂ = 1/20.0 − 1/30.0 = (3 − 2)/60.0 = 1/60.0 cm⁻¹. Hence, f = +60.0 cm = +0.60 m. Since the equivalent focal length is positive (P > 0), the combination behaves as a converging (convex) lens system."
+          }
+        ],
+        "commonMistakes": [
+          "Taking both R₁ and R₂ as positive for a biconvex lens, which incorrectly gives 1/f = 0.",
+          "Using the mirror formula (1/v + 1/u = 1/f) instead of the lens formula (1/v − 1/u = 1/f).",
+          "Using the mirror magnification m = −v / u for lenses instead of m = +v / u."
+        ],
+        "quickRevision": [
+          "Single spherical surface: n₂/v − n₁/u = (n₂ − n₁)/R.",
+          "Lens Maker's formula: 1/f = (n − 1)(1/R₁ − 1/R₂).",
+          "Thin lens formula: 1/v − 1/u = 1/f; Magnification: m = v / u.",
+          "Power of a lens: P = 1 / f (in metres), Unit: Dioptre (D).",
+          "Combination in contact: 1/f = 1/f₁ + 1/f₂; P = P₁ + P₂; m = m₁ × m₂."
+        ]
+      }
+    },
+    {
+      "title": "Refraction through a Prism",
+      "explanation": "A prism is a homogeneous, transparent optical medium bounded by two non-parallel plane refracting faces inclined at an angle A. Light undergoes two refractions—first upon entry and second upon exit—producing an overall angular deviation δ between the incident and emergent rays. The angle of deviation varies with the angle of incidence. It exhibits a distinct minimum value called the angle of minimum deviation (Dₘ), where the ray passes symmetrically through the prism, providing a precise method to evaluate the refractive index of the prism material.",
+      "definitions": [
+        {
+          "term": "Angle of Prism (A)",
+          "meaning": "The angle between the two principal refracting flat surfaces of a prism."
+        },
+        {
+          "term": "Angle of Deviation (δ)",
+          "meaning": "The angle between the direction of the incident ray produced forward and the emergent ray produced backward."
+        },
+        {
+          "term": "Angle of Minimum Deviation (Dₘ)",
+          "meaning": "The lowest possible value of deviation suffered by a ray passing through a prism, achieved when the angle of incidence equals the angle of emergence."
+        }
+      ],
+      "formulas": [
+        "A = r₁ + r₂",
+        "δ = i + e − A",
+        "At minimum deviation (δ = Dₘ): i = e and r₁ = r₂ = A / 2",
+        "n = sin((A + Dₘ) / 2) / sin(A / 2) (Prism Formula)",
+        "δ ≈ (n − 1)A (For small-angled or thin prisms where A < 10°)"
+      ],
+      "workedExamples": [
+        {
+          "question": "A ray of light incident at an angle of 48° on the face of an equilateral prism produces minimum deviation. Calculate the refractive index of the prism material and the value of minimum deviation.",
+          "solution": "Given: Equilateral prism implies angle of prism A = 60°. At minimum deviation: i = e = 48°. Using the relation δ = i + e − A: Dₘ = 2i − A = 2(48°) − 60° = 96° − 60° = 36°. Angle of refraction inside the prism: r = A / 2 = 60° / 2 = 30°. Refractive index by the prism formula: n = sin((A + Dₘ) / 2) / sin(A / 2) = sin((60° + 36°) / 2) / sin(30°) = sin(48°) / sin(30°). Using sin 48° ≈ 0.7431 and sin 30° = 0.5000: n = 0.7431 / 0.5000 = 1.486. The refractive index is approximately 1.49 and Dₘ is 36°."
+        }
+      ],
+      "markingTips": [
+        "Always state the symmetry condition at minimum deviation: i = e, r₁ = r₂ = A / 2, and the refracted ray travels parallel to the base for an equilateral or isosceles prism.",
+        "Do not use the thin prism approximation δ = (n − 1)A for prisms with large refracting angles such as A = 60°; use the full sine-based prism formula."
+      ],
+      "elaborate": {
+        "explanation": "Inside the prism, geometry dictates that the quadrilateral formed by the refracting angles and normals has cyclic properties, establishing A = r₁ + r₂. The total deviation is δ = (i − r₁) + (e − r₂) = i + e − (r₁ + r₂) = i + e − A. Plotting δ versus i yields a characteristic parabolic curve showing that each deviation occurs for two different incidence angles (i and e), except at the minimum deviation Dₘ where i = e and r₁ = r₂ = r = A / 2. Applying Snell's law at the first face gives the prism formula. For small-angled prisms (A < 10°), replacing sines with angle radians yields the simplified deviation δ = (n − 1)A.",
+        "steps": [
+          "Step 1: Note down the prism angle A (for equilateral prism, A = 60°).",
+          "Step 2: Recognize whether the problem specifies the condition of minimum deviation; if yes, set r₁ = r₂ = A / 2 and i = e.",
+          "Step 3: Relate Dₘ, i, and A using Dₘ = 2i − A.",
+          "Step 4: Substitute A and Dₘ into the full prism formula n = sin((A + Dₘ) / 2) / sin(A / 2).",
+          "Step 5: If the prism angle is small (< 10°), apply the linear relation δ = (n − 1)A directly."
+        ],
+        "workedExamples": [
+          {
+            "question": "The refractive index of the material of a prism is √3 and its refracting angle is 60°. Find the angle of incidence for minimum deviation and calculate the angle of minimum deviation.",
+            "solution": "Given: n = √3, A = 60°. At minimum deviation: r = A / 2 = 60° / 2 = 30°. Using Snell's law: n = sin i / sin r → √3 = sin i / sin(30°) → sin i = √3 × sin(30°) = √3 × 0.5 = √3 / 2. Therefore: i = 60°. Minimum deviation: Dₘ = 2i − A = 2(60°) − 60° = 120° − 60° = 60°. The angle of incidence is 60° and the angle of minimum deviation is 60°."
+          }
+        ],
+        "commonMistakes": [
+          "Assuming that the refracted ray inside the prism is always parallel to the base; it is parallel only at minimum deviation in symmetric (equilateral/isosceles) prisms.",
+          "Applying the thin-prism formula δ = (n − 1)A to standard 60° prisms, causing severe calculation errors."
+        ],
+        "quickRevision": [
+          "Angle relation: A = r₁ + r₂; Deviation: δ = i + e − A.",
+          "At minimum deviation: i = e, r₁ = r₂ = A / 2, and the ray inside runs parallel to the base.",
+          "Prism formula: n = sin((A + Dₘ)/2) / sin(A/2).",
+          "Thin prism deviation: δ = (n − 1)A."
+        ]
+      }
+    },
+    {
+      "title": "Optical Instruments",
+      "explanation": "Optical instruments magnify the visual angle subtended by distant or microscopic objects to render fine details visible. A simple microscope consists of a single short focal length convex lens. A compound microscope employs two convex lenses: an objective of small aperture and short focal length, and an eyepiece of larger aperture and moderate focal length. Astronomical telescopes are used to observe distant celestial bodies; refracting types employ two lenses, whereas modern reflecting types (such as Cassegrain telescopes) utilize a large concave paraboloidal primary mirror, effectively eliminating chromatic aberration and reducing spherical aberration.",
+      "definitions": [
+        {
+          "term": "Visual Angle",
+          "meaning": "The angle subtended by an object at the human eye, determining the size of the image formed on the retina."
+        },
+        {
+          "term": "Magnifying Power (m)",
+          "meaning": "The ratio of the angle subtended by the image at the eye to the angle subtended by the object at the unaided eye placed at the near point."
+        },
+        {
+          "term": "Normal Adjustment",
+          "meaning": "The adjustment of an optical instrument such that the final image is formed at infinity, allowing comfortable viewing by an unaccommodated (relaxed) eye."
+        },
+        {
+          "term": "Least Distance of Distinct Vision (D)",
+          "meaning": "The minimum distance at which an object can be seen distinctly without ocular strain, standardized as D = 25 cm for a normal adult eye."
+        }
+      ],
+      "formulas": [
+        "Simple Microscope: m = 1 + D / f (at D); m = D / f (at infinity)",
+        "Compound Microscope (at D): m = mₒ × mₑ = (−vₒ / uₒ) × (1 + D / fₑ) ≈ (−L / fₒ) × (1 + D / fₑ)",
+        "Compound Microscope (at infinity): m = (−vₒ / uₒ) × (D / fₑ) ≈ (−L / fₒ) × (D / fₑ)",
+        "Compound Microscope tube length: L ≈ vₒ + fₑ (for image at infinity)",
+        "Refracting Telescope (at infinity): m = −fₒ / fₑ; Length of tube: L = fₒ + fₑ",
+        "Refracting Telescope (at D): m = −(fₒ / fₑ) × (1 + fₑ / D); Length of tube: L = fₒ + uₑ"
+      ],
+      "workedExamples": [
+        {
+          "question": "A compound microscope has an objective of focal length 1.25 cm and an eyepiece of focal length 5.0 cm. An object is placed at 1.50 cm from the objective. If the final image is formed at the near point (25 cm), calculate the magnifying power of the microscope.",
+          "solution": "Given: fₒ = +1.25 cm, fₑ = +5.0 cm, uₒ = −1.50 cm, D = 25 cm. For objective lens: 1/vₒ − 1/uₒ = 1/fₒ → 1/vₒ = 1/fₒ + 1/uₒ = 1/1.25 + 1/(−1.50) = (100/125) − (100/150) = 4/5 − 2/3 = (12 − 10)/15 = 2/15 cm⁻¹. Thus, vₒ = +15/2 = +7.5 cm. Linear magnification of objective: mₒ = vₒ / uₒ = 7.5 / (−1.50) = −5. Angular magnification of eyepiece (image at D): mₑ = 1 + D / fₑ = 1 + 25 / 5.0 = 1 + 5 = 6. Total magnifying power: m = mₒ × mₑ = (−5) × 6 = −30. The magnitude of the magnifying power is 30 (the image is inverted)."
+        }
+      ],
+      "markingTips": [
+        "Always state whether the instrument is in normal adjustment (image at infinity) or adjusted for the near point (image at D = 25 cm).",
+        "Highlight key advantages of reflecting telescopes over refracting ones: absence of chromatic aberration, drastically reduced spherical aberration using parabolic mirrors, and mechanical ease of supporting large, heavy mirrors from behind."
+      ],
+      "elaborate": {
+        "explanation": "In a compound microscope, the objective lens forms a real, inverted, and magnified intermediate image just inside the first focal point of the eyepiece. The eyepiece then acts as a simple magnifier, producing a virtual, highly magnified final image. In an astronomical telescope, parallel rays from a distant object focus at the focal plane of the objective (fₒ), forming an inverted real image that acts as the object for the eyepiece. For normal adjustment, the intermediate image lies exactly at the focal plane of the eyepiece (fₑ), resulting in parallel rays emerging to the eye. Reflecting telescopes (such as the Cassegrain design) replace the objective lens with a concave primary mirror and a secondary convex mirror, directing light through a central opening in the primary mirror to the eyepiece.",
+        "steps": [
+          "Step 1: Check whether the question asks for the magnifying power at the near point (D = 25 cm) or in normal adjustment (image at infinity).",
+          "Step 2: For microscopes: calculate intermediate image distance vₒ from the lens formula, find mₒ = −vₒ / uₒ, compute mₑ = 1 + D / fₑ (or D / fₑ for normal adjustment), and multiply m = mₒ × mₑ.",
+          "Step 3: For telescopes: determine the objective focal length fₒ and eyepiece focal length fₑ, then compute m = −fₒ / fₑ and barrel length L = fₒ + fₑ for normal adjustment.",
+          "Step 4: Draw ray diagrams ensuring the rays are drawn accurately with arrowheads, correctly labelling the intermediate and final images."
+        ],
+        "workedExamples": [
+          {
+            "question": "A small telescope has an objective lens of focal length 144 cm and an eyepiece of focal length 6.0 cm. What is the magnifying power of the telescope in normal adjustment? What is the separation between the objective and the eyepiece?",
+            "solution": "Given: fₒ = 144 cm, fₑ = 6.0 cm. For normal adjustment (final image at infinity): Magnifying power: m = −fₒ / fₑ = −144 / 6.0 = −24. The negative sign denotes an inverted image. Separation between objective and eyepiece (length of tube): L = fₒ + fₑ = 144 cm + 6.0 cm = 150 cm."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing the objective and eyepiece parameters: in microscopes, fₒ < fₑ with small apertures; in telescopes, fₒ > fₑ with a very large objective aperture.",
+          "Using the microscope magnification formula for normal adjustment when the question specifies the final image is at the near point D."
+        ],
+        "quickRevision": [
+          "Simple microscope: m = 1 + D / f (image at D); m = D / f (normal adjustment).",
+          "Compound microscope: m = (−L / fₒ)(1 + D / fₑ) at near point; m = (−L / fₒ)(D / fₑ) at infinity.",
+          "Telescope: m = −fₒ / fₑ; Length of tube L = fₒ + fₑ (normal adjustment).",
+          "Reflecting telescope benefits: Free from chromatic aberration, lighter mirrors supported over their entire back surface, high light-gathering power."
+        ]
+      }
+    }
+  ]
+}

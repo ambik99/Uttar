@@ -1,0 +1,397 @@
+{
+  "version": 1,
+  "subjectId": "12-phy",
+  "chapter": "Ch 7: Alternating Current",
+  "language": "english",
+  "summary": "This chapter covers alternating currents and voltages that vary periodically with time, introducing phasor representations and root-mean-square (RMS) values. It analyzes the response of resistors, inductors, and capacitors in isolation and in series LCR circuits, detailing impedance, electrical resonance, power factor, and wattless current. It also examines energy exchanges in LC oscillations and explains the working principle, energy losses, and voltage transformation ratios of transformers.",
+  "topics": [
+    {
+      "title": "AC Voltage Applied to a Resistor and RMS Values",
+      "explanation": "When an alternating voltage described by v = vₘ sin(ωt) is applied across an ideal ohmic resistor, the resulting alternating current remains in phase with the voltage. Although the algebraic mean value of sinusoidal current over a complete cycle is zero, the continuous transfer of electrical energy into thermal energy is non-zero. To quantify this heating effect, the root-mean-square (RMS) or effective value is defined as the equivalent direct current that produces the identical quantity of heat in a given resistor over the same duration.",
+      "definitions": [
+        {
+          "term": "Alternating Current (AC)",
+          "meaning": "An electric current whose magnitude changes continuously with time and whose direction reverses periodically."
+        },
+        {
+          "term": "Root-Mean-Square (RMS) Current",
+          "meaning": "The steady direct current that produces the same Joule heating effect in a given resistor over a given duration as the alternating current does in the same resistor over the same time period."
+        },
+        {
+          "term": "Phasor",
+          "meaning": "A vector that rotates about the origin in an anticlockwise direction with angular frequency ω, whose projection on a vertical coordinate axis represents the instantaneous value of the alternating quantity."
+        }
+      ],
+      "formulas": [
+        "v = vₘ sin(ωt)",
+        "i = iₘ sin(ωt)",
+        "iₘ = vₘ / R",
+        "Iᵣₘₛ = iₘ / √2 ≈ 0.707 iₘ",
+        "Vᵣₘₛ = vₘ / √2 ≈ 0.707 vₘ",
+        "P_avg = Iᵣₘₛ² R = Vᵣₘₛ² / R = Vᵣₘₛ Iᵣₘₛ"
+      ],
+      "workedExamples": [
+        {
+          "question": "An electric lamp is rated at 100 W for a 220 V AC supply. Determine (a) the resistance of the lamp, (b) the peak voltage of the source, and (c) the RMS current flowing through the lamp.",
+          "solution": "(a) Resistance R = Vᵣₘₛ² / P = (220)² / 100 = 48400 / 100 = 484 Ω. (b) Peak voltage vₘ = √2 × Vᵣₘₛ = 1.414 × 220 V = 311.08 V ≈ 311 V. (c) RMS current Iᵣₘₛ = P / Vᵣₘₛ = 100 / 220 = 5 / 11 A ≈ 0.455 A."
+        }
+      ],
+      "markingTips": [
+        "Always state that commercial ratings marked on AC appliances and measuring meters indicate RMS values, never peak values.",
+        "In derivations of Iᵣₘₛ, clearly write out the cycle average: the average of sin²(ωt) over a full cycle is 1/2, while the average of sin(ωt) over a full cycle is 0."
+      ],
+      "elaborate": {
+        "explanation": "The instantaneous power dissipated in a resistor R is p = i²R = (iₘ sin(ωt))² R = iₘ² R sin²(ωt). The average power over one full period T = 2π/ω is calculated by integrating p dt from 0 to T and dividing by T. Using the trigonometric identity sin²(ωt) = (1 - cos(2ωt))/2, the time integral of cos(2ωt) over a full period vanishes, leaving P_avg = (1/2) iₘ² R. Equating this to Iᵣₘₛ² R yields Iᵣₘₛ = iₘ / √2. Alternating current meters rely on the heating effect (hot-wire meters) because a moving-coil DC galvanometer measures the time-averaged current, which evaluates to zero over any integer number of complete AC cycles.",
+        "steps": [
+          "Step 1: Express instantaneous current as i = iₘ sin(ωt) and instantaneous Joule heat rate as dH/dt = i²R.",
+          "Step 2: Integrate dH = iₘ² R sin²(ωt) dt over one complete cycle from t = 0 to t = T.",
+          "Step 3: Replace sin²(ωt) with [1 - cos(2ωt)] / 2 and evaluate the integral to get H = (1/2) iₘ² R T.",
+          "Step 4: Equate H to Iᵣₘₛ² R T and take the square root to obtain Iᵣₘₛ = iₘ / √2."
+        ],
+        "workedExamples": [
+          {
+            "question": "A 100 Ω resistor is connected to an AC source described by v = 282.8 sin(314 t) V. Compute the root-mean-square voltage, the frequency of the source, and write the mathematical expression for the instantaneous current.",
+            "solution": "Comparing with v = vₘ sin(ωt): Peak voltage vₘ = 282.8 V, so Vᵣₘₛ = vₘ / √2 = 282.8 / 1.4142 = 200 V. Angular frequency ω = 2πf = 314 rad/s, which gives f = 314 / (2 × 3.1416) = 50 Hz. Peak current iₘ = vₘ / R = 282.8 / 100 = 2.828 A. Since current and voltage are in phase across a pure resistor, instantaneous current is i = 2.828 sin(314 t) A."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing the average value of AC over a half-cycle (2iₘ/π ≈ 0.637 iₘ) with the RMS value (iₘ/√2 ≈ 0.707 iₘ).",
+          "Assuming standard moving-coil DC meters can be used directly to measure AC voltages or currents without rectification."
+        ],
+        "quickRevision": [
+          "i = iₘ sin(ωt) is in phase with v = vₘ sin(ωt) across a pure resistor.",
+          "Iᵣₘₛ = iₘ / √2 = 0.707 iₘ; Vᵣₘₛ = vₘ / √2 = 0.707 vₘ.",
+          "Average current over a full cycle is 0; average current over positive half-cycle is 2iₘ/π.",
+          "Hot-wire instruments work on heating effect (Iᵣₘₛ² R) and measure RMS values."
+        ]
+      }
+    },
+    {
+      "title": "AC Voltage Applied to an Inductor and a Capacitor",
+      "explanation": "When an alternating voltage is applied to an ideal inductor, the self-induced back electromotive force opposes the change in current, causing the alternating current to lag the applied voltage by a phase angle of π/2 radians (90°). The opposition offered by an inductor is called inductive reactance (X_L = ωL). Conversely, when an alternating voltage is applied across an ideal capacitor, the current required to charge and discharge the plates leads the applied voltage by π/2 radians (90°). The opposition offered by a capacitor is called capacitive reactance (X_C = 1/(ωC)). Over a full cycle, both ideal reactive components dissipate zero net power.",
+      "definitions": [
+        {
+          "term": "Inductive Reactance (X_L)",
+          "meaning": "The opposition offered by an inductor to the flow of alternating current, directly proportional to the supply frequency, expressed as X_L = ωL = 2πfL and measured in ohms (Ω)."
+        },
+        {
+          "term": "Capacitive Reactance (X_C)",
+          "meaning": "The opposition offered by a capacitor to the flow of alternating current, inversely proportional to the supply frequency, expressed as X_C = 1 / (ωC) = 1 / (2πfC) and measured in ohms (Ω)."
+        }
+      ],
+      "formulas": [
+        "v = vₘ sin(ωt)",
+        "i_L = iₘ sin(ωt - π/2) where iₘ = vₘ / X_L",
+        "X_L = ωL = 2πfL",
+        "i_C = iₘ sin(ωt + π/2) where iₘ = vₘ / X_C",
+        "X_C = 1 / (ωC) = 1 / (2πfC)",
+        "P_avg(pure L) = 0",
+        "P_avg(pure C) = 0"
+      ],
+      "workedExamples": [
+        {
+          "question": "A 44 mH pure inductor is connected to a 220 V, 50 Hz AC supply. Calculate the inductive reactance and the RMS current in the circuit.",
+          "solution": "Inductive reactance X_L = 2πfL = 2 × 3.1416 × 50 × 44 × 10⁻³ Ω = 13.82 Ω. RMS current Iᵣₘₛ = Vᵣₘₛ / X_L = 220 / 13.82 ≈ 15.92 A."
+        }
+      ],
+      "markingTips": [
+        "Always state clearly: in a pure inductor current lags voltage by π/2, while in a pure capacitor current leads voltage by π/2. Reversing this phase relationship results in a zero score for the derivation.",
+        "Remember that for direct current (DC), f = 0, which implies X_L = 0 (inductor behaves as a short circuit) and X_C = ∞ (capacitor behaves as an open circuit / blocks DC)."
+      ],
+      "elaborate": {
+        "explanation": "For a pure inductor, Kirchhoff's loop rule gives v - L(di/dt) = 0, leading to di = (vₘ/L) sin(ωt) dt. Integrating both sides yields i = -(vₘ/(ωL)) cos(ωt) = iₘ sin(ωt - π/2), showing current lags voltage by π/2. For a pure capacitor, q = C v = C vₘ sin(ωt). The current is i = dq/dt = ωC vₘ cos(ωt) = iₘ sin(ωt + π/2), where iₘ = vₘ / (1/(ωC)), demonstrating that current leads voltage by π/2. The instantaneous power for both elements is proportional to sin(2ωt), whose integral over a complete cycle is zero; hence, purely inductive or capacitive circuits consume no electrical power on average.",
+        "steps": [
+          "Step 1 (Inductor): Write v - L(di/dt) = 0 ⇒ di = (vₘ/L) sin(ωt) dt. Integrate to obtain i(t) = -(vₘ/ωL) cos(ωt) = (vₘ/ωL) sin(ωt - π/2).",
+          "Step 2 (Inductor Reactance): Identify peak current iₘ = vₘ/X_L where X_L = ωL.",
+          "Step 3 (Capacitor): Write q = C v = C vₘ sin(ωt) and differentiate with respect to time: i = dq/dt = ωC vₘ cos(ωt).",
+          "Step 4 (Capacitor Reactance): Rewrite as i = [vₘ / (1/ωC)] sin(ωt + π/2) = iₘ sin(ωt + π/2), identifying X_C = 1/(ωC).",
+          "Step 5 (Average Power): Show p = v × i ∝ sin(ωt) cos(ωt) = (1/2) sin(2ωt); cycle average of sin(2ωt) is 0, so P_avg = 0."
+        ],
+        "workedExamples": [
+          {
+            "question": "A 15.0 μF capacitor is connected to a 220 V, 50 Hz source. Find the capacitive reactance and the RMS current. If the frequency is doubled, what happens to the capacitive reactance and the current?",
+            "solution": "Capacitive reactance X_C = 1 / (2πfC) = 1 / (2 × 3.1416 × 50 × 15.0 × 10⁻⁶) = 1 / (4.712 × 10⁻³) ≈ 212.2 Ω. RMS current Iᵣₘₛ = Vᵣₘₛ / X_C = 220 / 212.2 ≈ 1.037 A. If the frequency is doubled (f' = 2f = 100 Hz), the capacitive reactance is halved: X_C' = X_C / 2 = 106.1 Ω. Consequently, the RMS current doubles: Iᵣₘₛ' = 2 × Iᵣₘₛ ≈ 2.074 A."
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting that capacitive reactance is inversely proportional to frequency and incorrectly writing X_C = ωC instead of 1/(ωC).",
+          "Overlooking units during conversion, such as microfarads (μF = 10⁻⁶ F) or millihenries (mH = 10⁻³ H)."
+        ],
+        "quickRevision": [
+          "Pure inductor: current lags voltage by π/2 (90°); X_L = 2πfL; blocks high-frequency AC; passes DC.",
+          "Pure capacitor: current leads voltage by π/2 (90°); X_C = 1/(2πfC); passes high-frequency AC; blocks DC.",
+          "Average power over a complete cycle in pure L or pure C is strictly zero."
+        ]
+      }
+    },
+    {
+      "title": "Series LCR Circuit and Resonance",
+      "explanation": "In a series LCR circuit, a resistor, an inductor, and a capacitor are connected in series across an alternating voltage source. Because the same instantaneous current flows through all components, current is taken as the reference phasor. The net opposition to current flow is the impedance (Z), combining resistance and net reactance. When the supply frequency equals the natural frequency of the circuit, inductive reactance equals capacitive reactance (X_L = X_C), and the impedance drops to its minimum possible value (Z = R). Under this condition, known as electrical resonance, the current amplitude reaches its maximum, and the circuit behaves as purely resistive.",
+      "definitions": [
+        {
+          "term": "Impedance (Z)",
+          "meaning": "The total effective opposition offered by the combined resistance, inductive reactance, and capacitive reactance to the flow of alternating current in an AC circuit."
+        },
+        {
+          "term": "Electrical Resonance",
+          "meaning": "The condition in a series LCR circuit where the applied AC frequency makes X_L equal to X_C, causing impedance to become purely resistive and minimum, resulting in maximum current amplitude."
+        },
+        {
+          "term": "Quality Factor (Q-Factor)",
+          "meaning": "The ratio of the resonant frequency to the bandwidth of a series LCR circuit, measuring the sharpness of resonance and indicating voltage magnification across reactive components at resonance."
+        },
+        {
+          "term": "Bandwidth (2Δω)",
+          "meaning": "The frequency difference between the two half-power frequencies at which the power dissipated in the circuit drops to half of its maximum resonant value."
+        }
+      ],
+      "formulas": [
+        "v = vₘ sin(ωt)",
+        "i = iₘ sin(ωt - ϕ)",
+        "iₘ = vₘ / Z",
+        "Z = √[R² + (X_L - X_C)²] = √[R² + (ωL - 1/(ωC))²]",
+        "tan ϕ = (X_L - X_C) / R = (ωL - 1/(ωC)) / R",
+        "At resonance: X_L = X_C ⇒ ω₀ = 1 / √(LC) or f₀ = 1 / [2π√(LC)]",
+        "Z_min = R ⇒ iₘ(max) = vₘ / R",
+        "Bandwidth: 2Δω = ω₂ - ω₁ = R / L",
+        "Q = ω₀ / (2Δω) = ω₀L / R = 1 / (ω₀CR) = (1/R) √(L/C)"
+      ],
+      "workedExamples": [
+        {
+          "question": "A series LCR circuit with R = 20 Ω, L = 1.5 H, and C = 35 μF is connected to a variable-frequency 200 V AC supply. Determine (a) the resonant angular frequency, and (b) the RMS current at resonance.",
+          "solution": "(a) Resonant angular frequency ω₀ = 1 / √(LC) = 1 / √(1.5 × 35 × 10⁻⁶) = 1 / √(5.25 × 10⁻⁵) = 1 / (7.246 × 10⁻³) ≈ 138 rad/s. (b) At resonance, impedance Z = R = 20 Ω. RMS current Iᵣₘₛ = Vᵣₘₛ / R = 200 / 20 = 10 A."
+        }
+      ],
+      "markingTips": [
+        "Never add voltages across R, L, and C algebraically; use phasor addition: V = √[V_R² + (V_L - V_C)²]. Scalar addition leads to an immediate loss of marks.",
+        "At resonance, explicitly highlight that the circuit is purely resistive, the phase angle ϕ = 0, and the power factor equals 1."
+      ],
+      "elaborate": {
+        "explanation": "Using phasor analysis, the voltage phasor V_R is along the current phasor I, V_L leads I by π/2, and V_C lags I by π/2. The resultant reactive voltage is (V_L - V_C), perpendicular to V_R. By the Pythagorean theorem on the phasor diagram, V² = V_R² + (V_L - V_C)² = (I R)² + [I (X_L - X_C)]² = I² [R² + (X_L - X_C)²], which defines impedance Z = √[R² + (X_L - X_C)²]. The phase angle is ϕ = tan⁻¹[(X_L - X_C)/R]. At ω = ω₀ = 1/√(LC), X_L = X_C, so Z collapses to R, producing resonance. The sharpness of this response depends inversely on R: smaller resistance yields a taller, narrower resonance peak, enabling sharper frequency tuning in radio receivers.",
+        "steps": [
+          "Step 1: Construct the phasor diagram choosing current I as the horizontal reference vector.",
+          "Step 2: Draw V_R along I, V_L leading I by 90°, and V_C lagging I by 90°.",
+          "Step 3: Combine reactive components to obtain the net reactive voltage (V_L - V_C).",
+          "Step 4: Apply the Pythagorean theorem: V² = V_R² + (V_L - V_C)² to deduce Z = √[R² + (X_L - X_C)²].",
+          "Step 5: Define tan ϕ = (V_L - V_C) / V_R = (X_L - X_C) / R.",
+          "Step 6: Set X_L = X_C to derive resonant frequency ω₀ = 1/√(LC) and Quality factor Q = (1/R)√(L/C)."
+        ],
+        "workedExamples": [
+          {
+            "question": "A series LCR circuit has L = 3.0 H, C = 27 μF, and R = 7.4 Ω. Calculate (a) the resonant frequency f₀, (b) the Q-factor of the circuit, and (c) the voltage across the inductor at resonance if the source voltage is 220 V RMS.",
+            "solution": "(a) Resonant frequency f₀ = 1 / [2π√(LC)] = 1 / [2π√(3.0 × 27 × 10⁻⁶)] = 1 / [2π × √(81 × 10⁻⁶)] = 1 / [2π × 9 × 10⁻³] = 1000 / (18π) ≈ 17.68 Hz. Resonant angular frequency ω₀ = 2πf₀ = 1 / (9 × 10⁻³) ≈ 111.1 rad/s. (b) Quality factor Q = (1/R) √(L/C) = (1 / 7.4) × √(3.0 / (27 × 10⁻⁶)) = (1 / 7.4) × √(1.111 × 10⁵) = 333.33 / 7.4 ≈ 45.05. (c) At resonance, current Iᵣₘₛ = Vᵣₘₛ / R = 220 / 7.4 ≈ 29.73 A. Inductive reactance X_L = ω₀L = 111.1 × 3.0 = 333.3 Ω. Voltage across inductor V_L = Iᵣₘₛ × X_L = 29.73 × 333.3 ≈ 9910 V. (Alternatively, V_L = Q × Vᵣₘₛ = 45.05 × 220 ≈ 9911 V, illustrating voltage magnification)."
+          }
+        ],
+        "commonMistakes": [
+          "Believing that voltages across individual elements cannot exceed the source voltage; at resonance, V_L and V_C can be Q times larger than the source voltage.",
+          "Confusing the resonance condition for series LCR (current is maximum) with parallel circuits."
+        ],
+        "quickRevision": [
+          "Z = √[R² + (X_L - X_C)²]; phase angle tan ϕ = (X_L - X_C) / R.",
+          "Resonance occurs when X_L = X_C ⇒ ω₀ = 1/√(LC).",
+          "At resonance, Z is minimum (Z = R), current is maximum, and ϕ = 0.",
+          "Quality factor Q = ω₀L/R = (1/R)√(L/C) = Resonant frequency / Bandwidth."
+        ]
+      }
+    },
+    {
+      "title": "Power in AC Circuit and Power Factor",
+      "explanation": "In an alternating current circuit, voltage and current typically differ in phase by an angle ϕ. The instantaneous power is the product of instantaneous voltage and current, which fluctuates rapidly with time. Over a complete cycle, the average power dissipated depends on the phase angle and equals the product of RMS voltage, RMS current, and cos ϕ, known as the power factor. In purely reactive circuits (pure L or C), the phase angle is 90°, so the power factor is zero and no energy is consumed, giving rise to the concept of wattless current.",
+      "definitions": [
+        {
+          "term": "Power Factor (cos ϕ)",
+          "meaning": "The cosine of the phase angle between alternating voltage and alternating current, equivalent to the ratio of true power to apparent power (cos ϕ = R / Z)."
+        },
+        {
+          "term": "Wattless Current",
+          "meaning": "The component of alternating current (Iᵣₘₛ sin ϕ) that is out of phase with the alternating voltage by π/2 radians and therefore consumes zero net power over a complete cycle."
+        },
+        {
+          "term": "True Power",
+          "meaning": "The actual rate at which electrical energy is dissipated as heat or mechanical work in an AC circuit, given by P_avg = Vᵣₘₛ Iᵣₘₛ cos ϕ and measured in watts (W)."
+        },
+        {
+          "term": "Apparent Power",
+          "meaning": "The direct product of RMS voltage and RMS current without considering phase difference, given by P_apparent = Vᵣₘₛ Iᵣₘₛ and measured in volt-amperes (VA)."
+        }
+      ],
+      "formulas": [
+        "p = v × i = vₘ sin(ωt) × iₘ sin(ωt - ϕ)",
+        "P_avg = Vᵣₘₛ Iᵣₘₛ cos ϕ",
+        "Power Factor: cos ϕ = R / Z = True Power / Apparent Power",
+        "Wattful Current Component = Iᵣₘₛ cos ϕ",
+        "Wattless Current Component = Iᵣₘₛ sin ϕ"
+      ],
+      "workedExamples": [
+        {
+          "question": "A series circuit containing a 12 Ω resistor and an inductor of reactance 16 Ω is connected across a 200 V, 50 Hz AC line. Calculate (a) the impedance of the circuit, (b) the power factor, and (c) the average power consumed.",
+          "solution": "(a) Impedance Z = √(R² + X_L²) = √(12² + 16²) = √(144 + 256) = √400 = 20 Ω. (b) Power factor cos ϕ = R / Z = 12 / 20 = 0.6 (lagging). (c) RMS current Iᵣₘₛ = Vᵣₘₛ / Z = 200 / 20 = 10 A. Average power P_avg = Vᵣₘₛ Iᵣₘₛ cos ϕ = 200 × 10 × 0.6 = 1200 W (or P_avg = Iᵣₘₛ² R = 10² × 12 = 1200 W)."
+        }
+      ],
+      "markingTips": [
+        "Always state whether the power factor is lagging (inductive, current lags voltage) or leading (capacitive, current leads voltage).",
+        "When defining wattless current, emphasize that the phase angle between this current component and the applied voltage is exactly π/2 radians, making average power zero."
+      ],
+      "elaborate": {
+        "explanation": "To derive average power, write v = vₘ sin(ωt) and i = iₘ sin(ωt - ϕ). The instantaneous power is p = v i = vₘ iₘ sin(ωt) sin(ωt - ϕ). Using 2 sin A sin B = cos(A - B) - cos(A + B), we get p = (vₘ iₘ / 2) [cos ϕ - cos(2ωt - ϕ)]. Integrating over one period T, the time average of cos(2ωt - ϕ) vanishes. Thus, P_avg = (vₘ iₘ / 2) cos ϕ = (vₘ / √2)(iₘ / √2) cos ϕ = Vᵣₘₛ Iᵣₘₛ cos ϕ. From the impedance triangle, cos ϕ = R/Z. The total current can be resolved into two orthogonal components: Iᵣₘₛ cos ϕ parallel to voltage (dissipating power), and Iᵣₘₛ sin ϕ perpendicular to voltage (wattless current). In industrial systems with low inductive power factors, capacitors are added in parallel to raise cos ϕ near unity, reducing line current and minimizing I²R transmission line losses.",
+        "steps": [
+          "Step 1: Write instantaneous expressions: v = vₘ sin(ωt) and i = iₘ sin(ωt - ϕ).",
+          "Step 2: Multiply to obtain instantaneous power: p = vₘ iₘ sin(ωt) sin(ωt - ϕ).",
+          "Step 3: Apply the product-to-sum identity to rewrite p = (vₘ iₘ / 2) [cos ϕ - cos(2ωt - ϕ)].",
+          "Step 4: Average over one full cycle: the average of cos(2ωt - ϕ) is 0, giving P_avg = (vₘ iₘ / 2) cos ϕ = Vᵣₘₛ Iᵣₘₛ cos ϕ.",
+          "Step 5: Substitute cos ϕ = R / Z from the impedance triangle.",
+          "Step 6: Resolve current phasor into active (Iᵣₘₛ cos ϕ) and reactive/wattless (Iᵣₘₛ sin ϕ) components."
+        ],
+        "workedExamples": [
+          {
+            "question": "An alternating voltage of 220 V, 50 Hz is applied across a series combination of R = 30 Ω and C = 100 μF. Compute (a) the power factor, (b) the true power consumed, and (c) the wattless current.",
+            "solution": "(a) Capacitive reactance X_C = 1 / (2πfC) = 1 / (2 × 3.1416 × 50 × 100 × 10⁻⁶) = 1 / (0.031416) ≈ 31.83 Ω. Impedance Z = √(R² + X_C²) = √(30² + 31.83²) = √(900 + 1013.15) = √1913.15 ≈ 43.74 Ω. Power factor cos ϕ = R / Z = 30 / 43.74 ≈ 0.686 (leading). (b) RMS current Iᵣₘₛ = Vᵣₘₛ / Z = 220 / 43.74 ≈ 5.03 A. True power P_avg = Vᵣₘₛ Iᵣₘₛ cos ϕ = 220 × 5.03 × 0.686 ≈ 759.1 W. (c) Since cos ϕ = 0.686, sin ϕ = √(1 - cos²ϕ) = √(1 - 0.4706) = √0.5294 ≈ 0.7276. Wattless current I_wattless = Iᵣₘₛ sin ϕ = 5.03 × 0.7276 ≈ 3.66 A."
+          }
+        ],
+        "commonMistakes": [
+          "Assuming that a wattless current implies no current flows; current does flow through the circuit, but it performs no net electrical work.",
+          "Using P = Vᵣₘₛ Iᵣₘₛ without multiplying by cos ϕ in non-resistive AC circuits."
+        ],
+        "quickRevision": [
+          "Average power P_avg = Vᵣₘₛ Iᵣₘₛ cos ϕ = Iᵣₘₛ² R.",
+          "Power factor cos ϕ = R / Z = True Power / Apparent Power.",
+          "Pure R or resonance: ϕ = 0, cos ϕ = 1 (maximum power).",
+          "Pure L or pure C: ϕ = π/2, cos ϕ = 0 (zero power dissipation, purely wattless current)."
+        ]
+      }
+    },
+    {
+      "title": "LC Oscillations",
+      "explanation": "When a capacitor charged to an initial charge q₀ is connected across an ideal, zero-resistance inductor, an exchange of energy occurs between the electric field of the capacitor and the magnetic field of the inductor. As the capacitor discharges, the current builds up a magnetic field in the inductor. Once the capacitor is completely discharged, the induced electromotive force sustains current flow, charging the capacitor with opposite polarity. This continuous, periodic transfer of energy produces electrical oscillations termed LC oscillations at a natural angular frequency ω₀ = 1 / √(LC). In reality, circuit resistance and electromagnetic radiation cause these oscillations to be damped.",
+      "definitions": [
+        {
+          "term": "LC Oscillations",
+          "meaning": "The periodic transfer and oscillation of electrical energy back and forth between the electric field of a capacitor and the magnetic field of an inductor."
+        },
+        {
+          "term": "Undamped Oscillations",
+          "meaning": "Ideal electrical oscillations whose amplitude remains constant over time due to the complete absence of ohmic resistance and energy radiation."
+        },
+        {
+          "term": "Damped Oscillations",
+          "meaning": "Practical electrical oscillations whose amplitude decays continuously to zero because of Joule heating in the finite resistance of the inductor and radiation of electromagnetic waves."
+        }
+      ],
+      "formulas": [
+        "d²q/dt² + [1 / (LC)] q = 0",
+        "q(t) = q₀ cos(ω₀t)",
+        "i(t) = -dq/dt = i₀ sin(ω₀t) where i₀ = ω₀ q₀ = q₀ / √(LC)",
+        "ω₀ = 1 / √(LC) or f₀ = 1 / [2π√(LC)]",
+        "Total Energy U = U_E + U_B = q² / (2C) + (1/2) L i² = q₀² / (2C) = constant"
+      ],
+      "workedExamples": [
+        {
+          "question": "An LC circuit contains a 20 mH inductor and a 50 μF capacitor with an initial charge of 10 mC. Assuming zero resistance, determine (a) the natural frequency of oscillation, and (b) the maximum current in the circuit.",
+          "solution": "(a) Natural frequency f₀ = 1 / [2π√(LC)] = 1 / [2π√(20 × 10⁻³ × 50 × 10⁻⁶)] = 1 / [2π√(10⁻⁶)] = 1 / [2π × 10⁻³] = 1000 / (2π) ≈ 159.2 Hz. (b) Angular frequency ω₀ = 2πf₀ = 1000 rad/s. Maximum current i₀ = ω₀ q₀ = 1000 × (10 × 10⁻³) C = 10 A."
+        }
+      ],
+      "markingTips": [
+        "Always state both causes of damping in real LC circuits: ohmic resistance (Joule heating losses) and radiation of energy in the form of electromagnetic waves.",
+        "Memorize the mechanical analogy: charge q corresponds to displacement x, current i corresponds to velocity v, inductance L corresponds to mass m, and 1/C corresponds to spring constant k."
+      ],
+      "elaborate": {
+        "explanation": "Applying Kirchhoff's loop rule to the closed LC loop gives -L (di/dt) - q/C = 0. Since current represents the rate of discharge of the capacitor, i = -dq/dt, which implies di/dt = -d²q/dt². Substituting gives L (d²q/dt²) + (q/C) = 0, or d²q/dt² + [1/(LC)] q = 0. This differential equation is mathematically identical to that of a simple harmonic oscillator, d²x/dt² + ω²x = 0. The charge varies sinusoidally as q(t) = q₀ cos(ω₀t) and current as i(t) = i₀ sin(ω₀t), where ω₀ = 1/√(LC). At t = 0, all energy is electrostatic: U_E = q₀²/(2C), U_B = 0. At t = T/4, q = 0 and current is maximal, so all energy is magnetic: U_B = (1/2) L i₀² = q₀²/(2C). At all intermediate times, the total energy U = U_E + U_B remains strictly conserved.",
+        "steps": [
+          "Step 1: Write Kirchhoff's loop rule for the LC loop: v_C + v_L = 0 ⇒ q/C + L(di/dt) = 0.",
+          "Step 2: Use i = -dq/dt to express di/dt = -d²q/dt².",
+          "Step 3: Rearrange to obtain the standard second-order differential equation: d²q/dt² + [1/(LC)] q = 0.",
+          "Step 4: Solve the equation with initial conditions q(0) = q₀ and i(0) = 0 to get q(t) = q₀ cos(ω₀t) with ω₀ = 1/√(LC).",
+          "Step 5: Differentiate to find current i(t) = -dq/dt = ω₀ q₀ sin(ω₀t) = i₀ sin(ω₀t).",
+          "Step 6: Compute total energy U = q²/(2C) + (1/2)Li² = [q₀²/(2C)] [cos²(ω₀t) + sin²(ω₀t)] = q₀²/(2C) = constant."
+        ],
+        "workedExamples": [
+          {
+            "question": "In an ideal LC circuit with L = 50 mH and C = 5.0 μF, the initial charge on the capacitor is 4.0 μC. At what earliest time t > 0 is the energy stored equally divided between the electric field of the capacitor and the magnetic field of the inductor?",
+            "solution": "Total energy is U = q₀² / (2C). For equal division, U_E = U / 2 ⇒ q² / (2C) = (1/2) [q₀² / (2C)] ⇒ q² = q₀² / 2 ⇒ q = q₀ / √2. Since q(t) = q₀ cos(ω₀t), this requires cos(ω₀t) = 1 / √2 ⇒ ω₀t = π / 4. Angular frequency ω₀ = 1 / √(LC) = 1 / √(50 × 10⁻³ × 5.0 × 10⁻⁶) = 1 / √(2.5 × 10⁻⁷) = 1 / (5 × 10⁻⁴) = 2000 rad/s. Earliest time t = π / (4 ω₀) = 3.1416 / (4 × 2000) = 3.1416 / 8000 ≈ 3.93 × 10⁻⁴ s = 0.393 ms."
+          }
+        ],
+        "commonMistakes": [
+          "Writing i = +dq/dt instead of -dq/dt for a discharging capacitor, which causes a sign error in the formulation of the differential equation.",
+          "Assuming real LC circuits oscillate indefinitely, forgetting the unavoidable energy dissipation due to resistance and radiation."
+        ],
+        "quickRevision": [
+          "Differential equation: d²q/dt² + (1/LC) q = 0; natural frequency ω₀ = 1/√(LC).",
+          "Charge: q = q₀ cos(ω₀t); Current: i = i₀ sin(ω₀t) where i₀ = ω₀ q₀.",
+          "Total energy U = q²/(2C) + (1/2)Li² = q₀²/(2C) = (1/2)Li₀² = constant.",
+          "Analogous to mechanical SHM: q ↔ x, i ↔ v, L ↔ m, 1/C ↔ k."
+        ]
+      }
+    },
+    {
+      "title": "Transformers",
+      "explanation": "A transformer is a static electrical device that alters alternating voltages based on the principle of mutual induction between two coils wound on a common laminated magnetic core. When an alternating voltage is applied to the primary winding, it creates a time-varying magnetic flux in the core that links with the secondary winding, thereby inducing an alternating electromotive force in the secondary. A step-up transformer delivers a higher secondary voltage by having more secondary turns than primary turns, whereas a step-down transformer delivers a lower secondary voltage with fewer secondary turns. In an ideal lossless transformer, input power equals output power, in strict adherence to the law of conservation of energy.",
+      "definitions": [
+        {
+          "term": "Transformer",
+          "meaning": "A static electromagnetic device used to step up or step down alternating voltage based on the principle of mutual induction without altering frequency."
+        },
+        {
+          "term": "Transformation Ratio (k)",
+          "meaning": "The ratio of the secondary coil EMF (or turns) to the primary coil EMF (or turns), given by k = Vₛ / Vₚ = Nₛ / Nₚ."
+        },
+        {
+          "term": "Step-up Transformer",
+          "meaning": "A transformer having Nₛ > Nₚ, which increases alternating voltage (Vₛ > Vₚ) while proportionally decreasing alternating current (Iₛ < Iₚ)."
+        },
+        {
+          "term": "Step-down Transformer",
+          "meaning": "A transformer having Nₛ < Nₚ, which decreases alternating voltage (Vₛ < Vₚ) while proportionally increasing alternating current (Iₛ > Iₚ)."
+        },
+        {
+          "term": "Efficiency (η)",
+          "meaning": "The ratio of the output power delivered by the secondary coil to the input power supplied to the primary coil, expressed as η = (P_out / P_in) × 100%."
+        }
+      ],
+      "formulas": [
+        "eₚ = -Nₚ (dΦ/dt)",
+        "eₛ = -Nₛ (dΦ/dt)",
+        "Vₛ / Vₚ = Nₛ / Nₚ = k",
+        "For an ideal transformer: P_in = P_out ⇒ Vₚ Iₚ = Vₛ Iₛ ⇒ Iₛ / Iₚ = Vₚ / Vₛ = Nₚ / Nₛ = 1 / k",
+        "Efficiency η = (Output Power / Input Power) × 100% = [Vₛ Iₛ cos ϕ / (Vₚ Iₚ cos ϕ)] × 100%"
+      ],
+      "workedExamples": [
+        {
+          "question": "A step-down transformer converts 2200 V into 220 V. The primary coil consists of 5000 turns. If the output power delivered to a resistive load is 11 kW and the efficiency of the transformer is 90%, calculate (a) the number of turns in the secondary winding, (b) the secondary current, and (c) the primary current.",
+          "solution": "(a) Nₛ = Nₚ × (Vₛ / Vₚ) = 5000 × (220 / 2200) = 500 turns. (b) Secondary current Iₛ = P_out / Vₛ = 11000 / 220 = 50 A. (c) Efficiency η = P_out / P_in ⇒ P_in = P_out / 0.90 = 11000 / 0.90 = 12222.2 W. Primary current Iₚ = P_in / Vₚ = 12222.2 / 2200 ≈ 5.56 A."
+        }
+      ],
+      "markingTips": [
+        "Never state that a transformer works on direct current (DC); DC produces a steady magnetic flux (dΦ/dt = 0), so no EMF is induced in the secondary coil, and the primary winding may overheat and burn out due to low resistance.",
+        "When asked about energy losses, clearly list and explain four distinct losses: (1) Copper/Joule loss (minimized by thick wires), (2) Iron/Eddy current loss (minimized by laminated core), (3) Hysteresis loss (minimized by soft iron), and (4) Flux leakage (minimized by winding primary and secondary coils over one another)."
+      ],
+      "elaborate": {
+        "explanation": "Let an alternating voltage vₚ = Vₚ sin(ωt) be applied across a primary coil of Nₚ turns. If magnetic flux leakage is negligible, the same flux Φ links each turn of both primary and secondary coils. By Faraday's law of electromagnetic induction, the back EMF induced in the primary is eₚ = -Nₚ (dΦ/dt) and the EMF induced in the secondary is eₛ = -Nₛ (dΦ/dt). For an open secondary and zero resistance, Vₚ = -eₚ and Vₛ = eₛ. Dividing gives Vₛ / Vₚ = Nₛ / Nₚ = k. In an ideal transformer with 100% efficiency, input power equals output power: Vₚ Iₚ = Vₛ Iₛ, which gives Iₛ / Iₚ = Vₚ / Vₛ = Nₚ / Nₛ. This demonstrates that a step-up transformer increases voltage at the expense of current, obeying energy conservation. Long-distance electrical power transmission is executed at extremely high voltages and low currents to minimize transmission line heating losses (P_loss = I²R_line).",
+        "steps": [
+          "Step 1: State the working principle: mutual induction between two coils sharing a common magnetic core.",
+          "Step 2: Express induced EMF in primary coil eₚ = -Nₚ (dΦ/dt) and secondary coil eₛ = -Nₛ (dΦ/dt).",
+          "Step 3: Divide the two expressions to obtain the voltage transformation equation: Vₛ / Vₚ = Nₛ / Nₚ = k.",
+          "Step 4: Apply conservation of energy for an ideal system: P_in = P_out ⇒ Vₚ Iₚ = Vₛ Iₛ.",
+          "Step 5: Derive current relationship: Iₛ / Iₚ = Nₚ / Nₛ = 1 / k.",
+          "Step 6: State and explain the four major practical energy losses and their minimization techniques."
+        ],
+        "workedExamples": [
+          {
+            "question": "Electric power of 22 kW is to be transmitted over a transmission line of resistance 10 Ω from a generating station to a town. Compare the electrical power loss when power is transmitted at (a) 220 V directly, and (b) 22000 V stepped up via a transformer.",
+            "solution": "(a) Transmitted at 220 V: Transmission line current I₁ = P / V₁ = 22000 / 220 = 100 A. Power loss in transmission lines P_loss1 = I₁² R_line = (100)² × 10 = 10000 × 10 = 100000 W = 100 kW. (The line loss exceeds generated power, making direct transmission impossible). (b) Transmitted at 22000 V: Transmission line current I₂ = P / V₂ = 22000 / 22000 = 1.0 A. Power loss in transmission lines P_loss2 = I₂² R_line = (1.0)² × 10 = 10 W. Stepping up the voltage by a factor of 100 reduces current by 100 and drops Joule heating losses by a factor of (100)² = 10000."
+          }
+        ],
+        "commonMistakes": [
+          "Thinking that a step-up transformer increases power; power can never increase as energy must be conserved (P_out ≤ P_in).",
+          "Connecting a transformer to a DC battery and expecting an output voltage; steady DC produces zero change in flux, leading to zero output voltage and potential core burnout."
+        ],
+        "quickRevision": [
+          "Working principle: Mutual induction; works only on AC, fails on DC.",
+          "Transformation ratio: Vₛ / Vₚ = Nₛ / Nₚ = Iₚ / Iₛ = k.",
+          "Step-up: Nₛ > Nₚ ⇒ Vₛ > Vₚ and Iₛ < Iₚ; Step-down: Nₛ < Nₚ ⇒ Vₛ < Vₚ and Iₛ > Iₚ.",
+          "Four losses: Copper loss (I²R), Eddy current loss (laminated core), Hysteresis loss (soft iron), Flux leakage (interleaved winding).",
+          "High voltage transmission reduces current, vastly decreasing I²R power loss over long distances."
+        ]
+      }
+    }
+  ]
+}

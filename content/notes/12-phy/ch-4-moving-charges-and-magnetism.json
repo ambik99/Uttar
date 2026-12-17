@@ -1,0 +1,351 @@
+{
+  "version": 1,
+  "subjectId": "12-phy",
+  "chapter": "Ch 4: Moving Charges and Magnetism",
+  "language": "english",
+  "summary": "Chapter 4, Moving Charges and Magnetism, establishes how electric currents and moving charges produce magnetic fields and how external magnetic fields exert forces on them. It details foundational principles including the magnetic Lorentz force, the Biot-Savart law, and Ampere's circuital law with applications to wires, loops, and solenoids. The chapter concludes with the magnetic dipole behavior of current loops, the magnetic interaction between parallel conductors, and the operating principles and conversions of the moving coil galvanometer.",
+  "topics": [
+    {
+      "title": "Magnetic Force and Motion of Charged Particles in a Magnetic Field",
+      "explanation": "A charged particle moving through a region containing a magnetic field experiences a deflecting force termed the magnetic Lorentz force. This force acts in a direction mutually perpendicular to both the instantaneous velocity of the charge and the magnetic field vector. Because the magnetic force is strictly perpendicular to velocity at every instant, it does zero work on the charged particle, preserving its kinetic energy and speed while altering only its direction of travel.",
+      "definitions": [
+        {
+          "term": "Lorentz Force",
+          "meaning": "The combined force exerted on a charged particle moving through a region containing both electric and magnetic fields, given by F⃗ = q(E⃗ + v⃗ × B⃗)."
+        },
+        {
+          "term": "Tesla (T)",
+          "meaning": "The SI unit of magnetic flux density; one tesla is the field strength that produces a force of 1 newton on a 1 coulomb charge moving at 1 metre per second perpendicular to the field."
+        },
+        {
+          "term": "Pitch of Helical Path",
+          "meaning": "The linear distance travelled by a charged particle along the direction of the magnetic field in one complete period of circular revolution."
+        }
+      ],
+      "formulas": [
+        "F⃗ = q(E⃗ + v⃗ × B⃗)",
+        "F_m = q v B sin θ",
+        "r = (m v_⊥) / (q B)",
+        "T = (2 π m) / (q B)",
+        "ν = (q B) / (2 π m)",
+        "p = v_∥ T = (2 π m v cos θ) / (q B)"
+      ],
+      "workedExamples": [
+        {
+          "question": "An electron with kinetic energy 10 keV enters perpendicularly into a uniform magnetic field of 0.50 × 10⁻³ T. Calculate the radius of its circular orbit. (m_e = 9.11 × 10⁻³¹ kg, e = 1.6 × 10⁻¹⁹ C).",
+          "solution": "Convert kinetic energy to joules: K = 10 × 10³ × 1.6 × 10⁻¹⁹ J = 1.6 × 10⁻¹⁵ J. The speed is v = √(2 K / m_e) = √[2 × 1.6 × 10⁻¹⁵ / (9.11 × 10⁻³¹)] ≈ 5.93 × 10⁷ m s⁻¹. For perpendicular entry (θ = 90°), centripetal force is provided by the magnetic force: m_e v² / r = e v B, giving r = (m_e v) / (e B). Substituting values: r = (9.11 × 10⁻³¹ kg × 5.93 × 10⁷ m s⁻¹) / (1.6 × 10⁻¹⁹ C × 0.50 × 10⁻³ T) = 5.40 × 10⁻²³ / 8.0 × 10⁻²³ ≈ 0.675 m = 67.5 cm."
+        }
+      ],
+      "markingTips": [
+        "Always state that work done by the magnetic force is zero because F⃗_m · v⃗ = 0 at every instant; omitting this reasoning costs marks in conceptual questions.",
+        "Explicitly mention that orbital frequency and time period in a uniform magnetic field are independent of the particle's speed and orbital radius."
+      ],
+      "elaborate": {
+        "explanation": "When a charged particle enters a uniform magnetic field at an arbitrary angle θ (where 0° < θ < 90°), its velocity resolves into two components: v_∥ = v cos θ parallel to B⃗, and v_⊥ = v sin θ perpendicular to B⃗. The perpendicular component v_⊥ experiences a constant magnetic force F = q v_⊥ B that provides the centripetal acceleration needed for circular motion in a plane normal to B⃗. The parallel component v_∥ experiences no magnetic force since v_∥ × B⃗ = 0⃗, causing the particle to drift at a constant speed along the field lines. The combination of uniform circular motion and uniform linear translation produces a helical trajectory.",
+        "steps": [
+          "Step 1: Resolve the initial velocity vector v⃗ into parallel component v_∥ = v cos θ and perpendicular component v_⊥ = v sin θ.",
+          "Step 2: Equate centripetal force to the perpendicular magnetic force: m v_⊥² / r = q v_⊥ B to find radius r = (m v_⊥) / (q B).",
+          "Step 3: Determine time period T = (2 π r) / v_⊥ = (2 π m) / (q B), which is velocity-independent.",
+          "Step 4: Compute the pitch using p = v_∥ × T = (2 π m v cos θ) / (q B)."
+        ],
+        "workedExamples": [
+          {
+            "question": "A proton and an alpha particle having identical kinetic energies enter perpendicularly into a uniform magnetic field B. Determine the ratio of the radii of their circular paths (r_p : r_α).",
+            "solution": "Radius in terms of momentum is r = p / (q B) = √(2 m K) / (q B). For identical kinetic energy K and uniform field B, r ∝ (√m) / q. For a proton: mass = m, charge = e. For an alpha particle: mass = 4m, charge = 2e. Taking the ratio: r_p / r_α = [(√m) / e] / [(√(4m)) / (2e)] = [(√m) / e] / [(2√m) / (2e)] = [(√m) / e] / [(√m) / e] = 1. Therefore, r_p : r_α = 1 : 1."
+          }
+        ],
+        "commonMistakes": [
+          "Incorrectly claiming that the magnetic force speeds up or slows down the particle; it changes only the direction of velocity.",
+          "Using total speed v instead of the transverse velocity component v_⊥ when calculating the radius of a helical path."
+        ],
+        "quickRevision": [
+          "F⃗_m = q(v⃗ × B⃗); magnitude is F = q v B sin θ.",
+          "Magnetic force does no work: dW = F⃗_m · dl⃗ = 0; kinetic energy is invariant.",
+          "Orbital radius r = (m v_⊥) / (q B); period T = (2 π m) / (q B); pitch p = (2 π m v cos θ) / (q B)."
+        ]
+      }
+    },
+    {
+      "title": "Magnetic Force on a Current-Carrying Conductor",
+      "explanation": "A conductor carrying an electric current placed in an external magnetic field experiences a mechanical force. This macroscopic force is the vector sum of microscopic magnetic forces exerted on the individual mobile conduction electrons drifting through the crystal lattice. For a straight conductor of length L carrying current I in a uniform field B, the resulting force is determined by the vector cross product F⃗ = I(L⃗ × B⃗).",
+      "definitions": [
+        {
+          "term": "Current Element",
+          "meaning": "An infinitesimal vector entity I dl⃗ representing an electric current I flowing along an elementary directed length dl⃗."
+        },
+        {
+          "term": "Fleming's Left-Hand Rule",
+          "meaning": "A mnemonic rule where the thumb, forefinger, and middle finger of the left hand are stretched mutually perpendicular: forefinger indicates field B⃗, middle finger indicates current I, and thumb indicates the direction of magnetic force F⃗."
+        }
+      ],
+      "formulas": [
+        "F⃗ = I(L⃗ × B⃗)",
+        "F = I L B sin θ",
+        "dF⃗ = I(dl⃗ × B⃗)"
+      ],
+      "workedExamples": [
+        {
+          "question": "A horizontal straight wire of length 0.20 m and mass 5.0 × 10⁻³ kg carries a current of 2.5 A. Calculate the minimum magnitude and direction of the horizontal magnetic field required to suspend the wire against gravity. (Take g = 9.8 m s⁻²).",
+          "solution": "For equilibrium, the upward magnetic force must balance the downward weight of the wire: F_m = m g, which means I L B sin θ = m g. For the minimum magnetic field, choose θ = 90° so that sin θ = 1. Therefore, B_min = (m g) / (I L). Substituting values: B_min = (5.0 × 10⁻³ kg × 9.8 m s⁻²) / (2.5 A × 0.20 m) = 0.049 / 0.50 = 0.098 T. If current flows from west to east, Fleming's left-hand rule requires the horizontal magnetic field to be directed from south to north to exert an upward force."
+        }
+      ],
+      "markingTips": [
+        "Always state the condition θ = 90° explicitly when solving for the minimum magnetic field needed to balance gravity.",
+        "Express current elements as I dl⃗, keeping current I as a scalar and the length element dl⃗ as the vector."
+      ],
+      "elaborate": {
+        "explanation": "Consider a straight metallic wire segment of length L, cross-sectional area A, and free electron density n. When an electric current I passes through it, the electrons drift with average velocity v⃗_d. Each conduction electron experiences a microscopic magnetic Lorentz force f⃗ = -e(v⃗_d × B⃗). The total number of mobile electrons in the segment is N = n A L. Summing the forces yields F⃗ = N f⃗ = (n A L)[-e(v⃗_d × B⃗)] = (n A e L)(-v⃗_d × B⃗). By definition, electric current is related to drift velocity by I L⃗ = n A e L v⃗_d. Substituting this relationship yields F⃗ = I(L⃗ × B⃗). If the wire is non-linear or the field is non-uniform, the net force is determined by the contour integral F⃗ = ∫ I(dl⃗ × B⃗).",
+        "steps": [
+          "Step 1: Identify the angle θ between the length vector L⃗ (directed along current) and the external field B⃗.",
+          "Step 2: Apply F = I L B sin θ to compute the scalar force magnitude.",
+          "Step 3: Establish direction using the right-hand rule for cross products or Fleming's left-hand rule.",
+          "Step 4: For curved wires in a uniform field, replace the curved path with an effective straight displacement vector L⃗_eff connecting the two endpoints."
+        ],
+        "workedExamples": [
+          {
+            "question": "A rigid wire bent into a semicircle of radius R lies in the xy-plane and carries a steady current I from (-R, 0, 0) to (R, 0, 0). A uniform magnetic field B⃗ = B₀ k̂ is applied. Find the net magnetic force on the semicircular wire.",
+            "solution": "In a uniform magnetic field, the total magnetic force on any arbitrarily curved wire is F⃗ = I(L⃗_eff × B⃗), where L⃗_eff is the straight vector directed from the start to the end of the wire. Here, the start is at (-R, 0, 0) and the end is at (R, 0, 0), so L⃗_eff = 2 R î. Given B⃗ = B₀ k̂, the net force is F⃗ = I(2 R î × B₀ k̂) = 2 I R B₀ (î × k̂) = -2 I R B₀ ĵ. The force has magnitude 2 I R B₀ and is directed along the negative y-axis."
+          }
+        ],
+        "commonMistakes": [
+          "Treating electric current I as a vector rather than treating the length element dl⃗ as the vector.",
+          "Directly integrating scalar arc lengths instead of resolving vector components when dealing with curved conductors."
+        ],
+        "quickRevision": [
+          "Force on a straight wire: F⃗ = I(L⃗ × B⃗); maximum when θ = 90° and zero when θ = 0° or 180°.",
+          "For any closed planar current loop in a uniform magnetic field, ∮ dl⃗ = 0⃗, making the net translational force zero.",
+          "For any shape wire in a uniform field: F⃗ = I(L⃗_eff × B⃗)."
+        ]
+      }
+    },
+    {
+      "title": "Biot-Savart Law and Its Applications",
+      "explanation": "The Biot-Savart law describes how a steady electric current element generates a magnetic field in the surrounding space. It provides the differential magnetic field dB⃗ produced by a localized current element I dl⃗ as an inverse-square relationship dependent on distance and angular orientation. By integrating this differential law across complete circuit geometries, we obtain closed-form solutions for magnetic fields, such as those at the centre and along the axis of circular current loops.",
+      "definitions": [
+        {
+          "term": "Biot-Savart Law",
+          "meaning": "A fundamental relation stating that the magnetic field dB⃗ due to a current element I dl⃗ at displacement r⃗ is proportional to current, element length, and sine of the angle between them, and inversely proportional to the square of the distance: dB⃗ = (μ₀ / 4π) · (I dl⃗ × r̂) / r²."
+        },
+        {
+          "term": "Permeability of Free Space (μ₀)",
+          "meaning": "A physical constant expressing the magnetic responsiveness of a vacuum, defined exactly as μ₀ = 4π × 10⁻⁷ T m A⁻¹."
+        }
+      ],
+      "formulas": [
+        "dB⃗ = (μ₀ / 4π) · (I dl⃗ × r̂) / r²",
+        "dB = (μ₀ / 4π) · (I dl sin θ) / r²",
+        "B_centre = (μ₀ N I) / (2 R)",
+        "B_axis = (μ₀ N I R²) / [2(R² + x²)³ᐟ²]"
+      ],
+      "workedExamples": [
+        {
+          "question": "A circular coil of wire consisting of 100 turns, each of radius 8.0 cm, carries a steady current of 0.40 A. Calculate the magnitude of the magnetic field B at the centre of the coil. (μ₀ = 4π × 10⁻⁷ T m A⁻¹).",
+          "solution": "The magnetic field at the centre of a flat circular coil of N turns is B = (μ₀ N I) / (2 R). Here, N = 100, I = 0.40 A, and R = 0.08 m. Substituting into the formula: B = (4π × 10⁻⁷ × 100 × 0.40) / (2 × 0.08) = (1.6π × 10⁻⁵) / 0.16 = π × 10⁻⁴ T ≈ 3.14 × 10⁻⁴ T."
+        }
+      ],
+      "markingTips": [
+        "Always state the full vector form dB⃗ = (μ₀ / 4π) (I dl⃗ × r̂) / r² in board derivation questions before applying scalar projections.",
+        "In axial field derivations for a loop, explicitly write that diametrically opposite perpendicular components (dB sin φ) sum to zero by symmetry."
+      ],
+      "elaborate": {
+        "explanation": "To compute the magnetic field along the central axis of a circular loop of radius R carrying current I at an axial distance x from its centre, choose an element dl⃗ on the perimeter. The distance from the element to the axial observation point is r = √(R² + x²). Since dl⃗ is perpendicular to r⃗, sin 90° = 1, so dB = (μ₀ / 4π)(I dl / r²). Resolving dB⃗ into an axial component dB_x = dB cos φ and a transverse component dB_⊥ = dB sin φ (where cos φ = R / r), diametrically opposite pairs of elements produce equal and opposite transverse fields that cancel: ∮ dB_⊥ = 0. Integrating the axial component gives B = ∮ dB cos φ = (μ₀ I / 4π r²)(R / r) ∮ dl = [μ₀ I R / (4π r³)](2π R) = (μ₀ I R²) / (2 r³). Substituting r = (R² + x²)¹ᐟ² gives B = (μ₀ I R²) / [2(R² + x²)³ᐟ²]. For N turns, multiply by N. At large distances (x ≫ R), B ≈ (μ₀ / 4π)(2 m / x³), where m = N I (π R²) is the magnetic dipole moment.",
+        "steps": [
+          "Step 1: Write Biot-Savart law for differential current element dl⃗: dB = (μ₀ / 4π)(I dl / r²).",
+          "Step 2: Decompose dB⃗ into an axial component dB_x = dB (R / r) and a radial component dB_⊥.",
+          "Step 3: State the symmetry argument: ∮ dB_⊥ = 0 because diametrically opposite elements cancel.",
+          "Step 4: Integrate axial component: B = ∮ dB_x = [μ₀ I R / (4π r³)] ∮ dl = [μ₀ I R / (4π r³)](2 π R).",
+          "Step 5: Replace r with √(R² + x²) to get B = (μ₀ N I R²) / [2(R² + x²)³ᐟ²]."
+        ],
+        "workedExamples": [
+          {
+            "question": "At what distance along the axis from the centre of a circular current loop of radius R is the magnetic field equal to (1/8) of its value at the centre?",
+            "solution": "The field at the centre is B_c = (μ₀ I) / (2 R). The field on the axis is B_x = (μ₀ I R²) / [2(R² + x²)³ᐟ²]. Given B_x = (1/8) B_c, we have: (μ₀ I R²) / [2(R² + x²)³ᐟ²] = (1/8) × [(μ₀ I) / (2 R)]. Cancelling common terms yields: R² / (R² + x²)³ᐟ² = 1 / (8 R), which means (R² + x²)³ᐟ² = 8 R³. Taking both sides to the power 2/3: R² + x² = (8)⅔ × (R³)⅔ = 4 R². Therefore, x² = 3 R², giving x = ± R√3."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing the slant distance r = √(R² + x²) with the axial coordinate x in the denominator of the Biot-Savart expression.",
+          "Forgetting to multiply the final field formula by the number of turns N for multi-turn coils."
+        ],
+        "quickRevision": [
+          "Biot-Savart Law: dB⃗ = (μ₀ / 4π) · (I dl⃗ × r̂) / r².",
+          "Field at centre of circular loop: B = (μ₀ N I) / (2 R).",
+          "Field on axis of circular loop: B = (μ₀ N I R²) / [2(R² + x²)³ᐟ²].",
+          "For x ≫ R: B ≈ (μ₀ / 4π) · (2 m / x³), where m = N I A."
+        ]
+      }
+    },
+    {
+      "title": "Ampere's Circuital Law and the Solenoid",
+      "explanation": "Ampere's circuital law offers an alternative, highly symmetric formulation for finding magnetic fields produced by steady electric currents. It equates the closed line integral of magnetic field B⃗ around an imaginary closed path, known as an Amperian loop, to μ₀ times the net electric current threading through that loop. A vital practical application is the solenoid, which confines a strong, nearly homogeneous magnetic field within its helical interior while maintaining virtually zero field outside.",
+      "definitions": [
+        {
+          "term": "Ampere's Circuital Law",
+          "meaning": "The line integral of the magnetic field B⃗ around any arbitrary closed loop is equal to μ₀ times the total current enclosed by the loop: ∮ B⃗ · dl⃗ = μ₀ I_enclosed."
+        },
+        {
+          "term": "Ideal Solenoid",
+          "meaning": "A tightly wound cylindrical coil whose length is much greater than its radius, generating a uniform axial magnetic field in its interior and negligible field in its exterior."
+        }
+      ],
+      "formulas": [
+        "∮ B⃗ · dl⃗ = μ₀ I_enclosed",
+        "B = (μ₀ I) / (2 π r) (long straight wire)",
+        "B = μ₀ n I (inside ideal solenoid, where n = N / L)"
+      ],
+      "workedExamples": [
+        {
+          "question": "A 0.50 m long solenoid has 500 turns and carries a steady current of 2.0 A. Calculate the magnitude of the magnetic field inside the solenoid near its centre. (μ₀ = 4π × 10⁻⁷ T m A⁻¹).",
+          "solution": "First determine the turn density n = N / L = 500 / 0.50 m = 1000 turns m⁻¹. For a long solenoid, the interior field is B = μ₀ n I. Substituting values: B = (4π × 10⁻⁷ T m A⁻¹) × (1000 m⁻¹) × (2.0 A) = 8π × 10⁻⁴ T ≈ 2.51 × 10⁻³ T."
+        }
+      ],
+      "markingTips": [
+        "Always state and sketch the chosen Amperian loop clearly, explicitly showing the line integral contributions along each segment.",
+        "Do not confuse total turns N with turns per unit length n = N / L; calculating with N directly without dividing by L loses full credit."
+      ],
+      "elaborate": {
+        "explanation": "To derive the magnetic field inside an ideal solenoid using Ampere's circuital law, choose a rectangular Amperian loop abcd of length h. Side ab lies parallel to the solenoid axis in the interior, side cd lies completely outside, and sides bc and da lie perpendicular to the axis. The closed loop integral is evaluated as ∮ B⃗ · dl⃗ = ∫_a^b B⃗ · dl⃗ + ∫_b^c B⃗ · dl⃗ + ∫_c^d B⃗ · dl⃗ + ∫_d^a B⃗ · dl⃗. For side ab, B⃗ is parallel to dl⃗, giving ∫_a^b B dl = B h. For transverse sides bc and da, B⃗ is perpendicular to dl⃗, so B⃗ · dl⃗ = 0. For outside side cd, B ≈ 0. Therefore, ∮ B⃗ · dl⃗ = B h. The enclosed current is I_enclosed = (number of turns enclosed) × I = (n h) I, where n = N / L. By Ampere's circuital law, B h = μ₀ n h I, which simplifies to B = μ₀ n I.",
+        "steps": [
+          "Step 1: Set up a rectangular Amperian loop abcd of length h partially inside and partially outside the solenoid.",
+          "Step 2: Evaluate the four boundary segments of ∮ B⃗ · dl⃗, proving that three segments contribute zero.",
+          "Step 3: Formulate enclosed current: I_enclosed = n h I, where n is turn density.",
+          "Step 4: Equate ∮ B⃗ · dl⃗ = μ₀ I_enclosed to yield B h = μ₀ n h I, giving B = μ₀ n I."
+        ],
+        "workedExamples": [
+          {
+            "question": "A long straight solid copper wire of radius R carries a steady current I uniformly distributed across its cross-section. Use Ampere's circuital law to calculate the magnetic field at a radial distance r inside the wire (r < R).",
+            "solution": "Construct a circular Amperian loop of radius r centered on the wire axis (r < R). By cylindrical symmetry, B⃗ is tangential and constant in magnitude along the loop: ∮ B⃗ · dl⃗ = B(2 π r). The total cross-sectional area is π R², giving uniform current density J = I / (π R²). The current enclosed by the Amperian loop of radius r is I_enclosed = J × (π r²) = [I / (π R²)] × (π r²) = I r² / R². Applying Ampere's circuital law: B(2 π r) = μ₀ (I r² / R²). Solving for B yields: B = (μ₀ I r) / (2 π R²). The magnetic field inside increases linearly with distance r from the axis."
+          }
+        ],
+        "commonMistakes": [
+          "Assuming the magnetic field at the end of an open solenoid is μ₀ n I; at the extreme ends of a long solenoid, the field drops to (1/2) μ₀ n I.",
+          "Applying Ampere's circuital law to configurations lacking spatial symmetry where field magnitude is not constant along the loop."
+        ],
+        "quickRevision": [
+          "Ampere's Circuital Law: ∮ B⃗ · dl⃗ = μ₀ I_enclosed.",
+          "Infinitely long straight wire: B = (μ₀ I) / (2 π r).",
+          "Inside an ideal solenoid: B = μ₀ n I, with n = N / L.",
+          "At the ends of a semi-infinite solenoid: B_end = (1/2) μ₀ n I."
+        ]
+      }
+    },
+    {
+      "title": "Force Between Two Parallel Current-Carrying Conductors",
+      "explanation": "Two parallel, current-carrying conductors exert mutual magnetic forces on one another. Each wire sets up a cylindrical magnetic field in surrounding space that acts on the moving charges of the adjacent wire. Parallel currents flowing in the same direction attract, whereas anti-parallel currents repel. This interaction obeys Newton's third law and provides the classical experimental basis used in physics to define the SI unit of electric current, the ampere.",
+      "definitions": [
+        {
+          "term": "Ampere (SI Operational Definition)",
+          "meaning": "The ampere is that constant current which, if maintained in two straight parallel conductors of infinite length and negligible circular cross-section placed 1 metre apart in vacuum, produces between them a force of 2 × 10⁻⁷ newton per metre of length."
+        },
+        {
+          "term": "Force per Unit Length",
+          "meaning": "The magnetic force experienced by a one-metre segment of a current-carrying conductor due to the magnetic field generated by an adjacent parallel conductor."
+        }
+      ],
+      "formulas": [
+        "F / L = (μ₀ I₁ I₂) / (2 π d)",
+        "F = [(μ₀ I₁ I₂) / (2 π d)] × L"
+      ],
+      "workedExamples": [
+        {
+          "question": "Two long, parallel straight wires A and B separated by a distance of 4.0 cm carry currents of 6.0 A and 4.0 A respectively in the same direction. Calculate the force per unit length exerted by wire A on wire B, and specify its nature.",
+          "solution": "The force per unit length between two parallel conductors is F / L = (μ₀ I₁ I₂) / (2 π d). Using μ₀ / 2π = 2 × 10⁻⁷ T m A⁻¹: F / L = (2 × 10⁻⁷ × 6.0 × 4.0) / 0.04 = (4.8 × 10⁻⁶) / 0.04 = 1.2 × 10⁻⁴ N m⁻¹. Because the two currents flow in the same direction, the mutual force is attractive."
+        }
+      ],
+      "markingTips": [
+        "Remember the fundamental magnetic rule: parallel currents in the same direction attract; unlike currents repel. Do not confuse this with electrostatics.",
+        "When writing the definition of the ampere, always mention the three required conditions: 'infinite length', 'negligible cross-section', and 'in vacuum'."
+      ],
+      "elaborate": {
+        "explanation": "Consider two long, straight parallel wires 1 and 2 separated by distance d in vacuum, carrying currents I₁ and I₂ respectively. Wire 1 produces a magnetic field B₁ at the position of wire 2: B₁ = (μ₀ I₁) / (2 π d). By the right-hand thumb rule, the vector B₁ is perpendicular to wire 2. The magnetic force acting on a length L of wire 2 carrying current I₂ in field B₁ is given by F₂₁ = I₂ L B₁ sin 90° = I₂ L [(μ₀ I₁) / (2 π d)]. Thus, the force per unit length is F₂₁ / L = (μ₀ I₁ I₂) / (2 π d). Fleming's left-hand rule shows that when I₁ and I₂ are parallel, F₂₁ points directly toward wire 1. By Newton's third law, wire 2 exerts an equal and opposite force on wire 1: F₁₂ = -F₂₁. When currents are anti-parallel, the forces are mutually repulsive.",
+        "steps": [
+          "Step 1: Calculate magnetic field B₁ produced by wire 1 at separation distance d: B₁ = (μ₀ I₁) / (2 π d).",
+          "Step 2: Calculate force on length L of wire 2 using F₂₁ = I₂ L B₁.",
+          "Step 3: Divide by L to obtain force per unit length: f = (μ₀ I₁ I₂) / (2 π d).",
+          "Step 4: Use Fleming's left-hand rule to establish attraction for parallel currents and repulsion for anti-parallel currents."
+        ],
+        "workedExamples": [
+          {
+            "question": "Three long straight parallel wires A, B, and C are placed coplanar in vacuum. Wire B is centered between A and C, separated by d = 5.0 cm from each. Currents are I_A = 2.0 A, I_B = 3.0 A, and I_C = 4.0 A. Currents in A and B flow upward (+z), while current in C flows downward (-z). Determine the net magnetic force per unit length on wire B.",
+            "solution": "Separation d = 0.05 m. Force on B due to A (f_BA): Currents flow in the same direction, so wire A attracts wire B (pulling it towards A). Magnitude: f_BA = (μ₀ I_A I_B) / (2 π d) = (2 × 10⁻⁷ × 2.0 × 3.0) / 0.05 = 2.4 × 10⁻⁵ N m⁻¹ towards A. Force on B due to C (f_BC): Currents flow in opposite directions, so wire C repels wire B (pushing it away from C, which is towards A). Magnitude: f_BC = (μ₀ I_B I_C) / (2 π d) = (2 × 10⁻⁷ × 3.0 × 4.0) / 0.05 = 4.8 × 10⁻⁵ N m⁻¹ towards A. Because both forces point toward wire A, net force per unit length is f_net = f_BA + f_BC = 2.4 × 10⁻⁵ + 4.8 × 10⁻⁵ = 7.2 × 10⁻⁵ N m⁻¹ directed towards wire A."
+          }
+        ],
+        "commonMistakes": [
+          "Stating that like currents repel by mistakenly drawing an analogy from Coulomb's law of electrostatics.",
+          "Missing the factor of 2π in the denominator when calculating field or force per unit length."
+        ],
+        "quickRevision": [
+          "Force per unit length: F / L = (μ₀ I₁ I₂) / (2 π d).",
+          "Like (parallel) currents attract; unlike (anti-parallel) currents repel.",
+          "Definition of 1 Ampere: produces 2 × 10⁻⁷ N m⁻¹ at 1 m separation in vacuum."
+        ]
+      }
+    },
+    {
+      "title": "Torque on a Current Loop and the Moving Coil Galvanometer",
+      "explanation": "A planar current loop placed in a uniform magnetic field experiences equal and opposite magnetic forces on its opposite segments. While the net translational force on the closed loop is zero, these forces act along different lines of action, generating a deflecting torque that tends to rotate the loop until its magnetic dipole moment aligns with the magnetic field. The moving coil galvanometer (MCG) applies this torque to detect and measure electric currents, utilizing a radial magnetic field to ensure linear deflection.",
+      "definitions": [
+        {
+          "term": "Magnetic Dipole Moment of a Current Loop",
+          "meaning": "A vector quantity m⃗ = N I A⃗, whose magnitude is the product of turns N, current I, and enclosed area A, pointing normal to the loop along the right-hand thumb rule."
+        },
+        {
+          "term": "Radial Magnetic Field",
+          "meaning": "A magnetic field configuration produced by concave pole pieces and a soft iron core such that magnetic field lines are always directed along radii, keeping the plane of the coil parallel to B⃗ at all angular positions."
+        },
+        {
+          "term": "Current Sensitivity",
+          "meaning": "The deflection produced per unit electric current passing through the galvanometer coil: I_s = θ / I = (N A B) / k."
+        },
+        {
+          "term": "Voltage Sensitivity",
+          "meaning": "The deflection produced per unit potential difference applied across the galvanometer terminals: V_s = θ / V = (N A B) / (k R_G)."
+        }
+      ],
+      "formulas": [
+        "m⃗ = N I A⃗",
+        "τ⃗ = m⃗ × B⃗",
+        "τ = N I A B sin θ (where θ is the angle between m⃗ and B⃗)",
+        "θ = (N A B / k) I (in radial field)",
+        "S = (I_g R_G) / (I - I_g) (Ammeter Shunt)",
+        "R = (V / I_g) - R_G (Voltmeter Multiplier)"
+      ],
+      "workedExamples": [
+        {
+          "question": "A galvanometer with a coil of resistance 12 Ω gives a full-scale deflection for a current of 3.0 mA. How can it be converted into an ammeter of range 0 to 6.0 A?",
+          "solution": "To convert the galvanometer into an ammeter, a low shunt resistance S is connected in parallel with it. Here, galvanometer resistance R_G = 12 Ω, full-scale current I_g = 3.0 mA = 3.0 × 10⁻³ A, and total target current I = 6.0 A. Shunt formula: S = (I_g R_G) / (I - I_g). Substituting values: S = (3.0 × 10⁻³ × 12) / (6.0 - 0.003) = 0.036 / 5.997 ≈ 6.0 × 10⁻³ Ω = 0.006 Ω. A shunt resistance of 0.006 Ω must be connected in parallel with the coil."
+        }
+      ],
+      "markingTips": [
+        "Mention both key roles of the cylindrical soft iron core: it produces a radial magnetic field and intensifies magnetic field strength B.",
+        "Remember that doubling the number of turns N doubles current sensitivity, but voltage sensitivity remains unchanged because coil resistance R_G also doubles."
+      ],
+      "elaborate": {
+        "explanation": "Consider a rectangular loop of dimensions a × b carrying current I in a uniform field B. The forces on the two sides of length a are equal, opposite, and collinear, cancelling completely. The forces on the two sides of length b are each F = I b B. These forces are equal and opposite but separated by a perpendicular distance a sin θ, where θ is the angle between the normal area vector A⃗ and B⃗. The resulting couple creates a deflecting torque τ = F (a sin θ) = I b B a sin θ = I A B sin θ. For a coil of N turns, τ = N I A B sin θ = m B sin θ. In a Moving Coil Galvanometer, concave pole pieces and a central soft iron core generate a radial magnetic field, maintaining θ = 90° (sin θ = 1) across all coil orientations. The deflecting torque is therefore τ = N I A B. This torque is countered by a restoring torque τ_r = k θ provided by a phosphor bronze suspension strip. At equilibrium, N I A B = k θ, giving θ = (N A B / k) I.",
+        "steps": [
+          "Step 1: Equate deflecting magnetic torque to mechanical restoring torque: N I A B = k θ.",
+          "Step 2: Obtain deflection θ = (N A B / k) I, verifying that deflection is directly proportional to current.",
+          "Step 3: To convert into an ammeter of range I, connect a small shunt S in parallel: I_g R_G = (I - I_g) S ⇒ S = (I_g R_G) / (I - I_g).",
+          "Step 4: To convert into a voltmeter of range V, connect a large resistance R in series: V = I_g(R_G + R) ⇒ R = (V / I_g) - R_G."
+        ],
+        "workedExamples": [
+          {
+            "question": "A galvanometer coil has a resistance of 15 Ω and shows full-scale deflection for a current of 4.0 mA. How can it be converted into a voltmeter reading up to 18 V?",
+            "solution": "To convert the galvanometer into a voltmeter, a high resistor R is connected in series with the galvanometer coil. The total potential difference across the combination is V = I_g(R_G + R), which gives R = (V / I_g) - R_G. Given: V = 18 V, I_g = 4.0 mA = 4.0 × 10⁻³ A, and R_G = 15 Ω. Substituting the values: R = (18 / 0.004) - 15 = 4500 - 15 = 4485 Ω. A series resistor of 4485 Ω must be connected with the galvanometer."
+          }
+        ],
+        "commonMistakes": [
+          "Assuming that increasing current sensitivity always increases voltage sensitivity; doubling N also doubles coil resistance R_G, leaving V_s unchanged.",
+          "Connecting the shunt resistance in series instead of parallel for an ammeter, or multiplier in parallel instead of series for a voltmeter."
+        ],
+        "quickRevision": [
+          "Deflecting torque: τ⃗ = m⃗ × B⃗; for radial field, τ = N I A B.",
+          "Equilibrium condition: N I A B = k θ ⇒ θ ∝ I.",
+          "Current Sensitivity: I_s = θ / I = (N A B) / k.",
+          "Voltage Sensitivity: V_s = θ / V = (N A B) / (k R_G).",
+          "Ammeter conversion: Shunt S = (I_g R_G) / (I - I_g) in parallel.",
+          "Voltmeter conversion: Series resistor R = (V / I_g) - R_G in series."
+        ]
+      }
+    }
+  ]
+}

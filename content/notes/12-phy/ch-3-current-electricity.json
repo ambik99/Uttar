@@ -1,0 +1,328 @@
+{
+  "version": 1,
+  "subjectId": "12-phy",
+  "chapter": "Ch 3: Current Electricity",
+  "language": "english",
+  "summary": "This chapter examines the microscopic and macroscopic behavior of steady electric currents in metallic conductors, establishing relations between drift velocity, electric current, and Ohm's law. It explores electrical resistivity, its temperature dependence, and power dissipation, as well as the electromotive force and internal resistance of chemical cells in series and parallel combinations. It culminates in network analysis using Kirchhoff's rules and the condition for a balanced Wheatstone bridge.",
+  "topics": [
+    {
+      "title": "Electric Current, Drift Velocity, and Ohm's Law",
+      "explanation": "Electric current represents the net rate of flow of electric charge through a conductor's cross-section. In the absence of an applied electric field, conduction electrons undergo rapid, random thermal motion with zero net displacement. An applied electric field exerts an electrostatic force on these free electrons, imparting a small average velocity opposite to the field, known as the drift velocity. The microscopic analysis of these collisions yields Ohm's law, demonstrating that the current density is directly proportional to the applied electric field for ohmic conductors.",
+      "definitions": [
+        {
+          "term": "Electric Current",
+          "meaning": "The rate of flow of electric charge across any cross-section of a conductor, defined as I = dq/dt."
+        },
+        {
+          "term": "Drift Velocity",
+          "meaning": "The average velocity acquired by free electrons in a conductor opposite to the applied external electric field."
+        },
+        {
+          "term": "Relaxation Time",
+          "meaning": "The average time interval elapsed between two successive collisions of a conduction electron with fixed lattice ions."
+        },
+        {
+          "term": "Current Density",
+          "meaning": "The electric current per unit cross-sectional area perpendicular to the direction of current flow, defined as j = I/A."
+        },
+        {
+          "term": "Mobility",
+          "meaning": "The magnitude of drift velocity acquired per unit applied electric field, defined as μ = |v_drift|/E."
+        }
+      ],
+      "formulas": [
+        "I = dq/dt = q/t",
+        "v_drift = - (e · E · τ) / m",
+        "I = n · e · A · v_drift",
+        "j = I / A = n · e · v_drift = σ · E",
+        "μ = |v_drift| / E = (e · τ) / m",
+        "V = I · R, where R = (m · l) / (n · e² · τ · A)"
+      ],
+      "workedExamples": [
+        {
+          "question": "A copper wire of cross-sectional area 1.0 × 10⁻⁷ m² carries a steady current of 1.5 A. Assuming the conduction electron density is 8.5 × 10²⁸ m⁻³, calculate the drift velocity of the electrons. (Elementary charge e = 1.6 × 10⁻¹⁹ C)",
+          "solution": "Step 1: Use the relation between electric current and drift velocity: I = n · e · A · v_drift. Step 2: Rearrange to solve for v_drift: v_drift = I / (n · e · A). Step 3: Substitute the given values: v_drift = 1.5 / (8.5 × 10²⁸ × 1.6 × 10⁻¹⁹ × 1.0 × 10⁻⁷) = 1.5 / 1360 = 1.10 × 10⁻³ m s⁻¹. The drift velocity of the electrons is 1.10 × 10⁻³ m s⁻¹."
+        }
+      ],
+      "markingTips": [
+        "Always state clearly that the direction of electron drift velocity is opposite to the applied electric field vector E⃗.",
+        "In the microscopic derivation of Ohm's law, define every symbol explicitly (n = number density of electrons, τ = relaxation time) to avoid losing method marks."
+      ],
+      "elaborate": {
+        "explanation": "At room temperature, free electrons move with thermal speeds of order 10⁵ m s⁻¹ in random directions, so the average thermal velocity is zero. When an electric field E⃗ is applied along a conductor of length l, each electron experiences an electrostatic force F⃗ = -eE⃗, producing an acceleration a⃗ = -eE⃗/m. Over the relaxation time τ between collisions, the electron accumulates a drift component. By summing the charge passing through a cylindrical slab of cross-sectional area A and length v_drift · Δt, the total charge transported is Δq = n · e · A · v_drift · Δt. Dividing by Δt gives I = n · e · A · v_drift. Substituting E = V/l yields V/I = (m · l)/(n · e² · τ · A), which is constant at a fixed temperature, thereby proving Ohm's law microscopically.",
+        "steps": [
+          "1. Express electron acceleration under the field: a⃗ = -eE⃗/m.",
+          "2. Compute drift velocity by taking the average velocity over collision intervals: v_drift = a⃗ · τ = -(e · E · τ)/m.",
+          "3. Set up the cylindrical charge volume ΔV = A · v_drift · Δt containing total charge Δq = n · e · ΔV.",
+          "4. Divide Δq by Δt to obtain I = n · e · A · v_drift.",
+          "5. Express E as V/l and show that V/I equals the constant resistance R = (m · l)/(n · e² · τ · A)."
+        ],
+        "workedExamples": [
+          {
+            "question": "An electron beam has a circular cross-section of radius 0.5 mm. If 2.0 × 10¹⁶ electrons strike a screen per second, determine (a) the electric current in the beam, and (b) the current density.",
+            "solution": "Step 1: Total charge per second gives current: I = q/t = (N · e)/t = (2.0 × 10¹⁶ × 1.6 × 10⁻¹⁹ C) / 1.0 s = 3.2 × 10⁻³ A = 3.2 mA. Step 2: Compute cross-sectional area A = π · r² = 3.1416 × (0.5 × 10⁻³ m)² = 7.854 × 10⁻⁷ m². Step 3: Compute current density: j = I / A = (3.2 × 10⁻³ A) / (7.854 × 10⁻⁷ m²) = 4.07 × 10³ A m⁻²."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing the slow drift speed of conduction electrons (~10⁻³ m s⁻¹) with the near-light speed at which the electric field signal propagates along the wire (~3 × 10⁸ m s⁻¹).",
+          "Treating electric current as a vector quantity because it possesses a directional flow; current is a scalar because it follows algebraic addition laws rather than vector addition."
+        ],
+        "quickRevision": [
+          "Electric current I = dq/dt is a scalar quantity measured in amperes (A).",
+          "Drift velocity v_drift = eEτ/m is directly proportional to the applied field E.",
+          "Vector form of Ohm's law: j⃗ = σ · E⃗, where σ is electrical conductivity.",
+          "Mobility μ = v_drift / E is always defined as a positive scalar quantity."
+        ]
+      }
+    },
+    {
+      "title": "Resistivity, Conductivity, and Temperature Dependence",
+      "explanation": "Electrical resistivity is an intrinsic material property quantifying how strongly a substance opposes electric current, independent of macroscopic geometric dimensions. Conductivity is the reciprocal of resistivity. The resistivity of metallic conductors increases with temperature because thermal vibrations of lattice ions increase the scattering frequency of free electrons, thereby reducing relaxation time. In contrast, semiconductors exhibit a decreasing resistivity with increasing temperature due to the rapid thermal generation of free charge carriers.",
+      "definitions": [
+        {
+          "term": "Electrical Resistivity",
+          "meaning": "The resistance of a conductor of unit length and unit cross-sectional area, given by ρ = (R · A)/l = m / (n · e² · τ)."
+        },
+        {
+          "term": "Electrical Conductivity",
+          "meaning": "The ease with which charge carriers move through a material, defined as the inverse of electrical resistivity: σ = 1/ρ."
+        },
+        {
+          "term": "Temperature Coefficient of Resistivity",
+          "meaning": "The fractional change in resistivity of a material per unit rise in temperature, defined as α = (ρ - ρ₀) / [ρ₀ · (T - T₀)]."
+        }
+      ],
+      "formulas": [
+        "ρ = (R · A) / l",
+        "ρ = m / (n · e² · τ)",
+        "σ = 1 / ρ = (n · e² · τ) / m",
+        "ρ(T) = ρ₀ · [1 + α · (T - T₀)]",
+        "R(T) = R₀ · [1 + α · (T - T₀)]"
+      ],
+      "workedExamples": [
+        {
+          "question": "The resistance of a platinum resistance thermometer at the ice point (0 °C) is 5.00 Ω and at the steam point (100 °C) is 5.23 Ω. When placed in a hot bath, its resistance is measured to be 5.795 Ω. Calculate the temperature of the bath.",
+          "solution": "Step 1: Write the temperature dependence formula: R(T) = R₀ · [1 + α · (T - T₀)]. Step 2: Use the steam point data to find the temperature coefficient α: α = (R₁₀₀ - R₀) / [R₀ · (100 - 0)] = (5.23 - 5.00) / (5.00 × 100) = 0.23 / 500 = 4.60 × 10⁻⁴ °C⁻¹. Step 3: Use the bath resistance to find the temperature T: T = (R_T - R₀) / (R₀ · α) = (5.795 - 5.00) / (5.00 × 4.60 × 10⁻⁴) = 0.795 / 0.0023 = 345.65 °C. The temperature of the bath is 345.65 °C."
+        }
+      ],
+      "markingTips": [
+        "Always state units correctly: resistivity in Ω · m and temperature coefficient of resistance α in °C⁻¹ or K⁻¹.",
+        "When asked to sketch ρ versus T graphs, clearly distinguish the upward curve for copper (non-linear at low T), the linear plot for Nichrome with high residual resistivity at 0 K, and the downward exponential curve for semiconductors."
+      ],
+      "elaborate": {
+        "explanation": "From the microscopic formula ρ = m / (n · e² · τ), resistivity depends inversely on carrier density n and relaxation time τ. For metals, n is essentially constant over practical temperatures (~10²⁸ to 10²⁹ m⁻³); as temperature increases, lattice ions vibrate with greater amplitude, increasing the collision probability and shortening τ. Consequently, ρ increases, giving metals a positive temperature coefficient (α > 0). For semiconductors (such as silicon and germanium), thermal excitation across the bandgap increases n exponentially according to n ∝ e^(-Eg / 2k_B T), which heavily outweighs any minor reduction in τ. Thus, resistivity drops exponentially with temperature, yielding a negative temperature coefficient (α < 0). Alloys like Constantan and Manganin are engineered to possess high resistivity and nearly zero α, making them ideal for standard resistance coils.",
+        "steps": [
+          "1. Relate resistance change to temperature: ΔR = R₀ · α · ΔT.",
+          "2. Identify whether volume or mass is conserved during geometric modifications (such as stretching).",
+          "3. For stretching a wire to length l' = k · l, enforce volume conservation A' · l' = A · l, giving A' = A/k.",
+          "4. Compute new resistance R' = ρ · (l'/A') = ρ · (k · l) / (A/k) = k² · R.",
+          "5. Compute percentage change in resistance as [(R' - R)/R] × 100% = (k² - 1) × 100%."
+        ],
+        "workedExamples": [
+          {
+            "question": "A cylindrical conducting wire of resistance R is uniformly stretched so that its length increases by 5%. Assuming its mass density remains constant, calculate the percentage increase in its resistance.",
+            "solution": "Step 1: Let original length and cross-sectional area be l and A. New length is l' = 1.05 · l. Step 2: Since volume is constant (V = A · l = A' · l'), the new area is A' = A · (l / l') = A / 1.05. Step 3: The new resistance is R' = ρ · (l' / A') = ρ · (1.05 · l) / (A / 1.05) = (1.05)² · [ρ · l / A] = 1.1025 · R. Step 4: The percentage increase is [(R' - R) / R] × 100% = [(1.1025 · R - R) / R] × 100% = 10.25%."
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting that when a wire is stretched, its cross-sectional area decreases in the same proportion as its length increases due to volume conservation.",
+          "Assuming α is positive for all conducting materials; it is negative for semiconductors and insulators."
+        ],
+        "quickRevision": [
+          "Resistivity ρ depends solely on material and temperature, not on dimensions.",
+          "For metals: α > 0 (ρ increases with T); For semiconductors: α < 0 (ρ decreases with T).",
+          "Manganin and Constantan have very small α, making them ideal for standard resistors.",
+          "Stretching a wire by n times increases resistance to n² · R."
+        ]
+      }
+    },
+    {
+      "title": "Electrical Energy and Power",
+      "explanation": "When an electric current flows across a potential difference, electrical potential energy is converted into kinetic energy of charge carriers and subsequently transferred into thermal energy of the conductor's lattice via inelastic collisions. This phenomenon is Joule heating. The rate at which this electrical energy is dissipated or transformed is the electrical power. In electrical transmission, operating at elevated voltages minimizes current and suppresses line power losses.",
+      "definitions": [
+        {
+          "term": "Joule Heating",
+          "meaning": "The production of thermal energy in a conductor caused by the passage of an electric current through its electrical resistance."
+        },
+        {
+          "term": "Electric Power",
+          "meaning": "The rate at which electrical energy is transferred, dissipated, or converted into other forms of energy in an electrical circuit, given by P = dW/dt."
+        },
+        {
+          "term": "Kilowatt-Hour",
+          "meaning": "A commercial unit of electrical energy representing the energy consumed by a device of 1 kilowatt operating for 1 hour, equal to 3.6 × 10⁶ J."
+        }
+      ],
+      "formulas": [
+        "ΔW = V · Δq = V · I · Δt",
+        "P = dW / dt = V · I",
+        "P = I² · R",
+        "P = V² / R",
+        "P_loss = (P_transmitted)² · R_cable / V_transmission²"
+      ],
+      "workedExamples": [
+        {
+          "question": "An electric bulb is rated at 220 V, 100 W. Calculate its resistance and the current it draws under normal operating voltage. If the supply voltage drops to 110 V, what is the power consumed assuming resistance remains constant?",
+          "solution": "Step 1: Calculate resistance using rated values: R = V_rated² / P_rated = (220)² / 100 = 48400 / 100 = 484 Ω. Step 2: Calculate rated current: I = P_rated / V_rated = 100 / 220 = 0.455 A. Step 3: Calculate power consumed at 110 V: P_actual = V_new² / R = (110)² / 484 = 12100 / 484 = 25 W. The bulb consumes 25 W at 110 V."
+        }
+      ],
+      "markingTips": [
+        "When comparing the brightness of bulbs connected in series, use P = I² · R (higher resistance glows brighter). For parallel connections, use P = V² / R (lower resistance glows brighter).",
+        "State that power grid transmission is carried out at high voltages because transmission loss is inversely proportional to V² (P_loss ∝ 1/V²)."
+      ],
+      "elaborate": {
+        "explanation": "As charge carriers travel through a potential gradient V, electrostatic work dW = V · dq is performed on them. The drift speed remains constant because kinetic energy gained between collisions is continuously surrendered to the crystal lattice, appearing as heat. The heating rate is P = V · I = I² · R. In long-distance power grids, electric power P must be transmitted through cables possessing resistance R_cable. Since P = V · I, transmitting power at high voltage V reduces current I = P/V. The power dissipated in the cable is P_loss = I² · R_cable = (P/V)² · R_cable. Operating transmission at elevated voltage drastically diminishes line dissipation, providing maximum efficiency.",
+        "steps": [
+          "1. Compute resistance of each appliance from rated parameters: R = V_rated² / P_rated.",
+          "2. Identify the connection topology (series, parallel, or mixed).",
+          "3. In series: Current is uniform; effective resistance R_eq = Σ Rᵢ; power in each device is Pᵢ = I² · Rᵢ.",
+          "4. In parallel: Voltage across branches is uniform; effective resistance 1/R_eq = Σ (1/Rᵢ); power in each branch is Pᵢ = V² / Rᵢ.",
+          "5. Sum individual powers to find total power supplied by the source."
+        ],
+        "workedExamples": [
+          {
+            "question": "Two heating coils A and B are connected across a constant voltage supply. Coil A boils a given mass of water in 10 minutes, while coil B boils the same mass of water in 20 minutes. How long will it take to boil the same water if the coils are connected (a) in series, and (b) in parallel across the same source?",
+            "solution": "Step 1: Let the heat required be H. Power of coil A is P_A = V²/R_A = H/t_A → R_A = V²·t_A / H. Power of coil B is P_B = V²/R_B = H/t_B → R_B = V²·t_B / H. Step 2: (a) In series, total resistance is R_s = R_A + R_B = (V²/H) · (t_A + t_B). The time taken in series is t_s = H · R_s / V² = t_A + t_B = 10 min + 20 min = 30 minutes. Step 3: (b) In parallel, 1/R_p = 1/R_A + 1/R_B → 1/t_p = 1/t_A + 1/t_B. Therefore, t_p = (t_A · t_B) / (t_A + t_B) = (10 × 20) / (10 + 20) = 200 / 30 = 6.67 minutes."
+          }
+        ],
+        "commonMistakes": [
+          "Applying P = V² / R to individual components in a series circuit using the total source voltage instead of the actual potential drop across that component.",
+          "Assuming high-power bulbs have higher resistance than low-power bulbs; from R = V²/P, higher power corresponds to lower resistance."
+        ],
+        "quickRevision": [
+          "Power P = V · I = I² · R = V² / R.",
+          "1 kWh = 3.6 × 10⁶ Joules.",
+          "In series, brightness ∝ R; in parallel, brightness ∝ 1/R.",
+          "Grid transmission loss P_loss ∝ 1/V², requiring high transmission voltages."
+        ]
+      }
+    },
+    {
+      "title": "Cells, EMF, Internal Resistance, and Combinations of Cells",
+      "explanation": "An electrochemical cell maintains a steady potential difference across its terminals by converting chemical energy into electrical energy. The electromotive force (emf) of a cell is the potential difference between its terminals when no current flows in an external circuit. The opposition to current flow offered by the electrolyte and electrodes within the cell is termed its internal resistance. When current is drawn from the cell, terminal potential difference is less than the emf due to internal ohmic drops. Cells may be grouped in series and parallel combinations to control available voltage and current.",
+      "definitions": [
+        {
+          "term": "Electromotive Force (emf)",
+          "meaning": "The maximum potential difference between the two electrodes of a cell in an open circuit (when no current is drawn)."
+        },
+        {
+          "term": "Internal Resistance",
+          "meaning": "The finite resistance offered by the electrolyte and electrodes of a cell to the passage of electric current through it."
+        },
+        {
+          "term": "Terminal Potential Difference",
+          "meaning": "The potential difference between the terminals of a cell when current flows through an external circuit."
+        }
+      ],
+      "formulas": [
+        "V = ε - I · r (during discharge)",
+        "V = ε + I · r (during charging)",
+        "I = ε / (R + r)",
+        "r = [(ε - V) / V] · R",
+        "Series combination: ε_eq = ε₁ + ε₂ + ... + εₙ, r_eq = r₁ + r₂ + ... + rₙ",
+        "Parallel combination (two cells): ε_eq = (ε₁·r₂ + ε₂·r₁) / (r₁ + r₂), r_eq = (r₁ · r₂) / (r₁ + r₂)",
+        "General parallel combination: ε_eq / r_eq = Σ (εᵢ / rᵢ) and 1 / r_eq = Σ (1 / rᵢ)"
+      ],
+      "workedExamples": [
+        {
+          "question": "A storage battery of emf 8.0 V and internal resistance 0.5 Ω is being charged by a 120 V DC supply using a series resistor of 15.5 Ω. What is the terminal voltage of the battery during charging?",
+          "solution": "Step 1: Compute effective net emf driving current into the battery: ε_net = V_supply - ε_battery = 120 V - 8.0 V = 112 V. Step 2: Total circuit resistance: R_total = R_series + r = 15.5 Ω + 0.5 Ω = 16.0 Ω. Step 3: Charging current: I = ε_net / R_total = 112 / 16.0 = 7.0 A. Step 4: Terminal voltage across the battery during charging: V = ε_battery + I · r = 8.0 V + (7.0 A × 0.5 Ω) = 8.0 V + 3.5 V = 11.5 V."
+        }
+      ],
+      "markingTips": [
+        "Be careful with sign conventions: for a discharging cell V = ε - I · r, whereas for a charging cell V = ε + I · r.",
+        "When cells are connected in series with reversed polarity, their emfs subtract (ε_net = ε₁ - ε₂), but their internal resistances always add (r_net = r₁ + r₂)."
+      ],
+      "elaborate": {
+        "explanation": "In an open circuit, chemical forces balance electrostatic forces inside the cell, establishing an equilibrium potential difference termed emf (ε). When connected to an external load R, a closed current loop is formed. The current I = ε / (R + r) flows internally from negative to positive electrode, generating an internal voltage drop I · r. Consequently, terminal voltage drops to V = ε - I · r = I · R. For n identical cells of emf ε and internal resistance r connected in series, total emf is n · ε and total internal resistance is n · r. If m rows of such series cells are connected in parallel, total current through load R is I = (n · ε) / [R + (n · r / m)]. Maximum power transfer to the load occurs when external resistance equals total internal resistance: R = n · r / m.",
+        "steps": [
+          "1. For cells in series: Add emfs algebraically (reversing orientation flips sign); always add internal resistances arithmetically.",
+          "2. For cells in parallel: Apply ε_eq = [Σ(εᵢ / rᵢ)] / [Σ(1 / rᵢ)] and 1/r_eq = Σ(1 / rᵢ).",
+          "3. Calculate total circuit current: I = ε_eq / (R_load + r_eq).",
+          "4. Determine terminal potential difference across load: V = I · R_load.",
+          "5. Check maximum power condition: P_max occurs at R_load = r_eq, giving P_max = ε_eq² / (4 · r_eq)."
+        ],
+        "workedExamples": [
+          {
+            "question": "Two cells of emf 2.0 V and 1.0 V having internal resistances of 1.0 Ω and 2.0 Ω respectively are connected in parallel, with positive terminals joined together and negative terminals joined together. This combination is connected across an external resistance of 5.0 Ω. Find the current through each cell and the external resistance.",
+            "solution": "Step 1: Calculate equivalent emf and internal resistance: 1/r_eq = 1/r₁ + 1/r₂ = 1/1.0 + 1/2.0 = 1.5 Ω⁻¹ → r_eq = 2/3 Ω = 0.667 Ω. Step 2: ε_eq = [ε₁/r₁ + ε₂/r₂] / [1/r₁ + 1/r₂] = [2.0/1.0 + 1.0/2.0] / 1.5 = [2.0 + 0.5] / 1.5 = 2.5 / 1.5 = 5/3 V = 1.667 V. Step 3: Total current through external resistor: I = ε_eq / (R + r_eq) = (5/3) / (5.0 + 2/3) = (5/3) / (17/3) = 5/17 A = 0.294 A. Step 4: Terminal potential difference V = I · R = (5/17) × 5.0 = 25/17 V = 1.471 V. Step 5: Current from first cell: I₁ = (ε₁ - V) / r₁ = (2.0 - 25/17) / 1.0 = (9/17) A = 0.529 A. Current from second cell: I₂ = (ε₂ - V) / r₂ = (1.0 - 25/17) / 2.0 = (-8/34) A = -4/17 A = -0.235 A (cell 2 is being charged by cell 1)."
+          }
+        ],
+        "commonMistakes": [
+          "Subtracting internal resistances when cells oppose each other; internal resistance always increases total circuit resistance regardless of cell orientation.",
+          "Assuming terminal voltage V is always strictly less than emf ε; during charging, V exceeds ε."
+        ],
+        "quickRevision": [
+          "Open circuit: V = ε; Discharging: V = ε - Ir; Charging: V = ε + Ir.",
+          "Internal resistance r = [(ε - V)/V] · R.",
+          "Two cells in parallel: ε_eq = (ε₁·r₂ + ε₂·r₁) / (r₁ + r₂) and r_eq = (r₁ · r₂) / (r₁ + r₂).",
+          "Maximum power transfer theorem: Power delivered to load is maximized when R_load = r_internal."
+        ]
+      }
+    },
+    {
+      "title": "Kirchhoff's Rules and the Wheatstone Bridge",
+      "explanation": "Complex multi-loop electrical networks that cannot be simplified by straightforward series or parallel rules are analyzed using Kirchhoff's rules. Kirchhoff's first rule (junction rule) reflects conservation of electric charge, while Kirchhoff's second rule (loop rule) reflects conservation of energy. A prominent application is the Wheatstone bridge, a four-resistor circuit configuration used to determine an unknown resistance with high precision by identifying a condition of zero current through a central galvanometer.",
+      "definitions": [
+        {
+          "term": "Kirchhoff's First Rule (Junction Rule)",
+          "meaning": "The algebraic sum of electric currents entering and leaving any node or junction in an electric circuit is zero: Σ I = 0."
+        },
+        {
+          "term": "Kirchhoff's Second Rule (Loop Rule)",
+          "meaning": "The algebraic sum of changes in potential encountered around any closed conducting loop in a circuit network is zero: Σ ΔV = 0."
+        },
+        {
+          "term": "Wheatstone Bridge",
+          "meaning": "An electrical network arrangement of four resistors connected as a quadrilateral loop with a galvanometer and source, used to measure an unknown resistance."
+        },
+        {
+          "term": "Null Deflection",
+          "meaning": "A state of balance in a measuring bridge circuit where zero current flows through the galvanometer branch (I_g = 0)."
+        }
+      ],
+      "formulas": [
+        "Σ I_in = Σ I_out (or Σ I = 0 at any junction)",
+        "Σ ΔV = 0 (around any closed loop)",
+        "P / Q = R / S (balanced Wheatstone bridge condition)",
+        "I_g = 0 (null condition across galvanometer)"
+      ],
+      "workedExamples": [
+        {
+          "question": "In a Wheatstone bridge ABCD, the four arms have resistances AB = 100 Ω, BC = 10 Ω, CD = 5 Ω, and DA = 60 Ω. A galvanometer of resistance 15 Ω is connected across BD. If a 10 V potential difference is applied across AC, calculate the current through the galvanometer.",
+          "solution": "Step 1: Assign branch currents: let current along AB be I₁, through galvanometer BD be I_g, hence current along BC is (I₁ - I_g). Let current along AD be I₂, hence current along DC is (I₂ + I_g). Step 2: Apply Loop Rule to closed loop ABDA: 100 · I₁ + 15 · I_g - 60 · I₂ = 0 → 20 · I₁ + 3 · I_g - 12 · I₂ = 0 (Equation 1). Step 3: Apply Loop Rule to closed loop BCDB: 10 · (I₁ - I_g) - 5 · (I₂ + I_g) - 15 · I_g = 0 → 10 · I₁ - 30 · I_g - 5 · I₂ = 0 → 2 · I₁ - 6 · I_g - I₂ = 0 → I₂ = 2 · I₁ - 6 · I_g (Equation 2). Step 4: Substitute Equation 2 into Equation 1: 20 · I₁ + 3 · I_g - 12 · (2 · I₁ - 6 · I_g) = 0 → -4 · I₁ + 75 · I_g = 0 → I₁ = 18.75 · I_g. Step 5: Apply Loop Rule along loop containing the battery across AC through path AB-BC: 100 · I₁ + 10 · (I₁ - I_g) = 10 → 110 · I₁ - 10 · I_g = 10. Substitute I₁ = 18.75 · I_g: 110 · (18.75 · I_g) - 10 · I_g = 10 → 2062.5 · I_g - 10 · I_g = 10 → 2052.5 · I_g = 10 → I_g = 10 / 2052.5 = 4.87 × 10⁻³ A = 4.87 mA."
+        }
+      ],
+      "markingTips": [
+        "Always state the underlying conservation law for each rule: Junction Rule is based on Conservation of Charge; Loop Rule is based on Conservation of Energy.",
+        "When applying the loop rule, state the loop name explicitly (e.g., 'In loop ABDA...') and define the traversal direction to guarantee clarity in your sign conventions."
+      ],
+      "elaborate": {
+        "explanation": "Consider four resistances P, Q, R, and S connected along the arms AB, BC, AD, and DC of a bridge. A galvanometer of resistance G is connected between junctions B and D, and an emf source is connected across junctions A and C. In loop ABDA, traversing clockwise gives -I₁ · P - I_g · G + I₂ · R = 0. In loop BCDB, traversing clockwise gives -(I₁ - I_g) · Q + (I₂ + I_g) · S + I_g · G = 0. For the bridge to be balanced, the potentials at nodes B and D must be equal (V_B = V_D), meaning no current passes through the detector: I_g = 0. Substituting I_g = 0 into both loop equations yields I₁ · P = I₂ · R and I₁ · Q = I₂ · S. Dividing the first equation by the second gives the null balance condition: P / Q = R / S. Under this condition, the galvanometer and battery can be interchanged without disturbing the balance state.",
+        "steps": [
+          "1. Assign junction labels and current arrows across all branches using the junction rule.",
+          "2. Identify independent closed loops ensuring every branch is included at least once.",
+          "3. Apply sign conventions: traversing a resistor in the current direction produces -I · R; traversing against current produces +I · R. Traversing a cell from negative to positive terminal produces +ε; from positive to negative produces -ε.",
+          "4. Write the simultaneous loop equations: Σ ΔV = 0.",
+          "5. Solve the linear algebraic system to obtain the unknown currents and potentials."
+        ],
+        "workedExamples": [
+          {
+            "question": "Four resistors of resistance 4 Ω, 6 Ω, 10 Ω, and X Ω form a Wheatstone bridge network in arms AB, BC, CD, and DA respectively. Determine the value of X that balances the bridge. If the galvanometer and cell are interchanged, does the balance condition still hold?",
+            "solution": "Step 1: Identify the arms: P = R_AB = 4 Ω, Q = R_BC = 6 Ω, S = R_CD = 10 Ω, R = R_DA = X Ω. Step 2: Write the balanced Wheatstone bridge relation: P / Q = R / S. Step 3: Substitute the known values: 4 / 6 = X / 10 → X = (4 × 10) / 6 = 40 / 6 = 20 / 3 Ω = 6.67 Ω. Step 4: Interchanging the galvanometer and cell does not alter the balance condition; the bridge remains balanced because the ratio of adjacent arms remains invariant."
+          }
+        ],
+        "commonMistakes": [
+          "Inconsistent sign conventions across different loops, such as reversing the rule for potential drop across resistors midway through a derivation.",
+          "Assuming the Wheatstone bridge balancing condition P/Q = R/S applies even when a non-zero current flows through the galvanometer branch."
+        ],
+        "quickRevision": [
+          "Kirchhoff's Junction Rule (Σ I = 0) is based on conservation of charge.",
+          "Kirchhoff's Loop Rule (Σ ΔV = 0) is based on conservation of energy.",
+          "Balanced Wheatstone bridge condition: P / Q = R / S, resulting in I_g = 0.",
+          "Sensitivity of Wheatstone bridge is maximum when all four arm resistances are of the same order of magnitude."
+        ]
+      }
+    }
+  ]
+}

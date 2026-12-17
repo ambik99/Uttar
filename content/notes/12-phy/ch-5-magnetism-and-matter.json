@@ -1,0 +1,317 @@
+{
+  "version": 1,
+  "subjectId": "12-phy",
+  "chapter": "Ch 5: Magnetism and Matter",
+  "language": "english",
+  "summary": "This chapter establishes the principles of magnetism by analyzing the bar magnet as an equivalent magnetic dipole and examining its behaviour in uniform magnetic fields. It presents Gauss's law for magnetism, confirming the non-existence of isolated magnetic monopoles, and defines key magnetic field quantities such as magnetization, magnetic intensity, and susceptibility. Finally, it classifies materials into diamagnetic, paramagnetic, and ferromagnetic substances on the basis of their atomic dipole behaviour and temperature response.",
+  "topics": [
+    {
+      "title": "The Bar Magnet and Magnetic Field Lines",
+      "explanation": "A bar magnet acts as a magnetic dipole consisting of two equal and opposite magnetic poles separated by a finite length. Magnetic field lines are continuous, closed loops that leave the north pole and enter the south pole outside the magnet, while continuing from the south pole to the north pole inside the magnet. A finite current-carrying solenoid produces an identical external magnetic field, demonstrating the fundamental equivalence between a bar magnet and a solenoid.",
+      "definitions": [
+        {
+          "term": "Magnetic Dipole Moment (M)",
+          "meaning": "A vector quantity defined for a magnet as the product of its pole strength (m) and its magnetic length (2l), directed along the axis from the south pole to the north pole (SI unit: A m² or J T⁻¹)."
+        },
+        {
+          "term": "Magnetic Field Lines",
+          "meaning": "Continuous closed imaginary lines whose tangent at any point indicates the direction of the magnetic field vector B at that point; the density of lines represents the field strength."
+        }
+      ],
+      "formulas": [
+        "M = m × 2l",
+        "M = N I A (for a current-carrying coil of N turns)",
+        "B_axial = (μ₀ / 4π) × (2M / r³) (for short dipole, r ≫ l)",
+        "B_equatorial = (μ₀ / 4π) × (M / r³) (for short dipole, r ≫ l)",
+        "B_axial = 2 × B_equatorial"
+      ],
+      "workedExamples": [
+        {
+          "question": "A short bar magnet placed with its axis at 30° to a uniform magnetic field of 0.25 T experiences a torque of magnitude equal to 4.5 × 10⁻² J. What is the magnitude of the magnetic moment of the magnet?",
+          "solution": "Given: B = 0.25 T, θ = 30°, τ = 4.5 × 10⁻² J. Using the torque relation: τ = M B sin θ. Rearranging for M: M = τ / (B sin θ). Substituting the values: M = (4.5 × 10⁻²) / (0.25 × sin 30°) = (4.5 × 10⁻²) / (0.25 × 0.5) = (4.5 × 10⁻²) / 0.125 = 0.36 J T⁻¹ (or A m²)."
+        }
+      ],
+      "markingTips": [
+        "State clearly that magnetic field lines form continuous closed loops without endpoints, unlike electric field lines which start at positive charges and end at negative charges.",
+        "Always express the magnetic dipole moment in correct SI units: A m² or J T⁻¹."
+      ],
+      "elaborate": {
+        "explanation": "A bar magnet corresponds to a continuous distribution of atomic dipoles. The field produced at large distances r along the axial line is directed parallel to the dipole moment vector M, whereas the field on the equatorial line is antiparallel to M. The magnetic field drops off as 1/r³ for a short dipole, exactly analogous to the electric field of an electric dipole where 1/(4πε₀) is replaced by μ₀/(4π), and electric dipole moment p is replaced by magnetic dipole moment M.",
+        "steps": [
+          "1. Identify whether the field point lies on the axial line or the equatorial line of the magnet.",
+          "2. Verify that the distance r is much larger than the dipole length 2l (r ≫ l) to justify the inverse-cube formula.",
+          "3. Convert all distances to metres and field strengths to tesla (1 G = 10⁻⁴ T).",
+          "4. Apply B_axial = (μ₀ / 4π)(2M / r³) or B_equatorial = (μ₀ / 4π)(M / r³), noting that B_axial = 2 B_equatorial at equal distances."
+        ],
+        "workedExamples": [
+          {
+            "question": "Two identical short bar magnets, each of magnetic moment M = 1.35 A m², are placed with their axes mutually perpendicular and their centres separated by a distance of 30 cm. Find the magnitude of the resultant magnetic field at the midpoint between their centres.",
+            "solution": "Let the midpoint be O. The distance of O from each magnet is r = 30 cm / 2 = 15 cm = 0.15 m. Midpoint O lies on the axial line of the first magnet and on the equatorial line of the second magnet. Magnitude of field due to the first magnet: B₁ = (μ₀ / 4π) × (2M / r³) = 10⁻⁷ × (2 × 1.35) / (0.15)³ = 10⁻⁷ × 2.7 / (3.375 × 10⁻³) = 8.0 × 10⁻⁵ T. Magnitude of field due to the second magnet: B₂ = (μ₀ / 4π) × (M / r³) = 10⁻⁷ × 1.35 / (3.375 × 10⁻³) = 4.0 × 10⁻⁵ T. Because the magnetic axes are perpendicular, the vectors B₁ and B₂ are mutually orthogonal: B_net = √(B₁² + B₂²) = √((8.0 × 10⁻⁵)² + (4.0 × 10⁻⁵)²) = 10⁻⁵ × √(64 + 16) = 10⁻⁵ × √80 ≈ 8.94 × 10⁻⁵ T."
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting the factor of 2 in the axial field formula compared to the equatorial field formula.",
+          "Drawing intersecting magnetic field lines: two field lines can never cross because the direction of the magnetic field at any point is unique."
+        ],
+        "quickRevision": [
+          "Outside magnet: lines travel North to South; inside: South to North.",
+          "Dipole moment vector M points from South to North.",
+          "B_axial = (μ₀ / 4π)(2M / r³) (directed along M).",
+          "B_equatorial = (μ₀ / 4π)(M / r³) (directed opposite to M).",
+          "B_axial / B_equatorial = 2 at the same distance r (for r ≫ l)."
+        ]
+      }
+    },
+    {
+      "title": "Torque and Potential Energy of a Magnetic Dipole in a Magnetic Field",
+      "explanation": "When a magnetic dipole of dipole moment M is placed in a uniform magnetic field B, it experiences equal and opposite forces at its poles, resulting in zero net translational force. However, these forces act along different lines of action, generating a net deflecting torque that rotates the dipole toward alignment with the magnetic field. Work done against this torque is stored as magnetic potential energy.",
+      "definitions": [
+        {
+          "term": "Torque on a Magnetic Dipole",
+          "meaning": "The rotational couple acting on a magnetic dipole in an external magnetic field, given by the cross product of the dipole moment and the field vector (τ = M × B)."
+        },
+        {
+          "term": "Magnetic Potential Energy (U)",
+          "meaning": "The energy stored in a magnetic dipole due to its orientation in an external magnetic field, defined as U = -M · B with zero reference chosen at θ = 90°."
+        }
+      ],
+      "formulas": [
+        "τ = M × B",
+        "|τ| = M B sin θ",
+        "U = -M · B = -M B cos θ",
+        "W = U₂ - U₁ = -M B (cos θ₂ - cos θ₁)",
+        "T = 2π √(I / (M B))"
+      ],
+      "workedExamples": [
+        {
+          "question": "A bar magnet of magnetic moment 1.5 J T⁻¹ lies aligned with the direction of a uniform magnetic field of 0.22 T. (a) What is the amount of work required by an external torque to turn the magnet so as to align its magnetic moment opposite to the field direction? (b) What is the torque on the magnet in this final orientation?",
+          "solution": "(a) Initial angle θ₁ = 0°, final angle θ₂ = 180°. Work done W = -M B (cos θ₂ - cos θ₁) = -M B (cos 180° - cos 0°) = -M B (-1 - 1) = 2 M B. Substituting values: W = 2 × 1.5 × 0.22 = 0.66 J. (b) Torque in final orientation: τ = M B sin(180°) = 1.5 × 0.22 × 0 = 0 N m."
+        }
+      ],
+      "markingTips": [
+        "Identify equilibrium states clearly: θ = 0° is stable equilibrium (U = -M B, τ = 0) and θ = 180° is unstable equilibrium (U = +M B, τ = 0).",
+        "Pay strict attention to algebraic signs when computing work done: W = -M B (cos θ₂ - cos θ₁)."
+      ],
+      "elaborate": {
+        "explanation": "When a magnetic needle is displaced from its stable equilibrium position (θ = 0°) by an angle θ, a restoring torque acts on it: τ = -M B sin θ. For small angular displacements, sin θ ≈ θ, leading to the differential equation I (d²θ/dt²) = -M B θ, where I is the moment of inertia about the axis of oscillation. This represents angular simple harmonic motion with time period T = 2π √(I / (M B)). This relation enables precise experimental determination of B or M.",
+        "steps": [
+          "1. Determine the orientation angle θ between the dipole moment vector M and the field vector B.",
+          "2. Calculate torque using τ = M B sin θ.",
+          "3. Calculate potential energy from U = -M B cos θ.",
+          "4. For oscillations, relate the period T to moment of inertia I, magnetic moment M, and field B using T² = 4π² I / (M B)."
+        ],
+        "workedExamples": [
+          {
+            "question": "A magnetic needle of magnetic moment 6.7 × 10⁻² A m² and moment of inertia I = 7.5 × 10⁻⁶ kg m² performs 10 complete oscillations in 6.70 s in a uniform magnetic field B. Determine the magnitude of the magnetic field.",
+            "solution": "Time for 10 oscillations = 6.70 s, so the time period is T = 6.70 / 10 = 0.67 s. Using the period formula T = 2π √(I / (M B)), square both sides: T² = 4π² I / (M B). Solve for B: B = 4π² I / (M T²). Substitute the values (taking π ≈ 3.1416): B = [4 × (3.1416)² × (7.5 × 10⁻⁶)] / [(6.7 × 10⁻²) × (0.67)²]. B = [39.478 × 7.5 × 10⁻⁶] / [6.7 × 10⁻² × 0.4489] = (2.961 × 10⁻⁴) / (3.008 × 10⁻²) ≈ 9.84 × 10⁻³ T."
+          }
+        ],
+        "commonMistakes": [
+          "Measuring angle θ from the plane of the magnet or coil instead of from the normal (direction of vector M).",
+          "Confusing translational and rotational effects: in a uniform magnetic field, F_net = 0 while τ_net ≠ 0."
+        ],
+        "quickRevision": [
+          "Uniform B field: F_net = 0, τ = M × B.",
+          "Non-uniform B field: F_net ≠ 0 and τ_net ≠ 0.",
+          "Stable equilibrium: θ = 0°, τ = 0, U_min = -M B.",
+          "Unstable equilibrium: θ = 180°, τ = 0, U_max = +M B.",
+          "Time period of oscillation: T = 2π √(I / (M B))."
+        ]
+      }
+    },
+    {
+      "title": "Gauss's Law for Magnetism",
+      "explanation": "Gauss's law for magnetism states that the net magnetic flux through any closed Gaussian surface is identically zero. This fundamental law signifies that isolated magnetic charges (magnetic monopoles) do not exist in nature. Every magnetic field line that enters a closed surface must also exit it, confirming that magnetic field lines are continuous closed loops.",
+      "definitions": [
+        {
+          "term": "Magnetic Flux (Φ_B)",
+          "meaning": "The total number of magnetic field lines crossing a surface normally, mathematically defined as Φ_B = ∫ B · dA (SI unit: weber, Wb, where 1 Wb = 1 T m²)."
+        },
+        {
+          "term": "Gauss's Law for Magnetism",
+          "meaning": "The statement that the surface integral of the magnetic field over any closed surface is identically zero: ∮ B · dA = 0."
+        }
+      ],
+      "formulas": [
+        "Φ_B = ∫ B · dA = B A cos θ (for uniform field and flat area)",
+        "∮ B · dA = 0"
+      ],
+      "workedExamples": [
+        {
+          "question": "A closed Gaussian surface encloses one pole of a long bar magnet. What is the net magnetic flux passing through this closed surface? Justify your answer.",
+          "solution": "The net magnetic flux through the closed surface is 0 Wb. By Gauss's law for magnetism, ∮ B · dA = 0 for any closed surface. Because magnetic monopoles do not exist, magnetic field lines are continuous closed loops. Any magnetic field line that leaves the surface from the enclosed pole must re-enter the surface to form a closed loop inside the magnet, resulting in zero net outward flux."
+        }
+      ],
+      "markingTips": [
+        "Always state the primary physical consequence: ∮ B · dA = 0 proves isolated magnetic monopoles do not exist.",
+        "Contrast Gauss's law for magnetism with electrostatics: ∮ E · dA = q_enclosed / ε₀ (which can be non-zero due to isolated charges), whereas ∮ B · dA = 0 always."
+      ],
+      "elaborate": {
+        "explanation": "In electrostatics, electric charges serve as sources and sinks for electric field lines. Consequently, an isolated positive charge has outward electric flux, while a negative charge has inward flux. In magnetism, magnetic poles always occur in equal and opposite pairs. If a bar magnet is broken in two, each piece becomes an independent dipole with both North and South poles. As a result, magnetic fields have neither sources nor sinks, which mathematically requires that the divergence of B is zero everywhere, leading to ∮ B · dA = 0.",
+        "steps": [
+          "1. Identify the boundary and area elements of the given surface.",
+          "2. Check whether the surface is open or closed.",
+          "3. If the surface is closed, directly apply ∮ B · dA = 0.",
+          "4. If the flux through a particular open portion of a closed surface is required, use Φ_curved + Φ_flat = 0."
+        ],
+        "workedExamples": [
+          {
+            "question": "A hemispherical surface of radius R is placed in a uniform magnetic field B directed parallel to the axis of the hemisphere. Calculate the magnetic flux emerging through the curved surface of the hemisphere.",
+            "solution": "Consider a closed surface composed of the flat circular base (area A = π R²) and the curved hemispherical surface. By Gauss's law for magnetism, the total flux through this closed surface is zero: Φ_total = Φ_flat + Φ_curved = 0. On the flat base, the outward normal is directed opposite to the magnetic field B (antiparallel, θ = 180°). Therefore, Φ_flat = B A cos 180° = -B (π R²). Substituting into the total flux equation: -B π R² + Φ_curved = 0 → Φ_curved = +π R² B."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing open surfaces with closed surfaces: Gauss's law strictly applies to closed surfaces.",
+          "Stating that magnetic flux through any surface is zero; flux through an open surface can be non-zero."
+        ],
+        "quickRevision": [
+          "∮ B · dA = 0 for any closed surface.",
+          "Magnetic monopoles do not exist.",
+          "Magnetic field lines have no sources or sinks; they form closed loops.",
+          "SI unit of magnetic flux is the weber (Wb) = T m²."
+        ]
+      }
+    },
+    {
+      "title": "Magnetization and Magnetic Intensity",
+      "explanation": "When an external magnetic field is applied to a material medium, the individual atomic magnetic dipoles undergo alignment, generating a net internal magnetic moment. The magnetic state of the medium is characterized by magnetization (induced dipole moment per unit volume) and magnetic intensity (the magnetizing field produced by external conduction currents). The magnetic response of the material is governed by its magnetic susceptibility and relative permeability.",
+      "definitions": [
+        {
+          "term": "Magnetization (M)",
+          "meaning": "The net magnetic dipole moment per unit volume developed inside a material medium (M = M_net / V), with SI unit A m⁻¹."
+        },
+        {
+          "term": "Magnetic Intensity (H)",
+          "meaning": "A vector field representing the capability of external conduction currents to magnetize a material, defined by H = (B / μ₀) - M (SI unit: A m⁻¹)."
+        },
+        {
+          "term": "Magnetic Susceptibility (χ)",
+          "meaning": "A dimensionless ratio of the induced magnetization M to the applied magnetic intensity H (χ = M / H), indicating the responsiveness of a material to an external field."
+        },
+        {
+          "term": "Relative Magnetic Permeability (μᵣ)",
+          "meaning": "The ratio of the magnetic permeability of a medium (μ) to the permeability of free space (μ₀), connected to susceptibility by μᵣ = 1 + χ."
+        }
+      ],
+      "formulas": [
+        "M = M_net / V",
+        "H = n I (for a solenoid carrying current I with n turns per unit length)",
+        "B = μ₀ (H + M)",
+        "M = χ H",
+        "B = μ₀ (1 + χ) H = μ₀ μᵣ H = μ H",
+        "μᵣ = 1 + χ",
+        "μ = μ₀ μᵣ"
+      ],
+      "workedExamples": [
+        {
+          "question": "A solenoid having 500 turns per metre carries a current of 2.0 A. An iron core of relative permeability μᵣ = 800 is placed inside the solenoid. Calculate: (a) the magnetic intensity H, and (b) the total magnetic field B inside the core.",
+          "solution": "(a) Magnetic intensity depends only on the free current: H = n I = 500 m⁻¹ × 2.0 A = 1000 A m⁻¹. (b) Total magnetic field B = μ₀ μᵣ H. Taking μ₀ = 4π × 10⁻⁷ T m A⁻¹: B = (4π × 10⁻⁷) × 800 × 1000 = 3.2π × 10⁻¹ ≈ 1.01 T."
+        }
+      ],
+      "markingTips": [
+        "State units correctly: both Magnetization M and Magnetic Intensity H have the unit A m⁻¹ (or A/m).",
+        "Note that Magnetic Susceptibility χ and Relative Permeability μᵣ are dimensionless quantities."
+      ],
+      "elaborate": {
+        "explanation": "Inside an empty solenoid, the magnetic field is B₀ = μ₀ H. When a core material is inserted, the total internal magnetic field B has two origins: the external conduction current (giving rise to μ₀ H) and the alignment of microscopic atomic current loops (giving rise to μ₀ M). Hence B = μ₀ (H + M). For linear isotropic substances, M is proportional to H (M = χ H), allowing the field to be rewritten as B = μ₀ (1 + χ) H = μ H, where μ = μ₀ μᵣ is the absolute permeability of the material.",
+        "steps": [
+          "1. Determine the magnetic intensity H from the free current geometry (H = n I for a solenoid).",
+          "2. Use the susceptibility χ or relative permeability μᵣ to evaluate magnetization: M = χ H = (μᵣ - 1) H.",
+          "3. Relate permeabilities using μᵣ = 1 + χ and μ = μ₀ μᵣ.",
+          "4. Compute the total magnetic induction: B = μ H = μ₀ (H + M)."
+        ],
+        "workedExamples": [
+          {
+            "question": "An iron specimen of volume 2.0 × 10⁻⁴ m³ is placed in a magnetizing field of intensity H = 1500 A m⁻¹. The magnetic dipole moment developed in the specimen is 30 A m². Calculate: (a) the magnetization M, (b) the magnetic susceptibility χ, and (c) the relative permeability μᵣ of the iron.",
+            "solution": "(a) Magnetization M = M_net / V = 30 A m² / (2.0 × 10⁻⁴ m³) = 1.5 × 10⁵ A m⁻¹. (b) Magnetic susceptibility χ = M / H = (1.5 × 10⁵ A m⁻¹) / (1500 A m⁻¹) = 100. (c) Relative permeability μᵣ = 1 + χ = 1 + 100 = 101."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing B and H: B is the total magnetic flux density measured in Tesla (T), whereas H is the magnetizing field intensity measured in Amperes per metre (A m⁻¹).",
+          "Assigning units to dimensionless quantities such as χ and μᵣ."
+        ],
+        "quickRevision": [
+          "H = n I (independent of the core material).",
+          "M = M_net / V (dependent on material alignment).",
+          "B = μ₀ (H + M) = μ₀ μᵣ H = μ H.",
+          "μᵣ = 1 + χ.",
+          "Units: M and H are in A m⁻¹; χ and μᵣ are dimensionless."
+        ]
+      }
+    },
+    {
+      "title": "Classification of Magnetic Materials: Diamagnetism, Paramagnetism, and Ferromagnetism",
+      "explanation": "Based on atomic structure and behaviour in an external magnetic field, materials are classified into diamagnetic, paramagnetic, and ferromagnetic substances. Diamagnetic materials have no permanent atomic dipoles and are weakly repelled by magnets. Paramagnetic materials have permanent atomic dipoles that weakly align with the applied field. Ferromagnetic materials exhibit macroscopic domains of spontaneously aligned dipoles, giving strong attraction to magnets and exhibiting high magnetization.",
+      "definitions": [
+        {
+          "term": "Diamagnetic Materials",
+          "meaning": "Substances having paired electrons with zero net atomic magnetic moment; when placed in an external field, they develop weak induced magnetization in a direction opposite to the applied field (e.g., Bi, Cu, Pb, H₂O)."
+        },
+        {
+          "term": "Paramagnetic Materials",
+          "meaning": "Substances whose individual atoms possess permanent magnetic dipole moments; they acquire weak magnetization in the direction of the applied field (e.g., Al, Na, Ca, O₂ at STP)."
+        },
+        {
+          "term": "Ferromagnetic Materials",
+          "meaning": "Substances whose atomic dipoles strongly interact via quantum exchange forces, forming spontaneously aligned domains that produce strong magnetization in the direction of the applied field (e.g., Fe, Co, Ni, Nd)."
+        },
+        {
+          "term": "Curie's Law",
+          "meaning": "The law stating that the magnetic susceptibility of a paramagnetic material is inversely proportional to its absolute temperature: χ = C / T, where C is Curie's constant."
+        },
+        {
+          "term": "Curie Temperature (T_C)",
+          "meaning": "The critical temperature above which a ferromagnetic material loses its domain structure and transitions into a paramagnetic state."
+        }
+      ],
+      "formulas": [
+        "χ_dia < 0 (small, negative: -1 ≤ χ < 0), independent of temperature",
+        "0 < χ_para ≪ 1 (small, positive)",
+        "χ_ferro ≫ 1 (very large, positive, up to ~10⁵)",
+        "0 ≤ μᵣ(dia) < 1",
+        "μᵣ(para) > 1",
+        "μᵣ(ferro) ≫ 1",
+        "χ_para = C / T (Curie's Law)",
+        "χ_ferro = C' / (T - T_C) (for T > T_C, Curie-Weiss Law)",
+        "χ = -1 and μᵣ = 0 (Meissner effect in superconductors)"
+      ],
+      "workedExamples": [
+        {
+          "question": "A paramagnetic substance has a magnetic susceptibility of 0.0060 at a temperature of -73 °C. What will its magnetic susceptibility be at a temperature of 127 °C?",
+          "solution": "Convert temperatures to the Kelvin scale: T₁ = -73 + 273 = 200 K, and T₂ = 127 + 273 = 400 K. According to Curie's law, χ ∝ 1 / T. Therefore, χ₂ / χ₁ = T₁ / T₂. Rearranging for χ₂: χ₂ = χ₁ × (T₁ / T₂) = 0.0060 × (200 / 400) = 0.0060 × 0.5 = 0.0030."
+        }
+      ],
+      "markingTips": [
+        "Always convert temperatures to Kelvin when performing calculations with Curie's law (χ = C / T).",
+        "Present comparison answers in tabular format detailing: nature of χ, value of μᵣ, field line behaviour, motion in a non-uniform field, and temperature dependence."
+      ],
+      "elaborate": {
+        "explanation": "Diamagnetism is an orbital effect present in all substances: an applied field modifies electron orbital speeds, inducing a counter magnetic moment according to Lenz's law. In superconductors, perfect diamagnetism occurs: magnetic field lines are completely expelled from the interior (B = 0, χ = -1, μᵣ = 0), a phenomenon known as the Meissner effect. In paramagnetic substances, thermal agitation opposes dipole alignment, giving an inverse temperature dependence (χ = C / T). In ferromagnetic substances, exchange coupling aligns dipoles into domains (~1 mm size, containing ~10¹¹ atoms). When placed in a field, domain boundaries shift and domain orientations rotate. Above the Curie temperature T_C, thermal energy destroys domain alignment and the substance becomes paramagnetic.",
+        "steps": [
+          "1. Inspect the given susceptibility χ or relative permeability μᵣ: if χ < 0 and 0 ≤ μᵣ < 1, the substance is diamagnetic; if 0 < χ ≪ 1 and μᵣ > 1, it is paramagnetic; if χ ≫ 1 and μᵣ ≫ 1, it is ferromagnetic.",
+          "2. Determine non-uniform field behaviour: diamagnetic substances migrate from stronger to weaker field regions; paramagnetic substances migrate weakly from weaker to stronger regions; ferromagnetic substances migrate strongly from weaker to stronger regions.",
+          "3. For paramagnetic materials, calculate susceptibility changes across temperatures using χ₁ T₁ = χ₂ T₂.",
+          "4. For ferromagnetic substances above T_C, use χ = C' / (T - T_C)."
+        ],
+        "workedExamples": [
+          {
+            "question": "The magnetic susceptibility of a specimen of magnesium at 300 K is 1.2 × 10⁻⁵. At what temperature will its magnetic susceptibility become 1.8 × 10⁻⁵? At what temperature will its relative permeability become 1.000008?",
+            "solution": "Magnesium is paramagnetic (χ is small and positive). By Curie's law: χ₁ T₁ = χ₂ T₂. (a) For χ₂ = 1.8 × 10⁻⁵: T₂ = (χ₁ T₁) / χ₂ = (1.2 × 10⁻⁵ × 300) / (1.8 × 10⁻⁵) = 3600 / 18 = 200 K. (b) For μᵣ₃ = 1.000008, the susceptibility is χ₃ = μᵣ₃ - 1 = 0.000008 = 0.8 × 10⁻⁵. Then: T₃ = (χ₁ T₁) / χ₃ = (1.2 × 10⁻⁵ × 300) / (0.8 × 10⁻⁵) = 3600 / 8 = 450 K."
+          }
+        ],
+        "commonMistakes": [
+          "Applying Curie's law to diamagnetic materials: diamagnetic susceptibility is independent of temperature.",
+          "Substituting temperatures in degrees Celsius into Curie's law without converting to Kelvin.",
+          "Confusing the Meissner effect with normal diamagnetism: the Meissner effect represents perfect diamagnetism (χ = -1, μᵣ = 0) in superconductors."
+        ],
+        "quickRevision": [
+          "Diamagnetic: χ small negative, μᵣ < 1, repelled by magnets, temperature-independent.",
+          "Paramagnetic: χ small positive, μᵣ > 1, weakly attracted, χ ∝ 1/T (Curie's Law).",
+          "Ferromagnetic: χ very large positive, μᵣ ≫ 1, strongly attracted, domain structure.",
+          "Curie Temperature (T_C): temperature above which ferromagnet transitions to paramagnet.",
+          "Superconductors: perfect diamagnets with χ = -1, μᵣ = 0, B = 0 (Meissner effect)."
+        ]
+      }
+    }
+  ]
+}

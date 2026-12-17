@@ -1,0 +1,326 @@
+{
+  "version": 1,
+  "subjectId": "12-phy",
+  "chapter": "Ch 14: Semiconductor Electronics",
+  "language": "english",
+  "summary": "This chapter covers the fundamentals of semiconductor physics, beginning with the distinction between conductors, semiconductors, and insulators based on energy band theory. It details the conduction mechanisms of pure intrinsic semiconductors and extrinsic semiconductors created by pentavalent and trivalent doping. Finally, it examines the formation, characteristics, and biasing of the p-n junction diode, culminating in its practical application as half-wave and full-wave rectifiers.",
+  "topics": [
+    {
+      "title": "Classification of Metals, Conductors and Semiconductors: Energy Bands",
+      "explanation": "Solids are classified into metals, semiconductors, and insulators based on their electrical conductivity (or resistivity) and their energy band diagrams. In isolated atoms, electrons occupy discrete energy levels, but in a crystal lattice, atomic interactions cause these levels to split into continuous energy bands. The highest occupied band at absolute zero is the valence band, while the lowest unoccupied or partially filled band is the conduction band. The energy gap separating them is the forbidden energy band gap (E_g), which dictates the electronic behavior of the material.",
+      "definitions": [
+        {
+          "term": "Valence Band (VB)",
+          "meaning": "The energy band comprising valence electron energy levels, which is completely or partially filled at 0 K and never completely empty."
+        },
+        {
+          "term": "Conduction Band (CB)",
+          "meaning": "The lowest unfilled or partially filled energy band lying above the valence band, within which electrons can move freely under an applied electric field."
+        },
+        {
+          "term": "Energy Band Gap (E_g)",
+          "meaning": "The forbidden energy interval between the top of the valence band and the bottom of the conduction band where no electron states can exist."
+        }
+      ],
+      "formulas": [
+        "σ = 1 / ρ",
+        "E_g = hν = (h × c) / λ_max"
+      ],
+      "workedExamples": [
+        {
+          "question": "The energy band gap of silicon is 1.12 eV. Determine the maximum wavelength of electromagnetic radiation required to excite an electron from the valence band to the conduction band. Take h = 6.63 × 10⁻³⁴ J·s, c = 3 × 10⁸ m/s, and 1 eV = 1.6 × 10⁻¹⁹ J.",
+          "solution": "Step 1: Convert the energy band gap from electron-volts to Joules: E_g = 1.12 × 1.6 × 10⁻¹⁹ J = 1.792 × 10⁻¹⁹ J. Step 2: Use the energy-wavelength relation E_g = (h × c) / λ_max. Step 3: Rearrange to solve for λ_max: λ_max = (h × c) / E_g. Step 4: Substitute the values: λ_max = (6.63 × 10⁻³⁴ × 3 × 10⁸) / (1.792 × 10⁻¹⁹) = 1.989 × 10⁻²⁵ / 1.792 × 10⁻¹⁹ ≈ 1.11 × 10⁻⁶ m = 1110 nm. Thus, radiation with a maximum wavelength of 1110 nm (infrared spectrum) can produce photoexcitation."
+        }
+      ],
+      "markingTips": [
+        "In the board exam, band diagrams must always be labeled with Conduction Band, Valence Band, and the specific value or range of E_g.",
+        "State exact values for standard semiconductors: E_g(Si) ≈ 1.1 eV, E_g(Ge) ≈ 0.7 eV. For insulators, always state E_g > 3 eV (e.g., Diamond E_g ≈ 5.4 eV), and for metals, specify that E_g ≈ 0 due to overlapping bands."
+      ],
+      "elaborate": {
+        "explanation": "In metals, the conduction band is either partially filled or overlaps with the valence band (E_g = 0), allowing a vast population of electrons to drift under infinitesimal electric fields. In insulators, a large forbidden gap (E_g > 3 eV) prevents valence electrons from acquiring sufficient thermal energy at room temperature to jump into the conduction band, rendering the material non-conductive. In semiconductors, the band gap is small (E_g < 3 eV). At 0 K, semiconductors behave as ideal insulators because the valence band is completely filled and the conduction band is completely empty. As temperature rises, significant numbers of electrons gain thermal energy greater than E_g and transition to the conduction band.",
+        "steps": [
+          "Identify the material type: metal, semiconductor, or insulator.",
+          "Draw two horizontal blocks: the upper block for the Conduction Band (CB) and the lower block for the Valence Band (VB).",
+          "Mark the energy difference between the top of the VB (E_V) and the bottom of the CB (E_C) as E_g = E_C - E_V.",
+          "Indicate electron occupancy at T = 0 K and T > 0 K with shaded lines or dots.",
+          "If calculating threshold wavelength, convert E_g from eV to Joules by multiplying by 1.6 × 10⁻¹⁹ before applying λ = hc / E_g."
+        ],
+        "workedExamples": [
+          {
+            "question": "A semiconductor has an energy gap of 2.0 eV. Can it be used to detect a photon of wavelength 6000 Å? (Given: h = 6.63 × 10⁻³⁴ J·s, c = 3 × 10⁸ m/s, 1 Å = 10⁻¹⁰ m)",
+            "solution": "Step 1: Calculate the photon energy: E = (h × c) / λ. Step 2: Substitute the numerical values: E = (6.63 × 10⁻³⁴ × 3 × 10⁸) / (6000 × 10⁻¹⁰) = 1.989 × 10⁻¹⁹ / 6.0 × 10⁻⁷ = 3.315 × 10⁻¹⁹ J. Step 3: Convert the photon energy into electron-volts: E = 3.315 × 10⁻¹⁹ / 1.6 × 10⁻¹⁹ ≈ 2.07 eV. Step 4: Compare with band gap: Since the photon energy E (2.07 eV) is greater than the forbidden gap E_g (2.0 eV), the photon possesses sufficient energy to excite an electron across the band gap. Therefore, the semiconductor can detect this radiation."
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting to convert electron-volts (eV) into Joules (J) when substituting into Planck's relation.",
+          "Confusing the temperature coefficient of resistivity: metals have a positive temperature coefficient, whereas intrinsic semiconductors have a negative temperature coefficient."
+        ],
+        "quickRevision": [
+          "Metals: Overlapping bands or partially filled CB, E_g ≈ 0, ρ ~ 10⁻² to 10⁻⁸ Ω·m.",
+          "Semiconductors: Finite small gap 0 < E_g < 3 eV, ρ ~ 10⁻⁵ to 10⁶ Ω·m.",
+          "Insulators: Wide gap E_g > 3 eV, ρ ~ 10¹¹ to 10¹⁹ Ω·m.",
+          "At absolute zero (0 K), an intrinsic semiconductor is a perfect insulator."
+        ]
+      }
+    },
+    {
+      "title": "Intrinsic Semiconductors",
+      "explanation": "An intrinsic semiconductor is a chemically pure semiconductor crystal without any intentional dopant atoms, with Silicon (Si) and Germanium (Ge) being prime examples. In these tetravalent crystals, each atom shares its four valence electrons with four neighboring atoms through covalent bonds. At absolute zero, all bonds are intact and the crystal behaves as an insulator. At room temperature, thermal excitation breaks some covalent bonds, creating free electrons in the conduction band and leaving behind vacant electronic states called 'holes' in the valence band. Conduction occurs simultaneously via negative electrons in the conduction band and positive holes in the valence band.",
+      "definitions": [
+        {
+          "term": "Intrinsic Semiconductor",
+          "meaning": "An exceptionally pure semiconductor material in which electrical conductivity is determined solely by the thermally generated intrinsic charge carriers of the host crystal."
+        },
+        {
+          "term": "Hole",
+          "meaning": "An effective positive charge carrier created in the valence band due to the vacancy left by an excited valence electron, possessing a charge equal to +e."
+        },
+        {
+          "term": "Recombination",
+          "meaning": "The process where a free conduction electron falls into an empty energy state in the valence band, annihilating an electron-hole pair."
+        }
+      ],
+      "formulas": [
+        "nₑ = nₕ = nᵢ",
+        "I = Iₑ + Iₕ",
+        "I = e × A × (nₑ × v_dₑ + nₕ × v_dₕ)",
+        "σ = e × (nₑ × μₑ + nₕ × μₕ) = e × nᵢ × (μₑ + μₕ)"
+      ],
+      "workedExamples": [
+        {
+          "question": "A pure silicon crystal at 300 K has an intrinsic carrier concentration of nᵢ = 1.5 × 10¹⁶ m⁻³. The sample has an area of cross-section of 1.0 × 10⁻⁴ m² and an applied electric field of 200 V/m. Calculate the total current flowing through it. (Take μₑ = 0.135 m²/(V·s), μₕ = 0.048 m²/(V·s), e = 1.6 × 10⁻¹⁹ C)",
+          "solution": "Step 1: Identify given parameters: nₑ = nₕ = nᵢ = 1.5 × 10¹⁶ m⁻³, A = 1.0 × 10⁻⁴ m², E = 200 V/m, μₑ = 0.135 m²/(V·s), μₕ = 0.048 m²/(V·s). Step 2: Use the formula for total conductivity: σ = e × nᵢ × (μₑ + μₕ). Step 3: Compute σ: σ = (1.6 × 10⁻¹⁹) × (1.5 × 10¹⁶) × (0.135 + 0.048) = 2.4 × 10⁻³ × 0.183 = 4.392 × 10⁻⁴ S/m. Step 4: Use current density relation J = σ × E and I = J × A = σ × E × A. Step 5: Calculate current: I = (4.392 × 10⁻⁴) × 200 × (1.0 × 10⁻⁴) = 8.784 × 10⁻⁶ A = 8.78 μA."
+        }
+      ],
+      "markingTips": [
+        "Always write that total current in an intrinsic semiconductor is the algebraic sum of electron current and hole current: I = Iₑ + Iₕ.",
+        "Clearly state that a hole is not an independent physical particle, but an apparent motion of bonded valence electrons moving into an adjacent empty site under the electric field."
+      ],
+      "elaborate": {
+        "explanation": "When a covalent bond is broken by thermal energy, an electron is freed into the conduction band, leaving a vacant seat with an effective charge of +e in the valence band. Under an external electric field, conduction electrons drift opposite to the field direction, contributing to the electron current Iₑ. Simultaneously, a valence electron from an adjacent covalent bond can hop into the vacant site without entering the conduction band. This movement leaves a new vacancy behind it. Thus, the vacancy (hole) appears to move in the direction of the electric field, giving rise to the hole current Iₕ. Because electron mobility μₑ in the conduction band is always higher than hole mobility μₕ in the valence band (since valence electrons face tighter atomic constraints), Iₑ is greater than Iₕ for equal carrier concentrations.",
+        "steps": [
+          "Establish carrier equality: Set nₑ = nₕ = nᵢ for intrinsic conditions.",
+          "Compute individual drift velocities using v_dₑ = μₑ × E and v_dₕ = μₕ × E.",
+          "Calculate electron current Iₑ = nₑ × e × A × v_dₑ and hole current Iₕ = nₕ × e × A × v_dₕ.",
+          "Sum both currents to obtain the total macroscopic current: I = Iₑ + Iₕ.",
+          "If finding conductivity, apply σ = e × nᵢ × (μₑ + μₕ)."
+        ],
+        "workedExamples": [
+          {
+            "question": "At room temperature, the intrinsic carrier concentration of germanium is 2.5 × 10¹⁹ m⁻³. The mobilities of electrons and holes are 0.36 m²/(V·s) and 0.17 m²/(V·s) respectively. Calculate the resistivity of intrinsic germanium.",
+            "solution": "Step 1: Write the formula for electrical conductivity: σ = e × nᵢ × (μₑ + μₕ). Step 2: Substitute the values: σ = (1.6 × 10⁻¹⁹) × (2.5 × 10¹⁹) × (0.36 + 0.17) = 4.0 × 0.53 = 2.12 S/m. Step 3: Resistivity is the reciprocal of conductivity: ρ = 1 / σ. Step 4: Calculate ρ: ρ = 1 / 2.12 ≈ 0.472 Ω·m. Thus, the intrinsic resistivity of the germanium specimen is 0.472 Ω·m."
+          }
+        ],
+        "commonMistakes": [
+          "Assuming holes move in the conduction band; holes exist and move exclusively within the valence band.",
+          "Thinking electron current and hole current flow in opposite directions; while the physical carriers drift in opposite directions, their currents both add up in the direction of the electric field because holes carry positive charge."
+        ],
+        "quickRevision": [
+          "Pure elements: Tetravalent Si and Ge.",
+          "Carrier equilibrium: nₑ = nₕ = nᵢ.",
+          "Total current: I = Iₑ + Iₕ.",
+          "Mobility relation: μₑ > μₕ.",
+          "Temperature dependence: As T increases, nᵢ increases exponentially, causing resistivity to drop sharply."
+        ]
+      }
+    },
+    {
+      "title": "Extrinsic Semiconductors: n-type and p-type",
+      "explanation": "Because the electrical conductivity of intrinsic semiconductors at room temperature is too low for practical electronic devices, it is deliberately enhanced by a process called doping—adding a tiny, controlled quantity of suitable impurity atoms (about 1 part per million). Doping with pentavalent atoms (Group 15: P, As, Sb) creates an n-type semiconductor where conduction electrons are the majority carriers. Doping with trivalent atoms (Group 13: B, Al, In) creates a p-type semiconductor where holes are the majority carriers. Despite having majority free carriers of a specific charge, the entire extrinsic semiconductor remains strictly electrically neutral.",
+      "definitions": [
+        {
+          "term": "Doping",
+          "meaning": "The deliberate addition of a desirable, controlled quantity of specific impurity atoms to a pure semiconductor to alter its electrical properties."
+        },
+        {
+          "term": "n-type Semiconductor",
+          "meaning": "An extrinsic semiconductor produced by doping with pentavalent donor impurities, in which electron concentration far exceeds hole concentration (nₑ ≫ nₕ)."
+        },
+        {
+          "term": "p-type Semiconductor",
+          "meaning": "An extrinsic semiconductor produced by doping with trivalent acceptor impurities, in which hole concentration far exceeds electron concentration (nₕ ≫ nₑ)."
+        },
+        {
+          "term": "Law of Mass Action",
+          "meaning": "A fundamental relation stating that under thermal equilibrium, the product of electron and hole concentrations is constant and equals the square of the intrinsic carrier concentration: nₑ × nₕ = nᵢ²."
+        }
+      ],
+      "formulas": [
+        "nₑ × nₕ = nᵢ²",
+        "nₑ ≈ N_D (for n-type semiconductor)",
+        "nₕ ≈ N_A (for p-type semiconductor)",
+        "nₑ + N_A = nₕ + N_D (Charge Neutrality Condition)"
+      ],
+      "workedExamples": [
+        {
+          "question": "A pure silicon sample has an intrinsic carrier concentration of 1.5 × 10¹⁶ m⁻³ at 300 K. It is doped with indium at a concentration of N_A = 4.5 × 10²² m⁻³. Calculate the electron and hole concentrations in the doped semiconductor and state its type.",
+          "solution": "Step 1: Identify the dopant: Indium is a trivalent atom, making it an acceptor dopant (N_A = 4.5 × 10²² m⁻³). Thus, it forms a p-type semiconductor. Step 2: In a p-type semiconductor, hole concentration is dominated by the dopant atoms: nₕ ≈ N_A = 4.5 × 10²² m⁻³. Step 3: Apply the Law of Mass Action to find the minority electron concentration: nₑ × nₕ = nᵢ² → nₑ = nᵢ² / nₕ. Step 4: Substitute the values: nₑ = (1.5 × 10¹⁶)² / (4.5 × 10²²) = (2.25 × 10³²) / (4.5 × 10²²) = 5.0 × 10⁹ m⁻³. Result: nₕ = 4.5 × 10²² m⁻³ (majority carriers) and nₑ = 5.0 × 10⁹ m⁻³ (minority carriers). The material is a p-type semiconductor."
+        }
+      ],
+      "markingTips": [
+        "A common board question asks whether an n-type semiconductor has an overall negative charge. Always write: 'No, an n-type semiconductor is electrically neutral because the number of protons in the crystal lattice equals the total number of electrons.'",
+        "On energy band diagrams: Show the donor energy level (E_D) lying slightly below the conduction band (~0.01 eV for Ge, ~0.05 eV for Si). Show the acceptor level (E_A) lying slightly above the valence band."
+      ],
+      "elaborate": {
+        "explanation": "In an n-type semiconductor, four of the five valence electrons of the pentavalent donor atom form covalent bonds with adjacent Si/Ge atoms. The fifth extra electron is very loosely bound to the donor core (ionization energy ~0.01 eV for Ge and ~0.05 eV for Si). Minimal thermal energy at room temperature ionizes these donors, supplying an electron directly to the conduction band without creating a corresponding hole. In energy band terms, the donor level E_D lies immediately beneath the conduction band edge E_C. Conversely, in a p-type semiconductor, the trivalent atom bonds with three neighboring atoms, leaving one bond incomplete. An electron from a neighboring bond easily jumps in to complete it, creating a hole in the valence band while making the trivalent atom a negative immobile acceptor ion. The acceptor level E_A sits right above the valence band edge E_V.",
+        "steps": [
+          "Determine the dopant valency: Pentavalent (Group 15) → n-type; Trivalent (Group 13) → p-type.",
+          "Assign majority carrier concentration: nₑ ≈ N_D for n-type, or nₕ ≈ N_A for p-type.",
+          "Invoke the Law of Mass Action: nₑ × nₕ = nᵢ².",
+          "Solve for minority carrier concentration: n_minority = nᵢ² / N_dopant.",
+          "Confirm electrical neutrality: Total positive charge = Total negative charge (p + N_D⁺ = n + N_A⁻)."
+        ],
+        "workedExamples": [
+          {
+            "question": "A silicon specimen with 5 × 10²⁸ atoms/m³ is doped with 1 ppm of arsenic. If nᵢ = 1.5 × 10¹⁶ m⁻³, calculate the conductivity of the doped silicon. Take μₑ = 0.13 m²/(V·s) and μₕ = 0.05 m²/(V·s).",
+            "solution": "Step 1: Calculate donor concentration N_D: Doping is 1 part per million (1 ppm = 10⁻⁶), so N_D = 5 × 10²⁸ × 10⁻⁶ = 5 × 10²² atoms/m³. Step 2: Since arsenic is pentavalent, it is an n-type material: nₑ ≈ N_D = 5 × 10²² m⁻³. Step 3: Find minority hole concentration: nₕ = nᵢ² / nₑ = (1.5 × 10¹⁶)² / (5 × 10²²) = 4.5 × 10⁹ m⁻³. Step 4: Since nₑ ≫ nₕ, hole contribution to conductivity can be neglected. Step 5: Calculate conductivity: σ ≈ nₑ × e × μₑ = (5 × 10²²) × (1.6 × 10⁻¹⁹) × 0.13 = 8000 × 0.13 = 1040 S/m. Doping increases conductivity by several orders of magnitude."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing donor impurities (P, As, Sb) with acceptor impurities (B, Al, In).",
+          "Assuming doping creates only majority carriers and leaves minority carriers unchanged; adding donors actually suppresses the hole concentration via recombination so that nₑ × nₕ = nᵢ² remains valid."
+        ],
+        "quickRevision": [
+          "n-type: Pentavalent dopant (donor), nₑ ≫ nₕ, nₑ ≈ N_D, E_D sits just below CB.",
+          "p-type: Trivalent dopant (acceptor), nₕ ≫ nₑ, nₕ ≈ N_A, E_A sits just above VB.",
+          "Universal law at thermal equilibrium: nₑ × nₕ = nᵢ².",
+          "Both n-type and p-type semiconductors are strictly electrically neutral."
+        ]
+      }
+    },
+    {
+      "title": "p-n Junction and Semiconductor Diode: I-V Characteristics",
+      "explanation": "When a p-type semiconductor is joined to an n-type semiconductor at an atomic level, a p-n junction is formed. Due to concentration gradients, holes diffuse from the p-side to the n-side, and electrons diffuse from the n-side to the p-side. This diffusion exposes uncompensated immobile negative acceptor ions on the p-side and immobile positive donor ions on the n-side, creating a space-charge region known as the depletion layer. The associated built-in electric field drives a drift current in the opposite direction. Equilibrium is reached when the diffusion current precisely balances the drift current, establishing a barrier potential (V₀ ≈ 0.7 V for Si, ≈ 0.3 V for Ge).",
+      "definitions": [
+        {
+          "term": "Depletion Region",
+          "meaning": "The narrow region on either side of the metallurgical junction that is completely depleted of mobile charge carriers and contains only immobile ionized dopant cores."
+        },
+        {
+          "term": "Barrier Potential (V₀)",
+          "meaning": "The contact potential difference developed across the depletion layer due to the electric field of uncompensated immobile ions, which opposes further net diffusion of majority carriers."
+        },
+        {
+          "term": "Forward Bias",
+          "meaning": "The external biasing condition in which the positive terminal of a battery is connected to the p-side and the negative terminal to the n-side of the diode."
+        },
+        {
+          "term": "Reverse Bias",
+          "meaning": "The external biasing condition in which the positive terminal of a battery is connected to the n-side and the negative terminal to the p-side of the diode."
+        },
+        {
+          "term": "Dynamic Resistance (r_d)",
+          "meaning": "The ratio of a small change in voltage across the diode to the resulting small change in current through it: r_d = ΔV / ΔI."
+        }
+      ],
+      "formulas": [
+        "I_total = I_diffusion - I_drift (at equilibrium, I_total = 0)",
+        "r_d = ΔV / ΔI"
+      ],
+      "workedExamples": [
+        {
+          "question": "The current through a silicon p-n junction diode changes from 15 mA to 25 mA when the forward bias voltage changes from 0.70 V to 0.72 V. Calculate the dynamic resistance of the diode in this operating region.",
+          "solution": "Step 1: Identify the change in voltage: ΔV = 0.72 V - 0.70 V = 0.02 V. Step 2: Identify the change in current: ΔI = 25 mA - 15 mA = 10 mA = 10 × 10⁻³ A = 0.01 A. Step 3: Apply the dynamic resistance formula: r_d = ΔV / ΔI. Step 4: Calculate r_d: r_d = 0.02 / 0.01 = 2.0 Ω. The dynamic forward resistance is 2.0 Ω."
+        }
+      ],
+      "markingTips": [
+        "In board exams, students must use correct units on both axes of the diode I-V characteristics: forward current is in milliamperes (mA) on the positive y-axis, whereas reverse current is in microamperes (μA) on the negative y-axis.",
+        "Remember the physical changes under bias: Forward bias decreases depletion layer width and lowers the barrier height (V₀ - V). Reverse bias increases depletion layer width and raises the barrier height (V₀ + V)."
+      ],
+      "elaborate": {
+        "explanation": "In forward bias, the applied voltage V opposes the built-in barrier potential V₀, reducing the net potential barrier to (V₀ - V). The depletion layer shrinks, allowing majority carriers to cross the junction in large numbers, resulting in an exponential rise in forward current once the knee voltage (threshold/cut-in voltage) is exceeded. In reverse bias, the external voltage aids the built-in barrier, widening the depletion region and elevating the effective barrier to (V₀ + V). Majority carrier flow is completely blocked; however, minority carriers thermally generated within or near the depletion layer are swept across the junction by the electric field, generating a minuscule, nearly voltage-independent reverse saturation current (measured in μA for Ge and nA/μA for Si).",
+        "steps": [
+          "Determine the bias mode: p connected to positive terminal → Forward bias; p connected to negative terminal → Reverse bias.",
+          "Analyze the barrier potential: Net barrier = V₀ - V (Forward) or V₀ + V (Reverse).",
+          "Identify depletion width variation: narrows during forward bias, widens during reverse bias.",
+          "Determine dominant current: Forward bias is governed by majority carrier diffusion (mA); reverse bias is governed by minority carrier drift (μA).",
+          "To compute dynamic resistance from a characteristic graph, select two points on the linear segment: r_d = (V₂ - V₁) / (I₂ - I₁)."
+        ],
+        "workedExamples": [
+          {
+            "question": "A p-n junction diode has a dynamic resistance of 25 Ω in forward bias. If the forward voltage is altered by 0.05 V, by how much will the forward current change?",
+            "solution": "Step 1: Identify given parameters: r_d = 25 Ω, ΔV = 0.05 V. Step 2: Use the dynamic resistance relation: r_d = ΔV / ΔI. Step 3: Rearrange for ΔI: ΔI = ΔV / r_d. Step 4: Calculate: ΔI = 0.05 / 25 = 0.002 A = 2 mA. The forward current will change by 2 mA."
+          }
+        ],
+        "commonMistakes": [
+          "Drawing reverse saturation current as zero; it is non-zero, constant, and measured in microamperes (μA).",
+          "Confusing drift current and diffusion current directions: diffusion current flows from p to n, while drift current flows from n to p.",
+          "Stating that the depletion region contains free electrons and holes; it is depleted of mobile carriers and contains only immobile charged ions."
+        ],
+        "quickRevision": [
+          "Depletion region: Formed by diffusion; contains uncompensated immobile ions.",
+          "At equilibrium: Diffusion current (p → n) = Drift current (n → p).",
+          "Forward bias: p to +, n to -; depletion width decreases; barrier = V₀ - V; current in mA.",
+          "Reverse bias: p to -, n to +; depletion width increases; barrier = V₀ + V; current in μA.",
+          "Threshold / Cut-in voltage: Si ≈ 0.7 V, Ge ≈ 0.3 V.",
+          "Dynamic resistance: r_d = ΔV / ΔI."
+        ]
+      }
+    },
+    {
+      "title": "Application of Diode: Half-Wave and Full-Wave Rectifiers",
+      "explanation": "A rectifier is an electronic circuit that converts alternating current (AC) into pulsating direct current (DC) by exploiting the unidirectional conduction property of a p-n junction diode. In a half-wave rectifier, a single diode conducts current through the load resistance only during the positive half-cycles of the AC input voltage, leaving the negative half-cycles suppressed. In a full-wave rectifier (such as a center-tapped transformer circuit), two diodes conduct alternately during consecutive half-cycles, ensuring that current flows through the load resistor in the identical direction during both halves of the AC cycle.",
+      "definitions": [
+        {
+          "term": "Rectifier",
+          "meaning": "An electrical circuit comprising one or more semiconductor diodes designed to convert bidirectional alternating current (AC) into unidirectional direct current (DC)."
+        },
+        {
+          "term": "Half-Wave Rectifier",
+          "meaning": "A rectifier circuit that permits only one half-cycle (positive or negative) of the input AC voltage to pass to the load, suppressing the other."
+        },
+        {
+          "term": "Full-Wave Rectifier",
+          "meaning": "A rectifier circuit that converts both positive and negative half-cycles of the input AC supply into a continuous, unidirectional pulsating output."
+        },
+        {
+          "term": "Ripple Frequency",
+          "meaning": "The fundamental frequency of the AC fluctuations (ripples) present in the rectified output voltage waveform."
+        }
+      ],
+      "formulas": [
+        "f_ripple = f_in (for Half-Wave Rectifier)",
+        "f_ripple = 2 × f_in (for Full-Wave Rectifier)",
+        "Efficiency (η_HWR) = (P_dc / P_ac) × 100% = 40.6%",
+        "Efficiency (η_FWR) = (P_dc / P_ac) × 100% = 81.2%"
+      ],
+      "workedExamples": [
+        {
+          "question": "A sinusoidal AC voltage of frequency 50 Hz is applied across (i) a half-wave rectifier, and (ii) a full-wave rectifier. Determine the ripple frequency of the output voltage in each case.",
+          "solution": "Step 1: Identify input frequency: f_in = 50 Hz. Step 2: For a half-wave rectifier, output pulses appear once per full AC cycle. Therefore, f_out = f_in = 50 Hz. Step 3: For a full-wave rectifier, two output pulses appear for every complete AC cycle (one from each half-cycle). Therefore, f_out = 2 × f_in = 2 × 50 Hz = 100 Hz. Answer: (i) 50 Hz, (ii) 100 Hz."
+        }
+      ],
+      "markingTips": [
+        "When drawing the full-wave rectifier circuit, clearly label the center tap of the secondary transformer winding, diodes D₁ and D₂, and the direction of current through load resistor R_L.",
+        "Waveform alignment is strictly checked: the output pulses must be plotted precisely aligned in time below the corresponding input AC half-cycles."
+      ],
+      "elaborate": {
+        "explanation": "In a center-tapped full-wave rectifier, the AC input is stepped down via a transformer with a center-tapped secondary winding. During the positive half-cycle of AC input, terminal A is positive and terminal B is negative relative to the center tap. Diode D₁ becomes forward biased and conducts current, while diode D₂ is reverse biased and non-conducting. Current flows through R_L from terminal X to Y. During the negative half-cycle, terminal A becomes negative and terminal B becomes positive relative to the center tap. Diode D₁ becomes reverse biased while D₂ becomes forward biased and conducts. Current once again flows through load resistor R_L from X to Y. Because the output current flows in the exact same direction during both half-cycles, a unidirectional full-wave output is obtained across R_L. A capacitor filter connected in parallel across R_L smooths the pulsations by charging during conduction peaks and slowly discharging through R_L between peaks.",
+        "steps": [
+          "Draw the center-tapped transformer, two diodes D₁ and D₂, and the load resistor R_L.",
+          "Analyze the positive half-cycle: D₁ is forward biased, D₂ is reverse biased → current flows through R_L.",
+          "Analyze the negative half-cycle: D₁ is reverse biased, D₂ is forward biased → current flows through R_L in the same direction.",
+          "Trace and confirm identical current direction through R_L across both half-cycles.",
+          "Plot the time-aligned waveforms: Input AC, output across D₁, output across D₂, and composite full-wave rectified output."
+        ],
+        "workedExamples": [
+          {
+            "question": "In a full-wave center-tapped rectifier, an AC input of peak value 20 V is applied. Assuming each diode has a cut-in voltage of 0.7 V, calculate the peak output voltage across the load resistor R_L.",
+            "solution": "Step 1: Identify the peak secondary voltage for each half: V_m = 20 V. Step 2: Note that during any active half-cycle, only one diode conducts in series with the load resistor. Step 3: Apply Kirchhoff's Voltage Law around the active loop: V_out(peak) = V_m - V_diode. Step 4: Substitute the given values: V_out(peak) = 20 V - 0.7 V = 19.3 V. The peak voltage delivered across the load is 19.3 V."
+          }
+        ],
+        "commonMistakes": [
+          "Showing the current flowing in opposite directions through R_L during the two half-cycles in a full-wave rectifier; the current must flow in the same direction.",
+          "Confusing the output frequency: writing 50 Hz instead of 100 Hz for a full-wave rectifier fed by a 50 Hz AC line.",
+          "Omitting the center-tap connection to the load resistor in the two-diode full-wave rectifier diagram."
+        ],
+        "quickRevision": [
+          "Rectification: Conversion of AC to pulsating DC using unidirectional diode conduction.",
+          "Half-Wave Rectifier: 1 diode, conducts on alternate half-cycles, f_out = f_in, η_max = 40.6%.",
+          "Full-Wave Rectifier: 2 diodes (center-tapped) or 4 diodes (bridge), conducts on both half-cycles, f_out = 2 × f_in, η_max = 81.2%.",
+          "Filter Circuit: A parallel capacitor charges at peaks and discharges through R_L, significantly reducing ripple."
+        ]
+      }
+    }
+  ]
+}
