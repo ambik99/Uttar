@@ -1,0 +1,282 @@
+{
+  "version": 1,
+  "subjectId": "12-math",
+  "chapter": "Ch 12: Linear Programming",
+  "language": "english",
+  "summary": "Chapter 12 covers Linear Programming Problems (LPP), a mathematical technique for optimizing a linear objective function subject to a system of linear inequality constraints. It focuses on formulating real-world problems in two decision variables and solving them geometrically using the graphical method and Corner Point Theorem. The chapter details finding optimal feasible solutions for both bounded and unbounded feasible regions, as well as recognizing special cases like alternate optima and infeasibility.",
+  "topics": [
+    {
+      "title": "Mathematical Formulation of Linear Programming Problems",
+      "explanation": "A Linear Programming Problem deals with optimizing—either maximizing or minimizing—a linear objective function subject to linear constraints and non-negativity conditions on the decision variables. In everyday operations, resources like time, capital, and labor are limited, necessitating mathematical models to achieve optimum productivity or minimum cost.",
+      "definitions": [
+        {
+          "term": "Linear Programming Problem (LPP)",
+          "meaning": "An optimization problem concerned with finding the optimal value of a linear objective function of several variables, subject to conditions that the variables are non-negative and satisfy a set of linear inequalities or equations."
+        },
+        {
+          "term": "Objective Function",
+          "meaning": "A linear function Z = ax + by, where a and b are constants, which is to be maximized or minimized according to the objective of the problem."
+        },
+        {
+          "term": "Decision Variables",
+          "meaning": "The non-negative variables x and y whose values are to be determined to optimize the objective function."
+        },
+        {
+          "term": "Constraints",
+          "meaning": "The linear inequalities or equations representing limitations or restrictions on the decision variables imposed by available resources or requirements."
+        },
+        {
+          "term": "Non-negativity Restrictions",
+          "meaning": "The conditions x ≥ 0 and y ≥ 0 asserting that physical quantities like products, time, or area cannot take negative values."
+        }
+      ],
+      "formulas": [
+        "Objective Function: Maximize or Minimize Z = ax + by",
+        "Linear Constraints: a₁x + b₁y ≤ c₁ or a₁x + b₁y ≥ c₁",
+        "Non-negativity Conditions: x ≥ 0, y ≥ 0"
+      ],
+      "workedExamples": [
+        {
+          "question": "A carpenter makes two items: bookcases and desks. Each bookcase requires 3 hours of woodwork and 1 hour of painting. Each desk requires 2 hours of woodwork and 2 hours of painting. The carpenter has at most 24 hours of woodwork and 16 hours of painting available per week. If the profit is ₹400 per bookcase and ₹500 per desk, formulate the Linear Programming Problem to maximize weekly profit.",
+          "solution": "Step 1: Define the decision variables. Let x be the number of bookcases and y be the number of desks made per week. Step 2: Formulate the objective function. Profit per bookcase is ₹400 and per desk is ₹500, so Maximize Z = 400x + 500y. Step 3: Formulate constraints. Woodwork constraint: 3x + 2y ≤ 24. Painting constraint: 1x + 2y ≤ 16, which simplifies to x + 2y ≤ 16. Step 4: Include non-negativity restrictions: x ≥ 0, y ≥ 0. Hence, the formulated LPP is: Maximize Z = 400x + 500y subject to 3x + 2y ≤ 24, x + 2y ≤ 16, x ≥ 0, y ≥ 0."
+        }
+      ],
+      "markingTips": [
+        "Always explicitly state what x and y represent with their units of measurement before writing the equations.",
+        "Do not omit the non-negativity conditions (x ≥ 0, y ≥ 0); omitting them results in a deduction of 1 full mark in CBSE examinations."
+      ],
+      "elaborate": {
+        "explanation": "Formulating an LPP translates qualitative real-world scenarios into precise algebraic relations. The formulation process demands clear classification of four structural parts: the unknown quantities to decide upon (decision variables), the numerical goal to maximize or minimize (objective function), the system restrictions that bound decision freedom (constraints), and the physical boundaries ensuring non-negative quantities (non-negativity restrictions).",
+        "steps": [
+          "Identify the unknown physical quantities to be determined and assign variables x and y.",
+          "Identify the numerical objective to be maximized (e.g., profit, revenue, efficiency) or minimized (e.g., cost, time, waste) and write Z = ax + by.",
+          "Organize given resource restrictions into tabular form showing per-unit requirements and total capacities.",
+          "Construct linear inequalities using '≤' for upper limits ('at most', 'maximum capacity') and '≥' for lower bounds ('at least', 'minimum requirement').",
+          "Append the non-negativity conditions x ≥ 0 and y ≥ 0."
+        ],
+        "workedExamples": [
+          {
+            "question": "A baker produces fruit cakes and chocolate cakes. Each fruit cake requires 200 g of flour and 25 g of butter, yielding a profit of ₹20. Each chocolate cake requires 100 g of flour and 50 g of butter, yielding a profit of ₹30. The baker has a stock of at most 5 kg of flour and 1 kg of butter. In addition, market demand requires that at least 10 fruit cakes must be baked. Formulate this problem as an LPP to maximize profit.",
+            "solution": "Step 1: Let x be the number of fruit cakes and y be the number of chocolate cakes. Step 2: Convert all resource quantities to uniform units: 5 kg = 5000 g of flour, and 1 kg = 1000 g of butter. Step 3: Write the objective function: Maximize Z = 20x + 30y. Step 4: Write resource constraints: Flour constraint: 200x + 100y ≤ 5000, which simplifies to 2x + y ≤ 50. Butter constraint: 25x + 50y ≤ 1000, which simplifies to x + 2y ≤ 40. Minimum demand constraint: x ≥ 10. Step 5: Non-negativity constraints: x ≥ 0, y ≥ 0 (subsumed by x ≥ 10, but formally stated). Thus, the complete LPP is: Maximize Z = 20x + 30y subject to 2x + y ≤ 50, x + 2y ≤ 40, x ≥ 10, y ≥ 0."
+          }
+        ],
+        "commonMistakes": [
+          "Mixing units within the same inequality, such as adding kilograms directly to grams without converting.",
+          "Writing the objective function as an equation set to a constant value rather than leaving it as Z = ax + by.",
+          "Using the '≥' symbol when the problem specifies 'at most' or 'not more than'."
+        ],
+        "quickRevision": [
+          "Decision variables must always be non-negative: x ≥ 0, y ≥ 0.",
+          "Objective function Z must always be linear in x and y.",
+          "'At most' or 'maximum available' implies the inequality symbol ≤.",
+          "'At least' or 'minimum requirement' implies the inequality symbol ≥."
+        ]
+      }
+    },
+    {
+      "title": "Graphical Method for Solving LPP with Bounded Feasible Region",
+      "explanation": "The graphical method solves linear programming problems involving two variables by representing constraint inequalities as half-planes on a Cartesian coordinate system. The common region satisfying all constraints and non-negativity restrictions is called the feasible region. When this region is bounded, the Corner Point Theorem guarantees that the optimal value of the objective function occurs at one of its boundary vertices.",
+      "definitions": [
+        {
+          "term": "Feasible Region",
+          "meaning": "The common geometric region determined by the simultaneous intersection of all constraints, including non-negativity conditions, on the coordinate plane."
+        },
+        {
+          "term": "Feasible Solution",
+          "meaning": "Any point (x, y) lying inside or on the boundary of the feasible region that satisfies every constraint."
+        },
+        {
+          "term": "Bounded Feasible Region",
+          "meaning": "A feasible region that can be enclosed completely within a circle or rectangle of finite dimensions."
+        },
+        {
+          "term": "Corner Point (Vertex)",
+          "meaning": "A point in the feasible region formed by the intersection of two boundary lines."
+        },
+        {
+          "term": "Optimal Solution",
+          "meaning": "A feasible point that gives the maximum or minimum value of the objective function."
+        }
+      ],
+      "formulas": [
+        "Corner Point Theorem 1: If the feasible region R is bounded, then the objective function Z = ax + by attains both a maximum and a minimum value on R, and each occurs at a corner point (vertex) of R.",
+        "Corner Point Theorem 2: Let R be the feasible region for a linear programming problem and let Z = ax + by be the objective function. If R is bounded, then the maximum and minimum values of Z occur at corner points of R."
+      ],
+      "workedExamples": [
+        {
+          "question": "Solve the following Linear Programming Problem graphically: Maximize Z = 5x + 3y subject to the constraints: 3x + 5y ≤ 15, 5x + 2y ≤ 10, x ≥ 0, y ≥ 0.",
+          "solution": "Step 1: Graph the boundary lines: Line L₁: 3x + 5y = 15 passes through (0, 3) and (5, 0). Testing origin (0, 0): 0 + 0 ≤ 15 (True), so shade toward origin. Line L₂: 5x + 2y = 10 passes through (0, 5) and (2, 0). Testing origin (0, 0): 0 + 0 ≤ 10 (True), so shade toward origin. Step 2: Find intersection point B of L₁ and L₂: Multiply L₁ by 2: 6x + 10y = 30. Multiply L₂ by 5: 25x + 10y = 50. Subtracting equations: 19x = 20 ⇒ x = 20/19. Substitute x into L₁: 3(20/19) + 5y = 15 ⇒ 5y = 15 - 60/19 = 225/19 ⇒ y = 45/19. Thus, B = (20/19, 45/19). Step 3: Corner points of the bounded feasible region OABC are O(0, 0), A(2, 0), B(20/19, 45/19), and C(0, 3). Step 4: Evaluate Z = 5x + 3y at each corner point: At O(0, 0): Z = 0. At A(2, 0): Z = 5(2) + 3(0) = 10. At B(20/19, 45/19): Z = 5(20/19) + 3(45/19) = (100 + 135)/19 = 235/19 ≈ 12.37. At C(0, 3): Z = 5(0) + 3(3) = 9. Step 5: Comparing values, the maximum value of Z is 235/19 at the corner point (20/19, 45/19)."
+        }
+      ],
+      "markingTips": [
+        "Always construct a two-column evaluation table with headings 'Corner Point (x, y)' and 'Value of Z = ax + by' to guarantee full method marks.",
+        "Ensure intersection points of intersecting lines are found algebraically using simultaneous equations rather than by visual estimation from the graph."
+      ],
+      "elaborate": {
+        "explanation": "The graphical method rests on the mathematical property that a system of linear inequalities produces a convex polygonal set. In a convex set, the line segment joining any two points in the set lies entirely within the set. Because the objective function Z = ax + by represents a family of parallel lines, as this line moves across the feasible region in the direction of increasing or decreasing Z, the last contact point with the feasible region must be an extreme point (vertex). Consequently, testing only the finite set of vertices guarantees discovering the global extremum.",
+        "steps": [
+          "Convert each constraint inequality into a linear equation to find the corresponding boundary line.",
+          "Find the x-intercept and y-intercept for each line and plot them carefully on the graph paper using a ruler.",
+          "Use a test point (preferably (0, 0) if the line does not pass through the origin) to identify which half-plane satisfies the inequality.",
+          "Shade the region that satisfies all constraints simultaneously, keeping within the first quadrant due to x ≥ 0, y ≥ 0.",
+          "Determine the exact coordinates of all corner points by solving the equations of intersecting boundary lines algebraically.",
+          "Compute the numerical value of Z = ax + by at every corner point.",
+          "Identify the largest value for maximization or the smallest value for minimization."
+        ],
+        "workedExamples": [
+          {
+            "question": "Solve graphically: Minimize and Maximize Z = x + 2y subject to 2x + y ≥ 3, x + 2y ≥ 6, x ≤ 4, y ≤ 4, x ≥ 0, y ≥ 0.",
+            "solution": "Step 1: Plot the boundary lines: L₁: 2x + y = 3 passes through (1.5, 0) and (0, 3). Testing (0, 0): 0 ≥ 3 (False), so shade away from origin. L₂: x + 2y = 6 passes through (6, 0) and (0, 3). Testing (0, 0): 0 ≥ 6 (False), so shade away from origin. L₃: x = 4 (vertical line, shade left). L₄: y = 4 (horizontal line, shade down). Step 2: Find corner points: Note that for x ≥ 0, y ≥ 0, when x + 2y ≥ 6 and y ≤ 4, x = 0 gives y = 3. Line 2x + y = 3 is completely below x + 2y = 6 in the relevant first quadrant region, making 2x + y ≥ 3 redundant. The intersection of L₂ (x + 2y = 6) and y-axis gives A(0, 3). Intersection of L₂ (x + 2y = 6) and x = 4 gives 4 + 2y = 6 ⇒ y = 1, so B(4, 1). Intersection of x = 4 and y = 4 gives C(4, 4). Intersection of y = 4 and y-axis gives D(0, 4). Step 3: Corner points are A(0, 3), B(4, 1), C(4, 4), and D(0, 4). Step 4: Evaluate Z = x + 2y: At A(0, 3): Z = 0 + 2(3) = 6. At B(4, 1): Z = 4 + 2(1) = 6. At C(4, 4): Z = 4 + 2(4) = 12. At D(0, 4): Z = 0 + 2(4) = 8. Step 5: Conclusion: The minimum value of Z is 6, which occurs at all points along the line segment joining A(0, 3) and B(4, 1). The maximum value of Z is 12, occurring at C(4, 4)."
+          }
+        ],
+        "commonMistakes": [
+          "Failing to recognize that when two corner points yield the same optimal value, all points on the segment joining them are also optimal solutions.",
+          "Shading the incorrect half-plane because of failing to substitute the test point correctly into negative coefficients.",
+          "Assuming that the origin (0, 0) is always a corner point, even when the inequalities are of the '≥' type."
+        ],
+        "quickRevision": [
+          "Bounded feasible region always guarantees both a maximum and a minimum.",
+          "The optimal value always occurs at one or more corner points of the feasible region.",
+          "If two adjacent vertices share the same optimal value, there are infinitely many optimal solutions along the boundary segment between them.",
+          "Always shade the feasible region distinctly and label all vertices with capital letters."
+        ]
+      }
+    },
+    {
+      "title": "Unbounded Feasible Regions and Special Cases in Linear Programming",
+      "explanation": "When the feasible region extends infinitely in one or more directions, it is termed unbounded. In an unbounded feasible region, a maximum or minimum value of the objective function may not exist. To confirm whether a candidate optimal value at a corner point is truly optimal, an open half-plane test must be conducted. Special cases in LPP also include problems with multiple optimal solutions, redundant constraints, and infeasible problems where no common region exists.",
+      "definitions": [
+        {
+          "term": "Unbounded Feasible Region",
+          "meaning": "A feasible region that extends indefinitely in at least one direction and cannot be enclosed within any circle of finite radius."
+        },
+        {
+          "term": "Open Half-Plane Condition for Minimum",
+          "meaning": "The condition stating that m is the minimum value of Z = ax + by if and only if the open half-plane ax + by < m has no point in common with the feasible region."
+        },
+        {
+          "term": "Open Half-Plane Condition for Maximum",
+          "meaning": "The condition stating that M is the maximum value of Z = ax + by if and only if the open half-plane ax + by > M has no point in common with the feasible region."
+        },
+        {
+          "term": "Infeasible Problem",
+          "meaning": "A linear programming problem that has no feasible solution because there is no point satisfying all constraints simultaneously."
+        },
+        {
+          "term": "Multiple Optimal Solutions",
+          "meaning": "A condition occurring when the objective function attains its optimal value at more than one vertex, implying every point on the line segment connecting those vertices is also optimal."
+        }
+      ],
+      "formulas": [
+        "Criterion for Minimum in Unbounded Region: Open half-plane ax + by < m shares NO point with the feasible region.",
+        "Criterion for Maximum in Unbounded Region: Open half-plane ax + by > M shares NO point with the feasible region.",
+        "Iso-profit / Iso-cost Line: ax + by = k"
+      ],
+      "workedExamples": [
+        {
+          "question": "Determine the minimum value of Z = 2x + 4y subject to the constraints: x + 2y ≥ 10, 3x + y ≥ 15, x ≥ 0, y ≥ 0.",
+          "solution": "Step 1: Plot boundary lines: L₁: x + 2y = 10 passes through (10, 0) and (0, 5). Test (0, 0): 0 ≥ 10 (False), so shade away from origin. L₂: 3x + y = 15 passes through (5, 0) and (0, 15). Test (0, 0): 0 ≥ 15 (False), so shade away from origin. Step 2: Find intersection point B of L₁ and L₂: From L₂, y = 15 - 3x. Substitute into L₁: x + 2(15 - 3x) = 10 ⇒ x + 30 - 6x = 10 ⇒ -5x = -20 ⇒ x = 4. Then y = 15 - 3(4) = 3. Thus, B = (4, 3). Step 3: Feasible region is unbounded with corner points A(10, 0), B(4, 3), and C(0, 15). Step 4: Evaluate Z = 2x + 4y at corner points: At A(10, 0): Z = 2(10) + 4(0) = 20. At B(4, 3): Z = 2(4) + 4(3) = 8 + 12 = 20. At C(0, 15): Z = 2(0) + 4(15) = 60. The candidate minimum value is m = 20. Step 5: Test the open half-plane 2x + 4y < 20, which simplifies to x + 2y < 10. The boundary line x + 2y = 10 coincides with line L₁. The open half-plane x + 2y < 10 lies strictly below this line. The feasible region lies on or above x + 2y = 10 and 3x + y = 15. Hence, the open half-plane x + 2y < 10 has no common points with the feasible region. Therefore, the minimum value of Z is 20, occurring at all points on the segment joining A(10, 0) and B(4, 3)."
+        }
+      ],
+      "markingTips": [
+        "In unbounded problems, omitting the open half-plane check (ax + by < m or ax + by > M) leads to an immediate loss of 2 marks, even if the numeric answer is correct.",
+        "Always draw the boundary line of the open half-plane as a dashed or dotted line to indicate that boundary points are not included in a strict inequality."
+      ],
+      "elaborate": {
+        "explanation": "An unbounded feasible region commonly occurs in minimization problems where minimum requirements must be satisfied without any upper restriction on total resources used. Because the region reaches infinitely away from the axes, the objective function values can grow arbitrarily large, meaning an unbounded region generally does not have a finite maximum value. For minimization, the smallest value m among the vertices is only a candidate. If the open half-plane ax + by < m overlaps the feasible region, it proves there exist points inside the feasible set producing values strictly less than m, in which case no minimum exists.",
+        "steps": [
+          "Graph the constraint lines and shade the unbounded feasible region based on the inequality signs.",
+          "Determine the coordinates of all corner points forming the lower or upper boundary of the unbounded region.",
+          "Calculate the value of Z = ax + by at each corner point and find the smallest value m (for minimization) or largest value M (for maximization).",
+          "Graph the open half-plane ax + by < m (for minimization) or ax + by > M (for maximization) using a dashed line.",
+          "Inspect visually and algebraically whether this open half-plane contains any points belonging to the shaded feasible region.",
+          "Conclude: If there are no common points, m is the minimum (or M is the maximum). If there is any common point, the objective function has no minimum (or maximum)."
+        ],
+        "workedExamples": [
+          {
+            "question": "Solve the following LPP graphically: Maximize Z = x + y subject to x - y ≤ -1, -x + y ≤ 0, x ≥ 0, y ≥ 0.",
+            "solution": "Step 1: Graph the boundary lines: Line L₁: x - y = -1 ⇒ y - x = 1, passing through (0, 1) and (-1, 0). Test (0, 0): 0 - 0 ≤ -1 ⇒ 0 ≤ -1 (False), so shade the half-plane above L₁ containing (0, 2). Line L₂: -x + y = 0 ⇒ y = x, passing through (0, 0), (1, 1). Testing point (0, 2): -0 + 2 ≤ 0 ⇒ 2 ≤ 0 (False). Testing point (2, 0): -2 + 0 ≤ 0 ⇒ -2 ≤ 0 (True), so shade the half-plane below L₂ containing (2, 0). Step 2: Examine the intersection of regions: The region satisfying x - y ≤ -1 lies entirely above the line y = x + 1. The region satisfying -x + y ≤ 0 lies entirely on or below the line y = x. Step 3: Since the lines y = x + 1 and y = x are parallel and the shaded half-planes point in opposite directions, there is no point satisfying both conditions simultaneously. Step 4: Conclusion: The feasible region is empty. Hence, this LPP has no feasible solution (infeasible problem)."
+          }
+        ],
+        "commonMistakes": [
+          "Assuming that an unbounded region never has an optimal solution; a minimum often exists even when the region is unbounded.",
+          "Drawing the open half-plane line as a solid line, which can lead to confusion about whether boundary points are shared.",
+          "Claiming a maximum exists for an unbounded region when the objective function can increase without bound."
+        ],
+        "quickRevision": [
+          "Unbounded region: candidate optimal value must be tested using the open half-plane.",
+          "For minimum m: check if ax + by < m shares any point with the feasible region. If no, m is the minimum.",
+          "For maximum M: check if ax + by > M shares any point with the feasible region. If no, M is the maximum.",
+          "No common region among constraints means no feasible solution exists."
+        ]
+      }
+    },
+    {
+      "title": "Practical Categories of Linear Programming Problems",
+      "explanation": "Linear programming applies to diverse practical scenarios across industry, logistics, and agriculture. The CBSE syllabus highlights three core application categories: manufacturing problems (maximizing profit subject to machine, material, and labor limits), diet problems (minimizing cost while fulfilling minimum nutritional standards), and allocation or investment problems (optimizing output from limited land, capital, or staff).",
+      "definitions": [
+        {
+          "term": "Manufacturing Problem",
+          "meaning": "An LPP formulated to determine the number of units of different products a firm should manufacture to maximize profit under resource restrictions."
+        },
+        {
+          "term": "Diet Problem",
+          "meaning": "An LPP formulated to find the combination of different food types that satisfies daily minimum nutrient requirements at the lowest possible cost."
+        },
+        {
+          "term": "Allocation Problem",
+          "meaning": "An LPP formulated to allocate limited resources such as land, labor, or funds among different ventures to maximize total returns."
+        },
+        {
+          "term": "Redundant Constraint",
+          "meaning": "A constraint in an LPP whose removal does not alter the feasible region because other constraints already impose stricter conditions."
+        }
+      ],
+      "formulas": [
+        "Total Profit in Manufacturing: Maximize P = p₁x + p₂y",
+        "Total Cost in Diet Formulation: Minimize C = c₁x + c₂y",
+        "Resource Consumption Inequality: r₁x + r₂y ≤ Total Available Resource",
+        "Nutrient Minimum Inequality: n₁x + n₂y ≥ Minimum Requirement"
+      ],
+      "workedExamples": [
+        {
+          "question": "A dietician wishes to mix two types of food, Food P and Food Q, in such a way that the mixture contains at least 8 units of Vitamin A and 10 units of Vitamin C. Food P contains 2 units/kg of Vitamin A and 1 unit/kg of Vitamin C, costing ₹60/kg. Food Q contains 1 unit/kg of Vitamin A and 2 units/kg of Vitamin C, costing ₹80/kg. Find the minimum cost of the mixture graphically.",
+          "solution": "Step 1: Let x kg of Food P and y kg of Food Q be mixed. Objective function: Minimize Z = 60x + 80y. Vitamin A constraint: 2x + y ≥ 8. Vitamin C constraint: x + 2y ≥ 10. Non-negativity constraints: x ≥ 0, y ≥ 0. Step 2: Plot boundary lines: L₁: 2x + y = 8 passes through (4, 0) and (0, 8). L₂: x + 2y = 10 passes through (10, 0) and (0, 5). Both inequalities are ≥, so the feasible region is unbounded and lies above both lines in the first quadrant. Step 3: Intersection of L₁ and L₂: Multiply L₁ by 2: 4x + 2y = 16. Subtract L₂ (x + 2y = 10): 3x = 6 ⇒ x = 2. Then y = 8 - 2(2) = 4. Corner point is B(2, 4). Step 4: Corner points of the unbounded region are A(10, 0), B(2, 4), and C(0, 8). Step 5: Evaluate Z = 60x + 80y: At A(10, 0): Z = 60(10) + 80(0) = 600. At B(2, 4): Z = 60(2) + 80(4) = 120 + 320 = 440. At C(0, 8): Z = 60(0) + 80(8) = 640. Candidate minimum is m = 440 at (2, 4). Step 6: Test open half-plane 60x + 80y < 440 ⇒ 3x + 4y < 22. Line 3x + 4y = 22 passes through (22/3, 0) ≈ (7.33, 0) and (0, 5.5). The region 3x + 4y < 22 contains (0, 0) and has no points in common with the feasible region. Conclusion: The minimum cost of the food mixture is ₹440, achieved by mixing 2 kg of Food P and 4 kg of Food Q."
+        }
+      ],
+      "markingTips": [
+        "In applied word problems, write a concluding sentence that answers the practical question in terms of the real units (e.g., '2 kg of Food P and 4 kg of Food Q at a cost of ₹440') rather than just giving coordinates.",
+        "Organizing the data into a clear summary table before writing the inequalities prevents formulation mistakes and makes marking easy."
+      ],
+      "elaborate": {
+        "explanation": "Applied linear programming requires translating contextual paragraphs into mathematical models. In manufacturing problems, limitations like machine operating hours, raw material inventories, and packing capacities form upper bounds ('≤'). In diet problems, biological needs require minimum daily allowances of nutrients like vitamins, proteins, and minerals, establishing lower bounds ('≥'). In allocation problems, physical constraints such as total available farmland or investment budgets establish upper limits on variable combinations. Careful parsing of words like 'at least', 'at most', 'not exceeding', and 'minimum' is essential to assign correct inequality signs.",
+        "steps": [
+          "Read the entire scenario and identify the two quantities to be determined; designate them as x and y with units.",
+          "Build a structured reference table: write resource types or nutrients as rows, products as columns, and limits in the rightmost column.",
+          "Write down the objective function Z, checking whether the situation calls for maximization (profit, yield) or minimization (cost, time).",
+          "Convert each row of the table into an inequality constraint, ensuring the direction of the inequality matches the verbal specification.",
+          "Add the non-negativity restrictions x ≥ 0 and y ≥ 0.",
+          "Plot the constraints, identify and shade the feasible region, determine the corner points, and test for optimality.",
+          "Interpret the optimal vertex coordinates in terms of the original real-world scenario."
+        ],
+        "workedExamples": [
+          {
+            "question": "A cooperative farm has 50 hectares of land available to grow two crops: A and B. The profit from crops A and B per hectare is estimated at ₹10500 and ₹9000 respectively. To protect against pests, liquid herbicide must be used: 20 liters per hectare for crop A and 10 liters per hectare for crop B. The farm has a maximum of 800 liters of herbicide. Formulate and solve the LPP graphically to maximize total profit.",
+            "solution": "Step 1: Let x hectares be allocated to crop A and y hectares to crop B. Objective: Maximize total profit Z = 10500x + 9000y. Step 2: Constraints: Land constraint: x + y ≤ 50. Herbicide constraint: 20x + 10y ≤ 800, which simplifies to 2x + y ≤ 80. Non-negativity constraints: x ≥ 0, y ≥ 0. Step 3: Graph boundary lines: Line L₁: x + y = 50 passes through (50, 0) and (0, 50). Line L₂: 2x + y = 80 passes through (40, 0) and (0, 80). Both inequalities are ≤, so the region includes the origin (0, 0) in the first quadrant. Step 4: Find intersection point B of L₁ and L₂: Subtract (x + y = 50) from (2x + y = 80): x = 30. Then y = 50 - 30 = 20. Thus, B = (30, 20). Step 5: Feasible region OABC has corner points O(0, 0), A(40, 0), B(30, 20), and C(0, 50). Step 6: Evaluate Z = 10500x + 9000y at corner points: At O(0, 0): Z = 0. At A(40, 0): Z = 10500(40) + 9000(0) = ₹420000. At B(30, 20): Z = 10500(30) + 9000(20) = 315000 + 180000 = ₹495000. At C(0, 50): Z = 10500(0) + 9000(50) = ₹450000. Step 7: Conclusion: The maximum profit is ₹495000, obtained when 30 hectares are allocated to crop A and 20 hectares to crop B."
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting to divide large constraint coefficients by common factors, leading to unnecessarily difficult coordinate calculations.",
+          "Confusing the variable assignments (e.g., swapping x and y when stating the final practical recommendation).",
+          "Ignoring additional single-variable constraints mentioned in text, such as 'crop A must be grown on at least 10 hectares'."
+        ],
+        "quickRevision": [
+          "Manufacturing models: typically Maximize Z subject to resource limits (≤).",
+          "Diet models: typically Minimize Z subject to nutritional thresholds (≥).",
+          "Allocation models: typically Maximize Z subject to total land/capital caps (≤).",
+          "Always state the final answer with both the optimal value and the physical meaning of the decision variables."
+        ]
+      }
+    }
+  ]
+}

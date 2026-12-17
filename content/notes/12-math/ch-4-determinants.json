@@ -1,0 +1,324 @@
+{
+  "version": 1,
+  "subjectId": "12-math",
+  "chapter": "Ch 4: Determinants",
+  "language": "english",
+  "summary": "Determinants assign a unique scalar value to every square matrix, providing essential algebraic tools to determine matrix invertibility and geometric properties. The chapter covers the calculation of determinants up to order 3 × 3, evaluation of triangle areas, computation of minors and cofactors, and matrix inversion using the adjoint matrix. It culminates in solving systems of simultaneous linear equations with unique solutions using the matrix inversion method.",
+  "topics": [
+    {
+      "title": "Determinant of a Square Matrix",
+      "explanation": "A determinant is a specific scalar value associated with any square matrix. For a 1 × 1 matrix, the determinant is the single element itself. For a 2 × 2 matrix, it is evaluated by subtracting the product of off-diagonal elements from the product of principal diagonal elements. For a 3 × 3 matrix, evaluation is performed by expanding along any row or column using signed 2 × 2 sub-determinants, where choosing the row or column with the most zeros minimizes calculation.",
+      "definitions": [
+        {
+          "term": "Determinant",
+          "meaning": "A unique scalar number associated with a square matrix A, denoted by det(A) or |A|."
+        },
+        {
+          "term": "Singular Matrix",
+          "meaning": "A square matrix whose determinant is equal to zero, that is, |A| = 0."
+        }
+      ],
+      "formulas": [
+        "For A = [a], |A| = a",
+        "For A = [[a₁₁, a₁₂], [a₂₁, a₂₂]], |A| = a₁₁a₂₂ - a₁₂a₂₁",
+        "|kA| = kⁿ|A|, where n is the order of the square matrix A"
+      ],
+      "workedExamples": [
+        {
+          "question": "Evaluate the determinant: |[4, -3], [5, 2]|.",
+          "solution": "Using the formula for a 2 × 2 determinant: |A| = (4)(2) - (-3)(5) = 8 - (-15) = 8 + 15 = 23."
+        },
+        {
+          "question": "If A is a square matrix of order 3 such that |A| = -5, calculate the value of |-3A|.",
+          "solution": "For a matrix A of order n, |kA| = kⁿ|A|. Here n = 3, k = -3, and |A| = -5. Therefore, |-3A| = (-3)³|A| = (-27) × (-5) = 135."
+        }
+      ],
+      "markingTips": [
+        "Always remember to raise the constant scalar k to the power n (the order of matrix) when computing |kA| = kⁿ|A|; writing k|A| is a common error in 1-mark objective questions.",
+        "Use straight vertical bars |A| for determinants and square brackets [A] for matrices. Enclosing a determinant inside brackets costs presentation marks."
+      ],
+      "elaborate": {
+        "explanation": "Expansion of a 3 × 3 determinant can proceed along any of its three rows or three columns, and all six choices yield the identical scalar result. The signs of terms follow an alternating pattern determined by (-1)ⁱ⁺ʲ, where i is the row index and j is the column index. Selecting a row or column that contains the maximum number of zero entries significantly reduces arithmetic workload and minimizes potential calculation mistakes.",
+        "steps": [
+          "Inspect the given matrix to locate the row or column containing the largest number of zeros.",
+          "Assign positional signs to each element of the chosen row or column using the checkerboard sign rule (-1)ⁱ⁺ʲ.",
+          "Delete the row and column containing each element to write down its corresponding 2 × 2 sub-determinant.",
+          "Multiply each element by its sign and the value of its 2 × 2 sub-determinant.",
+          "Add these products together algebraically to obtain the final determinant value."
+        ],
+        "workedExamples": [
+          {
+            "question": "Evaluate the determinant |A| = |[3, -2, 4], [0, 5, 1], [-2, 0, 6]| by expanding along the first column.",
+            "solution": "Expanding along C₁: |A| = 3 × |[5, 1], [0, 6]| - 0 × |[-2, 4], [0, 6]| + (-2) × |[-2, 4], [5, 1]|. Evaluating the 2 × 2 sub-determinants: 3 × (30 - 0) - 0 + (-2) × (-2 - 20) = 3(30) - 2(-22) = 90 + 44 = 134."
+          }
+        ],
+        "commonMistakes": [
+          "Treating determinant vertical bars as absolute value symbols; determinants can take negative values.",
+          "Making sign mistakes when expanding along row 2 or column 2, which start with negative signs (- + -)."
+        ],
+        "quickRevision": [
+          "Only square matrices have determinants.",
+          "|Aᵀ| = |A| for every square matrix A.",
+          "For an n × n matrix, |kA| = kⁿ|A|."
+        ]
+      }
+    },
+    {
+      "title": "Area of a Triangle Using Determinants",
+      "explanation": "Determinants provide a systematic coordinate-geometry method to calculate the area enclosed by three points in a two-dimensional Cartesian plane. Because geometric area must always be positive, the absolute value of the computed determinant is taken. Furthermore, if three points lie on the same straight line, the area of the triangle formed by them is zero, providing an effective algebraic condition for testing collinearity.",
+      "definitions": [
+        {
+          "term": "Area of Triangle",
+          "meaning": "The positive numerical measure of the planar region bounded by three non-collinear vertices, evaluated using a 3 × 3 determinant."
+        },
+        {
+          "term": "Collinear Points",
+          "meaning": "Three or more points that lie on the exact same straight line, characterized by the determinant formed by their coordinates equating to zero."
+        }
+      ],
+      "formulas": [
+        "Area of Δ = (1/2) | |[x₁, y₁, 1], [x₂, y₂, 1], [x₃, y₃, 1]| |",
+        "Condition for collinearity of points (x₁, y₁), (x₂, y₂), (x₃, y₃): |[x₁, y₁, 1], [x₂, y₂, 1], [x₃, y₃, 1]| = 0",
+        "Equation of a straight line through (x₁, y₁) and (x₂, y₂): |[x, y, 1], [x₁, y₁, 1], [x₂, y₂, 1]| = 0"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the area of the triangle whose vertices are (3, 8), (-4, 2), and (5, 1).",
+          "solution": "Set up the determinant: Δ = (1/2) |[3, 8, 1], [-4, 2, 1], [5, 1, 1]|. Expand along R₁: |[3, 8, 1], [-4, 2, 1], [5, 1, 1]| = 3(2 - 1) - 8(-4 - 5) + 1(-4 - 10) = 3(1) - 8(-9) + 1(-14) = 3 + 72 - 14 = 61. Area = (1/2) |61| = 61/2 = 30.5 sq. units."
+        },
+        {
+          "question": "If points (k, 0), (4, 0), and (0, 3) form a triangle of area 6 sq. units, find the possible values of k.",
+          "solution": "Using the area formula: (1/2) |[k, 0, 1], [4, 0, 1], [0, 3, 1]| = ±6. Expanding the determinant along C₂: -3(k - 4) = ±12. Thus, -3k + 12 = ±12. Case 1: -3k + 12 = 12 ⇒ -3k = 0 ⇒ k = 0. Case 2: -3k + 12 = -12 ⇒ -3k = -24 ⇒ k = 8. Hence, k = 0 or k = 8."
+        }
+      ],
+      "markingTips": [
+        "When an area value is given and an unknown parameter must be solved for, always consider both the positive and negative signs (± Area) of the determinant to avoid losing marks.",
+        "Always append 'sq. units' or 'square units' to the final numerical answer of an area calculation."
+      ],
+      "elaborate": {
+        "explanation": "The determinant expression computes twice the directed area of a triangle. Taking the absolute value guarantees the result is non-negative regardless of the clockwise or counterclockwise arrangement of the vertices. The determinant structure also allows finding the equation of a straight line passing through two points without memorizing coordinate slope formulas by replacing the third vertex with the arbitrary point (x, y) and equating the determinant to zero.",
+        "steps": [
+          "Construct a 3 × 3 determinant where column 1 contains x-coordinates, column 2 contains y-coordinates, and column 3 contains ones.",
+          "Evaluate the determinant by expanding along any row or column.",
+          "Multiply the evaluated determinant by 1/2.",
+          "Take the absolute value of the result to ensure positive physical area.",
+          "If finding an unknown vertex coordinate from a known area A, set Determinant = ± 2A and solve both resulting linear equations."
+        ],
+        "workedExamples": [
+          {
+            "question": "Find the Cartesian equation of the line joining P(2, 5) and Q(0, 1) using determinants, and find the value of c if R(c, 0) is a point such that the area of ΔPQR is 4 sq. units.",
+            "solution": "Equation of line PQ: |[x, y, 1], [2, 5, 1], [0, 1, 1]| = 0. Expanding along R₃: 0 - 1(x - 2) + 1(5x - 2y) = 0 ⇒ -x + 2 + 5x - 2y = 0 ⇒ 4x - 2y + 2 = 0 ⇒ 2x - y + 1 = 0. For area of ΔPQR = 4: (1/2) | |[2, 5, 1], [0, 1, 1], [c, 0, 1]| | = 4 ⇒ |[2, 5, 1], [0, 1, 1], [c, 0, 1]| = ±8. Expanding along R₂: -1(2 - c) + 1(0 - 5c) = ±8 ⇒ c - 2 - 5c = ±8 ⇒ -4c - 2 = ±8. Case 1: -4c - 2 = 8 ⇒ -4c = 10 ⇒ c = -5/2. Case 2: -4c - 2 = -8 ⇒ -4c = -6 ⇒ c = 3/2. Therefore, c = -5/2 or c = 3/2."
+          }
+        ],
+        "commonMistakes": [
+          "Omitting the (1/2) factor in the area calculation formula.",
+          "Considering only the positive determinant when solving for unknown coordinates, thereby missing half of the valid solutions."
+        ],
+        "quickRevision": [
+          "Area of triangle = (1/2) |det|.",
+          "Three points are collinear if and only if their coordinate determinant is 0.",
+          "Collinearity tests do not require using the (1/2) factor since 0 / 2 = 0."
+        ]
+      }
+    },
+    {
+      "title": "Minors and Cofactors",
+      "explanation": "Minors and cofactors are foundational components that break down a matrix into lower-order determinants. The minor of an element is the determinant formed by deleting the row and column containing that element. The cofactor is the minor combined with an appropriate sign based on the row and column positions. Crucially, the sum of products of elements of any row or column with their own cofactors gives the determinant, while the sum of products with cofactors of any other row or column is zero.",
+      "definitions": [
+        {
+          "term": "Minor (Mᵢⱼ)",
+          "meaning": "The determinant of the submatrix obtained by deleting the i-th row and j-th column of a square matrix of order n."
+        },
+        {
+          "term": "Cofactor (Aᵢⱼ)",
+          "meaning": "The signed minor defined by the relation Aᵢⱼ = (-1)ⁱ⁺ʲ Mᵢⱼ."
+        }
+      ],
+      "formulas": [
+        "Aᵢⱼ = (-1)ⁱ⁺ʲ Mᵢⱼ",
+        "|A| = aᵢ₁Aᵢ₁ + aᵢ₂Aᵢ₂ + aᵢ₃Aᵢ₃ (expansion along row i)",
+        "aᵢ₁Aⱼ₁ + aᵢ₂Aⱼ₂ + aᵢ₃Aⱼ₃ = 0 (orthogonality property where i ≠ j)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the minors and cofactors of all elements of the determinant |[2, -4], [0, 3]|.",
+          "solution": "M₁₁ = 3, A₁₁ = (-1)¹⁺¹(3) = 3. M₁₂ = 0, A₁₂ = (-1)¹⁺²(0) = 0. M₂₁ = -4, A₂₁ = (-1)²⁺¹(-4) = 4. M₂₂ = 2, A₂₂ = (-1)²⁺²(2) = 2."
+        },
+        {
+          "question": "For the matrix A = [[1, 3, 2], [2, 0, 4], [1, 5, -1]], evaluate the sum a₂₁A₃₁ + a₂₂A₃₂ + a₂₃A₃₃.",
+          "solution": "Elements of row 2 are a₂₁ = 2, a₂₂ = 0, a₂₃ = 4. We find cofactors of row 3: A₃₁ = (-1)³⁺¹ |[3, 2], [0, 4]| = +(12 - 0) = 12. A₃₂ = (-1)³⁺² |[1, 2], [2, 4]| = -(4 - 4) = 0. A₃₃ = (-1)³⁺³ |[1, 3], [2, 0]| = +(0 - 6) = -6. Sum = a₂₁A₃₁ + a₂₂A₃₂ + a₂₃A₃₃ = 2(12) + 0(0) + 4(-6) = 24 + 0 - 24 = 0. This verifies the orthogonality property."
+        }
+      ],
+      "markingTips": [
+        "Pay close attention to whether the question asks for a minor (Mᵢⱼ) or a cofactor (Aᵢⱼ); writing the cofactor when minor is requested results in lost marks due to unwanted negative signs.",
+        "Double-check the negative signs of cofactors at positions where i + j is odd, namely A₁₂, A₂₁, A₂₃, and A₃₂."
+      ],
+      "elaborate": {
+        "explanation": "For an n × n matrix, each minor is a determinant of order (n - 1). Cofactors represent directional weights in matrix algebra. Expanding a determinant along any row or column is formally defined as the sum of elements multiplied by their respective cofactors. Furthermore, the property that multiplying elements of one row with cofactors of a parallel row always equals zero forms the algebraic foundation for why A(adj A) produces a scalar matrix |A|I.",
+        "steps": [
+          "To calculate minor Mᵢⱼ, delete the i-th row and j-th column from matrix A.",
+          "Evaluate the remaining (n - 1) × (n - 1) determinant.",
+          "Calculate positional factor (-1)ⁱ⁺ʲ.",
+          "Multiply Mᵢⱼ by (-1)ⁱ⁺ʲ to obtain cofactor Aᵢⱼ.",
+          "To compute the determinant |A|, take any single row or column, multiply each entry by its cofactor, and sum them up."
+        ],
+        "workedExamples": [
+          {
+            "question": "For matrix A = [[3, -1, 2], [4, 2, -3], [1, 0, 5]], calculate the cofactors of the first row and verify that |A| = a₁₁A₁₁ + a₁₂A₁₂ + a₁₃A₁₃.",
+            "solution": "Elements of R₁: a₁₁ = 3, a₁₂ = -1, a₁₃ = 2. Cofactors: A₁₁ = (-1)¹⁺¹ |[2, -3], [0, 5]| = +(10 - 0) = 10. A₁₂ = (-1)¹⁺² |[4, -3], [1, 5]| = -(20 - (-3)) = -23. A₁₃ = (-1)¹⁺³ |[4, 2], [1, 0]| = +(0 - 2) = -2. Now sum: a₁₁A₁₁ + a₁₂A₁₂ + a₁₃A₁₃ = 3(10) + (-1)(-23) + 2(-2) = 30 + 23 - 4 = 49. Direct expansion of |A| along R₁: 3(10 - 0) - (-1)(20 + 3) + 2(0 - 2) = 30 + 23 - 4 = 49. Both values match."
+          }
+        ],
+        "commonMistakes": [
+          "Confusing the minor with the cofactor by omitting the factor (-1)ⁱ⁺ʲ.",
+          "Crossing out the wrong row or column when computing minors for larger 3 × 3 matrices."
+        ],
+        "quickRevision": [
+          "Minor Mᵢⱼ has order n - 1.",
+          "Aᵢⱼ = (-1)ⁱ⁺ʲ Mᵢⱼ.",
+          "∑ aᵢₖ Aᵢₖ = |A| (expansion along row i).",
+          "∑ aᵢₖ Aⱼₖ = 0 when i ≠ j (orthogonality theorem)."
+        ]
+      }
+    },
+    {
+      "title": "Adjoint and Inverse of a Square Matrix",
+      "explanation": "The adjoint of a square matrix is defined as the transpose of its cofactor matrix. The adjoint provides an algebraic formula for finding the multiplicative inverse of any non-singular square matrix. A matrix possesses an inverse if and only if its determinant is non-zero. The central theorem connecting a matrix with its adjoint is A(adj A) = (adj A)A = |A|I, which directly leads to the formula A⁻¹ = (1/|A|) adj A.",
+      "definitions": [
+        {
+          "term": "Adjoint of a Matrix (adj A)",
+          "meaning": "The transpose of the cofactor matrix of a square matrix A."
+        },
+        {
+          "term": "Invertible Matrix",
+          "meaning": "A square matrix A for which there exists a matrix B of the same order such that AB = BA = I, denoted by B = A⁻¹."
+        },
+        {
+          "term": "Non-Singular Matrix",
+          "meaning": "A square matrix whose determinant is non-zero (|A| ≠ 0), guaranteeing invertibility."
+        }
+      ],
+      "formulas": [
+        "adj A = [Aᵢⱼ]ᵀ",
+        "A(adj A) = (adj A)A = |A| Iₙ",
+        "A⁻¹ = (1/|A|) adj A (exists if and only if |A| ≠ 0)",
+        "|adj A| = |A|ⁿ⁻¹, where n is the order of matrix A",
+        "adj(AB) = (adj B)(adj A)",
+        "(AB)⁻¹ = B⁻¹A⁻¹"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the adjoint and inverse of matrix A = [[3, 5], [1, 2]].",
+          "solution": "Determinant |A| = 3(2) - 5(1) = 6 - 5 = 1 ≠ 0, so A⁻¹ exists. Cofactors: A₁₁ = 2, A₁₂ = -1, A₂₁ = -5, A₂₂ = 3. Cofactor matrix = [[2, -1], [-5, 3]]. Adjoint adj A = [[2, -1], [-5, 3]]ᵀ = [[2, -5], [-1, 3]]. Inverse A⁻¹ = (1/|A|) adj A = (1/1) [[2, -5], [-1, 3]] = [[2, -5], [-1, 3]]."
+        },
+        {
+          "question": "If A is an invertible square matrix of order 3 such that |A| = 4, find the value of |adj A|.",
+          "solution": "Using the property |adj A| = |A|ⁿ⁻¹ where n = 3: |adj A| = |A|³⁻¹ = |A|² = 4² = 16."
+        }
+      ],
+      "markingTips": [
+        "Remember that adj A is the TRANSPOSE of the matrix of cofactors. Forgetting to transpose is the most common reason students lose 2 to 3 marks in long-answer questions.",
+        "Before calculating the inverse, explicitly calculate |A| and state: 'Since |A| ≠ 0, A is non-singular and A⁻¹ exists.' This step carries an independent mark in board marking schemes."
+      ],
+      "elaborate": {
+        "explanation": "For a 2 × 2 matrix, the adjoint can be obtained quickly by interchanging diagonal elements and switching signs of off-diagonal elements. For a 3 × 3 matrix, all 9 individual cofactors must be computed systematically and then transposed. The matrix inverse is unique. Important scalar determinant relations such as |adj A| = |A|ⁿ⁻¹ and |A(adj A)| = |A|ⁿ appear frequently in board MCQs and short-answer questions.",
+        "steps": [
+          "Evaluate the determinant |A|. If |A| = 0, state that A is singular and A⁻¹ does not exist.",
+          "If |A| ≠ 0, calculate all n² cofactors Aᵢⱼ using Aᵢⱼ = (-1)ⁱ⁺ʲ Mᵢⱼ.",
+          "Assemble the cofactor matrix C = [Aᵢⱼ].",
+          "Transpose matrix C to get adj A = Cᵀ.",
+          "Multiply adj A by the scalar 1/|A| to obtain A⁻¹."
+        ],
+        "workedExamples": [
+          {
+            "question": "Given matrix A = [[1, 1, 1], [1, 2, -3], [2, -1, 3]], calculate adj A and verify that A(adj A) = |A|I₃.",
+            "solution": "Evaluate |A| along R₁: |A| = 1(6 - 3) - 1(3 - (-6)) + 1(-1 - 4) = 1(3) - 1(9) + 1(-5) = 3 - 9 - 5 = -11. Since |A| ≠ 0, A is non-singular. Cofactors of A: A₁₁ = 3, A₁₂ = -(3 - (-6)) = -9, A₁₃ = (-1 - 4) = -5; A₂₁ = -(3 - (-1)) = -4, A₂₂ = (3 - 2) = 1, A₂₃ = -(-1 - 2) = 3; A₃₁ = (-3 - 2) = -5, A₃₂ = -(-3 - 1) = 4, A₃₃ = (2 - 1) = 1. Cofactor matrix C = [[3, -9, -5], [-4, 1, 3], [-5, 4, 1]]. adj A = Cᵀ = [[3, -4, -5], [-9, 1, 4], [-5, 3, 1]]. Compute A(adj A): [[1, 1, 1], [1, 2, -3], [2, -1, 3]] × [[3, -4, -5], [-9, 1, 4], [-5, 3, 1]] = [[3-9-5, -4+1+3, -5+4+1], [3-18+15, -4+2-9, -5+8-3], [6+9-15, -8-1+9, -10-4+3]] = [[-11, 0, 0], [0, -11, 0], [0, 0, -11]] = -11 [[1, 0, 0], [0, 1, 0], [0, 0, 1]] = |A|I₃. Verified."
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting to transpose the matrix of cofactors when writing down adj A.",
+          "Writing A⁻¹ = |A| adj A instead of (1/|A|) adj A."
+        ],
+        "quickRevision": [
+          "A⁻¹ exists if and only if |A| ≠ 0.",
+          "adj A = [Aᵢⱼ]ᵀ.",
+          "A(adj A) = (adj A)A = |A|I.",
+          "|adj A| = |A|ⁿ⁻¹.",
+          "(AB)⁻¹ = B⁻¹A⁻¹ and adj(AB) = (adj B)(adj A)."
+        ]
+      }
+    },
+    {
+      "title": "Solving System of Linear Equations Using Matrix Inverse",
+      "explanation": "A system of simultaneous linear equations can be written in compact matrix notation as AX = B, where A is the coefficient matrix, X is the column vector of variables, and B is the column vector of constant terms. If the determinant of A is non-zero, the system is consistent and admits a unique solution given by X = A⁻¹B. This matrix inversion method provides an essential algebraic technique for solving systems of linear equations in two and three variables.",
+      "definitions": [
+        {
+          "term": "System of Linear Equations",
+          "meaning": "A set of two or more algebraic linear equations containing the same set of unknown variables."
+        },
+        {
+          "term": "Consistent System",
+          "meaning": "A system of equations that has one or more solutions."
+        },
+        {
+          "term": "Inconsistent System",
+          "meaning": "A system of equations that has no solution."
+        },
+        {
+          "term": "Matrix Equation AX = B",
+          "meaning": "The matrix formulation where A is the coefficient matrix, X is the matrix of variables, and B is the matrix of constants."
+        }
+      ],
+      "formulas": [
+        "AX = B",
+        "X = A⁻¹B = (1/|A|) (adj A) B (when |A| ≠ 0)",
+        "If |A| ≠ 0 → System is consistent and has a unique solution.",
+        "If |A| = 0 and (adj A)B ≠ O → System is inconsistent and has no solution.",
+        "If |A| = 0 and (adj A)B = O → System may have infinitely many solutions or no solution."
+      ],
+      "workedExamples": [
+        {
+          "question": "Solve the following system of linear equations using matrix method: 3x - 2y = 7, 5x + 3y = -1.",
+          "solution": "Write the system in matrix form AX = B: [[3, -2], [5, 3]] [[x], [y]] = [[7], [-1]]. Here A = [[3, -2], [5, 3]], X = [[x], [y]], B = [[7], [-1]]. Determinant |A| = 3(3) - (-2)(5) = 9 + 10 = 19 ≠ 0. Since |A| ≠ 0, A⁻¹ exists and the system has a unique solution given by X = A⁻¹B. Cofactors of A: A₁₁ = 3, A₁₂ = -5, A₂₁ = 2, A₂₂ = 3. adj A = [[3, -5], [2, 3]]ᵀ = [[3, 2], [-5, 3]]. A⁻¹ = (1/19) [[3, 2], [-5, 3]]. Now calculate X: X = (1/19) [[3, 2], [-5, 3]] [[7], [-1]] = (1/19) [[3(7) + 2(-1)], [-5(7) + 3(-1)]] = (1/19) [[21 - 2], [-35 - 3]] = (1/19) [[19], [-38]] = [[1], [-2]]. Therefore, x = 1, y = -2."
+        },
+        {
+          "question": "Examine the consistency of the system of equations: 2x - y = 5, 4x - 2y = 7.",
+          "solution": "In matrix form AX = B, A = [[2, -1], [4, -2]] and B = [[5], [7]]. Calculate |A| = 2(-2) - (-1)(4) = -4 + 4 = 0. Next compute (adj A)B: adj A = [[-2, 1], [-4, 2]]. (adj A)B = [[-2, 1], [-4, 2]] [[5], [7]] = [[-2(5) + 1(7)], [-4(5) + 2(7)]] = [[-10 + 7], [-20 + 14]] = [[-3], [-6]] ≠ O. Since |A| = 0 and (adj A)B ≠ O, the given system is inconsistent and has no solution."
+        }
+      ],
+      "markingTips": [
+        "5-mark board exam questions require showing every step: writing AX = B clearly, computing |A|, finding all 9 cofactors individually, constructing adj A, computing A⁻¹, and performing matrix multiplication to find X.",
+        "Always check the final values of x, y, and z by substituting them back into any original equation to guarantee full marks before moving on."
+      ],
+      "elaborate": {
+        "explanation": "The matrix inverse method converts systems of linear equations into a standard matrix multiplication problem X = A⁻¹B. In Class 12 CBSE examinations, systems with unique solutions (|A| ≠ 0) are prioritized in 5-mark long-form questions. If |A| = 0, the system cannot be solved via simple inversion; one evaluates the product (adj A)B to determine whether the lines or planes are parallel and distinct (no solution) or coincident (infinitely many solutions).",
+        "steps": [
+          "Write down the given system of linear equations in standard matrix form AX = B.",
+          "Evaluate the determinant of coefficient matrix A.",
+          "Confirm |A| ≠ 0 to establish consistency and the existence of a unique solution.",
+          "Calculate all 9 cofactors Aᵢⱼ of matrix A.",
+          "Assemble the cofactor matrix and transpose it to obtain adj A.",
+          "Write the inverse formula A⁻¹ = (1/|A|) adj A.",
+          "Multiply A⁻¹ by column matrix B: X = A⁻¹B.",
+          "Equate corresponding matrix elements to write out the values of x, y, and z."
+        ],
+        "workedExamples": [
+          {
+            "question": "Solve the following system of equations using matrix method: 2x + y + z = 1, x - 2y - z = 3/2, 3y - 5z = 9.",
+            "solution": "First clear fractions by multiplying the second equation by 2: 2x - 4y - 2z = 3. The system is: 2x + y + z = 1; 2x - 4y - 2z = 3; 0x + 3y - 5z = 9. Write as AX = B: [[2, 1, 1], [2, -4, -2], [0, 3, -5]] [[x], [y], [z]] = [[1], [3], [9]]. Calculate |A| along C₁: |A| = 2(20 - (-6)) - 2(-5 - 3) + 0 = 2(26) - 2(-8) = 52 + 16 = 68 ≠ 0. Hence A is non-singular and A⁻¹ exists. Cofactors of A: A₁₁ = 20 - (-6) = 26; A₁₂ = -(-10 - 0) = 10; A₁₃ = 6 - 0 = 6; A₂₁ = -(-5 - 3) = 8; A₂₂ = -10 - 0 = -10; A₂₃ = -(6 - 0) = -6; A₃₁ = -2 - (-4) = 2; A₃₂ = -(-4 - 2) = 6; A₃₃ = -8 - 2 = -10. adj A = [[26, 10, 6], [8, -10, -6], [2, 6, -10]]ᵀ = [[26, 8, 2], [10, -10, 6], [6, -6, -10]]. Now compute X = (1/68) (adj A) B: X = (1/68) [[26, 8, 2], [10, -10, 6], [6, -6, -10]] [[1], [3], [9]]. Row 1: 26(1) + 8(3) + 2(9) = 26 + 24 + 18 = 68. Row 2: 10(1) - 10(3) + 6(9) = 10 - 30 + 54 = 34. Row 3: 6(1) - 6(3) - 10(9) = 6 - 18 - 90 = -102. Therefore, [[x], [y], [z]] = (1/68) [[68], [34], [-102]] = [[1], [1/2], [-3/2]]. Thus, x = 1, y = 1/2, z = -3/2."
+          }
+        ],
+        "commonMistakes": [
+          "Misidentifying missing variable coefficients as 1 instead of 0 (for instance, reading 3y - 5z = 9 as having x-coefficient 1 instead of 0).",
+          "Order errors during matrix multiplication (calculating BA⁻¹ instead of A⁻¹B).",
+          "Making sign mistakes when transposing the cofactor matrix into the adjoint."
+        ],
+        "quickRevision": [
+          "AX = B ⇒ X = A⁻¹B.",
+          "|A| ≠ 0 guarantees a unique, consistent solution.",
+          "If |A| = 0 and (adj A)B ≠ O, the system is inconsistent (no solution).",
+          "Always verify x, y, and z values by plugging them into the initial equations."
+        ]
+      }
+    }
+  ]
+}

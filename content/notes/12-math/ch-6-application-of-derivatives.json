@@ -1,0 +1,253 @@
+{
+  "version": 1,
+  "subjectId": "12-math",
+  "chapter": "Ch 6: Application of Derivatives",
+  "language": "english",
+  "summary": "This chapter establishes the core calculus applications of derivatives in analyzing dynamic physical systems and geometrical curves. It covers the instantaneous rate of change of quantities, identification of intervals where functions are strictly increasing or decreasing, and analytical techniques for locating local and absolute extrema to solve practical optimization problems.",
+  "topics": [
+    {
+      "title": "Rate of Change of Quantities",
+      "explanation": "The derivative dy/dx serves as a measure of the instantaneous rate of change of a dependent variable y with respect to an independent variable x. When two related variables change with time t, their rates of change are connected through the chain rule: dy/dx = (dy/dt) / (dx/dt), provided dx/dt ≠ 0.",
+      "definitions": [
+        {
+          "term": "Instantaneous Rate of Change",
+          "meaning": "The exact rate at which a quantity y changes per unit change in x at a specific point, defined mathematically as the limit of Δy/Δx as Δx approaches 0."
+        },
+        {
+          "term": "Marginal Cost",
+          "meaning": "The instantaneous rate of change of total production cost C(x) with respect to the number of units x produced, given by dC/dx."
+        },
+        {
+          "term": "Marginal Revenue",
+          "meaning": "The instantaneous rate of change of total revenue R(x) received from selling x units of a product, given by dR/dx."
+        }
+      ],
+      "formulas": [
+        "dy/dx = (dy/dt) / (dx/dt), where dx/dt ≠ 0",
+        "MC = dC(x)/dx",
+        "MR = dR(x)/dx",
+        "Surface area of sphere: S = 4πr²",
+        "Volume of sphere: V = (4/3)πr³"
+      ],
+      "workedExamples": [
+        {
+          "question": "A spherical bubble is expanding so that its radius increases at the rate of 0.5 cm/s. Find the rate of increase of its surface area when its radius is 6 cm.",
+          "solution": "Let r be the radius and S be the surface area of the spherical bubble at time t. The surface area is given by S = 4πr². Differentiating both sides with respect to time t gives dS/dt = 8πr · (dr/dt). We are given dr/dt = 0.5 cm/s and r = 6 cm. Substituting these values into the derivative: dS/dt = 8π · 6 · 0.5 = 24π cm²/s. Therefore, the surface area increases at the rate of 24π cm²/s."
+        }
+      ],
+      "markingTips": [
+        "Always state the correct physical units (such as cm²/s or cm³/s) in the final answer; omitting units leads to a deduction of ½ mark.",
+        "Express the derivative with respect to time using the chain rule explicitly before substituting any instantaneous numerical values."
+      ],
+      "elaborate": {
+        "explanation": "In related-rate problems, multiple geometric dimensions vary concurrently with time. The key is to formulate a relationship between the given quantities using geometry, express all quantities in terms of a single variable if necessary, differentiate implicitly with respect to time t, and then substitute the instantaneous values.",
+        "steps": [
+          "Identify the known rates of change and the specific rate of change to be calculated.",
+          "Write a geometric or algebraic equation relating all variables involved.",
+          "If the relation contains extra dependent variables, use geometric constraints (such as similar triangles) to eliminate them so only one independent variable remains.",
+          "Differentiate the entire equation implicitly with respect to time t using the chain rule.",
+          "Substitute the instantaneous values of the variables and given rates into the differentiated equation.",
+          "Solve for the unknown rate of change and append the correct physical units."
+        ],
+        "workedExamples": [
+          {
+            "question": "Water is leaking out of an inverted conical tank of semi-vertical angle 45° at a uniform rate of 2 cm³/s. Find the rate at which the slant height of the water cone is decreasing when the water depth is 4 cm.",
+            "solution": "Let r, h, l, and V denote the radius, depth, slant height, and volume of the water cone at time t. Since the semi-vertical angle is 45°, r = h · tan 45° = h. The slant height is l = √(r² + h²) = √(2h²) = h√2, which gives h = l/√2. The volume of water is V = (1/3)πr²h = (1/3)πh³ = (1/3)π(l/√2)³ = πl³ / (6√2). Differentiating with respect to t: dV/dt = [3πl² / (6√2)] · (dl/dt) = [πl² / (2√2)] · (dl/dt). Since water is leaking, dV/dt = -2 cm³/s. When depth h = 4 cm, the slant height is l = 4√2 cm, so l² = 32. Substituting: -2 = [32π / (2√2)] · (dl/dt) = [16π / √2] · (dl/dt) = 8√2π · (dl/dt). Thus, dl/dt = -2 / (8√2π) = -1 / (4√2π) = -√2 / (16π) cm/s. Therefore, the slant height decreases at a rate of √2/(16π) cm/s."
+          }
+        ],
+        "commonMistakes": [
+          "Substituting the given instantaneous value of a dimension into the formula before differentiating, which falsely causes the derivative to become zero.",
+          "Failing to assign a negative sign to rates representing decreasing quantities such as leakages, evaporation, or descending heights."
+        ],
+        "quickRevision": [
+          "dV/dt = (dV/dr) · (dr/dt) via the chain rule.",
+          "Always link variables geometrically before differentiating.",
+          "Rates of decrease must carry a negative sign during calculation."
+        ]
+      }
+    },
+    {
+      "title": "Increasing and Decreasing Functions",
+      "explanation": "A function is strictly increasing on an interval if higher inputs always yield higher outputs, and strictly decreasing if higher inputs yield lower outputs. Using the derivative, a differentiable function f is strictly increasing on an open interval (a, b) if f′(x) > 0 for all x ∈ (a, b), and strictly decreasing if f′(x) < 0 for all x ∈ (a, b).",
+      "definitions": [
+        {
+          "term": "Strictly Increasing Function",
+          "meaning": "A function f on an interval I such that for every x₁, x₂ ∈ I with x₁ < x₂, we have f(x₁) < f(x₂)."
+        },
+        {
+          "term": "Strictly Decreasing Function",
+          "meaning": "A function f on an interval I such that for every x₁, x₂ ∈ I with x₁ < x₂, we have f(x₁) > f(x₂)."
+        },
+        {
+          "term": "Critical Point",
+          "meaning": "A point c in the interior of the domain of f where either f′(c) = 0 or f′(c) does not exist."
+        }
+      ],
+      "formulas": [
+        "f′(x) > 0 for all x ∈ (a, b) ⇒ f is strictly increasing on [a, b]",
+        "f′(x) < 0 for all x ∈ (a, b) ⇒ f is strictly decreasing on [a, b]",
+        "f′(x) ≥ 0 for all x ∈ (a, b) ⇒ f is increasing on [a, b]",
+        "f′(x) ≤ 0 for all x ∈ (a, b) ⇒ f is decreasing on [a, b]"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the intervals in which the function f(x) = 2x³ - 9x² + 12x + 5 is strictly increasing or strictly decreasing.",
+          "solution": "Given f(x) = 2x³ - 9x² + 12x + 5. Differentiating with respect to x gives f′(x) = 6x² - 18x + 12 = 6(x² - 3x + 2) = 6(x - 1)(x - 2). Setting f′(x) = 0 yields the critical points x = 1 and x = 2. These critical points divide the real line into three disjoint intervals: (-∞, 1), (1, 2), and (2, ∞). In (-∞, 1), choose x = 0: f′(0) = 6(-1)(-2) = 12 > 0, so f is strictly increasing on (-∞, 1]. In (1, 2), choose x = 1.5: f′(1.5) = 6(0.5)(-0.5) = -1.5 < 0, so f is strictly decreasing on [1, 2]. In (2, ∞), choose x = 3: f′(3) = 6(2)(1) = 12 > 0, so f is strictly increasing on [2, ∞)."
+        }
+      ],
+      "markingTips": [
+        "Factorise f′(x) fully and clearly show the sign analysis using an interval table to secure full process marks.",
+        "NCERT syllabus permits closed brackets [a, b] for monotonicity when the function is continuous at the endpoints."
+      ],
+      "elaborate": {
+        "explanation": "Monotonicity analysis requires establishing intervals where the first derivative maintains a constant algebraic sign. For trigonometric functions, domain constraints are critical because periodic behavior generates infinite critical points if boundaries are neglected.",
+        "steps": [
+          "Determine the domain of the function f(x).",
+          "Compute the first derivative f′(x).",
+          "Set f′(x) = 0 and find values where f′(x) is undefined to identify all critical points within the domain.",
+          "Arrange the critical points in ascending order to partition the domain into disjoint sub-intervals.",
+          "Pick a test point in each sub-interval to evaluate the sign of f′(x).",
+          "Conclude that f is strictly increasing where f′(x) > 0 and strictly decreasing where f′(x) < 0, adhering to continuity rules at the boundaries."
+        ],
+        "workedExamples": [
+          {
+            "question": "Find the intervals in which f(x) = sin 2x + cos 2x is strictly increasing or strictly decreasing on [0, π].",
+            "solution": "Given f(x) = sin 2x + cos 2x for x ∈ [0, π]. Differentiating: f′(x) = 2 cos 2x - 2 sin 2x = 2(cos 2x - sin 2x). Set f′(x) = 0: cos 2x = sin 2x ⇒ tan 2x = 1. Since x ∈ [0, π], 2x ∈ [0, 2π]. The solutions for tan 2x = 1 in [0, 2π] are 2x = π/4 and 2x = 5π/4, giving critical points x = π/8 and x = 5π/8. These divide [0, π] into three sub-intervals: [0, π/8), (π/8, 5π/8), and (5π/8, π]. For x ∈ [0, π/8), choose x = 0: f′(0) = 2(1 - 0) = 2 > 0, so f is strictly increasing on [0, π/8]. For x ∈ (π/8, 5π/8), choose x = π/2: f′(π/2) = 2(cos π - sin π) = 2(-1 - 0) = -2 < 0, so f is strictly decreasing on [π/8, 5π/8]. For x ∈ (5π/8, π], choose x = 3π/4: f′(3π/4) = 2(cos(3π/2) - sin(3π/2)) = 2(0 - (-1)) = 2 > 0, so f is strictly increasing on [5π/8, π]."
+          }
+        ],
+        "commonMistakes": [
+          "Writing the union symbol ∪ between disjoint intervals for strictly increasing functions; each interval must be stated separately or described individually.",
+          "Neglecting chain rule factors when differentiating trigonometric terms like sin 2x."
+        ],
+        "quickRevision": [
+          "f′(x) > 0 denotes strictly increasing; f′(x) < 0 denotes strictly decreasing.",
+          "Critical points arise where f′(x) = 0 or f′(x) fails to exist.",
+          "Test intermediate values inside each sub-interval to determine the derivative sign."
+        ]
+      }
+    },
+    {
+      "title": "Maxima and Minima: Local Extrema and Tests",
+      "explanation": "A function attains a local maximum or minimum at an interior point if its value there is greater or smaller than values at neighboring points. Local extrema are identified using the First Derivative Test (monitoring sign changes of f′(x)) or the Second Derivative Test (evaluating the sign of f″(x) at stationary points).",
+      "definitions": [
+        {
+          "term": "Local Maximum",
+          "meaning": "A value f(c) such that f(c) ≥ f(x) for all x in an open neighborhood (c - δ, c + δ) around c."
+        },
+        {
+          "term": "Local Minimum",
+          "meaning": "A value f(c) such that f(c) ≤ f(x) for all x in an open neighborhood (c - δ, c + δ) around c."
+        },
+        {
+          "term": "Point of Inflection",
+          "meaning": "A point where f′(c) = 0 and the derivative f′(x) does not change sign as x passes through c."
+        }
+      ],
+      "formulas": [
+        "First Derivative Test: f′(x) changes from + to - through c ⇒ local maximum at x = c",
+        "First Derivative Test: f′(x) changes from - to + through c ⇒ local minimum at x = c",
+        "Second Derivative Test: f′(c) = 0 and f″(c) < 0 ⇒ local maximum at x = c",
+        "Second Derivative Test: f′(c) = 0 and f″(c) > 0 ⇒ local minimum at x = c",
+        "Second Derivative Test fails if f″(c) = 0; revert to First Derivative Test"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find all points of local maxima and local minima of f(x) = 3x⁴ - 4x³ - 12x² + 5.",
+          "solution": "Given f(x) = 3x⁴ - 4x³ - 12x² + 5. Differentiating: f′(x) = 12x³ - 12x² - 24x = 12x(x² - x - 2) = 12x(x - 2)(x + 1). Setting f′(x) = 0 yields critical points x = -1, x = 0, and x = 2. Compute the second derivative: f″(x) = 36x² - 24x - 24. At x = -1: f″(-1) = 36(-1)² - 24(-1) - 24 = 36 > 0, so x = -1 is a point of local minimum, with local minimum value f(-1) = 3(-1)⁴ - 4(-1)³ - 12(-1)² + 5 = 0. At x = 0: f″(0) = -24 < 0, so x = 0 is a point of local maximum, with local maximum value f(0) = 5. At x = 2: f″(2) = 36(4) - 24(2) - 24 = 72 > 0, so x = 2 is a point of local minimum, with local minimum value f(2) = 3(16) - 4(8) - 12(4) + 5 = -27."
+        }
+      ],
+      "markingTips": [
+        "When applying the Second Derivative Test, explicitly write down the computed numerical value or the inequality (such as f″(c) < 0) before declaring an extremum.",
+        "Distinguish clearly between the 'point of local extremum' (the x-value) and the 'local extreme value' (the y-value f(x))."
+      ],
+      "elaborate": {
+        "explanation": "The First Derivative Test is geometrically intuitive: an increasing curve followed by a decreasing curve creates a peak (maximum). The Second Derivative Test characterizes concavity: concave down (f″ < 0) forces a local peak, while concave up (f″ > 0) forces a trough. When f″(c) = 0, the test provides no information, necessitating inspection of the sign of f′(x).",
+        "steps": [
+          "Find f′(x) and solve f′(x) = 0 to obtain stationary points.",
+          "Differentiate again to find f″(x).",
+          "Substitute each stationary point c into f″(x).",
+          "If f″(c) < 0, classify x = c as a local maximum.",
+          "If f″(c) > 0, classify x = c as a local minimum.",
+          "If f″(c) = 0, test the sign change of f′(x) from left to right across c: + to - is a local max, - to + is a local min, no sign change is a point of inflection.",
+          "Evaluate f(c) to obtain the corresponding local maximum or minimum value."
+        ],
+        "workedExamples": [
+          {
+            "question": "Determine the local extrema and points of inflection for f(x) = (x - 1)³ (x + 1)².",
+            "solution": "Differentiating using the product rule: f′(x) = 3(x - 1)²(x + 1)² + 2(x - 1)³(x + 1) = (x - 1)²(x + 1)[3(x + 1) + 2(x - 1)] = (x - 1)²(x + 1)(5x + 1). Setting f′(x) = 0 yields critical points x = -1, x = -1/5, and x = 1. We analyze the sign change of f′(x). Note that (x - 1)² ≥ 0 for all x. (i) Near x = -1: for x < -1, (x + 1) < 0 and (5x + 1) < 0 ⇒ f′(x) > 0; for -1 < x < -1/5, (x + 1) > 0 and (5x + 1) < 0 ⇒ f′(x) < 0. Since f′(x) changes from positive to negative, x = -1 is a point of local maximum. (ii) Near x = -1/5: for -1 < x < -1/5, f′(x) < 0; for -1/5 < x < 1, (x + 1) > 0 and (5x + 1) > 0 ⇒ f′(x) > 0. Since f′(x) changes from negative to positive, x = -1/5 is a point of local minimum. (iii) Near x = 1: for x slightly less than 1, f′(x) > 0; for x slightly greater than 1, f′(x) > 0. Since f′(x) does not change sign across x = 1, x = 1 is a point of inflection."
+          }
+        ],
+        "commonMistakes": [
+          "Assuming that f″(c) = 0 automatically implies a point of inflection without verifying that f′(x) does not change sign.",
+          "Confusing critical points (where f′ = 0 or undefined) with stationary points (strictly where f′ = 0)."
+        ],
+        "quickRevision": [
+          "f′(c) = 0 with f″(c) < 0 yields a local maximum.",
+          "f′(c) = 0 with f″(c) > 0 yields a local minimum.",
+          "If f″(c) = 0, always check the sign behavior of f′(x)."
+        ]
+      }
+    },
+    {
+      "title": "Absolute Extrema and Applied Optimization",
+      "explanation": "Absolute (or global) extrema refer to the overall maximum and minimum values of a continuous function on a closed interval [a, b]. They occur either at critical points in (a, b) or at the interval boundaries. In applied optimization, these techniques are used to maximize or minimize real-world quantities like volume, surface area, and material cost under specified geometric constraints.",
+      "definitions": [
+        {
+          "term": "Absolute Maximum",
+          "meaning": "The greatest value attained by a function over its entire specified domain."
+        },
+        {
+          "term": "Absolute Minimum",
+          "meaning": "The smallest value attained by a function over its entire specified domain."
+        },
+        {
+          "term": "Objective Function",
+          "meaning": "The mathematical function representing the quantity to be maximized or minimized in an optimization problem."
+        }
+      ],
+      "formulas": [
+        "Absolute Max = max{f(a), f(b), f(c₁), f(c₂), ...} on [a, b]",
+        "Absolute Min = min{f(a), f(b), f(c₁), f(c₂), ...} on [a, b]",
+        "Volume of cylinder: V = πr²h",
+        "Total surface area of closed cylinder: S = 2πrh + 2πr²"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find the absolute maximum and absolute minimum values of the function f(x) = 2x³ - 15x² + 36x + 1 on the closed interval [1, 5].",
+          "solution": "Given f(x) = 2x³ - 15x² + 36x + 1 on [1, 5]. Differentiating: f′(x) = 6x² - 30x + 36 = 6(x² - 5x + 6) = 6(x - 2)(x - 3). Setting f′(x) = 0 gives critical points x = 2 and x = 3, both of which lie within the interval (1, 5). Now evaluate f(x) at the critical points and the endpoints: f(1) = 2(1) - 15(1) + 36(1) + 1 = 24; f(2) = 2(8) - 15(4) + 36(2) + 1 = 16 - 60 + 72 + 1 = 29; f(3) = 2(27) - 15(9) + 36(3) + 1 = 54 - 135 + 108 + 1 = 28; f(5) = 2(125) - 15(25) + 36(5) + 1 = 250 - 375 + 180 + 1 = 56. Comparing these values: Absolute maximum value is 56 at x = 5; Absolute minimum value is 24 at x = 1."
+        }
+      ],
+      "markingTips": [
+        "In word problems, verifying that the critical point is indeed a maximum or minimum using the second derivative test carries 1 to 2 marks in 5-mark questions; never stop at merely solving for the variable.",
+        "For absolute extrema on closed intervals, evaluating f(x) at the boundaries x = a and x = b is mandatory."
+      ],
+      "elaborate": {
+        "explanation": "Practical optimization problems require translating physical constraints into a single-variable function. Once the domain is identified, differentiation identifies candidates for optimality, and the second derivative test provides rigorous confirmation that the extremum is optimal.",
+        "steps": [
+          "Draw a diagram representing the physical scenario and label dimensions with variables.",
+          "Identify the objective quantity Q to be optimized and write its formula.",
+          "Use given constraints to express all other variables in terms of a single primary variable x.",
+          "Determine the feasible domain of x based on geometric constraints.",
+          "Compute the derivative dQ/dx and solve dQ/dx = 0 to locate the critical point.",
+          "Compute the second derivative d²Q/dx² and verify its sign at the critical point (negative for maximum, positive for minimum).",
+          "Substitute the optimal value of x back to determine the optimal dimensions and the required extreme value."
+        ],
+        "workedExamples": [
+          {
+            "question": "Show that of all rectangles inscribed in a given circle of radius R, the square has the maximum area.",
+            "solution": "Let a rectangle of length x and breadth y be inscribed in a circle of radius R. The diagonal of the rectangle is the diameter of the circle, so x² + y² = (2R)² = 4R², which implies y = √(4R² - x²). The area of the rectangle is A = x · y = x√(4R² - x²). To simplify differentiation, maximize Z = A² = x²(4R² - x²) = 4R²x² - x⁴, where 0 < x < 2R. Differentiating with respect to x: dZ/dx = 8R²x - 4x³ = 4x(2R² - x²). Setting dZ/dx = 0 gives x = 0 (rejected) or x² = 2R², so x = R√2. Now compute the second derivative: d²Z/dx² = 8R² - 12x². At x = R√2, d²Z/dx² = 8R² - 12(2R²) = 8R² - 24R² = -16R² < 0. Therefore, Z and consequently the area A is maximum at x = R√2. For x = R√2, y = √(4R² - (R√2)²) = √(4R² - 2R²) = R√2. Since length x = breadth y = R√2, the rectangle of maximum area is a square."
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting to square the area function to simplify algebra in radical problems, or making differentiation errors with square roots.",
+          "Failing to check interval endpoints when asked specifically for absolute extrema on a closed interval [a, b]."
+        ],
+        "quickRevision": [
+          "Absolute extrema on [a, b] are found by comparing critical points and boundary points.",
+          "Always verify the extremum type with d²Q/dx².",
+          "Square the objective function when dealing with square roots to simplify derivative steps."
+        ]
+      }
+    }
+  ]
+}

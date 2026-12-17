@@ -1,0 +1,338 @@
+{
+  "version": 1,
+  "subjectId": "12-math",
+  "chapter": "Ch 5: Continuity and Differentiability",
+  "language": "english",
+  "summary": "Chapter 5 develops the core concepts of differential calculus by formalizing continuity through one-sided limits and differentiability through unique tangents. It covers systematic techniques of differentiation including the chain rule for composite functions, implicit differentiation, inverse trigonometric forms, and logarithmic differentiation. The chapter concludes with derivatives of parametric equations and higher-order derivatives, which serve as essential tools for curve sketching, optimization, and differential equations.",
+  "topics": [
+    {
+      "title": "Continuity of Functions",
+      "explanation": "A real function is said to be continuous at a point in its domain if its graph does not have any break, jump, or hole at that point. Analytically, continuity at a point c requires the function to be defined at c, the limit of the function as x approaches c to exist, and this limit to equal the actual functional value f(c). A function is said to be continuous on an interval if it is continuous at every point within that interval.",
+      "definitions": [
+        {
+          "term": "Continuity at a Point",
+          "meaning": "A function f is continuous at x = c if lim(x → c⁻) f(x) = lim(x → c⁺) f(x) = f(c)."
+        },
+        {
+          "term": "Point of Discontinuity",
+          "meaning": "A point c in the domain of f where lim(x → c) f(x) does not exist or where lim(x → c) f(x) ≠ f(c)."
+        },
+        {
+          "term": "Continuous Function",
+          "meaning": "A function that is continuous at every point in its domain."
+        }
+      ],
+      "formulas": [
+        "Left-Hand Limit (LHL): lim(x → c⁻) f(x) = lim(h → 0) f(c - h)",
+        "Right-Hand Limit (RHL): lim(x → c⁺) f(x) = lim(h → 0) f(c + h)",
+        "Condition for continuity: lim(x → c⁻) f(x) = lim(x → c⁺) f(x) = f(c)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Determine the value of k for which the function f(x) is continuous at x = π/2, where f(x) = (k·cos x) / (π - 2x) for x ≠ π/2, and f(π/2) = 3.",
+          "solution": "Step 1: Write down the condition for continuity at x = π/2: lim(x → π/2) f(x) = f(π/2) = 3. Step 2: Evaluate the limit lim(x → π/2) [(k·cos x) / (π - 2x)]. Substitute x = π/2 + h, where h → 0 as x → π/2. Then, numerator = k·cos(π/2 + h) = -k·sin h. Denominator = π - 2(π/2 + h) = π - π - 2h = -2h. Step 3: Compute the limit: lim(h → 0) [(-k·sin h) / (-2h)] = (k / 2) · lim(h → 0) (sin h / h) = (k / 2) · 1 = k / 2. Step 4: Equate the limit to f(π/2): k / 2 = 3 ⇒ k = 6."
+        }
+      ],
+      "markingTips": [
+        "In piecewise functions, always evaluate and show both LHL and RHL explicitly using the substitution h → 0; combining them into a direct limit without justification loses 1 mark."
+      ],
+      "elaborate": {
+        "explanation": "Continuity over an interval [a, b] requires continuity on the open interval (a, b), right-continuity at the left endpoint a (lim(x → a⁺) f(x) = f(a)), and left-continuity at the right endpoint b (lim(x → b⁻) f(x) = f(b)). The algebra of continuous functions guarantees that if f and g are continuous, then f ± g, f · g, and f / g (where g(x) ≠ 0) are also continuous. Moreover, composite functions formed by continuous functions are continuous, meaning if g is continuous at c and f is continuous at g(c), then (f ∘ g) is continuous at c.",
+        "steps": [
+          "Step 1: Check if the function is defined at x = c and find f(c).",
+          "Step 2: Calculate the Left-Hand Limit: lim(h → 0) f(c - h).",
+          "Step 3: Calculate the Right-Hand Limit: lim(h → 0) f(c + h).",
+          "Step 4: Check if LHL = RHL. If not, the function is discontinuous.",
+          "Step 5: If LHL = RHL = f(c), conclude that f is continuous at x = c; otherwise, equate them to solve for unknown constants."
+        ],
+        "workedExamples": [
+          {
+            "question": "Find the values of a and b such that the function f defined by f(x) = 5 if x ≤ 2; f(x) = ax + b if 2 < x < 10; f(x) = 21 if x ≥ 10 is continuous everywhere.",
+            "solution": "Step 1: Check continuity at x = 2. LHL = lim(x → 2⁻) (5) = 5. f(2) = 5. RHL = lim(x → 2⁺) (ax + b) = 2a + b. For continuity at x = 2, LHL = RHL ⇒ 2a + b = 5 ... (Equation 1). Step 2: Check continuity at x = 10. LHL = lim(x → 10⁻) (ax + b) = 10a + b. RHL = lim(x → 10⁺) (21) = 21. f(10) = 21. For continuity at x = 10, LHL = RHL ⇒ 10a + b = 21 ... (Equation 2). Step 3: Solve Equations 1 and 2 simultaneously. Subtract (1) from (2): (10a + b) - (2a + b) = 21 - 5 ⇒ 8a = 16 ⇒ a = 2. Substitute a = 2 into Equation 1: 2(2) + b = 5 ⇒ b = 1. Therefore, a = 2 and b = 1."
+          }
+        ],
+        "commonMistakes": [
+          "Assuming a function is continuous at a boundary point without testing both left and right limits.",
+          "Ignoring the domain of rational functions where the denominator becomes zero."
+        ],
+        "quickRevision": [
+          "Polynomial, identity, constant, sine, and cosine functions are continuous on the entire real line ℝ.",
+          "Continuity requires: lim(x → c⁻) f(x) = lim(x → c⁺) f(x) = f(c)."
+        ]
+      }
+    },
+    {
+      "title": "Differentiability and the Chain Rule",
+      "explanation": "Differentiability represents the existence of a unique non-vertical tangent line to the graph of a function at a given point. It is a strictly stronger condition than continuity: every differentiable function is necessarily continuous, but a continuous function need not be differentiable (for example, at sharp corners). When differentiating composite functions, the Chain Rule allows us to decompose the nested functions and differentiate layer by layer from outside to inside.",
+      "definitions": [
+        {
+          "term": "Differentiability at a Point",
+          "meaning": "A function f is differentiable at x = c if the derivative f′(c) = lim(h → 0) [f(c + h) - f(c)] / h exists finitely."
+        },
+        {
+          "term": "Left-Hand Derivative (LHD)",
+          "meaning": "The limit Lf′(c) = lim(h → 0) [f(c - h) - f(c)] / (-h)."
+        },
+        {
+          "term": "Right-Hand Derivative (RHD)",
+          "meaning": "The limit Rf′(c) = lim(h → 0) [f(c + h) - f(c)] / h."
+        },
+        {
+          "term": "Chain Rule",
+          "meaning": "A differentiation rule stating that if y = f(u) and u = g(x) are differentiable, then dy/dx = (dy/du) · (du/dx)."
+        }
+      ],
+      "formulas": [
+        "Lf′(c) = lim(h → 0) [f(c - h) - f(c)] / (-h)",
+        "Rf′(c) = lim(h → 0) [f(c + h) - f(c)] / h",
+        "Condition for differentiability: Lf′(c) = Rf′(c) (both finite)",
+        "Chain Rule: dy/dx = (dy/du) · (du/dx)"
+      ],
+      "workedExamples": [
+        {
+          "question": "Differentiate y = sin(cos(x³ + 4)) with respect to x.",
+          "solution": "Step 1: Identify the nested composite functions: y = sin u, where u = cos v, and v = x³ + 4. Step 2: Differentiate with respect to x using the Chain Rule: dy/dx = [d/du (sin u)] · [d/dv (cos v)] · [d/dx (x³ + 4)]. Step 3: Compute each derivative factor: d/du (sin u) = cos u = cos(cos(x³ + 4)); d/dv (cos v) = -sin v = -sin(x³ + 4); d/dx (x³ + 4) = 3x². Step 4: Multiply the factors: dy/dx = -3x² · sin(x³ + 4) · cos(cos(x³ + 4))."
+        }
+      ],
+      "markingTips": [
+        "When proving a function is non-differentiable at a point, state both LHD and RHD calculations completely. Merely stating that there is a 'sharp corner' earns 0 marks."
+      ],
+      "elaborate": {
+        "explanation": "To establish that differentiability implies continuity: if f is differentiable at c, f(x) - f(c) = [(f(x) - f(c))/(x - c)] · (x - c). Taking limits as x → c gives lim(x → c) [f(x) - f(c)] = f′(c) · 0 = 0, proving lim(x → c) f(x) = f(c). However, the converse fails. A classic counterexample is f(x) = |x - c|, which is continuous everywhere but fails to be differentiable at x = c because the tangent slopes approaching from the left and right differ (-1 and +1).",
+        "steps": [
+          "Step 1: To test differentiability at x = c, first verify that f is continuous at x = c.",
+          "Step 2: Evaluate LHD = lim(h → 0) [f(c - h) - f(c)] / (-h).",
+          "Step 3: Evaluate RHD = lim(h → 0) [f(c + h) - f(c)] / h.",
+          "Step 4: If LHD = RHD (finite value), f is differentiable at x = c with derivative equal to this common limit.",
+          "Step 5: For composite functions, identify the outermost function, differentiate it leaving the inner arguments unchanged, and multiply by the derivative of the next inner layer until the innermost variable is reached."
+        ],
+        "workedExamples": [
+          {
+            "question": "Show that the function f(x) = |x - 2| is continuous at x = 2 but not differentiable at x = 2.",
+            "solution": "Step 1: Test continuity at x = 2. f(2) = |2 - 2| = 0. LHL = lim(h → 0) f(2 - h) = lim(h → 0) |2 - h - 2| = lim(h → 0) |-h| = 0. RHL = lim(h → 0) f(2 + h) = lim(h → 0) |2 + h - 2| = lim(h → 0) |h| = 0. Since LHL = RHL = f(2) = 0, f is continuous at x = 2. Step 2: Test differentiability at x = 2. LHD = lim(h → 0) [f(2 - h) - f(2)] / (-h) = lim(h → 0) [|-h| - 0] / (-h) = lim(h → 0) [h / (-h)] = -1. RHD = lim(h → 0) [f(2 + h) - f(2)] / h = lim(h → 0) [|h| - 0] / h = lim(h → 0) [h / h] = 1. Step 3: Compare LHD and RHD: Since LHD (-1) ≠ RHD (1), f is not differentiable at x = 2."
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting to apply the chain rule to the argument inside trigonometric functions, such as writing d/dx [sin(5x)] = cos(5x) instead of 5·cos(5x).",
+          "Assuming continuity guarantees differentiability."
+        ],
+        "quickRevision": [
+          "Differentiability ⇒ Continuity, but Continuity ⇏ Differentiability.",
+          "Chain Rule applies iteratively: d/dx [f(g(h(x)))] = f′(g(h(x))) · g′(h(x)) · h′(x)."
+        ]
+      }
+    },
+    {
+      "title": "Derivatives of Implicit and Inverse Trigonometric Functions",
+      "explanation": "Implicit differentiation is used when an equation relating x and y cannot be easily solved explicitly for y. Both sides of the relation are differentiated with respect to x, applying the chain rule whenever differentiating terms containing y (which yields dy/dx), and then solving algebraically for dy/dx. For inverse trigonometric functions, differentiation requires restricted principal branches to maintain injectivity, and trigonometric substitution is often employed beforehand to simplify expressions.",
+      "definitions": [
+        {
+          "term": "Implicit Function",
+          "meaning": "A relation between variables x and y given in the form F(x, y) = 0, where y is not expressed directly in terms of x."
+        },
+        {
+          "term": "Inverse Trigonometric Derivative",
+          "meaning": "The derivative of an inverse circular function evaluated within its valid principal value domain."
+        }
+      ],
+      "formulas": [
+        "d/dx (sin⁻¹ x) = 1 / √(1 - x²), for -1 < x < 1",
+        "d/dx (cos⁻¹ x) = -1 / √(1 - x²), for -1 < x < 1",
+        "d/dx (tan⁻¹ x) = 1 / (1 + x²), for x ∈ ℝ",
+        "d/dx (cot⁻¹ x) = -1 / (1 + x²), for x ∈ ℝ",
+        "d/dx (sec⁻¹ x) = 1 / (|x|√(x² - 1)), for |x| > 1",
+        "d/dx (cosec⁻¹ x) = -1 / (|x|√(x² - 1)), for |x| > 1"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find dy/dx if x² + 3xy + y² = 7.",
+          "solution": "Step 1: Differentiate both sides of the equation with respect to x: d/dx (x²) + 3·d/dx (xy) + d/dx (y²) = d/dx (7). Step 2: Apply the product rule to xy and the chain rule to y²: 2x + 3(x·(dy/dx) + y·1) + 2y·(dy/dx) = 0. Step 3: Expand and group terms containing dy/dx on the left: 2x + 3x·(dy/dx) + 3y + 2y·(dy/dx) = 0 ⇒ (3x + 2y)·(dy/dx) = -(2x + 3y). Step 4: Solve for dy/dx: dy/dx = -(2x + 3y) / (3x + 2y)."
+        }
+      ],
+      "markingTips": [
+        "When using trigonometric substitutions to simplify inverse trigonometric expressions, always state the substitution and verify the domain interval to ensure the angle lies in the principal value branch."
+      ],
+      "elaborate": {
+        "explanation": "Inverse trigonometric functions frequently appear in complex algebraic configurations. Directly differentiating expressions like tan⁻¹[(2x)/(1 - x²)] using the formula 1/(1 + u²) leads to tedious algebra. By substituting appropriate trigonometric identities (such as x = tan θ, x = sin θ, or x = cos θ), the expression collapses into a simple linear function of θ before differentiation, vastly reducing the risk of algebraic errors.",
+        "steps": [
+          "Step 1: For implicit functions, differentiate every term with respect to x. For terms with y, multiply by dy/dx using the chain rule.",
+          "Step 2: Collect all terms involving dy/dx on one side and shift remaining terms to the opposite side.",
+          "Step 3: Factor out dy/dx and divide to obtain the explicit formula for dy/dx.",
+          "Step 4: For inverse trigonometric functions, identify if an algebraic substitution (e.g., x = tan θ) simplifies the expression via known multiple-angle formulas.",
+          "Step 5: Replace θ back in terms of x and differentiate the resulting simplified function."
+        ],
+        "workedExamples": [
+          {
+            "question": "Find dy/dx for y = tan⁻¹ [(3x - x³) / (1 - 3x²)], where -1/√3 < x < 1/√3.",
+            "solution": "Step 1: Substitute x = tan θ, which gives θ = tan⁻¹ x. Step 2: Determine the domain restriction on θ: Since -1/√3 < x < 1/√3, we have -π/6 < θ < π/6, which implies -π/2 < 3θ < π/2. Step 3: Substitute x = tan θ into y: y = tan⁻¹ [(3·tan θ - tan³ θ) / (1 - 3·tan² θ)] = tan⁻¹ (tan 3θ). Step 4: Since 3θ ∈ (-π/2, π/2), tan⁻¹(tan 3θ) = 3θ = 3·tan⁻¹ x. Step 5: Differentiate with respect to x: dy/dx = 3 · d/dx (tan⁻¹ x) = 3 / (1 + x²)."
+          }
+        ],
+        "commonMistakes": [
+          "Forgetting the product rule on terms like xy, incorrectly writing d/dx(xy) as simply y or x·dy/dx.",
+          "Omitting the dy/dx factor when differentiating terms like y² or sin y."
+        ],
+        "quickRevision": [
+          "d/dx (sin⁻¹ x) + d/dx (cos⁻¹ x) = 0 because sin⁻¹ x + cos⁻¹ x = π/2.",
+          "Standard substitutions: √(a² - x²) → x = a·sin θ; √(a² + x²) → x = a·tan θ; √(x² - a²) → x = a·sec θ."
+        ]
+      }
+    },
+    {
+      "title": "Exponential, Logarithmic Functions and Logarithmic Differentiation",
+      "explanation": "Exponential functions f(x) = aˣ (with a > 0) and natural logarithmic functions f(x) = ln x are inverse operations. In calculus, base e is standard because the derivative of eˣ is simply eˣ. When functions consist of a variable base raised to a variable power, such as [u(x)]ᵛ⁽ˣ⁾, ordinary differentiation rules fail. Logarithmic differentiation solves this by applying the natural logarithm to both sides, converting powers into products and products into sums, which can then be differentiated implicitly.",
+      "definitions": [
+        {
+          "term": "Natural Exponential Function",
+          "meaning": "The function f(x) = eˣ whose instantaneous rate of change is equal to its own value."
+        },
+        {
+          "term": "Logarithmic Differentiation",
+          "meaning": "A technique of taking the natural logarithm of both sides of an equation before differentiating to simplify products, quotients, and variable exponents."
+        }
+      ],
+      "formulas": [
+        "d/dx (eˣ) = eˣ",
+        "d/dx (aˣ) = aˣ · ln a (for a > 0)",
+        "d/dx (ln x) = 1 / x (for x > 0)",
+        "d/dx (logₐ x) = 1 / (x · ln a)",
+        "ln(u · v) = ln u + ln v",
+        "ln(u / v) = ln u - ln v",
+        "ln(uᵛ) = v · ln u"
+      ],
+      "workedExamples": [
+        {
+          "question": "Differentiate y = xᶜᵒˢ ˣ with respect to x for x > 0.",
+          "solution": "Step 1: Take natural logarithms on both sides: ln y = ln(xᶜᵒˢ ˣ) = cos x · ln x. Step 2: Differentiate both sides with respect to x: d/dx (ln y) = d/dx (cos x · ln x). Step 3: Apply the chain rule on the left and the product rule on the right: (1/y) · (dy/dx) = [d/dx (cos x)] · ln x + cos x · [d/dx (ln x)] = -sin x · ln x + (cos x) / x. Step 4: Multiply through by y and substitute original y: dy/dx = y · [(cos x) / x - sin x · ln x] = xᶜᵒˢ ˣ · [(cos x) / x - sin x · ln x]."
+        }
+      ],
+      "markingTips": [
+        "Never apply the logarithm directly across an addition: ln(u + v) ≠ ln u + ln v. If y = u + v where u and v are variable exponents, you must set y = u + v, compute du/dx and dv/dx separately, and then add them."
+      ],
+      "elaborate": {
+        "explanation": "Logarithmic differentiation is essential when encountering functions of the form y = [f(x)]ᵍ⁽ˣ⁾ or complicated quotients with multiple radical factors. When dealing with sums like y = u(x)ᵛ⁽ˣ⁾ + p(x)ʷ⁽ˣ⁾, students frequently make the fatal algebraic mistake of writing ln y = ln uᵛ + ln pʷ. Instead, students must introduce auxiliary variables u = f(x)ᵍ⁽ˣ⁾ and v = p(x)ʷ⁽ˣ⁾, differentiate each independently via logarithms, and then sum the results: dy/dx = du/dx + dv/dx.",
+        "steps": [
+          "Step 1: If y is a sum of powers, express y = u + v so that dy/dx = du/dx + dv/dx.",
+          "Step 2: For u = f(x)ᵍ⁽ˣ⁾, take natural log: ln u = g(x) · ln(f(x)).",
+          "Step 3: Differentiate implicitly: (1/u) · (du/dx) = g′(x) · ln(f(x)) + g(x) · [f′(x) / f(x)].",
+          "Step 4: Solve for du/dx = u · [g′(x) · ln(f(x)) + g(x)·f′(x)/f(x)].",
+          "Step 5: Repeat the process for v to find dv/dx.",
+          "Step 6: Combine the individual derivatives to write dy/dx."
+        ],
+        "workedExamples": [
+          {
+            "question": "Find dy/dx if y = (sin x)ˣ + xˢⁱⁿ ˣ.",
+            "solution": "Step 1: Let u = (sin x)ˣ and v = xˢⁱⁿ ˣ, so y = u + v and dy/dx = du/dx + dv/dx. Step 2: Differentiate u. ln u = x · ln(sin x). Differentiating with respect to x: (1/u)·(du/dx) = 1·ln(sin x) + x·[cos x / sin x] = ln(sin x) + x·cot x. Thus, du/dx = (sin x)ˣ · [ln(sin x) + x·cot x]. Step 3: Differentiate v. ln v = sin x · ln x. Differentiating with respect to x: (1/v)·(dv/dx) = cos x · ln x + (sin x) / x. Thus, dv/dx = xˢⁱⁿ ˣ · [cos x · ln x + (sin x) / x]. Step 4: Combine: dy/dx = (sin x)ˣ · [ln(sin x) + x·cot x] + xˢⁱⁿ ˣ · [cos x · ln x + (sin x) / x]."
+          }
+        ],
+        "commonMistakes": [
+          "Writing ln(u + v) = ln u + ln v, which destroys the entire question and receives zero marks.",
+          "Forgetting to multiply the bracketed derivative expression by the original function y at the final step."
+        ],
+        "quickRevision": [
+          "d/dx (eᵃˣ) = a·eᵃˣ and d/dx (aˣ) = aˣ·ln a.",
+          "Always handle y = u + v by differentiating u and v separately when both have variable powers."
+        ]
+      }
+    },
+    {
+      "title": "Derivatives of Functions in Parametric Forms",
+      "explanation": "In many mathematical and physical problems, two variables x and y are not related directly by an explicit formula, but are instead linked through a third auxiliary variable known as a parameter (often denoted by t or θ). When x = f(t) and y = g(t), the derivative dy/dx represents the slope of the curve and is determined using the Chain Rule by dividing the rate of change of y with respect to t by the rate of change of x with respect to t, without needing to eliminate the parameter.",
+      "definitions": [
+        {
+          "term": "Parametric Form",
+          "meaning": "Representation of variables x and y as individual functions of a common independent parameter, x = f(t) and y = g(t)."
+        },
+        {
+          "term": "Parameter",
+          "meaning": "An auxiliary variable upon which other dependent coordinates depend simultaneously."
+        }
+      ],
+      "formulas": [
+        "dy/dx = (dy/dt) / (dx/dt), provided dx/dt ≠ 0",
+        "dy/dx = (dy/dθ) / (dx/dθ), provided dx/dθ ≠ 0"
+      ],
+      "workedExamples": [
+        {
+          "question": "Find dy/dx if x = a(θ - sin θ) and y = a(1 + cos θ) at θ = π/3.",
+          "solution": "Step 1: Differentiate x with respect to θ: dx/dθ = a(d/dθ(θ) - d/dθ(sin θ)) = a(1 - cos θ). Step 2: Differentiate y with respect to θ: dy/dθ = a(d/dθ(1) + d/dθ(cos θ)) = a(0 - sin θ) = -a·sin θ. Step 3: Find dy/dx using the parametric formula: dy/dx = (dy/dθ) / (dx/dθ) = (-a·sin θ) / [a(1 - cos θ)] = -sin θ / (1 - cos θ). Step 4: Simplify using half-angle identities: dy/dx = -[2·sin(θ/2)·cos(θ/2)] / [2·sin²(θ/2)] = -cot(θ/2). Step 5: Evaluate at θ = π/3: dy/dx = -cot((π/3)/2) = -cot(π/6) = -√3."
+        }
+      ],
+      "markingTips": [
+        "Do not leave answers in unsimplified trigonometric forms like (-a·sin θ)/(a(1 - cos θ)); simplifying using half-angle identities to -cot(θ/2) carries the final accuracy mark."
+      ],
+      "elaborate": {
+        "explanation": "Parametric equations provide descriptions of curves such as cycloids, ellipses, and astroids where expressing y directly in terms of x involves complex multibranched relations. While it is theoretically possible to eliminate the parameter to obtain a Cartesian equation, doing so is often algebraically counterproductive. The parametric differentiation formula dy/dx = (dy/dt) / (dx/dt) evaluates derivatives directly and smoothly.",
+        "steps": [
+          "Step 1: Identify the parameter (typically t or θ).",
+          "Step 2: Differentiate x with respect to the parameter to obtain dx/dt.",
+          "Step 3: Differentiate y with respect to the parameter to obtain dy/dt.",
+          "Step 4: Check that dx/dt ≠ 0.",
+          "Step 5: Compute dy/dx = (dy/dt) / (dx/dt) and simplify using trigonometric or algebraic identities.",
+          "Step 6: If an evaluation point is given, substitute the specific value of the parameter into the simplified derivative."
+        ],
+        "workedExamples": [
+          {
+            "question": "Find dy/dx if x = a·cos³ θ and y = a·sin³ θ.",
+            "solution": "Step 1: Differentiate x with respect to θ: dx/dθ = a · 3·cos² θ · d/dθ(cos θ) = 3a·cos² θ · (-sin θ) = -3a·cos² θ·sin θ. Step 2: Differentiate y with respect to θ: dy/dθ = a · 3·sin² θ · d/dθ(sin θ) = 3a·sin² θ · cos θ. Step 3: Apply parametric derivative formula: dy/dx = (dy/dθ) / (dx/dθ) = (3a·sin² θ·cos θ) / (-3a·cos² θ·sin θ). Step 4: Cancel common factors 3a, sin θ, and cos θ: dy/dx = -(sin θ / cos θ) = -tan θ."
+          }
+        ],
+        "commonMistakes": [
+          "Inverting the division to incorrectly write dy/dx = (dx/dt) / (dy/dt).",
+          "Attempting to eliminate the parameter unnecessarily, resulting in cumbersome algebra and sign errors."
+        ],
+        "quickRevision": [
+          "Parametric derivative rule: dy/dx = (dy/dt)/(dx/dt) provided dx/dt ≠ 0.",
+          "Always simplify the resulting trigonometric expression before evaluating at given parameter values."
+        ]
+      }
+    },
+    {
+      "title": "Second Order Derivatives",
+      "explanation": "If a function y = f(x) has a derivative y′ = dy/dx that is itself differentiable, the derivative of dy/dx with respect to x is called the second order derivative of y with respect to x. It is denoted by d²y/dx² or y″ or f″(x). Geometrically, while the first derivative represents the instantaneous slope, the second derivative represents the concavity and rate of change of the tangent slope. For parametric functions, obtaining the second derivative requires strict attention to the chain rule.",
+      "definitions": [
+        {
+          "term": "Second Order Derivative",
+          "meaning": "The derivative of the first derivative of a function, defined as d²y/dx² = d/dx(dy/dx)."
+        }
+      ],
+      "formulas": [
+        "d²y/dx² = d/dx (dy/dx)",
+        "For parametric forms x = f(t), y = g(t): d²y/dx² = [d/dt (dy/dx)] · (dt/dx) = [d/dt (dy/dx)] / (dx/dt)"
+      ],
+      "workedExamples": [
+        {
+          "question": "If y = 5·cos x - 3·sin x, prove that d²y/dx² + y = 0.",
+          "solution": "Step 1: Find the first derivative with respect to x: dy/dx = 5(-sin x) - 3(cos x) = -5·sin x - 3·cos x. Step 2: Differentiate again with respect to x to obtain the second derivative: d²y/dx² = -5(cos x) - 3(-sin x) = -5·cos x + 3·sin x. Step 3: Factor out a negative sign: d²y/dx² = -(5·cos x - 3·sin x). Step 4: Notice that 5·cos x - 3·sin x = y. Therefore, d²y/dx² = -y ⇒ d²y/dx² + y = 0."
+        }
+      ],
+      "markingTips": [
+        "In parametric second order derivatives, failing to multiply d/dt(dy/dx) by dt/dx is the single most common error and results in the loss of 2 out of 3 marks."
+      ],
+      "elaborate": {
+        "explanation": "Board examination questions frequently ask students to verify differential relations of the form (1 - x²)·d²y/dx² - x·(dy/dx) + m²y = 0. The most efficient and reliable technique is not calculating d²y/dx² separately and substituting, but rather differentiating once, clearing denominators by cross-multiplying, and differentiating implicitly a second time using the product rule. For parametric functions, remember that d²y/dx² = d/dx(dy/dx) = [d/dt(dy/dx)] · (dt/dx), which is definitely NOT equal to (d²y/dt²)/(d²x/dt²).",
+        "steps": [
+          "Step 1: Differentiate the given function to find dy/dx.",
+          "Step 2: If dy/dx contains a square root or rational fraction, cross-multiply to eliminate fractions and square if necessary to remove radicals.",
+          "Step 3: Differentiate both sides implicitly with respect to x using the product rule.",
+          "Step 4: Factor out and cancel common non-zero terms (often 2·dy/dx) to directly obtain the target differential equation.",
+          "Step 5: For parametric forms, first obtain dy/dx in terms of t, differentiate this result with respect to t, and divide by dx/dt."
+        ],
+        "workedExamples": [
+          {
+            "question": "If x = a(cos t + t·sin t) and y = a(sin t - t·cos t), find d²y/dx² at t = π/4.",
+            "solution": "Step 1: Differentiate x with respect to t: dx/dt = a[-sin t + 1·sin t + t·cos t] = a·t·cos t. Step 2: Differentiate y with respect to t: dy/dt = a[cos t - (1·cos t - t·sin t)] = a·t·sin t. Step 3: Find dy/dx: dy/dx = (dy/dt) / (dx/dt) = (a·t·sin t) / (a·t·cos t) = tan t. Step 4: Differentiate dy/dx with respect to x: d²y/dx² = d/dx (tan t) = [d/dt (tan t)] · (dt/dx) = sec² t · (1 / (dx/dt)). Step 5: Substitute dx/dt = a·t·cos t: d²y/dx² = sec² t · [1 / (a·t·cos t)] = sec³ t / (a·t). Step 6: Evaluate at t = π/4: d²y/dx² = sec³(π/4) / (a · π/4) = (√2)³ / (a·π / 4) = 2√2 / (a·π / 4) = 8√2 / (π·a)."
+          }
+        ],
+        "commonMistakes": [
+          "Writing d²y/dx² = (d²y/dt²) / (d²x/dt²), which is mathematically incorrect.",
+          "Forgetting the chain rule factor dt/dx when differentiating a function of t with respect to x."
+        ],
+        "quickRevision": [
+          "d²y/dx² = d/dx(dy/dx).",
+          "For parametric curves: d²y/dx² = [d/dt (dy/dx)] / (dx/dt). Never divide the individual second derivatives.",
+          "Cross-multiplying before taking the second derivative avoids tedious quotient rule calculations."
+        ]
+      }
+    }
+  ]
+}
